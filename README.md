@@ -82,7 +82,9 @@ The same light curves answer three further questions, each with its own rules fi
 
 ## Who is doing this
 
-This is an independent research project by **Christian O. Menz**, working together with an AI assistant (Claude, by Anthropic). The division of labour is simple. The AI writes the programs and explains every step in plain language, the human makes the decisions and has to be able to follow all of it. That is why the repository contains a lab notebook that records what was done, what went wrong and why each decision was taken.
+This is an independent research project by **Christian O. Menz**, working together with an AI assistant (Claude, by Anthropic). He is a computer scientist by training (Diplom, with a strong mathematics component, TU Darmstadt and UNSW Sydney) and leads digitalisation, data science and AI at a large technology company. Astronomy is not his field, so the project brings data-science practice to public astronomical data rather than the other way round.
+
+The division of labour is simple. The AI writes the programs and explains every step in plain language, the human sets the direction, makes the decisions and has to be able to follow and check all of it. That is why the repository contains a lab notebook that records what was done, what went wrong and why each decision was taken.
 
 ## What's in this repository
 

@@ -149,3 +149,15 @@ Zusammenfassungen und müssen vor dem Zitieren am Original geprüft werden.
   meldet um 13 Uhr weiterhin Fehler.
 - Die DR4-Arbeit zur Photometrie (Evans u. a. 2026) habe ich noch nicht
   gefunden.
+
+## Nachtrag, 10. Dezember 2026: Zahlen am Original geprüft
+
+- **Berichtigung zu Montet u. a. (arXiv:1705.07928):** Oben steht "von rund
+  4.000 Sternen etwa 10 Prozent". Genau sind es 3.845 Sterne, von denen 463,
+  also 12 Prozent, langsame Helligkeitsänderungen zeigen. Die Arbeit hat
+  außerdem geradlinige Trends absichtlich verworfen. Sie sagt also nichts
+  darüber, wie häufig stetige Trends sind.
+- Die übrigen Zahlen aus Abschnitt 1 stimmen mit den Originalen überein.
+  Die Liste steht in `literatur/uebersicht.md`, Abschnitt 8.
+- Die DR4-Arbeit zur Photometrie (Evans u. a.) ist noch nicht erschienen.
+  Die ESA kündigt sie für 2027 an.

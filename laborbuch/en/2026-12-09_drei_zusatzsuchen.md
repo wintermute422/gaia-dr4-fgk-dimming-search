@@ -147,3 +147,15 @@ summaries and must be checked against the original before citing.
   computer is allowed to reach. Not pursued further. The data server is
   still reporting errors at 1 p.m.
 - I have not yet found the DR4 paper on photometry (Evans et al. 2026).
+
+## Addendum, 10 December 2026: numbers checked against the originals
+
+- **Correction on Montet et al. (arXiv:1705.07928):** above it says "of about
+  4,000 stars, roughly 10 percent". The exact figures are 3,845 stars, of
+  which 463, that is 12 percent, show slow brightness changes. The paper also
+  deliberately discarded straight-line trends. So it says nothing about how
+  common steady trends are.
+- The other numbers in section 1 agree with the originals. The list is in
+  `literatur/uebersicht.md`, section 8.
+- The DR4 paper on photometry (Evans et al.) has not appeared yet. ESA
+  announces it for 2027.

@@ -3,8 +3,8 @@
 Hier steht, welche Arbeit wann und wie gelesen wurde und wo ihre Bewertung liegt.
 Die Bewertungsbögen liegen im Ordner `boegen/`, die Zusammenschau in `uebersicht.md`.
 
-Stand: 10. Dezember 2026, 13:40 Uhr. Fünf Leser arbeiten parallel, jeder an einem Paket.
-Die Tabellen unten werden gefüllt, sobald ein Paket fertig ist.
+Stand: 10. Dezember 2026, 14:30 Uhr. Alle fünf Pakete sind fertig: 50 Bewertungsbögen.
+Uhrzeiten in mitteleuropäischer Zeit.
 
 "Gelesen wie" bedeutet:
 - *Volltext*: die ganze Arbeit im Original (von arXiv geladen).
@@ -74,9 +74,28 @@ Marshall u. a. 2023 (arXiv:2309.16969, Gegendeutung zu ASASSN-21qj), Lucas u. a.
 
 ## Paket D: Gaia DR4 und Sternaktivität
 
-In Arbeit seit 10. Dezember, 13:35 Uhr. Geplant: DR4-Überblick, DR4-Sternaktivität, DR4-Veränderlichkeit
-(zwei Arbeiten), DR4-Photometrie, Distefano 2026 (Flares), Holl 2023 (Scheinsignale), Montet 2017
-(Aktivitätszyklen in Kepler), De 2023 (verschluckter Planet).
+Fertig am 10. Dezember 2026, 14:05 Uhr.
+
+| Arbeit | arXiv | Gelesen wie | Belastbarkeit | Bewertung |
+| --- | --- | --- | --- | --- |
+| Gaia Collaboration 2026, Inhalt und Eigenschaften von DR4 | 2612.06191 | Volltext, ausgewählte Abschnitte | hoch, für unsere Frage lückenhaft | `boegen/GaiaCollaboration2026_dr4_inhalt_eigenschaften.md` |
+| Distefano u. a. 2026, magnetische Aktivität in DR4 | 2612.02744 | Volltext | mittel (Zyklen: gering) | `boegen/Distefano2026_dr4_magnetische_aktivitaet.md` |
+| Gavras u. a. 2026, Veränderlichkeit erkennen in DR4 | 2612.05842 | Volltext | mittel bis hoch | `boegen/Gavras2026_dr4_veraenderlichkeit_erkennen.md` |
+| Chornay u. a. 2026, Klassen der Veränderlichen in DR4 | 2612.02893 | Volltext, Hauptteile | mittel | `boegen/Chornay2026_dr4_klassen_veraenderlicher.md` |
+| Distefano u. a. 2026, Flare-Suche (mit DR3-Daten) | 2609.20417 | Volltext | mittel bis hoch | `boegen/Distefano2026_flare_algorithmus.md` |
+| Holl u. a. 2023, Scheinsignale durch den Abtastwinkel | 2212.11971 | Volltext, ausgewählte Abschnitte | hoch | `boegen/Holl2023_abtastwinkel_scheinperioden.md` |
+| Montet u. a. 2017, Magnetzyklen in Kepler | 1705.07928 | Volltext | mittel bis hoch | `boegen/Montet2017_kepler_ffi_magnetzyklen.md` |
+| De u. a. 2023, Stern verschluckt Planeten | nicht auf arXiv | nur Abstract, ergänzt aus Yarza u. a. 2025 (2507.05365) | mittel | `boegen/De2023_stern_verschluckt_planet.md` |
+| Fabricius u. a. 2026, Prüfung des DR4-Katalogs | 2612.02792 | Volltext, Abschnitt 5 | hoch, zu Messreihen fast nichts | `boegen/Fabricius2026_dr4_katalogpruefung.md` |
+| Huijse u. a. 2026, neuronales Netz für Veränderliche in DR4 | 2612.03624 | Abstract und Abschnitt 4.1 | mittel | `boegen/Huijse2026_dr4_neuronales_netz_veraenderliche.md` |
+| Riello u. a. 2021, Photometrie von Gaia EDR3 | 2012.01916 | Volltext, nur Teile | hoch (für den Vorgänger EDR3) | `boegen/Riello2021_edr3_photometrie.md` |
+
+Nicht lesbar, weil noch nicht erschienen: die DR4-Arbeiten zur Photometrie (Evans u. a.) und zur
+Veränderlichkeit im Überblick (Eyer u. a.). Die ESA-Seite kündigt beide für 2027 an.
+Nicht gefunden: Distefano & Lanzafame 2020 (Astronomische Nachrichten 341, 508, kein arXiv-Eintrag).
+Gescheitert: Teile der DR4-Dokumentation (Abschnitt zur Reinigung der Messreihen, Seite der bekannten
+Fehler, Tabelle `spurious_signal`); der Server gab Fehler zurück. Die Bedeutung der Warnhinweise
+an Einzelmessungen stammt aus der Datenmodell-Seite `epoch_photometry`, gelesen als Zusammenfassung.
 
 ## Paket E: Kovačević u. a. 2026 und Umfeld
 

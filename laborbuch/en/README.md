@@ -10,5 +10,6 @@ Each file here is the English translation of the German file with the same name 
 | [2026-12-02_gaia_dr4_erster_tag.md](2026-12-02_gaia_dr4_erster_tag.md) | First day with Gaia DR4, Tabby's Star |
 | [2026-12-07_probelauf_mit_echten_messreihen.md](2026-12-07_probelauf_mit_echten_messreihen.md) | Test run with real light curves |
 | [2026-12-09_drei_zusatzsuchen.md](2026-12-09_drei_zusatzsuchen.md) | Three additional searches |
+| [2026-12-10_literaturuebersicht.md](2026-12-10_literaturuebersicht.md) | Literature review and cleaned-up plan |
 
 Words used throughout: a *visit* is one pass of the star through Gaia's field of view. A *light curve* is the series of brightness measurements of one star. The *sample* is the fixed list of 40,805 stars that are searched. G, BP and RP are Gaia's three colour bands (all light, blue, red).
