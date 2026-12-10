@@ -1,0 +1,23 @@
+# Zugangsdaten: duerfen nie ins Archiv
+zugang.xml
+**/zugang.xml
+*.clixml
+.env
+*.key
+*.pem
+cookies*
+
+# Messreihen: rund 1 GB, jederzeit neu aus dem Gaia-Archiv ladbar
+daten/messreihen/*
+!daten/messreihen/.gitkeep
+*.zip
+*.teil
+ladeprotokoll.txt
+
+# Zwischendateien von Python und Betriebssystem
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+Thumbs.db
+desktop.ini
+.DS_Store
