@@ -8,7 +8,7 @@
 
 Stars like the Sun are supposed to be boring. They shine steadily for billions of years, and their brightness barely changes by a fraction of a percent. Yet a handful of them have been caught dimming for weeks or months with no companion star, no dusty young disc and no instrument fault to blame. The best known is Tabby's Star, which lost up to a fifth of its light in irregular dips that are still being argued about.
 
-Nobody knows how common such stars are, because almost every known case was found by accident. This project asks the question the systematic way: take **every** Sun-like star in the solar neighbourhood, look at all of them with the same fixed rules, and count.
+How common such stars are among the Sun's quiet neighbours is still an open question. Many known cases were found by accident, and the systematic searches so far go after deeper or shorter events, or do not start from a complete sample. This project takes **every** Sun-like star in the solar neighbourhood, looks at all of them with the same fixed rules, down to dimmings of 2 percent, and counts.
 
 > **Status, December 2026: work in progress, no results yet.**
 > The rules are fixed and tested. The light curves are still being downloaded (5,960 of 40,805 stars on 9 December 2026). No star in the sample has been looked at individually, on purpose. This page will be updated when there is something measured to report.
@@ -82,13 +82,13 @@ The same light curves answer three further questions, each with its own rules fi
 
 ## Who is doing this
 
-This is an independent research project: one person working together with an AI assistant (Claude, by Anthropic). The division of labour is simple. The AI writes the programs and explains every step in plain language, the human makes the decisions and has to be able to follow all of it. That is why the repository contains a lab notebook that records what was done, what went wrong and why each decision was taken.
+This is an independent research project by **Christian O. Menz**, working together with an AI assistant (Claude, by Anthropic). The division of labour is simple. The AI writes the programs and explains every step in plain language, the human makes the decisions and has to be able to follow all of it. That is why the repository contains a lab notebook that records what was done, what went wrong and why each decision was taken.
 
 ## What's in this repository
 
 | Folder | Contents |
 | --- | --- |
-| [`laborbuch/`](laborbuch/) | Lab notebook and the two pre-registered plans ([main search](laborbuch/analyseplan.md), [additional searches](laborbuch/zusatzplan.md)). In German. |
+| [`laborbuch/`](laborbuch/) | Lab notebook and the two plans that were fixed in advance. German originals, with an English translation of every entry in [`laborbuch/en/`](laborbuch/en/) ([main search plan](laborbuch/en/analyseplan.md), [additional searches](laborbuch/en/zusatzplan.md)). |
 | [`code/`](code/) | The Python programs: sample selection, search, tests with injected signals. |
 | [`daten/`](daten/) | The sample list and the Gaia DR4 measurements of Tabby's Star. |
 | [`literatur/`](literatur/) | Reading list and notes on related work. In German. |

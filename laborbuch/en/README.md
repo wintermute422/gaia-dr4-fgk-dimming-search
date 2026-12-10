@@ -1,0 +1,14 @@
+# Lab notebook, English version
+
+Each file here is the English translation of the German file with the same name one folder up. The German version is the original. Where the two differ, the German text counts, in particular for the two plans (`analyseplan.md`, `zusatzplan.md`), whose numbers are fixed.
+
+| File | Contents |
+| --- | --- |
+| [analyseplan.md](analyseplan.md) | Analysis plan for the main search, fixed on 26 November 2026 |
+| [zusatzplan.md](zusatzplan.md) | Plan for the three additional searches, fixed on 9 December 2026 |
+| [2026-11-26_einrichtung_und_probelauf.md](2026-11-26_einrichtung_und_probelauf.md) | Setup and first test run with invented data |
+| [2026-12-02_gaia_dr4_erster_tag.md](2026-12-02_gaia_dr4_erster_tag.md) | First day with Gaia DR4, Tabby's Star |
+| [2026-12-07_probelauf_mit_echten_messreihen.md](2026-12-07_probelauf_mit_echten_messreihen.md) | Test run with real light curves |
+| [2026-12-09_drei_zusatzsuchen.md](2026-12-09_drei_zusatzsuchen.md) | Three additional searches |
+
+Words used throughout: a *visit* is one pass of the star through Gaia's field of view. A *light curve* is the series of brightness measurements of one star. The *sample* is the fixed list of 40,805 stars that are searched. G, BP and RP are Gaia's three colour bands (all light, blue, red).

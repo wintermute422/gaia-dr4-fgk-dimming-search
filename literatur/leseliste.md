@@ -14,8 +14,24 @@ Die Tabellen unten werden gefüllt, sobald ein Paket fertig ist.
 
 ## Paket A: Tabbys Stern, Entdeckung und Langzeitverlauf
 
-In Arbeit seit 10. Dezember, 13:35 Uhr. Geplant: Boyajian 2016, Montet & Simon 2016, Schaefer 2016,
-Hippke 2016, Simon 2018, Wright & Sigurdsson 2016, Wyatt 2018, eine neuere Übersicht.
+Fertig am 10. Dezember 2026, 13:50 Uhr. Alle im Volltext von arXiv.
+
+| Arbeit | arXiv | Gelesen wie | Belastbarkeit | Bewertung |
+| --- | --- | --- | --- | --- |
+| Boyajian u. a. 2016, "Where's the Flux?" | 1509.03622 | Volltext | hoch | `boegen/Boyajian2016_wheres_the_flux.md` |
+| Montet & Simon 2016, Verblassen in Kepler | 1608.01316 | Volltext | hoch | `boegen/Montet2016_kepler_verblassen.md` |
+| Schaefer 2016, hundert Jahre Harvard-Platten | 1601.03256 | Volltext | mittel | `boegen/Schaefer2016_harvard_platten.md` |
+| Hippke u. a. 2016, Widerspruch zu Schaefer | 1601.07314 | Volltext | mittel | `boegen/Hippke2016_dasch_genauigkeit.md` |
+| Simon u. a. 2018, "Where Is the Flux Going?" | 1708.07822 | Volltext | mittel bis hoch | `boegen/Simon2018_where_is_the_flux_going.md` |
+| Wright & Sigurdsson 2016, Familien von Erklärungen | 1609.03505 | Volltext | mittel | `boegen/Wright2016_loesungsfamilien.md` |
+| Wyatt u. a. 2018, Staub auf gestreckter Bahn | 1710.05929 | Volltext, Rechenteile nur zusammengefasst | mittel | `boegen/Wyatt2018_exokomet_modell.md` |
+| Madurga-Favieres u. a. 2026, möglicher Riesenbegleiter | 2607.20643 | Volltext (PDF), Rechnungen überflogen | mittel | `boegen/MadurgaFavieres2026_riesenbegleiter.md` |
+| Lund u. a. 2016, F-Sterne über ein Jahrhundert | 1605.02760 | Volltext | mittel | `boegen/Lund2016_f_sterne_jahrhundert.md` |
+| Castelaz u. a. 2018, Maria-Mitchell-Platten | 1803.01943 | Volltext | mittel bis gering | `boegen/Castelaz2018_maria_mitchell_platten.md` |
+| Hitchcock u. a. 2019, farbige Aufhellung 2018 | 2005.06569 | Volltext | mittel | `boegen/Hitchcock2019_farbige_aufhellung.md` |
+
+Nur als Abstract gesehen, noch ohne Bogen: Zhu & Liu 2026 (arXiv:2610.34806), Socas-Navarro 2026
+(arXiv:2609.02726), Wright 2018 (arXiv:1809.00693).
 
 ## Paket B: Tabbys Stern, Farbe und Staub
 
@@ -35,9 +51,26 @@ Fertig am 10. Dezember 2026, 13:46 Uhr. Alle im Volltext von arXiv.
 
 ## Paket C: Suchen nach ähnlichen Sternen
 
-In Arbeit seit 10. Dezember, 13:35 Uhr. Geplant: Schmidt 2019, Tzanidakis 2025, Johantgen 2025,
-Forés-Toribio 2025, Petz & Kochanek 2025 (zwei Arbeiten), Tzanidakis 2023, Rappaport 2019,
-Kenworthy 2023, Ansdell 2016, dazu die zwei öffentlichen Gaia-DR4-Projekte.
+Fertig am 10. Dezember 2026, 13:55 Uhr.
+
+| Arbeit | arXiv | Gelesen wie | Belastbarkeit | Bewertung |
+| --- | --- | --- | --- | --- |
+| Tzanidakis u. a. 2025, ZTF-Suche auf der Hauptreihe | 2508.03964 | Volltext | mittel | `boegen/Tzanidakis2025_ztf_hauptreihen_dipper.md` |
+| JoHantgen u. a. 2025, tiefe Dips in ASAS-SN | 2507.19594 | Volltext, Objektliste teilweise | mittel | `boegen/JoHantgen2025_asassn_big_dippers.md` |
+| Forés-Toribio u. a. 2025, ASASSN-24fw und Sammlung | 2507.03080 | Volltext, ausgewählte Abschnitte | hoch (Einzelstern), gering (Sammlung) | `boegen/ForesToribio2025_asassn24fw_population.md` |
+| Petz & Kochanek 2025, "Life in the Slow Lane" | 2501.14058 | Volltext | mittel bis hoch | `boegen/Petz2025_life_in_the_slow_lane.md` |
+| Petz u. a. 2025, "The Unhurried Universe" | 2507.07174 | Volltext | mittel bis hoch | `boegen/Petz2025_unhurried_universe.md` |
+| Schmidt 2019, erste Liste von Tabby-Analoga | nicht auf arXiv | nur Zusammenfassung der Zeitschriftenseite | gering bis mittel | `boegen/Schmidt2019_boyajian_analoga_erste_liste.md` |
+| Schmidt 2022, zweite Liste | 2111.01208 | Volltext | gering | `boegen/Schmidt2022_boyajian_analoga_zweite_liste.md` |
+| Tzanidakis u. a. 2023, Gaia17bpp | 2306.12409 | Abstract und Schluss, Rest durchsucht | mittel | `boegen/Tzanidakis2023_gaia17bpp.md` |
+| Rappaport u. a. 2019, "Random Transiter" | 1906.11268 | Abstract und Diskussion, Rest durchsucht | mittel | `boegen/Rappaport2019_random_transiter.md` |
+| Kenworthy u. a. 2023, ASASSN-21qj | 2310.08360 | Abstract und Anfang, Rest durchsucht | mittel bis hoch | `boegen/Kenworthy2023_asassn21qj_planetenkollision.md` |
+| Ansdell u. a. 2016, junge Dipper in K2 | 1510.08853 | Abstract, Auswahl, Schluss | hoch | `boegen/Ansdell2016_junge_dipper_k2.md` |
+| gaia-dr4-fading-stars | GitHub | Projektseite, nur Zusammenfassung | gering bis mittel | `boegen/Frostbyrne2026_gaia_dr4_fading_stars_projektseite.md` |
+| gaia-dr4-boyajian-analogues | GitHub | Projektseite, nur Zusammenfassung (9. Dezember); Abruf am 10. Dezember gescheitert | gering bis mittel | `boegen/Frostbyrne2026_gaia_dr4_boyajian_analogues_projektseite.md` |
+
+Noch offen, als lohnend genannt: LaCourse 2016 (K2, kein Tabby-Analogon unter 315.000 Sternen),
+Marshall u. a. 2023 (arXiv:2309.16969, Gegendeutung zu ASASSN-21qj), Lucas u. a. 2024 (VVV-Suche).
 
 ## Paket D: Gaia DR4 und Sternaktivität
 
