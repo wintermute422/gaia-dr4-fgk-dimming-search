@@ -82,3 +82,36 @@ numbers were checked against the original?
 - The author is named as "Christian O. Menz".
 - From now on the lab notebook is kept in German and English. The German
   version is the original; the English version is in `laborbuch/en/`.
+
+## Addendum, 2:20 p.m.: five open papers read
+
+- Read: Wright 2018, Marshall et al. 2023, Lucas et al. 2024, Zhu & Liu 2026,
+  Socas-Navarro 2026. Now 55 sheets. The main findings do not change. Details
+  are in the synthesis, section 10.
+- Could not be retrieved: LaCourse 2016. The note is on the Zenodo server,
+  which my environment is not allowed to reach. Distefano & Lanzafame 2020 is
+  not freely accessible.
+- A small finding of our own on Tabby's Star (not a star of our sample):
+  Socas-Navarro 2026 predicts a return of the dips around mid-2015 that nobody
+  observed from the ground. Gaia has 13 visits there between December 2014
+  and January 2016. All lie 0.2 to 0.7 percent above the mean, none below.
+  The deepest Gaia visits are in June 2017, August 2017 and March 2018, where
+  dips were also measured from the ground. This decides nothing, because 13
+  visits can miss short dips.
+- New term for the paper: "mature dippers" (Marshall et al. 2023).
+
+## Addendum, 2:35 p.m.: LaCourse 2016 in the original
+
+Chris obtained the text and the figure. It is a short note of about 200
+words, not peer-reviewed. Content: among about 150,000 Kepler stars, Tabby's
+Star stood out when the light curves were inspected by eye, and the
+inspection of about 165,000 further stars of the follow-up mission K2 yielded
+no analogue, not even by October 2017.
+
+This corrects finding 2 above. It says there that Kepler "has already
+searched several hundred thousand stars for shallow dimmings". Correct is: it
+was an inspection by eye for stars with deep, conspicuous dips, without an
+injection test and without a stated minimum depth. What is established is
+that deep events are rare. The note says nothing about shallow or long
+events. The Kepler caveat is therefore weaker and our gap somewhat clearer.
+Now 56 sheets.

@@ -3,7 +3,7 @@
 Hier steht, welche Arbeit wann und wie gelesen wurde und wo ihre Bewertung liegt.
 Die Bewertungsbögen liegen im Ordner `boegen/`, die Zusammenschau in `uebersicht.md`.
 
-Stand: 10. Dezember 2026, 14:30 Uhr. Alle fünf Pakete sind fertig: 50 Bewertungsbögen.
+Stand: 10. Dezember 2026, 14:35 Uhr. Alle fünf Pakete sind fertig, dazu sechs nachgelesene Arbeiten: 56 Bewertungsbögen.
 Uhrzeiten in mitteleuropäischer Zeit.
 
 "Gelesen wie" bedeutet:
@@ -30,8 +30,13 @@ Fertig am 10. Dezember 2026, 13:50 Uhr. Alle im Volltext von arXiv.
 | Castelaz u. a. 2018, Maria-Mitchell-Platten | 1803.01943 | Volltext | mittel bis gering | `boegen/Castelaz2018_maria_mitchell_platten.md` |
 | Hitchcock u. a. 2019, farbige Aufhellung 2018 | 2005.06569 | Volltext | mittel | `boegen/Hitchcock2019_farbige_aufhellung.md` |
 
-Nur als Abstract gesehen, noch ohne Bogen: Zhu & Liu 2026 (arXiv:2610.34806), Socas-Navarro 2026
-(arXiv:2609.02726), Wright 2018 (arXiv:1809.00693).
+Nachgelesen am 10. Dezember 2026, 14:20 Uhr:
+
+| Arbeit | arXiv | Gelesen wie | Belastbarkeit | Bewertung |
+| --- | --- | --- | --- | --- |
+| Wright 2018, Neubewertung der Erklärungen | 1809.00693 | Volltext, ganz | mittel | `boegen/Wright2018_neubewertung_loesungsfamilien.md` |
+| Socas-Navarro 2026, Wiederkehr im Bahntakt | 2609.02726 | Abstract und vier Abschnitte | gering bis mittel | `boegen/SocasNavarro2026_bahnwiederkehr.md` |
+| Zhu & Liu 2026, Planet mit Ring | 2610.34806 | Abstract und Diskussion | gering bis mittel | `boegen/ZhuLiu2026_ringplanet_boyajian.md` |
 
 ## Paket B: Tabbys Stern, Farbe und Staub
 
@@ -69,8 +74,17 @@ Fertig am 10. Dezember 2026, 13:55 Uhr.
 | gaia-dr4-fading-stars | GitHub | Projektseite, nur Zusammenfassung | gering bis mittel | `boegen/Frostbyrne2026_gaia_dr4_fading_stars_projektseite.md` |
 | gaia-dr4-boyajian-analogues | GitHub | Projektseite, nur Zusammenfassung (9. Dezember); Abruf am 10. Dezember gescheitert | gering bis mittel | `boegen/Frostbyrne2026_gaia_dr4_boyajian_analogues_projektseite.md` |
 
-Noch offen, als lohnend genannt: LaCourse 2016 (K2, kein Tabby-Analogon unter 315.000 Sternen),
-Marshall u. a. 2023 (arXiv:2309.16969, Gegendeutung zu ASASSN-21qj), Lucas u. a. 2024 (VVV-Suche).
+Nachgelesen am 10. Dezember 2026, 14:20 Uhr:
+
+| Arbeit | arXiv | Gelesen wie | Belastbarkeit | Bewertung |
+| --- | --- | --- | --- | --- |
+| Marshall u. a. 2023, ASASSN-21qj als Staubwolke | 2309.16969 | Abstract und Schlussfolgerungen | mittel | `boegen/Marshall2023_asassn21qj_staubwolke.md` |
+| Lucas u. a. 2024, stärkste Veränderliche in VVV | 2401.14471 | Abstract und Auszüge | nicht bewertet (kaum einschlägig) | `boegen/Lucas2024_vvv_staerkste_veraenderliche.md` |
+
+Nachgetragen am 10. Dezember 2026, 14:35 Uhr: LaCourse 2016, "The NASA K2 Mission has yet to
+observe an analog of Tabby's Star" (Journal of Brief Ideas, Abbildung auf Zenodo, nicht auf arXiv).
+Volltext ganz gelesen; Chris hat Text und Abbildung beschafft, weil meine Umgebung den Server nicht
+erreicht. Belastbarkeit gering bis mittel. Bewertung: `boegen/LaCourse2016_k2_kein_gegenstueck.md`.
 
 ## Paket D: Gaia DR4 und Sternaktivität
 
@@ -92,7 +106,8 @@ Fertig am 10. Dezember 2026, 14:05 Uhr.
 
 Nicht lesbar, weil noch nicht erschienen: die DR4-Arbeiten zur Photometrie (Evans u. a.) und zur
 Veränderlichkeit im Überblick (Eyer u. a.). Die ESA-Seite kündigt beide für 2027 an.
-Nicht gefunden: Distefano & Lanzafame 2020 (Astronomische Nachrichten 341, 508, kein arXiv-Eintrag).
+Nicht frei zugänglich: Distefano & Lanzafame 2020 (Astronomische Nachrichten 341, 508, kein arXiv-Eintrag).
+Der Inhalt ist durch die Nachfolgearbeiten Distefano u. a. 2023 und 2026 abgedeckt.
 Gescheitert: Teile der DR4-Dokumentation (Abschnitt zur Reinigung der Messreihen, Seite der bekannten
 Fehler, Tabelle `spurious_signal`); der Server gab Fehler zurück. Die Bedeutung der Warnhinweise
 an Einzelmessungen stammt aus der Datenmodell-Seite `epoch_photometry`, gelesen als Zusammenfassung.

@@ -81,3 +81,36 @@ Zahlen wurden am Original geprüft?
 - Autor wird genannt als "Christian O. Menz".
 - Das Laborbuch wird ab jetzt auf Deutsch und Englisch geführt. Das Deutsche
   ist das Original, die englische Fassung liegt in `laborbuch/en/`.
+
+## Nachtrag, 14:20 Uhr: fünf offene Arbeiten nachgelesen
+
+- Gelesen: Wright 2018, Marshall u. a. 2023, Lucas u. a. 2024, Zhu & Liu 2026,
+  Socas-Navarro 2026. Jetzt 55 Bögen. An den Kernbefunden ändert sich nichts.
+  Einzelheiten in der Übersicht, Abschnitt 10.
+- Nicht abrufbar: LaCourse 2016. Die Notiz liegt auf dem Server Zenodo, den
+  meine Umgebung nicht erreichen darf. Distefano & Lanzafame 2020 ist nicht
+  frei zugänglich.
+- Kleiner eigener Befund an Tabbys Stern (kein Stern unserer Stichprobe):
+  Socas-Navarro 2026 sagt eine Wiederkehr der Einbrüche um Mitte 2015 voraus,
+  die vom Boden aus niemand beobachtet hat. Gaia hat dort 13 Besuche zwischen
+  Dezember 2014 und Januar 2016. Alle liegen 0,2 bis 0,7 Prozent über dem
+  Mittel, keiner darunter. Die tiefsten Gaia-Besuche liegen im Juni 2017,
+  August 2017 und März 2018, wo auch vom Boden Einbrüche gemessen wurden.
+  Das entscheidet nichts, weil 13 Besuche kurze Einbrüche verpassen können.
+- Neuer Begriff für das Paper: "mature dippers" (Marshall u. a. 2023).
+
+## Nachtrag, 14:35 Uhr: LaCourse 2016 im Original
+
+Chris hat den Text und die Abbildung beschafft. Es ist eine Kurzmitteilung
+von rund 200 Wörtern, nicht begutachtet. Inhalt: Unter rund 150.000
+Kepler-Sternen fiel Tabbys Stern beim Ansehen der Lichtkurven auf, und die
+Durchsicht von rund 165.000 weiteren Sternen der Folgemission K2 ergab kein
+Gegenstück, auch nicht bis Oktober 2017.
+
+Das berichtigt Befund 2 oben. Dort steht, Kepler habe "flache Verdunkelungen
+an mehreren hunderttausend Sternen schon abgesucht". Richtig ist: Es war eine
+Durchsicht von Hand nach Sternen mit tiefen, auffälligen Einbrüchen, ohne
+Einsetz-Test und ohne Angabe einer Mindesttiefe. Belegt ist, dass tiefe
+Ereignisse selten sind. Über flache oder lange Ereignisse sagt die Mitteilung
+nichts. Der Kepler-Vorbehalt ist damit schwächer, unsere Lücke etwas klarer.
+Jetzt 56 Bögen.

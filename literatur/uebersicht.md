@@ -1,6 +1,6 @@
 # Literaturübersicht: Was andere schon wissen und wo unsere Lücke liegt
 
-Stand: 10. Dezember 2026. Grundlage sind 50 Bewertungsbögen im Ordner `boegen/`.
+Stand: 10. Dezember 2026. Grundlage sind 56 Bewertungsbögen im Ordner `boegen/`.
 Welche Arbeit wann und wie gelesen wurde, steht in `leseliste.md`.
 
 Diese Übersicht fasst zusammen, was die Arbeiten zeigen, wie sie zusammenhängen und
@@ -13,9 +13,9 @@ Wo etwas meine eigene Einschätzung ist und nicht in einer Arbeit steht, sage ic
    Stichprobe naher sonnenähnlicher Sterne nach flachen Verdunkelungen (unter 5 Prozent),
    nach längeren Aufhellungen und nach langsamen Trends unter 1 Prozent pro Jahr, und
    keine gibt dafür eine Häufigkeit an.
-2. **Die Lücke hat drei Ränder, die wir im Paper offen nennen müssen.** Das
-   Kepler-Teleskop hat flache Verdunkelungen an mehreren hunderttausend Sternen schon
-   abgesucht. Langsame Trends unserer Größe sind von gewöhnlichen Magnetzyklen kaum zu
+2. **Die Lücke hat drei Ränder, die wir im Paper offen nennen müssen.** Unter
+   rund 315.000 Sternen von Kepler und K2 fiel beim Ansehen der Lichtkurven kein zweiter
+   Stern wie Tabbys Stern auf (tiefe Ereignisse sind also selten). Langsame Trends unserer Größe sind von gewöhnlichen Magnetzyklen kaum zu
    unterscheiden. Und zwei andere Projekte arbeiten bereits mit den DR4-Messreihen.
 3. **Farbe allein beweist nichts.** Röter beim Dunklerwerden passt zu Staub, aber
    genauso zu Sternflecken. Gleich stark in allen Farben ("grau") passt zu einem festen
@@ -195,11 +195,18 @@ gesetzt und noch ungeklärt.
 - stetige Trends zwischen 0,2 und 3 Prozent pro Jahr, mit Farbe.
 
 **Die Vorbehalte:**
-- **Kepler war früher da und empfindlicher.** Unter den rund 150.000 Kepler-Sternen
-  blieb Tabbys Stern der einzige, und LaCourse 2016 fand laut Tzanidakis u. a. unter
-  315.000 Sternen der Folgemission K2 kein zweites Beispiel. Unsere Stichprobe ist
-  kleiner. Was wir beitragen, ist die Nähe der Sterne (gut nachzubeobachten) und der
-  längere Zeitraum, nicht die größere Zahl. LaCourse 2016 habe ich noch nicht gelesen.
+- **Kepler war früher da, hat aber anders gesucht.** Tabbys Stern fiel unter rund
+  150.000 Kepler-Sternen beim Ansehen der Lichtkurven auf. LaCourse 2016 berichtet, dass
+  die Durchsicht von rund 165.000 weiteren Sternen der Folgemission K2 kein Gegenstück
+  ergab, auch nicht bis Ende 2017. Das war eine Durchsicht von Hand nach Sternen mit
+  tiefen, auffälligen Einbrüchen, ohne Einsetz-Test und ohne Angabe, ab welcher Tiefe
+  etwas aufgefallen wäre. Belegt ist damit: Tiefe Ereignisse sind selten, grob einer
+  unter einigen hunderttausend Sternen. Nicht belegt ist, dass flache oder lange
+  Ereignisse dort ausgeschlossen wurden. K2 beobachtete jedes Feld nur rund 80 Tage und
+  kann Ereignisse von 100 Tagen und mehr kaum zeigen (meine Anmerkung). Der Vorbehalt
+  ist also schwächer, als ich ihn zuerst gezeichnet hatte: Kepler begrenzt die tiefen
+  Ereignisse, nicht unseren Bereich. Unser Beitrag ist die bezifferte Trefferquote, die
+  Nähe der Sterne und der lange Zeitraum.
 - **Die Erwartung ist klein.** Nach dem Modell von Wyatt u. a. 2018 wäre in 40.805
   Sternen etwa ein Stern mit 1 Prozent Verdunkelung zu erwarten. Das ist eine grobe
   Umrechnung von mir. Ein Ergebnis "nichts gefunden, Obergrenze so und so" ist also
@@ -258,13 +265,37 @@ Befund von Maíz Apellániz u. a. (Blau und Rot schwanken gemeinsam durch Nachba
 wäre dort die wichtigste Fehlalarmquelle. Beschlossen ist nichts. Ich schlage vor,
 darüber erst zu entscheiden, wenn das erste Paper steht.
 
-## 10. Noch nicht gelesen
+## 10. Nachgelesen am 10. Dezember: sechs weitere Arbeiten
 
-- LaCourse 2016 (Kepler/K2, kein zweites Beispiel unter 315.000 Sternen): wichtig für
-  Abschnitt 6.
-- Marshall u. a. 2023 (arXiv:2309.16969), Lucas u. a. 2024, Zhu & Liu 2026
-  (arXiv:2610.34806), Socas-Navarro 2026 (arXiv:2609.02726), Wright 2018
-  (arXiv:1809.00693), Distefano & Lanzafame 2020.
+Ein Kernbefund verschiebt sich: Der Kepler-Vorbehalt ist nach LaCourse 2016 schwächer
+(Abschnitt 6). Sonst ändert sich nichts. Was dazukommt:
+
+- **LaCourse 2016** im Original: eine Durchsicht von Hand, rund 165.000 K2-Sterne, kein
+  Gegenstück zu Tabbys Stern. Einordnung in Abschnitt 6.
+
+- **Wright 2018** hält nach den Farbmessungen alle Erklärungen mit rein undurchsichtigen
+  Körpern für ausgeschlossen. Gegen Kometen spricht, dass während eines Einbruchs kein
+  zusätzliches Gas zu sehen ist. Das ist die knappste zitierbare Übersicht.
+- **Marshall u. a. 2023** deuten ASASSN-21qj als zerbrochenen Kometen statt als
+  Planetenzusammenstoß (Kenworthy u. a. 2023). Derselbe Stern, zwei Deutungen. Sie prägen
+  den Namen "mature dippers" für alte Sterne mit solchen Einbrüchen. Das ist der passende
+  Begriff für unser Paper. Zusätzliche Wärmestrahlung im Infraroten ist die beste
+  unabhängige Gegenprobe.
+- **Socas-Navarro 2026** findet, dass die Gruppen von Einbrüchen bei Tabbys Stern zu einer
+  Wiederkehr alle rund 780 Tage passen. Belastbarkeit gering bis mittel (fünf Gruppen,
+  eine einzige Gegenhypothese). Die zweite Wiederkehr um Mitte 2015 blieb vom Boden aus
+  unbeobachtet. Gaia hat dort gemessen: 13 Besuche zwischen Dezember 2014 und Januar 2016,
+  keiner unter dem Mittel. Das ist ein kleiner eigener Befund, der weder für noch gegen
+  das Modell entscheidet, sich aber im Paper als Randnotiz eignet.
+- **Zhu & Liu 2026** erklären den möglichen Begleiter von Tabbys Stern mit einem Planeten
+  samt Ring. Ein einziger Durchgang, statistisch kaum vom einfachen Modell zu trennen.
+- **Lucas u. a. 2024** suchen im Infraroten nach Änderungen um mehr als den Faktor 40 bei
+  jungen Sternen und Riesen. Für uns kaum einschlägig.
+
+## 11. Weiterhin nicht gelesen
+
+- Distefano & Lanzafame 2020: nicht frei zugänglich, inhaltlich durch die beiden
+  Nachfolgearbeiten abgedeckt.
 - Evans u. a. und Eyer u. a. zu DR4: erst 2027.
 - Die Projektseite gaia-dr4-boyajian-analogues im Wortlaut und der Wortlaut der
   DR4-Dokumentation zu den Hinweisen an Einzelmessungen.

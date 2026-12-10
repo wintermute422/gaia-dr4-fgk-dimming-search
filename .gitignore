@@ -21,3 +21,6 @@ __pycache__/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Fremde Abbildungen aus Veroeffentlichungen (Urheberrecht): nicht ins Archiv
+literatur/quellen/
