@@ -1,7 +1,115 @@
+<p align="center">
+  <img src="abbildungen/sky_map.png" alt="All-sky map of the 40,805 Sun-like stars within 100 parsecs that make up the sample" width="100%">
+</p>
+
 # Gaia DR4 Quiet Star Anomalies
 
-Suche nach unerklärten Verdunkelungen, Aufhellungen und Trends bei nahen sonnenähnlichen Sternen in den Messreihen von Gaia DR4. Privates Arbeitsarchiv zu einem Paper in Vorbereitung.
+**How often does an ordinary, quiet, Sun-like star do something it has no obvious reason to do?**
 
-Einstieg: [LIESMICH.md](LIESMICH.md), danach das Laborbuch in `laborbuch/`.
+Stars like the Sun are supposed to be boring. They shine steadily for billions of years, and their brightness barely changes by a fraction of a percent. Yet a handful of them have been caught dimming for weeks or months with no companion star, no dusty young disc and no instrument fault to blame. The best known is Tabby's Star, which lost up to a fifth of its light in irregular dips that are still being argued about.
 
-Nicht in diesem Archiv: die Messreihen der einzelnen Sterne (`daten/messreihen/`, rund 1 GB). Sie lassen sich mit den Programmen in `code/` jederzeit neu aus dem Gaia-Archiv laden. Zugangsdaten liegen ebenfalls nie hier.
+Nobody knows how common such stars are, because almost every known case was found by accident. This project asks the question the systematic way: take **every** Sun-like star in the solar neighbourhood, look at all of them with the same fixed rules, and count.
+
+> **Status, December 2026: work in progress, no results yet.**
+> The rules are fixed and tested. The light curves are still being downloaded (5,960 of 40,805 stars on 9 December 2026). No star in the sample has been looked at individually, on purpose. This page will be updated when there is something measured to report.
+
+## The idea in four steps
+
+1. **A complete sample.** All 40,805 stars within 100 parsecs (326 light-years) whose colour and brightness put them near the Sun on the main sequence, and brighter than magnitude 14. Stars with fewer than 30 Gaia visits, or with more than 2 percent of permanent flicker, are set aside and counted.
+2. **Five and a half years of measurements each.** Gaia DR4, released on 2 December 2026, contains the individual brightness measurements from 2014 to 2020 for every one of these stars, in three colour bands.
+3. **Rules written down before looking.** What counts as a dimming, what gets filtered out and what will be reported was fixed in writing before any candidate was seen.
+4. **A number at the end, whatever it is.** Either a list of candidates worth following up with a telescope, or an upper limit on how rare such stars are. Both are results.
+
+<p align="center">
+  <img src="abbildungen/sample_colour_magnitude.png" alt="Colour-magnitude diagram of the sample, showing the stars concentrated along the main sequence around the position of the Sun" width="62%">
+</p>
+
+## Why Gaia, and what Gaia can't do
+
+Gaia is extraordinarily precise. For the stars in this sample it measures brightness to a typical 0.18 percent per visit. But it only comes back to the same star about once a month.
+
+Tabby's Star shows what that means. Its famous dips lasted days, so Gaia only grazed them: the deepest visit sits 1.65 percent below normal. The slow fading and recovery over several years, and the fact that blue light is dimmed more than red during the dips (the signature of fine dust), are both visible in the same data.
+
+<p align="center">
+  <img src="abbildungen/tabbys_star_dr4.png" alt="Gaia DR4 light curve of Tabby's Star from 2014 to 2020 in three colour bands, with dips in 2017 and 2018 that stay above the 2 percent search threshold" width="88%">
+</p>
+
+So this search is honest about its blind spot. It is built for **long** events, lasting months, not days. To know exactly what it can find, artificial dimmings of known depth and length were injected into 323 real light curves and searched for again:
+
+<p align="center">
+  <img src="abbildungen/recovery_rates.png" alt="Table of recovery rates: dimmings of 100 days or longer are found in 45 to 97 percent of cases, dimmings of 10 days or shorter almost never" width="72%">
+</p>
+
+Anything lasting 100 days or more is found most of the time. Anything shorter than a few weeks is almost always missed. These numbers will be part of the final result, because a count of what was found only means something next to a count of what could have been found.
+
+## The rule
+
+A star is flagged when at least two visits in a row are more than 2 percent below its normal brightness and more than five times its own usual scatter, in all three colour bands. One low measurement alone never counts.
+
+<p align="center">
+  <img src="abbildungen/search_rule.png" alt="Illustration with invented data: a single low measurement is ignored, several low visits in a row count as a dimming event" width="88%">
+</p>
+
+In the test run, this rule fired on 2 of 323 real stars without any injected signal. Those are the raw flags that the following filters exist for.
+
+```mermaid
+flowchart LR
+    A["40,805 Sun-like stars<br>within 100 parsecs"] --> B["Search rule<br>on every light curve"]
+    B --> C["1. Measurement problems<br>flagged data, close neighbours"]
+    C --> D["2. Known variables<br>and binary stars"]
+    D --> E["3. Regularly<br>repeating dips"]
+    E --> F["4. Young stars with<br>infrared excess"]
+    F --> G["5. Cross-check in ZTF,<br>ASAS-SN and TESS"]
+    G --> H["Candidates and<br>an occurrence rate"]
+```
+
+## Three more questions from the same data
+
+The same light curves answer three further questions, each with its own rules fixed in advance:
+
+| Question | What is searched for |
+| --- | --- |
+| **Brightenings** | The main rule mirrored: quiet stars that get more than 2 percent brighter for weeks to months. |
+| **Colour** | Is an event stronger in blue than in red (fine dust), or equally strong in both (a solid body or coarse grains)? |
+| **Slow fading** | Stars that steadily fade or brighten by at least 0.2 percent per year over the whole 5.5 years. |
+
+## Ground rules
+
+- **Thresholds are frozen.** They were set before any candidate was seen and may not be changed afterwards. One adjustment was allowed and used: the depth threshold went from 5 to 2 percent after the test with real data, with the reasons written down.
+- **Nothing gets left out.** Every candidate is listed, including the ones that turn out to be mundane.
+- **Everything gets reported, whatever the outcome.** Number of stars, number of candidates after each filter, recovery rates and an upper limit on how common such stars are.
+- **No speculation.** Unexplained means unexplained. This project makes no claims about technology or aliens.
+
+## Who is doing this
+
+This is an independent research project: one person working together with an AI assistant (Claude, by Anthropic). The division of labour is simple. The AI writes the programs and explains every step in plain language, the human makes the decisions and has to be able to follow all of it. That is why the repository contains a lab notebook that records what was done, what went wrong and why each decision was taken.
+
+## What's in this repository
+
+| Folder | Contents |
+| --- | --- |
+| [`laborbuch/`](laborbuch/) | Lab notebook and the two pre-registered plans ([main search](laborbuch/analyseplan.md), [additional searches](laborbuch/zusatzplan.md)). In German. |
+| [`code/`](code/) | The Python programs: sample selection, search, tests with injected signals. |
+| [`daten/`](daten/) | The sample list and the Gaia DR4 measurements of Tabby's Star. |
+| [`literatur/`](literatur/) | Reading list and notes on related work. In German. |
+| [`abbildungen/`](abbildungen/) | The figures on this page, drawn by [`code/readme_grafiken.py`](code/readme_grafiken.py). |
+| [`paper/`](paper/) | The manuscript. Still empty. |
+
+The working language of the project is German; [`LIESMICH.md`](LIESMICH.md) is the German overview. The light curves of the individual stars (about 1 GB) are not stored here. They can be downloaded again from the Gaia archive at any time with the programs in `code/`.
+
+## Where things stand
+
+| Step | State |
+| --- | --- |
+| Analysis plan fixed | Done, 26 November 2026 |
+| Sample drawn from Gaia DR4 | Done, 40,805 stars |
+| Search tested on artificial and real light curves | Done |
+| Additional searches planned and tested | Done, 9 December 2026 |
+| Light curves downloaded | Running: 5,960 of 40,805 on 9 December 2026 |
+| Search, filtering, candidate list | Not started |
+| Follow-up observations with a rented telescope | Not started |
+| Paper | Not started |
+
+## Data and acknowledgements
+
+This work uses data from the European Space Agency mission [Gaia](https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis Consortium (DPAC). Tabby's Star (KIC 8462852) was first described by Boyajian et al. 2016, ["Where's the flux?"](https://arxiv.org/abs/1509.03622).

@@ -19,8 +19,19 @@ Hippke 2016, Simon 2018, Wright & Sigurdsson 2016, Wyatt 2018, eine neuere Über
 
 ## Paket B: Tabbys Stern, Farbe und Staub
 
-In Arbeit seit 10. Dezember, 13:35 Uhr. Geplant: Boyajian 2018, Deeg 2018, Bodman 2018, Meng 2017,
-Schaefer 2018, Davenport 2018, Casagrande & VandenBerg 2018 (Staub in den Gaia-Farben).
+Fertig am 10. Dezember 2026, 13:46 Uhr. Alle im Volltext von arXiv.
+
+| Arbeit | arXiv | Gelesen wie | Belastbarkeit | Bewertung |
+| --- | --- | --- | --- | --- |
+| Boyajian u. a. 2018, erste Dips nach Kepler | 1801.00732 | Volltext | hoch | `boegen/Boyajian2018_erste_dips_nach_kepler.md` |
+| Deeg u. a. 2018, nicht graue Dips | 1801.00720 | Volltext | mittel | `boegen/Deeg2018_nicht_graue_dips.md` |
+| Bodman u. a. 2018, wechselnde Farbe der Dips | 1806.08842 | Volltext | mittel | `boegen/Bodman2018_wechselnde_farbe_der_dips.md` |
+| Meng u. a. 2017, Extinktion und Verblassen | 1708.07556 | Volltext, Rest überflogen | mittel | `boegen/Meng2017_extinktion_verblassen.md` |
+| Schaefer u. a. 2018, Verblassen in vier Farben | 1806.09911 | Volltext, Rest überflogen | mittel | `boegen/Schaefer2018_verblassen_in_vier_farben.md` |
+| Davenport u. a. 2018, Ultraviolett (GALEX) | 1712.04948 | Volltext | gering bis mittel | `boegen/Davenport2018_galex_ultraviolett.md` |
+| Casagrande & VandenBerg 2018, Staub in den Gaia-Farben | 1806.01953 | Volltext | hoch | `boegen/Casagrande2018_gaia_extinktionskoeffizienten.md` |
+| Wang & Chen 2019, Staubgesetz mit Gaia-Farben | 1904.04575 | Volltext, Rest überflogen | hoch | `boegen/Wang2019_extinktionsgesetz_gaia.md` |
+| Distefano u. a. 2023, Fleckensterne und Farbe in Gaia DR3 | 2206.05500 | Volltext, Rest überflogen | hoch (Methode), mittel (Deutung) | `boegen/Distefano2023_gaia_flecken_farbe.md` |
 
 ## Paket C: Suchen nach ähnlichen Sternen
 
@@ -36,5 +47,15 @@ In Arbeit seit 10. Dezember, 13:35 Uhr. Geplant: DR4-Überblick, DR4-Sternaktivi
 
 ## Paket E: Kovačević u. a. 2026 und Umfeld
 
-In Arbeit seit 10. Dezember, 13:35 Uhr. Geplant: Kovačević 2026, Gallay 2025, Li 2022 und die Arbeiten,
-auf denen die Methode aufbaut. Das mögliche zweite Paper ist nicht beschlossen.
+Fertig am 10. Dezember 2026, 13:44 Uhr. Das mögliche zweite Paper ist nicht beschlossen.
+
+| Arbeit | arXiv | Gelesen wie | Belastbarkeit | Bewertung |
+| --- | --- | --- | --- | --- |
+| Kovačević u. a. 2026, Rubin/LSST und Kohärenz | 2606.00574 | Volltext (PDF von Chris) | gering | `boegen/Kovacevic2026_rubin_kohaerenz.md` |
+| Gallay u. a. 2025, Alarm-Verteiler | 2506.14744 | Volltext | mittel | `boegen/Gallay2025_alert_broker.md` |
+| Li u. a. 2022, LSST und das Unbekannte | 2107.10281 | Volltext, Mittelteil überflogen | mittel | `boegen/Li2022_lsst_unbekanntes.md` |
+| Davenport 2019, SETI in Durchmusterungen | 1907.04443 | Volltext | gering | `boegen/Davenport2019_seti_durchmusterung.md` |
+| Maíz Apellániz u. a. 2023, Streuung der Gaia-Photometrie | 2304.14249 | Volltext, ausgewählte Abschnitte | hoch | `boegen/MaizApellaniz2023_gaia_streuungen.md` |
+| Kovačević u. a. 2025, Astrobiologie auf mehreren Skalen | nicht auf arXiv | nur Zusammenfassung der Zeitschriftenseite | gering | `boegen/Kovacevic2025_multiskalen_astrobiologie.md` |
+
+Nicht gelesen: Long u. a. (unveröffentlicht, dort sollen die Herleitungen der Kohärenz-Diagnostik stehen).

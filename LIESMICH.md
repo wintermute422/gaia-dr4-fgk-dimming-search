@@ -9,6 +9,7 @@ Stand: 9. Dezember 2026. Gaia DR4 ist seit 2. Dezember 2026 da, die Messreihen w
 - `daten/` Geladene Daten mit Herkunft.
 - `literatur/` Bewertungsbögen zu gelesenen Arbeiten.
 - `paper/` Das Manuskript (noch leer).
+- `abbildungen/` Die Bilder für die englische `README.md` (Startseite des GitHub-Archivs).
 
 ## Programme
 
@@ -22,6 +23,7 @@ Stand: 9. Dezember 2026. Gaia DR4 ist seit 2. Dezember 2026 da, die Messreihen w
 | `code/zusatzsuche.py` | Zusatzsuchen: Aufhellungen, Farbe, langsames Verblassen |
 | `code/test_zusatz.py` | Prüft die Zusatzsuchen mit eingesetzten Signalen |
 | `code/zusatz_lauf.py` | Wendet die Zusatzsuchen auf alle geladenen Sterne an (`--probe` für Sammelzahlen) |
+| `code/readme_grafiken.py` | Zeichnet die Bilder für die README neu |
 | `code/einrichten.bat`, `status.bat`, `stoppen.bat` | Ladeprogramm auf dem Windows-Rechner einrichten, Stand ansehen, anhalten |
 
 ## Ausführen
