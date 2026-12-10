@@ -11,7 +11,7 @@ Stars like the Sun are supposed to be boring. They shine steadily for billions o
 How common such stars are among the Sun's quiet neighbours is still an open question. Many known cases were found by accident, and the systematic searches so far go after deeper or shorter events, or do not start from a complete sample. This project takes **every** Sun-like star in the solar neighbourhood, looks at all of them with the same fixed rules, down to dimmings of 2 percent, and counts.
 
 > **Status, December 2026: work in progress, no results yet.**
-> The rules are fixed and tested. The light curves are still being downloaded (5,960 of 40,805 stars on 9 December 2026). No star in the sample has been looked at individually, on purpose. This page will be updated when there is something measured to report.
+> The rules are fixed and tested. The light curves are still being downloaded (336 of 2,041 batches, about 6,700 of 40,805 stars, on 10 December 2026). No star in the sample has been looked at individually, on purpose. This page will be updated when there is something measured to report.
 
 ## The idea in four steps
 
@@ -93,7 +93,7 @@ The division of labour is simple. The AI writes the programs and explains every 
 | [`laborbuch/`](laborbuch/) | Lab notebook and the two plans that were fixed in advance. German originals, with an English translation of every entry in [`laborbuch/en/`](laborbuch/en/) ([main search plan](laborbuch/en/analyseplan.md), [additional searches](laborbuch/en/zusatzplan.md)). |
 | [`code/`](code/) | The Python programs: sample selection, search, tests with injected signals. |
 | [`daten/`](daten/) | The sample list and the Gaia DR4 measurements of Tabby's Star. |
-| [`literatur/`](literatur/) | Reading list and notes on related work. In German. |
+| [`literatur/`](literatur/) | Literature review: [overview](literatur/uebersicht.md), reading list and one assessment sheet per paper. In German. |
 | [`abbildungen/`](abbildungen/) | The figures on this page, drawn by [`code/readme_grafiken.py`](code/readme_grafiken.py). |
 | [`paper/`](paper/) | The manuscript. Still empty. |
 
@@ -107,7 +107,8 @@ The working language of the project is German; [`LIESMICH.md`](LIESMICH.md) is t
 | Sample drawn from Gaia DR4 | Done, 40,805 stars |
 | Search tested on artificial and real light curves | Done |
 | Additional searches planned and tested | Done, 9 December 2026 |
-| Light curves downloaded | Running: 5,960 of 40,805 on 9 December 2026 |
+| Literature review | Done, 50 papers assessed, 10 December 2026 |
+| Light curves downloaded | Running: 336 of 2,041 batches (about 6,700 of 40,805 stars) on 10 December 2026 |
 | Search, filtering, candidate list | Not started |
 | Follow-up observations with a rented telescope | Not started |
 | Paper | Not started |
