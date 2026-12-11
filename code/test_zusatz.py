@@ -11,14 +11,23 @@ zaehlen, wie viele die Routinen wiederfinden und richtig einordnen.
 
 Es werden nur Sammelzahlen ausgegeben, keine einzelnen Sterne.
 Aufruf im Ordner code:  python test_zusatz.py
+Mit --regel wird nach dem Einsetzen die Regel fuer Einzelmessungen
+(reinigung.py) angewendet, wie im eigentlichen Lauf. Dann gibt es zusaetzlich
+Teil H: Verdunkelungen der Hauptsuche, grau und staubartig.
 """
 import glob
+import sys
+import reinigung
 import numpy as np
 import pandas as pd
 import suche
 import zusatzsuche as zs
 
 rng = np.random.default_rng(11)
+REGEL = "--regel" in sys.argv
+
+def unt(d):
+    return zs.untersuche_stern(reinigung.bereinige(d) if REGEL else d)
 STAUB = zs.STAUB_VERHAELTNIS
 # Staerke je Kanal relativ zu G. Staub: Blau staerker, Rot schwaecher als G.
 # (Verhaeltnis BP zu RP = 1,66; G liegt dazwischen.)
@@ -49,7 +58,7 @@ def mit_trend(d, pro_jahr, farbe):
 
 if __name__ == "__main__":
     sterne = lade()
-    erst = [zs.untersuche_stern(d) for d in sterne]
+    erst = [unt(d) for d in sterne]
     ruhig = [d for d, (z, er) in zip(sterne, erst)
              if z["besuche"] >= 30 and not z["zu_unruhig"] and not er]
     print(f"Sterne {len(sterne)}, ruhig und ohne eigenes Ereignis {len(ruhig)}")
@@ -63,11 +72,28 @@ if __name__ == "__main__":
             tr = n = 0
             for d in ruhig:
                 e = mit_ereignis(d, hoehe, dauer, +1, "grau")
+                if REGEL:
+                    e = reinigung.bereinige(e)
                 dd = e.dropna(subset=["g_obs_time", "g_flux"])
                 tr += len(zs.finde_aufhellungen(dd.g_obs_time.values, dd.g_flux.values)[0]) > 0
                 n += 1
             z.append(100 * tr / n)
         print(f"  {hoehe:4.0%}    " + "  ".join(f"{q:5.1f}" for q in z))
+
+    if REGEL:
+        print("\nTeil H: Verdunkelungen wiedergefunden (Prozent), Spalten = Dauer in Tagen")
+        for farbe in ("grau", "staub"):
+            print("  " + farbe + "   " + "  ".join(f"{x:5d}" for x in dauern))
+            for tiefe in (0.03, 0.07, 0.10, 0.20, 0.40):
+                z = []
+                for dauer in dauern:
+                    tr = 0
+                    for d in ruhig:
+                        e = reinigung.bereinige(mit_ereignis(d, tiefe, dauer, -1, farbe))
+                        dd = e.dropna(subset=["g_obs_time", "g_flux"])
+                        tr += len(suche.finde_verdunkelungen(dd.g_obs_time.values, dd.g_flux.values)[0]) > 0
+                    z.append(100 * tr / len(ruhig))
+                print(f"  {tiefe:4.0%}    " + "  ".join(f"{q:5.1f}" for q in z))
 
     print("\nTeil B: Farbe gefundener Verdunkelungen (Dauer 100 und 300 Tage gemischt)")
     print("  eingesetzt  Tiefe  gefunden  drei Farben | grau  blau staerker  rot staerker  unentschieden")
@@ -77,7 +103,7 @@ if __name__ == "__main__":
             gef = drei = 0
             for dauer in (100, 300):
                 for d in ruhig:
-                    _, er = zs.untersuche_stern(mit_ereignis(d, tiefe, dauer, -1, farbe))
+                    _, er = unt(mit_ereignis(d, tiefe, dauer, -1, farbe))
                     er = [x for x in er if x["richtung"] < 0]
                     if not er:
                         continue
@@ -105,7 +131,7 @@ if __name__ == "__main__":
             tr = n = 0
             zahl = {"grau": 0, "blau_staerker": 0, "rot_staerker": 0, "unentschieden": 0, "nicht_pruefbar": 0}
             for d in ruhig:
-                z, _ = zs.untersuche_stern(mit_trend(d, -pj, farbe))
+                z, _ = unt(mit_trend(d, -pj, farbe))
                 if not np.isfinite(z.get("g_steigung", np.nan)):
                     continue
                 z["g_steigung_korr"] = z["g_steigung"] - med

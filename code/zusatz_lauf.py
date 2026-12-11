@@ -1,5 +1,8 @@
 """Wendet die Zusatzsuchen (Z1 bis Z3) auf alle geladenen Messreihen an.
 
+Vorher laeuft Schritt 1, die Regel fuer Einzelmessungen (reinigung.py).
+Die Zahlen ohne Bereinigung werden zum Vergleich mitgezaehlt.
+
 Aufruf im Ordner code:
 
   python zusatz_lauf.py --probe   Nur Sammelzahlen, keine einzelnen Sterne.
@@ -22,6 +25,7 @@ import zipfile
 import numpy as np
 import pandas as pd
 import zusatzsuche as zs
+import reinigung
 
 ORDNER = "../daten/messreihen"
 STICHPROBE = "../daten/stichprobe_dr4.csv"
@@ -46,7 +50,12 @@ def lauf():
         sid = int(d.source_id.iloc[0])
         if sid not in stich.index:
             continue
-        zeile, er = zs.untersuche_stern(d)
+        roh, _ = zs.untersuche_stern(d)          # nur zum Mitzaehlen, ohne Bereinigung
+        zeile, er = zs.untersuche_stern(reinigung.bereinige(d))   # Schritt 1: Regel fuer Einzelmessungen
+        zeile["roh_besuche"] = roh.get("besuche", 0)
+        zeile["roh_brauchbar"] = bool(roh.get("besuche", 0) >= 30 and not roh.get("zu_unruhig", True))
+        zeile["roh_verdunkelungen"] = roh.get("verdunkelungen", 0)
+        zeile["roh_aufhellungen"] = roh.get("aufhellungen", 0)
         zeile["source_id"] = sid
         zeile["phot_g_mean_mag"] = stich.phot_g_mean_mag[sid]
         zeile["bp_rp"] = stich.bp_rp[sid]
@@ -66,6 +75,9 @@ def sammelzahlen(s, e, gesamt):
     b = s[s.brauchbar]
     print(f"Geladen {len(s)} von {gesamt} Sternen, brauchbar {len(b)}")
     print(f"Sterne mit Verdunkelung {(b.verdunkelungen > 0).sum()}, mit Aufhellung {(b.aufhellungen > 0).sum()}")
+    r = s[s.roh_brauchbar]
+    print(f"Zum Vergleich ohne Bereinigung: brauchbar {len(r)}, mit Verdunkelung {(r.roh_verdunkelungen > 0).sum()}, "
+          f"mit Aufhellung {(r.roh_aufhellungen > 0).sum()}; durch die Regel nicht mehr pruefbar {len(r) - len(b)}")
     if len(e):
         e = e[e.source_id.isin(b.source_id)]
         for r, name in ((-1, "Verdunkelungen"), (1, "Aufhellungen")):
