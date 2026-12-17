@@ -126,3 +126,22 @@ Fertig am 10. Dezember 2026, 13:44 Uhr. Das mögliche zweite Paper ist nicht bes
 | Kovačević u. a. 2025, Astrobiologie auf mehreren Skalen | nicht auf arXiv | nur Zusammenfassung der Zeitschriftenseite | gering | `boegen/Kovacevic2025_multiskalen_astrobiologie.md` |
 
 Nicht gelesen: Long u. a. (unveröffentlicht, dort sollen die Herleitungen der Kohärenz-Diagnostik stehen).
+
+## Nachtrag vom 17. Dezember 2026: Arbeiten seit dem Start von DR4
+
+Gelesen für die Zusätze zum ersten Paper (Laborbuch vom 17. Dezember).
+
+| Arbeit | arXiv | Gelesen wie | Belastbarkeit | Bewertung |
+| --- | --- | --- | --- | --- |
+| Bell u. a. 2026, Kometen bei extremen Trümmerscheiben | 2612.25147 | Volltext, Modellteil überflogen | mittel | `boegen/Bell2026_exokometen_extreme_truemmerscheiben.md` |
+| Wolk & Guillochon 2026, viermonatige Bedeckung eines M-Zwergs | 2612.21476 | Volltext, ausgewählte Abschnitte | mittel bis hoch | `boegen/WolkGuillochon2026_m_zwerg_viermonatige_bedeckung.md` |
+| Patel u. a. 2014, warme Trümmerscheiben mit WISE | 1403.3435 | Volltext, Abschnitt II | hoch | `boegen/Patel2014_wise_warme_truemmerscheiben.md` |
+
+Nur aus Kurzfassung oder Seitenzusammenfassung bekannt, noch ohne Bogen:
+Elghamry 2026 (ELG-64, alphaXiv), Kochenin (GitHub, gaia-dr4-anomalies),
+Kühne (GitHub, gaia-dr4-anomaly-search), Burdge & Householder 2026
+(2612.20959), Gaia-Team 2026 zu Transitplaneten (2612.03385), Mahlke u. a. 2026
+(2612.11155), Barlow & Kirby 2026 (2610.22804), Wyrzykowski u. a. 2026
+(2612.04044), Sartoretti u. a. 2026 (2612.05093).
+
+Weiter nicht abrufbar: die Seite von Frostbyrne (gaia-dr4-boyajian-analogues).

@@ -9,8 +9,15 @@
 #   (verschluesselt, nur fuer diesen Windows-Benutzer auf diesem Rechner lesbar).
 #   Ohne Anmeldung laeuft es auch, aber langsamer.
 #
+# - Bis zu drei Spuren (zwei seit 11., drei seit 17. Dezember 2026): Ohne -Spur
+#   gestartet, startet das Programm zwei weitere Kopien (Spur 1 und 2) und
+#   arbeitet selbst als Spur 0. In code\spuren.txt steht 1, 2 oder 3 (n).
+#   Spur k laedt die Stapel mit Stapelnummer mod n = k; Spuren mit k >= n warten.
+#   Die Datei wird laufend neu gelesen, ein Neustart ist dafuer nicht noetig.
+# - Nach einem Fehler: Verbindung neu aufbauen, Pause 30 s bis hoechstens 5 min.
+#
 # Aufruf zum Testen:  powershell -ExecutionPolicy Bypass -File laden.ps1 -MaxStapel 1
-param([int]$MaxStapel = 0)
+param([int]$MaxStapel = 0, [int]$Spur = -1)
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -22,19 +29,49 @@ $Ziel      = Join-Path $Projekt 'daten\messreihen'
 $Liste     = Join-Path $Projekt 'daten\stapel_liste.csv'
 $Zugang    = Join-Path $PSScriptRoot 'zugang.xml'
 $Protokoll = Join-Path $Ziel 'ladeprotokoll.txt'
+$SpurenDatei = Join-Path $PSScriptRoot 'spuren.txt'
+$MaxSpuren = 3
 $LoginUrl  = 'https://gea.esac.esa.int/tap-server/login'
 $DatenUrl  = 'https://gea.esac.esa.int/data-server/data'
 
 New-Item -ItemType Directory -Force -Path $Ziel | Out-Null
 
+# Ohne -Spur gestartet (Autostart, Neustart): die weiteren Spuren dazustarten.
+if ($Spur -lt 0) {
+    $Spur = 0
+    if ($MaxStapel -eq 0) {
+        for ($k = 1; $k -lt $MaxSpuren; $k++) {
+            $Arg = '-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + $PSCommandPath + '" -Spur ' + $k
+            Start-Process -FilePath 'powershell.exe' -ArgumentList $Arg -WindowStyle Hidden
+        }
+    }
+}
+
 function Schreibe([string]$Text) {
-    $Zeile = '{0}  {1}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $Text
-    Add-Content -Path $Protokoll -Value $Zeile -Encoding UTF8
+    $Zeile = '{0}  [Spur {1}] {2}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $Spur, $Text
+    # Alle Spuren schreiben in dieselbe Datei; bei Zusammenstoss kurz warten.
+    for ($i = 0; $i -lt 5; $i++) {
+        try { Add-Content -Path $Protokoll -Value $Zeile -Encoding UTF8; break }
+        catch { Start-Sleep -Milliseconds 300 }
+    }
     Write-Host $Zeile
 }
 
-# Nur eine Kopie des Programms darf gleichzeitig laufen.
-$Sperre = New-Object System.Threading.Mutex($false, 'AstropaperGaiaLaden')
+function Spuren {
+    # Wie viele Spuren sollen laden? Steht in code\spuren.txt (1 bis 3).
+    try { $n = [int]((Get-Content $SpurenDatei -TotalCount 1).Trim()) } catch { $n = 1 }
+    return [Math]::Max(1, [Math]::Min($MaxSpuren, $n))
+}
+
+function Meiner([string]$Nr) {
+    # Gehoert dieser Stapel zu meiner Spur?
+    $n = (Spuren)
+    if ($Spur -ge $n) { return $false }
+    return (([int]$Nr % $n) -eq $Spur)
+}
+
+# Je Spur darf nur eine Kopie des Programms laufen.
+$Sperre = New-Object System.Threading.Mutex($false, "AstropaperGaiaLaden$Spur")
 if (-not $Sperre.WaitOne(0)) { Write-Host 'Laeuft bereits.'; exit 0 }
 
 function Anmelden {
@@ -43,7 +80,7 @@ function Anmelden {
     try {
         $Konto = Import-Clixml -Path $Zugang
         $Netz  = $Konto.GetNetworkCredential()
-        Invoke-WebRequest -Uri $LoginUrl -Method Post -UseBasicParsing -TimeoutSec 60 `
+        Invoke-WebRequest -Uri $LoginUrl -Method Post -UseBasicParsing -TimeoutSec 60 -DisableKeepAlive `
             -Body @{ username = $Netz.UserName; password = $Netz.Password } `
             -WebSession $script:Sitzung | Out-Null
         return $true
@@ -58,12 +95,12 @@ function Vorhanden([string]$Nr) {
 }
 
 function LadeStapel([string]$Nr, [string]$Ids) {
-    $Teil   = Join-Path $Ziel "stapel_$Nr.teil"
+    $Teil   = Join-Path $Ziel "stapel_$Nr.spur$Spur.teil"
     $Fertig = Join-Path $Ziel "stapel_$Nr.zip"
     if (Test-Path $Teil) { Remove-Item $Teil -Force }
     $IdText = (($Ids -split ' ') | ForEach-Object { "Gaia DR4 $_" }) -join ','
     $Start = Get-Date
-    Invoke-WebRequest -Uri $DatenUrl -Method Post -UseBasicParsing -TimeoutSec 900 `
+    Invoke-WebRequest -Uri $DatenUrl -Method Post -UseBasicParsing -TimeoutSec 900 -DisableKeepAlive `
         -WebSession $script:Sitzung -OutFile $Teil `
         -Body @{ ID = $IdText; RETRIEVAL_TYPE = 'EPOCH_PHOTOMETRY';
                  DATA_STRUCTURE = 'DATAMODEL_STANDARD'; FORMAT = 'csv' }
@@ -86,18 +123,23 @@ $FehlerInFolge = 0
 while ($true) {
     $Offen = @($Stapel | Where-Object { -not (Vorhanden $_.stapel) })
     if ($Offen.Count -eq 0) { Schreibe 'Alle Stapel geladen. Fertig.'; break }
-    foreach ($S in $Offen) {
+    $Meine = @($Offen | Where-Object { Meiner $_.stapel })
+    if ($Meine.Count -eq 0) { Start-Sleep -Seconds 300; continue }   # diese Spur ruht gerade
+    $Weiter = (Spuren)
+    foreach ($S in $Meine) {
         if ($MaxStapel -gt 0 -and $Geladen -ge $MaxStapel) { break }
+        if ((Spuren) -ne $Weiter) { break }                # Spurenzahl geaendert: neu einteilen
+        if (Vorhanden $S.stapel) { continue }
         try {
             LadeStapel $S.stapel $S.source_ids
             $Geladen++
             $FehlerInFolge = 0
         } catch {
             $FehlerInFolge++
-            $Teil = Join-Path $Ziel "stapel_$($S.stapel).teil"
+            $Teil = Join-Path $Ziel "stapel_$($S.stapel).spur$Spur.teil"
             if (Test-Path $Teil) { Remove-Item $Teil -Force -ErrorAction SilentlyContinue }
-            # Pause waechst von 1 auf hoechstens 15 Minuten (z. B. ohne Internet).
-            $Pause = [Math]::Min(900, 60 * $FehlerInFolge)
+            # Pause 30 s, 60 s, 120 s, dann hoechstens 5 Minuten.
+            $Pause = [Math]::Min(300, 30 * [Math]::Pow(2, [Math]::Min($FehlerInFolge, 5) - 1))
             Schreibe "Stapel $($S.stapel) fehlgeschlagen: $($_.Exception.Message) - Pause $Pause s"
             Start-Sleep -Seconds $Pause
             $Angemeldet = Anmelden

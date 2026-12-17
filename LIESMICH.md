@@ -4,7 +4,7 @@ Stand: 9. Dezember 2026. Gaia DR4 ist seit 2. Dezember 2026 da, die Messreihen w
 
 ## Ordner
 
-- `laborbuch/` Was wir gemacht haben, in Alltagssprache. Hier zuerst lesen. Die Pläne: `analyseplan.md` (Hauptsuche), `zusatzplan.md` (Zusatzsuchen) und `regel_einzelmessungen.md` (welche Messungen zählen). Englische Fassung jedes Eintrags unter gleichem Dateinamen in `laborbuch/en/`; das deutsche Original gilt.
+- `laborbuch/` Was wir gemacht haben, in Alltagssprache. Hier zuerst lesen. Die Pläne: `analyseplan.md` (Hauptsuche), `zusatzplan.md` (Zusatzsuchen) und `regel_einzelmessungen.md` (welche Messungen zählen). Noch Entwurf: `zusatzplan2.md` (fünf Zusätze vom 17. Dezember). Englische Fassung jedes Eintrags unter gleichem Dateinamen in `laborbuch/en/`; das deutsche Original gilt.
 - `code/` Die Programme (Python).
 - `daten/` Geladene Daten mit Herkunft.
 - `literatur/` Gelesene Arbeiten: `uebersicht.md` (Zusammenschau, hier zuerst lesen), `leseliste.md` (wann und wie gelesen), `boegen/` (ein Bewertungsbogen je Arbeit).
@@ -23,6 +23,11 @@ Stand: 9. Dezember 2026. Gaia DR4 ist seit 2. Dezember 2026 da, die Messreihen w
 | `code/zusatzsuche.py` | Zusatzsuchen: Aufhellungen, Farbe, langsames Verblassen |
 | `code/test_zusatz.py` | Prüft die Zusatzsuchen mit eingesetzten Signalen |
 | `code/zusatz_lauf.py` | Wendet die Zusatzsuchen auf alle geladenen Sterne an (`--probe` für Sammelzahlen) |
+| `code/lade_zusatzdaten.py` | Lädt Eigenbewegung, Infrarot-Katalog AllWISE und enge Nachbarsterne für die Stichprobe |
+| `code/nachbarn.py`, `sammeltest.py`, `infrarot.py`, `genauigkeit.py` | Zusatzplan 2 (Entwurf): Nachbar-Kontrolle, Sammeltest, Infrarot-Einteilung, Messgenauigkeit |
+| `code/zusatz2_lauf.py` | Wendet den Zusatzplan 2 auf alle geladenen Sterne an (`--probe` für Sammelzahlen) |
+| `code/test_sammel.py`, `test_zusatz2.py` | Prüfen den Zusatzplan 2 mit eingesetzten Signalen |
+| `code/pruefpaket.py` | Prüfpaket für einen einzelnen Kandidaten (Umgebung, NEOWISE, weitere DR4-Zeitreihen) |
 | `code/readme_grafiken.py` | Zeichnet die Bilder für die README neu |
 | `code/einrichten.bat`, `status.bat`, `stoppen.bat` | Ladeprogramm auf dem Windows-Rechner einrichten, Stand ansehen, anhalten |
 
