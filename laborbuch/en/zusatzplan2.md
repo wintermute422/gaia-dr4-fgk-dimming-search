@@ -2,8 +2,8 @@
 
 # Additional plan 2: neighbour control, ensemble test, infrared comparison, check package, measurement precision
 
-**Status: draft of 17 December 2026. Not yet fixed.** The numbers apply only
-once Christian O. Menz has agreed. After that they may no longer be changed.
+**Status: fixed on 17 December 2026 by Christian O. Menz, before any candidate
+was looked at. The numbers will not be changed any more.**
 
 **Principle.** The analysis plan (26 November), the additional plan
 (9 December) and the rule for individual measurements (11 December) stay
@@ -260,8 +260,8 @@ candidates because of a label. Interpretation as technology or aliens.
 **Order.** `zusatz2_lauf.py --probe` (aggregate numbers only) is allowed at
 any time. The actual run starts only when all 40,805 light curves are loaded.
 
-## Open decision
+## Decision on the label "shared"
 
-Should "shared" (A) only label, as proposed here, or should it remove an
-event from the candidate list as a measurement error? My proposal is the
-label, because the analysis plan does not provide for new grounds of exclusion.
+Decided by Christian O. Menz on 17 December 2026: "shared" (A) only labels.
+Such events stay in the candidate list and are counted separately. The
+analysis plan receives no new ground of exclusion.

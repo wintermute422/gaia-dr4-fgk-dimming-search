@@ -7,7 +7,7 @@ Each file here is the English translation of the German file with the same name 
 | [analyseplan.md](analyseplan.md) | Analysis plan for the main search, fixed on 26 November 2026 |
 | [zusatzplan.md](zusatzplan.md) | Plan for the three additional searches, fixed on 9 December 2026 |
 | [regel_einzelmessungen.md](regel_einzelmessungen.md) | Rule for individual measurements (step 1), fixed on 11 December 2026 |
-| [zusatzplan2.md](zusatzplan2.md) | Additional plan 2 (neighbour control, ensemble test, infrared comparison, check package, precision), draft of 17 December 2026, not yet fixed |
+| [zusatzplan2.md](zusatzplan2.md) | Additional plan 2 (neighbour control, ensemble test, infrared comparison, check package, precision), fixed on 17 December 2026 |
 | [2026-11-26_einrichtung_und_probelauf.md](2026-11-26_einrichtung_und_probelauf.md) | Setup and first test run with invented data |
 | [2026-12-02_gaia_dr4_erster_tag.md](2026-12-02_gaia_dr4_erster_tag.md) | First day with Gaia DR4, Tabby's Star |
 | [2026-12-07_probelauf_mit_echten_messreihen.md](2026-12-07_probelauf_mit_echten_messreihen.md) | Test run with real light curves |

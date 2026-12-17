@@ -1,4 +1,4 @@
-"""Zusatz B: Sammeltest unterhalb der Einzelschwelle (Zusatzplan 2, Entwurf).
+"""Zusatz B: Sammeltest unterhalb der Einzelschwelle (Zusatzplan 2).
 
 Die Hauptsuche fragt je Stern: Gibt es ein Ereignis ueber 2 Prozent? Der
 Sammeltest fragt ueber ALLE ruhigen Sterne zugleich: Gibt es mehr schwache,

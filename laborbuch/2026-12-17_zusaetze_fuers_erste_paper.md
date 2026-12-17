@@ -36,8 +36,7 @@ und wird mit allen Sternen geprüft (Zusatz E).
 
 ## Die fünf Zusätze
 
-Die Regeln stehen als Entwurf in `zusatzplan2.md`. **Festgeschrieben ist noch
-nichts.** Kurz:
+Die Regeln stehen in `zusatzplan2.md`. Kurz:
 
 - **A, Nachbar-Kontrolle.** Sterne der Stichprobe, die näher als 0,7 Grad
   beieinanderstehen, werden oft im selben Durchgang gemessen. Was beide
@@ -118,10 +117,15 @@ nichts.** Kurz:
   Liste kommt jetzt aus der Kopie von Gaia DR3 bei IRSA: 6.297 der 40.805
   Sterne haben einen Nachbarn mit mehr als 1 Prozent ihres Lichts.
 
+## Festgeschrieben
+
+Christian O. Menz hat den Zusatzplan 2 am Abend des 17. Dezember per Karte
+festgeschrieben, mit der Wahl "nur kennzeichnen": Ereignisse, die die
+Nachbarsterne mitmachen, bleiben in der Kandidatenliste und werden getrennt
+gezählt. An den Zahlen des Plans wird nichts mehr geändert.
+
 ## Offen
 
-- Chris' Zustimmung zum Zusatzplan 2 und die Entscheidung, ob "gemeinsam"
-  nur kennzeichnet oder ausschließt.
 - Gaia-Teil des Prüfpakets testen, sobald der Datenserver wieder läuft.
 - `zusatz2_lauf.py --probe` auf den rund 22.000 schon geladenen Sternen auf
   Chris' Rechner laufen lassen. Erst dort gibt es genug Paare für A.

@@ -90,7 +90,7 @@ The division of labour is simple. The AI writes the programs and explains every 
 
 | Folder | Contents |
 | --- | --- |
-| [`laborbuch/`](laborbuch/) | Lab notebook and the two plans that were fixed in advance. German originals, with an English translation of every entry in [`laborbuch/en/`](laborbuch/en/) ([main search plan](laborbuch/en/analyseplan.md), [additional searches](laborbuch/en/zusatzplan.md)). |
+| [`laborbuch/`](laborbuch/) | Lab notebook and the plans that were fixed in advance. German originals, with an English translation of every entry in [`laborbuch/en/`](laborbuch/en/) ([main search plan](laborbuch/en/analyseplan.md), [additional searches](laborbuch/en/zusatzplan.md), [additional checks](laborbuch/en/zusatzplan2.md)). |
 | [`code/`](code/) | The Python programs: sample selection, search, tests with injected signals. |
 | [`daten/`](daten/) | The sample list and the Gaia DR4 measurements of Tabby's Star. |
 | [`literatur/`](literatur/) | Literature review: [overview](literatur/uebersicht.md), reading list and one assessment sheet per paper. In German. |
@@ -109,6 +109,7 @@ The working language of the project is German; [`LIESMICH.md`](LIESMICH.md) is t
 | Additional searches planned and tested | Done, 9 December 2026 |
 | Literature review | Done, 56 works assessed, 10 December 2026 |
 | Rule for discarding individual measurements | Done, fixed on 11 December 2026 ([rule](laborbuch/en/regel_einzelmessungen.md)) |
+| Five additional checks planned and tested (neighbour control, ensemble test, infrared comparison, per-candidate checks, precision) | Done, fixed on 17 December 2026 ([plan](laborbuch/en/zusatzplan2.md)) |
 | Light curves downloaded | Running: 8,280 of 40,805 stars on 11 December 2026 |
 | Search, filtering, candidate list | Not started |
 | Follow-up observations with a rented telescope | Not started |

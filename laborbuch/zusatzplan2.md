@@ -1,8 +1,7 @@
 # Zusatzplan 2: Nachbar-Kontrolle, Sammeltest, Infrarot-Vergleich, Prüfpaket, Messgenauigkeit
 
-**Stand: Entwurf vom 17. Dezember 2026. Noch nicht festgeschrieben.** Die
-Zahlen gelten erst, wenn Christian O. Menz zugestimmt hat. Danach dürfen sie
-nicht mehr geändert werden.
+**Stand: festgeschrieben am 17. Dezember 2026 von Christian O. Menz, bevor ein
+Kandidat angesehen wurde. An den Zahlen wird nichts mehr geändert.**
 
 **Grundsatz.** Der Analyseplan (26. November), der Zusatzplan (9. Dezember) und
 die Regel für Einzelmessungen (11. Dezember) bleiben unverändert. Dieser Plan
@@ -264,8 +263,8 @@ Außerirdische.
 erlaubt. Der eigentliche Lauf startet erst, wenn alle 40.805 Messreihen
 geladen sind.
 
-## Offene Entscheidung
+## Entscheidung zur Kennzeichnung "gemeinsam"
 
-Soll "gemeinsam" (A) nur kennzeichnen, wie hier vorgeschlagen, oder soll es
-ein Ereignis als Messfehler aus der Kandidatenliste nehmen? Mein Vorschlag ist
-die Kennzeichnung, weil der Analyseplan keine neuen Ausschlussgründe vorsieht.
+Entschieden von Christian O. Menz am 17. Dezember 2026: "Gemeinsam" (A)
+kennzeichnet nur. Solche Ereignisse bleiben in der Kandidatenliste und werden
+getrennt gezählt. Der Analyseplan erhält keinen neuen Ausschlussgrund.

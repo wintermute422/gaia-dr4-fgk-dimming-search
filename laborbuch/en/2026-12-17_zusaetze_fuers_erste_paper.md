@@ -37,7 +37,7 @@ and will be checked with all stars (addition E).
 
 ## The five additions
 
-The rules are a draft in `zusatzplan2.md`. **Nothing is fixed yet.** In short:
+The rules are in `zusatzplan2.md`. In short:
 
 - **A, neighbour control.** Sample stars closer than 0.7 degrees to each other
   are often measured in the same transit. What both show together comes from
@@ -117,10 +117,15 @@ The rules are a draft in `zusatzplan2.md`. **Nothing is fixed yet.** In short:
   comes from the copy of Gaia DR3 at IRSA: 6,297 of the 40,805 stars have a
   neighbour with more than 1 percent of their light.
 
+## Fixed
+
+Christian O. Menz fixed additional plan 2 on the evening of 17 December by
+decision card, choosing "label only": events that the neighbouring stars
+share stay in the candidate list and are counted separately. The numbers of
+the plan will not be changed any more.
+
 ## Open
 
-- Chris's agreement to additional plan 2 and the decision whether "shared"
-  only labels or excludes.
 - Test the Gaia part of the check package once the data server is running
   again.
 - Run `zusatz2_lauf.py --probe` on the roughly 22,000 stars already loaded on
