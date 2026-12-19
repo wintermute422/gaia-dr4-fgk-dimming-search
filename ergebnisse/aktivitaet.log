@@ -1,0 +1,52 @@
+Nachtraegliche Pruefung, nicht Teil der festgeschriebenen Plaene.
+Aktivitaetsindex aus den Kalziumlinien (gaiadr4.ap_emission.activityindex, in Nanometern)
+Stichprobe 40805: mit Index 36936; brauchbar 34124: mit Index 32002 (93.8 %); N_eff 21187: mit Index 20630 (97.4 %)
+Parameterquelle des Index (brauchbare Sterne): EspCs 16358, GSP-Phot 15461, GSP-Spec 183
+Index der brauchbaren Sterne: Median 0.0117, 5. bis 95. Hundertstel 0.0002 bis 0.0279; mittlerer angegebener Fehler 0.0002
+Rang vergeben fuer 31930 brauchbare Sterne (mindestens 20 Vergleichssterne; Median 2605 Vergleichssterne)
+
+Die 13 Kandidaten (Rang unter Sternen gleicher Farbe und Parameterquelle):
+   2760001067366695808  BP-RP 0.97  Index 0.0157 +- 0.0002 (EspCs)  Rang 0.700  Kandidat
+   5162104361086822912  BP-RP 1.21  Index 0.0220 +- 0.0004 (EspCs)  Rang 0.566  Kandidat
+    563311284727700480  BP-RP 0.85  Index 0.0150 +- 0.0002 (EspCs)  Rang 0.829  Kandidat
+    966080462906745856  BP-RP 0.92  Index 0.0103 +- 0.0002 (EspCs)  Rang 0.512  Kandidat
+   3395780162751888640  BP-RP 0.95  Index 0.0127 +- 0.0003 (EspCs)  Rang 0.609  Kandidat
+   3123914505352843648  BP-RP 0.93  Index 0.0172 +- 0.0003 (EspCs)  Rang 0.798  Kandidat
+   5615710563195818880  BP-RP 0.78  Index 0.0080 +- 0.0001 (EspCs)  Rang 0.690  Kandidat
+   4000122399630461696  BP-RP 1.05  Index 0.0200 +- 0.0003 (EspCs)  Rang 0.726  Kandidat
+   4238621005872738944  BP-RP 1.25  Index 0.0191 +- 0.0003 (GSP-Phot)  Rang 0.799  Kandidat
+   5773607957721186560  BP-RP 0.81  Index 0.0109 +- 0.0001 (GSP-Phot)  Rang 0.829  Kandidat
+   4810233977042500864  BP-RP 1.19  Index 0.0234 +- 0.0003 (EspCs)  Rang 0.671  Kandidat
+   4460288666059348224  BP-RP 0.88  Index 0.0144 +- 0.0001 (EspCs)  Rang 0.783  Kandidat
+   5296896240321814144  BP-RP 1.07  Index 0.0266 +- 0.0003 (EspCs)  Rang 0.918  Kandidat
+   5296896205962076416  BP-RP 0.99  Index 0.0226 +- 0.0002 (EspCs)  Rang 0.876  Begleiter von Kandidat 13
+Kandidaten mit Rang: 13 von 13. Mittlerer Rang 0.725, Median 0.726 (Zufall: 0,5 +- 0.080); Wahrscheinlichkeit fuer einen so hohen mittleren Rang bei zufaelligen Sternen: 0.002
+Im obersten Viertel (Rang ab 0,75): 6 von 13 (Zufall: 3.2; Wahrscheinlichkeit fuer so viele oder mehr: 0.08); in der oberen Haelfte: 13 von 13 (Wahrscheinlichkeit 0.00012)
+Kleinster Rang eines Kandidaten: 0.512
+
+Sammeltest: Ueberschuss bestaetigter dunkler ueber helle Laeufe je 100 Sterne (ohne geteilte Laeufe), nach Viertel des Rangs
+  alle brauchbaren Sterne (34124): 1.42 +- 0.07
+  Sterne ohne Rang (2194): 0.60 +- 0.24
+  alle mit Rang (31930 Sterne):
+    Viertel 1 (Rang 0.00 bis 0.25):   7778 Sterne,   0.31 +- 0.08
+    Viertel 2 (Rang 0.25 bis 0.50):   8433 Sterne,   0.72 +- 0.10
+    Viertel 3 (Rang 0.50 bis 0.75):   7814 Sterne,   2.19 +- 0.17
+    Viertel 4 (Rang 0.75 bis 1.00):   7905 Sterne,   2.72 +- 0.19
+    oberste 5 Prozent (Rang ab 0,95):   1571 Sterne,   1.80 +- 0.38
+    Zusammenhang zwischen Rang und Ueberschuss je Stern: r = +0.076 +- 0.006
+  ohne Kennzeichen (20782 Sterne):
+    Viertel 1 (Rang 0.00 bis 0.25):   6909 Sterne,   0.20 +- 0.07
+    Viertel 2 (Rang 0.25 bis 0.50):   7063 Sterne,   0.50 +- 0.09
+    Viertel 3 (Rang 0.50 bis 0.75):   4984 Sterne,   1.14 +- 0.16
+    Viertel 4 (Rang 0.75 bis 1.00):   1826 Sterne,   1.29 +- 0.29
+    oberste 5 Prozent (Rang ab 0,95):    274 Sterne,   0.45 +- 0.43
+    Zusammenhang zwischen Rang und Ueberschuss je Stern: r = +0.050 +- 0.007
+  mit Kennzeichen (11148 Sterne):
+    Viertel 1 (Rang 0.00 bis 0.25):    869 Sterne,   1.17 +- 0.44
+    Viertel 2 (Rang 0.25 bis 0.50):   1370 Sterne,   1.86 +- 0.39
+    Viertel 3 (Rang 0.50 bis 0.75):   2830 Sterne,   4.05 +- 0.39
+    Viertel 4 (Rang 0.75 bis 1.00):   6079 Sterne,   3.15 +- 0.23
+    oberste 5 Prozent (Rang ab 0,95):   1297 Sterne,   2.09 +- 0.45
+    Zusammenhang zwischen Rang und Ueberschuss je Stern: r = +0.022 +- 0.009
+Anteil der Sterne mit Gaia-Kennzeichen (SOLARLIKE oder Rotations-Liste) nach Viertel: 11 %, 16 %, 36 %, 77 %
+Kandidaten je Viertel (unter den N_eff-Sternen mit Rang): 0 von 5163, 0 von 5815, 7 von 5049, 6 von 4571

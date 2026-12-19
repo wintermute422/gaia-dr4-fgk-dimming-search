@@ -1,0 +1,688 @@
+% How often do quiet Sun-like stars dim?
+% Draft for Astronomy & Astrophysics (aa.cls 9.4).
+% All numbers come from numbers.tex and tab/*.tex, which zahlen.py writes from the result files.
+\documentclass{aa}
+
+\usepackage{graphicx}
+\usepackage{txfonts}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\usepackage{orcidlink}
+
+\input{numbers}
+
+\newcommand{\gbp}{G_\mathrm{BP}}
+\newcommand{\grp}{G_\mathrm{RP}}
+\newcommand{\bprp}{\gbp-\grp}
+\newcommand{\neff}{N_\mathrm{eff}}
+\newcommand{\posthoc}{post hoc}
+\let\gtabus\_
+\newcommand{\gtabusb}{\gtabus\allowbreak}
+\newcommand{\gtab}[1]{{\ttfamily\let\_\gtabusb #1}}
+% Table bodies are read with the TeX primitive, so that \noalign may follow the last row.
+\makeatletter
+\newcommand{\tabinput}[1]{\@@input #1.tex }
+\makeatother
+
+\begin{document}
+
+\title{How often do quiet Sun-like stars dim?}
+\subtitle{A pre-specified search of \textit{Gaia} DR4 epoch photometry within 100\,pc}
+
+\author{Christian O. Menz\inst{1}\,\orcidlink{0009-0007-0909-6685}}
+
+\institute{Independent researcher, Germany\\
+\email{christian@christianmenz.com}}
+
+\date{Received ; accepted }
+
+\abstract
+{Boyajian's star showed that an ordinary main-sequence star can dim by 20\%. How often quiet Sun-like stars dim by a few per cent is unknown.}
+{I measure how often FGK main-sequence stars dim, brighten, or drift, with upper limits for non-detections.}
+{Of \Nsample{} stars within 100\,pc, \Nusable{} have at least 30 visits and less than 2\% scatter in \textit{Gaia} DR4 epoch photometry. Search rule (two consecutive visits more than 2\% and $5\sigma$ below the median in $G$, confirmed in $\gbp$ and $\grp$), vetting, and controls were fixed before any light curve of the sample was inspected; efficiencies were measured by injection.}
+{Thirteen G and K dwarfs pass rule and vetting, \candratepct\% (95\% confidence: \candratelo--\candratehi\%) of \Neff{} stars without close neighbours, known companions, or infrared excess; they dimmed by \canddepthmin--\canddepthmax\% over weeks to months, more in $\gbp$ than in $\grp$. All are variable according to \textit{Gaia} and in the more active half of its chromospheric activity index. The deepest event (7\%, HIP\,44814) is real, since a simultaneously measured companion 11\arcsec{} away stayed constant, and 0.3 times as deep at 4.6\,$\mu$m as in $G$, as expected of cool spots. Two events may be instrumental; no brightening is found. Dimmings of 10--40\% lasting 100--300 days occurred in fewer than \ulworst\% of the stars (one in \ulworstinverse) within 5.2\,yr. A pre-specified ensemble test finds more weak ($>$0.5\%) dimming than brightening runs, by $\exall\pm\exallerr$ per 100 stars ($\exlin\pm\exlinerr$ after linear detrending), rising six- to ninefold from the least to the most chromospherically active quarter.}
+{Quiet Sun-like stars dim by a few per cent at a rate of several $10^{-4}$ per star in five years; the evidence points to starspots on the more active ones. Deep, months-long dimmings are rare. Events shorter than ten days, like the dips of Boyajian's star, escape the search.}
+
+\keywords{stars: solar-type -- stars: activity -- starspots -- circumstellar matter -- techniques: photometric -- methods: statistical}
+
+\maketitle
+
+%-----------------------------------------------------------------------
+\section{Introduction}
+
+\begin{flushright}
+{\small\textit{``\ldots one of those singularly interesting Events\\ they see so rarely these days.''}\\[2pt]
+Iain M. Banks, \textit{Consider Phlebas} (1987)}
+\end{flushright}
+
+Solar-type main-sequence stars are among the steadiest light sources in the sky. The Sun varies by about 0.1\% over its activity cycle, and Sun-like stars observed by \textit{Kepler} typically change by a fraction of a per cent on rotational and cycle timescales \citep{Shapiro2014,Montet2017,Reinhold2019}. Against this background, KIC\,8462852 (Boyajian's star) came as a surprise: an ordinary F star without infrared excess that showed ten irregular dips of 0.2--21\% in four years of \textit{Kepler} photometry \citep{Boyajian2016}, together with a fading of about 3\% over the same period \citep{Montet2016} that later ground-based photometry found to be non-monotonic \citep{Simon2018,Schaefer2018}. The dips are deeper in the blue than in the red \citep{Boyajian2018,Deeg2018,Bodman2018}, which rules out opaque bodies and points to fine dust \citep{Meng2017,Wright2018}. \citet{WrightSigurdsson2016} judged intervening interstellar material the most plausible of the explanations proposed until then; \citet{Wyatt2018} showed that dust on an eccentric orbit, for instance from disrupted exocomets, can account for the dips and the fading within the infrared limits. Recurrence and possible companions are still debated \citep{SocasNavarro2026,Madurga2026,ZhuLiu2026}.
+
+Boyajian's star is not alone. ASASSN-21qj, a Sun-like main-sequence star, was deeply and irregularly obscured for about 500 days, probably by debris of a planetary collision or of disrupted comets \citep{Kenworthy2023,Marshall2023}; HD\,139139 shows shallow, seemingly random transits \citep{Rappaport2019}; the giant Gaia17bpp was occulted for years by a companion with a disc \citep{Tzanidakis2023}; and transiting exocomets were recently found in two of 25 extreme debris discs \citep{Bell2026}. \citet{Marshall2023} proposed the term `mature dippers' for such old stars, in contrast to the young dippers whose dimmings are caused by their protoplanetary discs \citep{Ansdell2016}.
+
+How common such stars are is not known. The discovery of Boyajian's star rested on visual inspection of about 150\,000 \textit{Kepler} light curves, and a similar inspection of about 165\,000 K2 targets found no analogue \citep{LaCourse2016}. Systematic searches of ground-based surveys followed. They found 30 candidates among several million stars of the Northern Sky Variability Survey \citep{Schmidt2019,Schmidt2022}; 81 dippers, none shallower than about 10\%, among 63 million FGK main-sequence stars of the Zwicky Transient Facility \citep{Tzanidakis2025}; four new dippers and 15 long-period eclipsing binaries among 5.1 million ASAS-SN stars searched for dimmings of at least 0.3\,mag \citep{JoHantgen2026}; and 1208 slowly varying stars, half of them fading and half brightening, among 15 million ASAS-SN sources searched for changes of more than about 0.03\,mag\,yr$^{-1}$ \citep{PetzKochanek2025,Petz2025}. These surveys target deep events in mostly distant stars selected by apparent brightness, their final selection relies on visual inspection, and none derives an occurrence rate; only \citet{Tzanidakis2025} measured recovery fractions by injection. The first studies based on \textit{Gaia} DR4 likewise concentrate on individual deep events \citep[e.g.][]{WolkGuillochon2026}.
+
+This leaves a gap between the two regimes that have been explored: the parts-per-million precision of \textit{Kepler}, limited to about $10^5$ stars and four years, and the ground-based surveys, limited to dimmings of 10\% or more. It is not known how often a nearby, apparently quiet Sun-like star dims by a few per cent for weeks or months. This is where shallower relatives of the known dippers would appear; an illustrative model of \citet{Wyatt2018} predicts dimming of 1\% by circumstellar dust for about one star in 35\,000. It is also where the tail of ordinary magnetic activity lies. About 12\% of Sun-like \textit{Kepler} stars with measured rotation show brightness changes of order 0.1--1\% over years, mostly in the sense that the star is fainter when it is more spotted \citep{Montet2017}, and \textit{Gaia} itself lists millions of stars with rotational modulation and candidate activity cycles \citep{Distefano2023,Distefano2026}. Any search in this regime must therefore expect stellar activity as the default explanation.
+
+\textit{Gaia} Data Release 4 \citep[DR4;][]{GaiaMission2016,GaiaDR4} publishes, for the first time, the epoch photometry of all sources: 66 months of measurements in the $G$, $\gbp$, and $\grp$ bands with a precision of a few millimagnitudes for bright stars. The sampling is sparse, about 40 visits in 5.5 years for the stars considered here, so that the data are sensitive to events lasting weeks or longer. The supervised classification of DR4 \citep{Chornay2026}, which builds on the general variability detection \citep{Gavras2026}, has no class for aperiodic dimmings of main-sequence stars and assigns unknown kinds of variability unpredictably; its authors caution that isolated too-faint measurements in otherwise quiet light curves of bright stars can resemble planetary transits.
+
+This paper reports a search of the DR4 epoch photometry of all FGK main-sequence stars within 100\,pc for dimmings, brightenings, and slow trends. Searches for rare anomalies are exposed to a particular risk: thresholds and vetting choices can be adjusted, even unintentionally, once interesting candidates have been seen. The search was therefore specified in writing before the light curves were inspected, with the obligation to report every number whatever the outcome. Sections~\ref{sec:data} and \ref{sec:methods} describe the data and the pre-specified methods, Sect.~\ref{sec:results} the results, and Sect.~\ref{sec:discussion} their interpretation. Everything that was decided or asked only after the results were known is marked as {\posthoc}.
+
+%-----------------------------------------------------------------------
+\section{Data and sample}\label{sec:data}
+
+\subsection{\textit{Gaia} DR4 epoch photometry}
+
+DR4 was released on 2 December 2026 and covers observations from 25 July 2014 to 20 January 2020 \citep{GaiaDR4}. For every transit of a source through one of the two fields of view, the table \gtab{epoch\_photometry} gives the $G$ flux, derived from up to nine CCD observations in the astrometric field, the integrated $\gbp$ and $\grp$ fluxes, and flags that describe acquisition and processing\footnote{\textit{Gaia} DR4 documentation, release 1.0, data model of \gtab{epoch\_photometry}: \url{https://gea.esac.esa.int/archive/documentation/GDR4/}}. According to the documentation, the transit fluxes are computed from all calibrated CCD observations; observations that were excluded from the mean photometry of the source, or rejected as outliers in its computation, are marked by flags and not removed. I retrieved the epoch photometry for all sample stars through the data-link service of the \textit{Gaia} archive between 2 and 18 December 2026: \Ntransits{} transits in total, with a median of \transitsmedian{} per star. Times are barycentric (TCB) days since 1 January 2010; `day' refers to this scale below, and day 1826.25 corresponds to J2015.0.
+
+\subsection{Sample}
+
+The sample was drawn from \gtab{gaia\_source} of DR4 with the criteria of the analysis plan: parallax $\varpi\geq10$\,mas with $\varpi/\sigma_\varpi>20$, $G<14$, $0.5\leq\bprp\leq1.5$, and an absolute magnitude $M_G=G+5\log_{10}(\varpi/100\,\mathrm{mas})$ within 1.5\,mag of the approximate main-sequence locus $M_G=2.2\,(\bprp)+3.0$ (Appendix~\ref{app:raw}, Fig.~\ref{fig:sample}a). No extinction correction was applied. The colour range corresponds roughly to spectral types from mid-F to mid-K; the band around the main sequence retains unresolved binaries and mildly evolved stars and removes giants and white dwarfs. The faintest stars that satisfy the colour and luminosity criteria have $G\approx12.8$ at 100\,pc, so the sample is limited by volume and not by brightness. I did not quantify the incompleteness caused by the parallax-quality criterion or by sources missing from \textit{Gaia} \citep[see][]{GCNS2021}. The criteria select \Nsample{} stars; the plan, written with DR3, had counted \Nsampledrthree{} (Appendix~\ref{app:prespec}).
+
+\subsection{Cleaning of single transits}\label{sec:cleaning}
+
+Because the publication describing the DR4 photometric processing is not yet available, the rule that decides which transits count was derived from the wording of the data model and from aggregate statistics of 7060 sample stars downloaded by 11 December 2026, without inspection of individual stars. A flag entered the rule only if, according to the documentation, it describes a disturbance that a real brightness change of the star cannot cause, and if transits carrying it were clearly more often outliers. The rule has seven items (Table~\ref{tab:cleaning}). Six reject a $G$ measurement on the basis of flags, for instance if fewer than eight CCDs contributed or if a default source colour was used in the calibration; analogous conditions apply to $\gbp$ and $\grp$. The seventh is a consistency check: for every transit with all three fluxes, the ratio $(F_\mathrm{BP}+F_\mathrm{RP})/F_G$ is compared with its median for the star, and the transit is rejected in all bands if the ratio deviates by more than 1\% and by more than five times its robust scatter.
+
+Two kinds of flags were deliberately not used: those by which the \textit{Gaia} pipeline marks CCD observations that it excluded from the mean photometry of the source or rejected as outliers when computing it, and the list of epochs used by the variability processing. A real dimming would trigger these flags itself.
+
+In the full sample, \fvalidsix\% of the transits pass the six flag conditions and \fvalidseven\% also pass the consistency check. The colour flag (G3) is a property of the star, as was noted when the rule was fixed: \Ncolourflag{} stars (\fcolourflag\% of the sample) carry it on every transit and drop out of the search as a group that it cannot test. Most would not have passed the vetting, since \fcolourflagbin\% of them are listed as non-single stars in DR4, against \fothersbin\% of the others. What the search finds without the cleaning is reported in Appendix~\ref{app:raw}, as promised when the rule was fixed.
+
+\subsection{Visits and usable stars}\label{sec:visits}
+
+Transits less than 12\,h apart are chained into one `visit', whose flux in each band is the median of its valid transits. The baseline of a star is the median over its visits, fluxes are expressed relative to this baseline, and the scatter $\sigma$ is 1.4826 times the median absolute deviation of the visits from the baseline, separately for each band. A star is `usable' if it has at least 30 visits in $G$ and $\sigma_G\leq2\%$. About \fduplicate\% of the table entries nearly duplicate another entry of the same passage (Appendix~\ref{app:posthoc}); they were treated as transits.
+
+Of the \Nsample{} stars, \Nusable{} (\fusable\%) are usable and \Ntoovariable{} are too variable. The remaining \Nfewvisits{} have fewer than 30 visits: \Nunusablerawfew{} even without cleaning, \Nunusablecolour{} because they carry the colour flag, and \Nunusableotherflags{} because of the other conditions. The usable stars have a median of \visitsmedian{} visits (5th to 95th percentile: \visitslo--\visitshi) spread over 5.2\,yr on average, a median magnitude $G=\gmedian$, and a median scatter of \scattermedian\% in $G$ (quartiles: \scatterqlo--\scatterqhi\%), \scattermedianbp\% in $\gbp$, and \scattermedianrp\% in $\grp$ (Fig.~\ref{fig:sample}b). The single-transit precision by magnitude, field of view, and CCD row is given in Appendix~\ref{app:posthoc}.
+
+%-----------------------------------------------------------------------
+\section{Methods}\label{sec:methods}
+
+\subsection{Pre-specification}\label{sec:prespec}
+
+The analysis was specified in four dated documents, reproduced in the project archive and summarised in Appendix~\ref{app:prespec}. The analysis plan of 26 November 2026, six days before the release of DR4, fixed the question, the sample, the dimming rule, the order of the vetting steps, the injection test, and the report: number of stars, number of candidates after each step, the complete candidate list, and an upper limit on the occurrence rate, whatever the outcome. It prohibited changing thresholds after candidates had been seen and omitting candidates. It allowed one adjustment of its numbers after a test run with real DR4 light curves. This option was used on 7 December 2026, when the depth threshold was lowered from 5\% to 2\% on the basis of aggregate statistics of 360 light curves: the typical precision turned out to be 0.18\%, the search triggered equally often at both thresholds, and the recovery of injected events was clearly higher at 2\%.
+
+Three supplements followed, each fixed before any individual light curve of the sample had been inspected and on the basis of aggregate numbers only: on 9 December the searches for brightenings and trends and the quantitative definition of `visible in three bands'; on 11 December the cleaning rule of Sect.~\ref{sec:cleaning}; on 17 December the control analyses of Sect.~\ref{sec:controls}. The download was complete on 18 December, and the main runs on the full sample took place on 19 December 2026. Their output was the first occasion on which individual stars of the sample were looked at.
+
+Two qualifications apply. The plans were fixed in writing by the author but were not registered with a third party, and the project files have been under version control only since 10 December 2026, so that the earlier documents carry no independent time stamp. And several choices had to be made after the main runs. They are listed in Appendix~\ref{app:prespec} and marked as {\posthoc} where they occur; the most consequential one concerns the meaning of `known variable' (Sect.~\ref{sec:vetting}).
+
+\subsection{Search rules}\label{sec:rules}
+
+\textit{Dimmings.} An event is a sequence of at least two consecutive visits that each lie below the baseline in $G$ by more than $\max(2\%,5\sigma_G)$. Its measured depth $\delta_\mathrm{max}$ is the largest deviation of a single visit.
+
+\textit{Confirmation in three bands.} The strength of an event in a band is the mean of $-\ln f$ over its visits, where $f$ is the relative flux; for small values it equals the fractional loss of light. For the comparison of colours, only visits in which both $\gbp$ and $\grp$ were measured are used. An event is confirmed if its strength in $\gbp$ and in $\grp$ each exceeds three times its error, $\sigma_\mathrm{BP}/\sqrt{n}$ and $\sigma_\mathrm{RP}/\sqrt{n}$ for $n$ common visits. If the event has no common visit, it is `untestable' and remains a candidate. The ratio $R$ of the strengths in $\gbp$ and $\grp$ characterises the colour: $R=1$ for a grey event and $R=1.66$ for extinction by interstellar-like dust in these bands \citep[][\citealt{WangChen2019} find 1.70]{Casagrande2018}. An event is classified as `bluer' or `redder' if the two strengths differ by more than three times the combined error, as `grey' if they do not and $R$ lies more than $3\sigma$ below 1.66, and as `undecided' otherwise.
+
+\textit{Brightenings.} The mirror image of the dimming rule, including the confirmation in three bands. Flares, which \textit{Gaia} sees in a single visit only and for which DR4 provides a dedicated catalogue, are not searched for.
+
+\textit{Trends.} A straight line is fitted to the visits of each star outside detected events, and the median slope of the stars of the same magnitude is subtracted to remove calibration drifts. A star is a trend candidate if its slope is at least 0.2\%\,yr$^{-1}$ in absolute value and at least five times both its formal error and the scatter of the slopes of stars of the same magnitude, if the sign is the same in both halves of the time span and in $\gbp$ and $\grp$, and if the scatter about the line is at most 0.5\% (complete conditions in Appendix~\ref{app:prespec}). Both directions are counted. The supplement states in advance that roughly equal numbers of fading and brightening stars would indicate stellar activity or calibration effects rather than dust.
+
+\subsection{Vetting}\label{sec:vetting}
+
+Stars that satisfy a rule pass through the steps of the analysis plan in the prescribed order.
+
+Step 1 removes measurement problems: flagged measurements, which is the cleaning rule applied before the search, and stars with any other \textit{Gaia} source within 5\arcsec, irrespective of its brightness. The neighbours were taken from \textit{Gaia} DR3 as served by the NASA/IPAC Infrared Science Archive.
+
+Step 2 removes known binaries and variables. The plan does not define these terms. Binaries are taken to be stars with an entry in one of the DR4 non-single-star tables (\gtab{nss\_two\_body\_orbit}, \gtab{nss\_acceleration\_astro}, \gtab{nss\_non\_linear\_spectro}, \gtab{nss\_resolved\_pair}, \gtab{nss\_multiple\_orbits}, \gtab{nss\_multiplicity}, \gtab{rvs\_two\_body\_orbit}). For variables, three readings are possible. (a) Variables are stars in \gtab{vari\_eclipsing\_binary} or with a best variability class other than SOLARLIKE; stars of the class SOLARLIKE and stars in the DR4 table of rotational modulation are flagged but not removed. (b) These two groups, a third of the sample (\Nsolarorrot{} stars), are removed as well. (c) Every star with the general variability flag of \gtab{gaia\_source} is removed (\gtab{phot\_variable\_flag} = VARIABLE; \fvarflag\% of the sample).
+
+I implemented reading (a). This decision was taken on 19 December 2026 with knowledge of its consequence and is therefore {\posthoc}; it is the most consequential one of this paper, because under (b) one candidate would remain instead of 13, and under (c) none (Sect.~\ref{sec:rate}). The reason is that these labels are derived from the same light curves that are searched: a star may carry them because of the very dimming in question, and reading (c) would remove nearly every star with a detectable event by construction. The class SOLARLIKE comprises rotational modulation, flares, and longer-term changes \citep{Chornay2026}, and the general flag any detected variability \citep{Gavras2026}; both describe a light curve and do not explain a dimming. What the project documents said on this point before the main runs is recorded in Appendix~\ref{app:prespec}. A cross-match with variables known from the literature through SIMBAD and the International Variable Star Index could not be made because the CDS services were not reachable.
+
+Step 3 removes regularly repeating dimmings and step 5 consists of cross-checks with other surveys and individual inspection. Both rest here on the \textit{Gaia} light curves themselves, on TESS \citep{Ricker2015} light curves from the SPOC, TESS-SPOC, and QLP pipelines \citep{Jenkins2016,Caldwell2020,Huang2020a,Huang2020b}, and on the single-exposure photometry of NEOWISE at 3.4 and 4.6\,$\mu$m \citep{Mainzer2014}. ASAS-SN photometry \citep{Shappee2014,Kochanek2017} proved usable for one candidate only, because the stars are too bright; ZTF \citep{Bellm2019}, which saturates at still fainter magnitudes, was not consulted. The follow-up observations foreseen in the plan have not been made.
+
+Step 4 removes stars with an infrared excess, as defined on 17 December from AllWISE photometry \citep{Wright2010,Cutri2013} without reference to the light curves. Following a simplified version of the method of \citet{Patel2014}, the excess in $W3-W4$ and $W2-W3$ over the median colour of stars of the same $\bprp$ is divided by its error; the thresholds, 3.0 at 22\,$\mu$m and 5.0 at 12\,$\mu$m, are the smallest values at which the mirrored negative tail amounts to at most 2\% of the positive one. This classifies \Nirall{} stars as having an excess; a third of the sample cannot be tested. The test responds to warm dust only: for the usable stars that can be tested, the smallest excess it would detect has a median of \irwfourmedian\% of the photospheric flux at 22\,$\mu$m (5th to 95th percentile: \irwfourlo--\irwfourhi\%) and of \irwthreemedian\% at 12\,$\mu$m ({\posthoc}).
+
+Steps 1, 2, and 4 depend on the star and not on the event. I therefore applied them to all usable stars to obtain the number of stars in which a candidate could have been found at all, $\neff$, and refer occurrence rates to this number. This definition is {\posthoc}.
+
+\subsection{Control analyses}\label{sec:controls}
+
+\textit{Neighbour control.} Two sample stars closer than the field of view of 0.7\degr{} often cross the same telescope within a minute. What both show in the same transit cannot come from one of the stars. The sample contains \Npairs{} pairs with separations between 10\arcsec{} and 0.7\degr. Three quantities are reported: the correlation of the simultaneous deviations, in units of each star's scatter; the frequency of simultaneous outliers beyond $3\sigma$ compared with independence; and, for each event, whether the neighbours measured within 60\,s of its transits deviate on average in the same direction by at least three times their error and by at least half the strength of the event (`shared'), do not (`alone'), or do not exist (`untestable'). `Shared' is a label and not a ground for exclusion.
+
+\textit{Ensemble test.} This test asks whether, taken over all usable stars, weak coherent dimmings are more frequent than weak coherent brightenings and than chance predicts. A weak run is a sequence of at least two consecutive visits that all deviate in the same direction by more than $\max(0.5\%,3\sigma_G)$; visits belonging to events of the main searches are excluded. A run is confirmed in three bands as defined above. The chance expectation is the mean number of runs in 200 random permutations of the visits of each star, which preserves the distribution of the deviations, including its skewness, and destroys only the coherence in time. The excess in each direction is the number of runs minus the chance expectation, and the asymmetry is the excess of dimming runs minus the excess of brightening runs, with an uncertainty from 2000 bootstrap resamplings of the stars. The pre-specified main statistic is the asymmetry of the confirmed runs. It counts as a finding only if it exceeds three times its uncertainty under three conditions: for all usable stars; when runs labelled `shared' by the neighbour control are dropped; and when stars with a \textit{Gaia} neighbour within 10\arcsec{} that contributes more than 1\% of the light are excluded. Otherwise an upper limit is to be reported. The plan states that a finding says nothing about the cause.
+
+\textit{Infrared comparison and precision.} The fraction of usable stars with at least one dimming that satisfies the rule is compared between stars with and without infrared excess (one-sided Fisher test, threshold 1\%), with the brightenings as a cross-check, and the ensemble test is evaluated for both groups; the plan notes that this comparison has little power. The scatter of single transits is tabulated by magnitude, field of view, CCD row, and half-year, together with the mean deviation of all stars per half-year as a measure of calibration drift.
+
+\subsection{Injection and recovery}\label{sec:injection}
+
+The plan requires recovery rates from injected events. Test runs on 300--360 stars accompanied each supplement; the final measurement on the full sample was made after the main runs and its grid was chosen then ({\posthoc}). Events with a Gaussian profile in time were multiplied into the transit fluxes of every usable star without an event of its own (\Nquietall{} stars, \Nquieteff{} of them in $\neff$): peak depths of 2--40\% in $G$, full widths at half maximum (FWHM) of 1--1000 days, and centres drawn uniformly within the time span of each star. Events were either grey or dust-like, with depths of 1.26 and 0.76 times the $G$ depth in $\gbp$ and $\grp$, corresponding to $R=1.66$. The unchanged chain was then applied: cleaning, including the consistency check, visits, search rule, and confirmation in three bands. An event counts as recovered if the star yields a confirmed or untestable event; stars that become unusable through the injection count as not recovered. Brightenings and trends were injected analogously. The vectorised implementation used for this purpose reproduces the visit tables of the frozen programs exactly for \Nfastcheckstars{} stars with and without injected events. The vetting steps 3 and 5 are not modelled.
+
+For a class of events with recovery fraction $\epsilon$ and no detection, the 95\% upper limit on the fraction of stars that experienced such an event during the observations is $f<3.0/(\neff\,\epsilon)$ \citep{Gehrels1986}. Because the search did find candidates, all shallower than \tmaxpct\%, the limits for deep events use $\epsilon_\mathrm{deep}$, the fraction of injected events that are recovered with a measured depth $\delta_\mathrm{max}>\tmaxpct\%$. They express the absence of any candidate deeper than the deepest one found.
+
+%-----------------------------------------------------------------------
+\section{Results}\label{sec:results}
+
+\subsection{Dimmings}\label{sec:dimmings}
+
+Table~\ref{tab:funnel} lists the numbers of stars after each step. In $G$ alone, \Ndimstars{} usable stars show \Ndimevents{} events. Of these, \Ndimnotconf{} are not confirmed in $\gbp$ and $\grp$, \Ndimthree{} are confirmed, and \Ndimuntest{} are untestable, so that \Ndimrule{} stars satisfy the rule.
+
+Step 1 removes \Nrulenb{} stars with a neighbour within 5\arcsec. In nine of them the neighbour has at least 0.45 times the flux of the star (in six it is the brighter of the two) and the light curve jumps between two levels, as expected when a close pair is sometimes measured as one source and sometimes as two, depending on the scan direction \citep{Holl2023}. Of the other four, two have a neighbour within 1\arcsec{} without a published magnitude, and two a neighbour more than 4\arcsec{} away with 1\% and less than 0.01\% of the flux of the star. Such neighbours are over-represented: \fnbuse\% of the usable stars have one, against 13 of the 31 stars that satisfy the rule (binomial probability \pnbbinom). Step 2 removes four stars: two eclipsing binaries of the \textit{Gaia} catalogue, both of which also have orbital solutions, one further star with an orbital solution, and one with a multiplicity entry. Step 4 removes none; \Nfourteenirnone{} of the remaining 14 stars have no infrared excess and \Nfourteeniruntest{} cannot be tested. The deepest of the 14, \textit{Gaia} DR4 6162611426413334400, dimmed by 10\% and 23\% in two visits 26.0 days apart, without change of colour. TESS shows it to be an eclipsing binary with a period of 5.795 days and two equal eclipses of 26\% per orbit, nine half-periods apart at the two \textit{Gaia} visits; DR4 does not list it as a binary or as an eclipsing variable. The 18 stars that satisfy the rule and are explained in this way are listed in Appendix~\ref{app:others}. All events deeper than \canddepthmax\% are among them.
+
+Thirteen candidates remain (Table~\ref{tab:candidates} and Fig.~\ref{fig:candidates}; identifiers in Appendix~\ref{app:others}).
+
+\begin{table}
+\caption{Number of stars after each step of the three searches.}
+\label{tab:funnel}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\hline\hline
+\noalign{\smallskip}
+Step & Dimming & Brightening & Trend\\
+\noalign{\smallskip}
+\hline
+\noalign{\smallskip}
+Sample & \multicolumn{3}{c}{\Nsample}\\
+Usable\tablefootmark{a} & \multicolumn{3}{c}{\Nusable}\\
+Rule satisfied in $G$ & \Ndimstars & \Nbrstars & \ldots\\
+Rule satisfied in three bands\tablefootmark{b} & \Ndimrule & \Nbrrule & \Ntrend\\
+1. No neighbour within 5\arcsec & \Ndimafterone & \Nbrafterone & \Ntrendafterone\\
+2. No known binary or variable\tablefootmark{c} & \Ndimaftertwo & \Nbraftertwo & \Ntrendaftertwo\\
+4. No infrared excess & \Ndimafterfour & \Nbraftertwo & \Ntrendleft\\
+3, 5. No eclipses in TESS & \Ncand & \Nbraftertwo & \ldots\\
+\noalign{\smallskip}
+\hline
+\end{tabular}
+\tablefoot{Steps are numbered as in the analysis plan. \tablefoottext{a}{At least 30 visits and $\sigma_G\leq2\%$.} \tablefoottext{b}{Confirmed in $\gbp$ and $\grp$ or untestable; for trends, all conditions of Sect.~\ref{sec:rules}.} \tablefoottext{c}{Reading (a) of Sect.~\ref{sec:vetting}. All 13 remaining dimming candidates carry the general variability flag of \textit{Gaia}.}}
+\end{table}
+
+\begin{table*}
+\caption{The 13 dimming candidates, ordered by depth.}
+\label{tab:candidates}
+\centering
+\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{rcccccrcccccclcc}
+\hline\hline
+\noalign{\smallskip}
+No. & \textit{Gaia} DR4 \gtab{source\_id} & $G$ & $\bprp$ & $T_\mathrm{eff}$ & Event & $\Delta t$ & $n$ & $\delta_\mathrm{max}$ & $s_G$ & $s_\mathrm{BP}$ & $s_\mathrm{RP}$ & $R$ & Var. & Nb. & Class\\
+ & & (mag) & (mag) & (K) & (yr) & (d) & & (\%) & (\%) & (\%) & (\%) & & & & \\
+\noalign{\smallskip}
+\hline
+\noalign{\smallskip}
+\tabinput{tab/candidates}
+\noalign{\smallskip}
+\hline
+\end{tabular}
+\tablefoot{Event: first and last visit beyond the threshold; $\Delta t$: time between them; $n$: number of these visits; $\delta_\mathrm{max}$: largest deviation of a single visit; $s$: mean strength over the event visits with a measurement in the band; $R$: ratio of the strengths in $\gbp$ and $\grp$ from the visits with both bands, which need not equal $s_\mathrm{BP}/s_\mathrm{RP}$. Var.: S = \textit{Gaia} DR4 class SOLARLIKE, R = listed with rotational modulation. Nb.: neighbour control, a = alone, -- = untestable. Class: assessment after individual inspection ({\posthoc}; Sect.~\ref{sec:instrument}), A = evolution over many visits outside the two early intervals of degraded photometry, B = evolution over many visits that begins or peaks in one of them, C = confined to the first visits of the mission and suspected to be instrumental. \tablefoottext{a}{Shown to be intrinsic to the star by a comparison star and by infrared photometry (Sect.~\ref{sec:candidates}).}}
+\end{table*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\hsize]{abb/fig_candidates.pdf}
+\caption{Light curves of the 13 candidates in $G$ (black circles, connected), $\gbp$ (blue triangles), and $\grp$ (red squares), one point per visit, relative to the median of each band. The grey bands mark the events found by the search. Solid vertical lines mark the three mirror decontaminations and dotted lines the four refocusings. Panels are numbered as in Table~\ref{tab:candidates}.}
+\label{fig:candidates}
+\end{figure*}
+
+\subsection{The 13 candidates}\label{sec:candidates}
+
+The candidates are dwarfs with effective temperatures of \candteffmin--\candteffmax\,K at distances of \canddistmin--\canddistmax\,pc, with magnitudes $G=\candgmin$--\candgmax. Their astrometric solutions are unremarkable (renormalised unit weight error at most \candruwemax), and the \textit{Gaia} epoch radial velocities, \candrvnmin--\candrvnmax{} per star, scatter by \candrvstdmin--\candrvstdmax\,km\,s$^{-1}$, which is \candrvratmin--\candrvratmax{} times their quoted errors. There is thus no sign of a close stellar companion; candidate 13 has a wide one (see below). None of the nine stars that can be tested has an infrared excess, and none appears in the DR4 tables of eclipsing binaries, young stellar objects, flaring stars, microlensing events, exoplanet candidates, or science alerts.
+
+The events found by the rule comprise two visits in twelve cases and four in one, with depths $\delta_\mathrm{max}$ of \canddepthmin--\canddepthmax\% and \canddurmin--\canddurmax{} days between the first and the last visit. The light curves show that the rule catches only the deepest part of longer episodes: in most cases the brightness declines and recovers over months (Fig.~\ref{fig:candidates}). Several stars show more than one episode (candidates 3, 6, and 7). Candidate 12 faded from April 2019 on, was faintest in December 2019, and was still 2.5\% below its median at its last visit, so that its episode had not ended when the DR4 time range ended. Candidate 13 is 7\% below its later level at its first visit in August 2014 and recovers over about 16 months.
+
+The events are close to the threshold by construction: in five cases (candidates 2, 7, 8, 12, and 13) the shallowest event visit exceeds it by 0.1 percentage points or less, and candidate 7, whose weaker visit lies \candsevensigma$\sigma$ below the baseline, does not trigger without the cleaning (Appendix~\ref{app:raw}).
+
+In eleven of the twelve events with a measured colour, the dimming is stronger in $\gbp$ than in $\grp$; the mean ratio is $R=\candratiomean\pm\candratiomeanerr$ and the median \candratiomedian. Taken singly, the ratios are not significant: eleven events are `undecided' between grey and dust-like, and one, candidate 10, is grey.
+
+\textit{Gaia} classifies \Ncandsolar{} of the 13 as SOLARLIKE and lists \Ncandrot{} with rotational modulation, \Ncandcycle{} of them with candidate activity cycles of about two years. \Ncandprotother{} have rotation periods between \candprotmin{} and \candprotmax{} days; the period listed for candidate 13 reflects its dimming (Table~\ref{tab:ids}). All 13 carry the general variability flag; candidate 2 has no class, and candidate 13 is also listed as a short-timescale variable. The neighbour control labels \Ncandalone{} events as alone and none as shared; five are untestable.
+
+The further checks are described in Appendix~\ref{app:others}. Twelve candidates have TESS light curves, \Ntesslc{} sectors between \tessyearmin{} and \tessyearmax{} in total. None shows eclipses. Within a sector, the ten candidates other than 12 and 13 vary by \tessspanlo--\tessspanhi\% (5th to 95th percentile), and a dominant period appears in most sectors for candidates 1, 9, and 12 only (\tessperone, \tesspernine, and \tesspertwelve{} days). TESS observed candidate 12 during its event: the second event visit of \textit{Gaia} coincides with a minimum of a rotational modulation of \twelvespanhi\% peak to peak. The ASAS-SN $V$ light curve of candidate 3, the only usable ground-based photometry, is $0.8\pm0.3\%$ fainter during the \textit{Gaia} event than otherwise. In the NEOWISE photometry, no candidate is brighter around its event by more than \neobrightmax{} standard errors in either band, as it might be if warm dust re-emitted the missing light; candidate 13 is fainter in both. The \textit{Gaia} pipeline itself rejected \Nflageventseven{} of the \Nflagevent{} event transits as outliers when it computed the mean photometry of these stars, which confirms that the measurements deviate and says nothing about the cause.
+
+\textit{Candidate 13.} The deepest event allows a stronger test, because HIP\,44814 has a companion of similar brightness, HIP\,44817 ($G=\compg$), at a distance of \compsep\arcsec{} or \compau\,au in projection, with the same parallax, proper motion, and radial velocity (Appendix~\ref{app:others}). The two stars cross the focal plane \compdt\,s apart, in the same field of view and CCD row, in all \compNcommon{} common transits, so that the companion is a comparison star observed under identical conditions (Fig.~\ref{fig:thirteen}). At the first visit, on 21--23 August 2014, the candidate lies \compfirstlo--\compfirsthi\% below its median in all \compfirstN{} transits, which come from both fields of view and \compfirstrows{} CCD rows, while the companion is within 0.5\% of its own median in \compfirstwithin{} of them. Over the \compNvisits{} visits until January 2016 the candidate is on average \compcandmean\% too faint and the companion \compcompmean\%, never more than \compcomprange\% from its median. An instrumental origin is thereby excluded. The star was also fainter in the infrared: in the three NEOWISE visits between January 2014 and January 2015, its flux at 4.6\,$\mu$m is $\neothirteenwtwo\pm\neothirteenwtwoerr\%$ below its later level, and $\neothirteenreltwo\pm\neothirteenreltwoerr\%$ below it relative to the companion (\neothirteenreltwosig$\sigma$). The first of these visits precedes the first \textit{Gaia} visit by seven months, so that the episode probably lasted two years or more. The dimming is chromatic over a factor of nine in wavelength: relative to $G$, its amplitude is $\thirteenbpg\pm\thirteenbpgerr$ in $\gbp$, $\thirteenrpg\pm\thirteenrpgerr$ in $\grp$, and $\thirteenwtwog\pm\thirteenwtwogerr$ at 4.6\,$\mu$m. Black-body spots 200--1000\,K cooler than a photosphere of 5150\,K predict \spotbpglo--\spotbpghi, \spotrpglo--\spotrpghi, and \spotwtwoglo--\spotwtwoghi; an opaque occulter predicts unity in all bands, and extinction by interstellar-like dust \dustwtwog{} at 4.6\,$\mu$m \citep{WangChen2019}.
+
+\subsection{Instrument history}\label{sec:instrument}
+
+The individual inspection brought up a regularity that the plan had not anticipated. All statements of this subsection are {\posthoc}. Three candidates (9, 10, and 13) are faint at their very first visits in August and September 2014, and two more (2 and 11) have their event between March and July 2015. During the first years of the mission, water ice accumulated on the mirrors and was removed by heating the payload on 23 September 2014, 3 June 2015, and 22 August 2016 (days 1726, 1979, and 2425); one telescope was refocused on 24 October 2014, the other on 3 August 2015, and both on 11 July 2017 and 3 December 2018 \citep[days 1757, 2040, 2748, and 3258;][]{GaiaMission2016,Riello2021,GaiaDR4doc}. The loss of throughput is absorbed by the photometric calibration, but not necessarily completely: the epoch spectra of asteroids in DR4, for example, retain the loss of blue throughput caused by the ice \citep{Mahlke2026}.
+
+The epoch photometry of the sample shows such a residual (Appendix~\ref{app:posthoc}, Fig.~\ref{fig:time}). In the two intervals that end with the first and the second decontamination (days 1660--1740 and 1880--2000, with \fvisitsearly\% of the visits), single visits more than 2\% below the baseline of their star occur at a rate of \darkearly{} per $10^4$, against \darklate{} per $10^4$ at other times. The rate is back to normal directly after each decontamination, and too-bright visits are not affected. Stars cannot know when the spacecraft is heated, so this excess is instrumental. Three of its properties matter for the search. It is blue: most of the affected visits are too faint in $G$ and $\gbp$ but not in $\grp$, as expected if a loss of blue throughput is incompletely calibrated, so that the confirmation in $\grp$ demanded by the search rule removes them; but visits that are too faint in all three bands are also three to five times as frequent as later. It is specific to the star: sample stars measured in the same transit are rarely affected together, even at separations below 1\arcmin. And it is not confined to one field of view: visits in which both telescopes find the star more than 2\% too faint and agree within one percentage point are four times as frequent in the two intervals as later. Neither the label `alone' of the neighbour control nor the agreement of the two fields of view therefore excludes an instrumental origin.
+
+The consequence for the search is direct. Of the \Ndimevents{} events in $G$, \Ndimearly{} begin in the two intervals, where \Ndimearlyexp{} would be expected (binomial probability $\pdimearly$); \Ndimearlynotconf{} of them are not confirmed in three bands, as expected from the colour of the excess. But \Ndimearlyconf{} of the \Ndimthree{} confirmed events begin there as well (expected: \Ndimearlyconfexp; probability $\pdimearlyconf$), among them \Ncandearly{} of the 13 candidates (expected: \Ncandearlyexp; probability \pcandearly). Some of these five are therefore likely to be instrumental, though not all: candidate 13 is real (Sect.~\ref{sec:candidates}). On this basis and on the light curves, I sort the candidates into three classes (Table~\ref{tab:candidates}). The \NcandclassA{} stars of class A show an evolution over many visits outside the two intervals. The \NcandclassB{} stars of class B (2, 11, and 13) show a similarly smooth evolution that begins or peaks in one of the intervals and continues across decontaminations and refocusings. The two stars of class C (9 and 10) are 3--4\% fainter at their first two visits only, in mid-September and mid-October 2014, and inconspicuous for the following five years. The evidence on these two is mixed (Appendix~\ref{app:posthoc}): both fields of view agree on the dimming, and both stars are as faint in $\grp$ as in $G$, unlike the bulk of the excess; but the events are confined to the first three months of the mission, and the comparison stars of candidate 9 are slightly too faint in the same transits. I suspect these two of being instrumental and cannot show it. In accordance with the plan, no candidate is removed.
+
+\subsection{Occurrence rate}\label{sec:rate}
+
+Of the \Nusable{} usable stars, \Nnbuse{} have a neighbour within 5\arcsec, \Nstwouse{} are known binaries or variables in the sense of step 2, and \Niruse{} have an infrared excess. This leaves $\neff=\Neff$ stars, \feff\% of the sample, in which a candidate could have been found, observed over 5.2\,yr on average.
+
+The 13 candidates correspond to \candratepct\% of these stars (95\% confidence interval for a Poisson count: \candratelo--\candratehi\%), or \candperyr{} events per $10^4$ star-years. Without the two candidates of class C the fraction is \candrateAB\%; for class A together with candidate 13, the nine cases that lie outside the two early intervals or are verified independently, it is \candrateAplus\% (\candrateApluslo--\candrateAplushi\%).
+
+The candidates are not spread evenly over the sample ({\posthoc}). All 13 carry the general variability flag of \textit{Gaia}, as do \feffvarflag\% of the $\neff$ stars, and twelve belong to the \feffsolar\% that are classified as SOLARLIKE (probability of twelve or more by chance: $\pcandsolar$). Under reading (b) of step 2 (Sect.~\ref{sec:vetting}), the result would be one candidate, number 2, among \Neffnone{} stars; under reading (c), none among \Neffnovarflag. These comparisons are partly circular, since a dimming may itself cause the flag and contribute to the class: of the \Ndimrule{} stars that satisfy the rule, \Nrulevarflag{} carry the flag.
+
+An activity measure that does not derive from the photometry removes this reservation ({\posthoc}). For \factneff\% of the $\neff$ stars, DR4 provides a chromospheric activity index measured in the spectra of the Radial Velocity Spectrometer: the excess equivalent width in the cores of the \ion{Ca}{ii} infrared triplet lines with respect to a purely photospheric model spectrum \citep{Lanzafame2023}. Because the index depends on temperature, I rank each star among the usable stars within 0.05\,mag in $\bprp$ whose index rests on the same source of stellar parameters; the rank runs from 0 for the least to 1 for the most active stars of a given colour. All 13 candidates have ranks above one half, between \candactmin{} and \candactmax, with a mean of \candactmean. For 13 stars drawn at random, the probability of this is $\pcandactupper$, and \pcandact{} for a mean rank this high. Among the $\neff$ stars with a rank, the more active half thus contains all 13 candidates (\candrateactupper\% of \Nneffactupper{} stars) and the less active half none of \Nneffactlower{} stars ($<$\ulactlower\% at 95\% confidence).
+
+The detection efficiency (Fig.~\ref{fig:efficiency}) shows which events these numbers refer to. It is essentially zero for events shorter than ten days, which fall between the visits. For grey events of 100 and 300 days it is \effthreehundred\% and \effthreethreehundred\% at a depth of 3\%, \efffivehundred\% and \efffivethreehundred\% at 5\%, and \efftenhundred\% and \efftenthreehundred\% at 10\%; at 2\%, exactly at the threshold, it is only a few per cent. For events of 30 days it lies between \effthreethirty\% at 3\% and \efffortythirty\% at 40\%. Events of 1000 days are missed because they raise the scatter above the quietness limit or shift the baseline. If the candidates are events of 3--5\% lasting 100--300 days, the intrinsic fraction of stars with such an event is \candcorrlo--\candcorrhi\%. If their typical duration is closer to 30 days, it is higher by an order of magnitude. The data do not constrain the duration distribution well enough to decide.
+
+\begin{figure*}
+\centering
+\includegraphics[width=\hsize]{abb/fig_efficiency.pdf}
+\caption{Detection efficiency of the dimming search in per cent: fraction of injected events that are recovered as candidates, as a function of peak depth in $G$ and duration, for grey events (left) and dust-like events (right), measured on the \Nquieteff{} stars of the effective sample without an event of their own.}
+\label{fig:efficiency}
+\end{figure*}
+
+\subsection{Upper limits for deep dimmings}\label{sec:limits}
+
+No candidate is deeper than \tmaxpct\%. Table~\ref{tab:limits} gives the resulting upper limits. The measured depth of a recovered event is close to the injected peak depth (median ratio \depthratiolo--\depthratiohi{} for grey events of 100--300 days), so that $\epsilon_\mathrm{deep}$ approaches the full efficiency for depths of 15\% and more.
+
+For events with peak depths of 10--40\% and durations of 100--300 days, grey or dust-like, the fraction of stars that showed such an event is below \ulworst\% at 95\% confidence (between \ulbest\% and \ulworst\% depending on the case). This corresponds to fewer than one star in \ulworstinverse{} over the 5.2\,yr of observations, or fewer than \ulworstperyr{} events per $10^5$ star-years. For events of 30 days the limits are weaker, \ulbestthirty--\ulworstthirty\%, and events shorter than about ten days are not constrained. Deep dust-like events are recovered somewhat less often than grey ones because the consistency check rejects transits in which the colour has changed strongly. The search without cleaning, which is not subject to this loss, finds no additional deep candidate (Appendix~\ref{app:raw}).
+
+These limits apply to the $\neff$ stars and say nothing about stars with close neighbours or known companions. They assume that a deep dimming would not by itself have led to the removal of its star in step 2, for instance through a classification as an eclipsing binary. Among the stars that satisfy the rule this did not happen: both eclipsing binaries removed in step 2 have orbital solutions, and the binary found with TESS shows strictly periodic eclipses.
+
+\begin{table*}
+\caption{Upper limits (95\% confidence) on the fraction of stars with a deep dimming during the DR4 time range.}
+\label{tab:limits}
+\centering
+\begin{tabular}{rcccccccccccc}
+\hline\hline
+\noalign{\smallskip}
+ & \multicolumn{6}{c}{Grey events} & \multicolumn{6}{c}{Dust-like events}\\
+Depth & \multicolumn{2}{c}{30 d} & \multicolumn{2}{c}{100 d} & \multicolumn{2}{c}{300 d} & \multicolumn{2}{c}{30 d} & \multicolumn{2}{c}{100 d} & \multicolumn{2}{c}{300 d}\\
+(\%) & $\epsilon_\mathrm{deep}$ & $f$ & $\epsilon_\mathrm{deep}$ & $f$ & $\epsilon_\mathrm{deep}$ & $f$ & $\epsilon_\mathrm{deep}$ & $f$ & $\epsilon_\mathrm{deep}$ & $f$ & $\epsilon_\mathrm{deep}$ & $f$\\
+\noalign{\smallskip}
+\hline
+\noalign{\smallskip}
+\tabinput{tab/limits}
+\noalign{\smallskip}
+\hline
+\end{tabular}
+\tablefoot{Depth: peak depth in $G$ of the injected Gaussian event; durations are FWHM. $\epsilon_\mathrm{deep}$: fraction of injected events (in per cent) recovered as candidates with a measured depth above \tmaxpct\%. $f$: upper limit on the fraction of stars (in per cent), $3.0/(\neff\,\epsilon_\mathrm{deep})$ with $\neff=\Neff$.}
+\end{table*}
+
+\subsection{Brightenings}\label{sec:brightenings}
+
+In $G$, \Nbrstars{} stars show \Nbrevents{} brightening events; \Nbrrule{} stars satisfy the rule with \Nbrruleevents{} events. After step 1, \Nbrafterone{} remain, and after step 2 none: all 14 stars have an entry in \gtab{nss\_multiplicity}, and their light curves alternate between two fixed levels, about 1.0 and 1.3 or 1.0 and 2.3 times the lower one. This is the signature of a close pair that is measured as one or as two sources depending on the scan direction. None of the 14 appears in the DR4 tables of microlensing events or science alerts.
+
+No brightening of a quiet Sun-like star over weeks to months is therefore found. With the measured efficiencies (Appendix~\ref{app:efficiency}), brightenings of 10\% occurred in fewer than \ulbrtenhundred\% of the stars for a duration of 100 days and in fewer than \ulbrtenthreehundred\% for 300 days; for 5\% the limits are \ulbrfivehundred\% and \ulbrfivethreehundred\% (95\% confidence).
+
+\subsection{Trends}\label{sec:trends}
+
+The trend rule is satisfied by \Ntrend{} stars, \Ntrendfade{} fading and \Ntrendbright{} brightening. After steps 1, 2, and 4, \Ntrendleft{} remain (\trendratepct\% of the $\neff$ stars), \Ntrendleftfade{} fading and \Ntrendleftbright{} brightening, with slopes of \trendmin--\trendmax\%\,yr$^{-1}$ (median \trendmedian\%\,yr$^{-1}$) and undecided colours; the list is part of the archive (see Data availability). \textit{Gaia} classifies \Ntrendsolar{} of them as SOLARLIKE and lists \Ntrendrot{} with rotational modulation, \Ntrendcycle{} of these with a candidate activity cycle. The two directions are equally frequent. By the criterion fixed in advance, this indicates stellar activity or residual calibration effects and not dust, which can only dim. The search recovers \efftrendthree\% of injected linear trends of 0.3\%\,yr$^{-1}$ and \efftrendfive\% of those of 0.5--0.75\%\,yr$^{-1}$; trends of 2\%\,yr$^{-1}$ are not recovered because they push the scatter above the quietness limit (Appendix~\ref{app:efficiency}). Counting all \Ntrendleft{} candidates as real, steady trends of 0.3--0.75\%\,yr$^{-1}$ occurred in at most \trendulcorrlo--\trendulcorrhi\% of the stars (95\% confidence). If activity and calibration produce both directions equally often, the excess of fading over brightening stars, $\Ntrendleftfade-\Ntrendleftbright=\trendexcess\pm\trendexcesserr$, limits steadily fading stars from any one-sided cause to fewer than \trendexcessulcorr\% ({\posthoc}).
+
+\subsection{Ensemble test}\label{sec:ensemble}
+
+Table~\ref{tab:ensemble} gives the result of the ensemble test. Of the weak runs confirmed in three bands, \ensplanconfdark{} are dimmings, where chance predicts \ensplanconfdarkexp, and \ensplanconfbright{} are brightenings (chance: \ensplanconfbrightexp). The main statistic, the asymmetry of the confirmed runs, is $\ensplanconfskew\pm\ensplanconfskewerr$. It is $\ensaloneconfskew\pm\ensaloneconfskewerr$ without the runs shared by neighbours and $\ensnonbconfskew\pm\ensnonbconfskewerr$ without stars with close neighbours. All three pre-specified conditions are met, each by about 20 standard deviations. According to the plan this is a finding: there are more weak, coherent, three-band dimmings than brightenings, $\exall\pm\exallerr$ per 100 stars.
+
+\begin{table}
+\caption{Ensemble test: weak runs and their chance expectation.}
+\label{tab:ensemble}
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\hline\hline
+\noalign{\smallskip}
+ & \multicolumn{2}{c}{Dimming} & \multicolumn{2}{c}{Brightening} & \\
+Runs & obs. & chance & obs. & chance & Asymmetry\\
+\noalign{\smallskip}
+\hline
+\noalign{\smallskip}
+All weak runs & \ensplanalldark & \ensplanalldarkexp & \ensplanallbright & \ensplanallbrightexp & $\ensplanallskew\pm\ensplanallskewerr$\\
+Confirmed & \ensplanconfdark & \ensplanconfdarkexp & \ensplanconfbright & \ensplanconfbrightexp & $\ensplanconfskew\pm\ensplanconfskewerr$\\
+\quad not shared & \ensaloneconfdark & \ensaloneconfdarkexp & \ensaloneconfbright & \ensaloneconfbrightexp & $\ensaloneconfskew\pm\ensaloneconfskewerr$\\
+\quad no close nb. & \ensnonbconfdark & \ensnonbconfdarkexp & \ensnonbconfbright & \ensnonbconfbrightexp & $\ensnonbconfskew\pm\ensnonbconfskewerr$\\
+\noalign{\smallskip}
+\hline
+\end{tabular}
+\tablefoot{The first three rows refer to the \Nusable{} usable stars, the last to the \Nensnonb{} without a \textit{Gaia} neighbour within 10\arcsec{} contributing more than 1\% of the light. The rows `Confirmed', `not shared', and `no close nb.' (no close neighbour) are the three pre-specified conditions.}
+\end{table}
+
+The plan is silent on the cause, and everything that follows in this subsection is {\posthoc}. The confirmed dimming runs last a median of \rundurmedian{} days between their first and last visit (quartiles \rundurqlo--\rundurqhi{} days) and have a median strength of \runstrengthmedian\%. Their excess depends strongly on the activity of the stars (Fig.~\ref{fig:ensemble}a). By the photometric labels of \textit{Gaia}, it is $\exnone\pm\exnoneerr$ per 100 stars for the \Nexnone{} stars that are neither classified as SOLARLIKE nor listed with rotational modulation, and between \exrotnocyc{} and \exsolar{} for the groups that are (Appendix~\ref{app:posthoc}). By the chromospheric rank of Sect.~\ref{sec:rate}, which does not depend on the light curves, it rises from $\exactqa\pm\exactqaerr$ in the least active quarter to $\exactqd\pm\exactqderr$ in the most active one, a factor of \exactfactor. Among the stars without a photometric label it rises in the same way, from $\exactnoneqa\pm\exactnoneqaerr$ to $\exactnoneqd\pm\exactnoneqderr$, so that the dependence is not a by-product of the labels. The excess also increases towards cooler stars, from $\excola\pm\excolaerr$ for $\bprp<0.75$ to $\excold\pm\excolderr$ for $\bprp>1.2$, and nearly vanishes for stars more than 0.4\,mag above the main-sequence locus, which are evolved or unresolved pairs ($\exabovems\pm\exabovemserr$, against $\exonms\pm\exonmserr$ for the others). Stars with infrared excess show no larger excess than stars without ($\ensirxconfskew\pm\ensirxconfskewerr$ runs in \Niruse{} stars against $\ensirnoconfskew\pm\ensirnoconfskewerr$ in \Nirno).
+
+The runs are chromatic (Fig.~\ref{fig:ensemble}b). For the \Nrunratio{} confirmed dimming runs that are not shared, the summed strengths give $R=\runratio\pm\runratioerr$ and the median of the individual ratios is \runratiomedian. The ratio is $\runratiorot\pm\runratioroterr$ for stars with rotational modulation (\Nrunratiorot{} runs), $\runratiosolar\pm\runratiosolarerr$ for the other SOLARLIKE stars (\Nrunratiosolar{} runs), and $\runrationone\pm\runrationoneerr$ for stars with neither label (\Nrunrationone{} runs), whose runs are thus greyer.
+
+Two properties of the result call for caution (Appendix~\ref{app:posthoc}). The apparent deficit of brightening runs relative to chance is an artefact of the permutation, which can join two isolated strong deviations into a run that in the real sequence would have been an event of the main search and excluded; without such permuted runs, chance predicts \brightexpclean{} brightening runs against \brightreal{} observed, and the asymmetry of the confirmed runs becomes $\skewclean\pm\skewcleanerr$. And the rate of confirmed dimming runs is not constant in time (Fig.~\ref{fig:time}b): in excess of chance it is $\winstartrate\pm\winstarterr$ per $10^4$ visits before mid-August 2015 (day 2050), $\winmidrate\pm\winmiderr$ until late November 2018 (day 3250), and $\winendrate\pm\winenderr$ afterwards. Most of this is an edge effect of the pre-specified baseline, the median over the whole time range: a star whose brightness changes slowly over the years is farthest from that median at its first and last visits, and there dips that would otherwise stay below the threshold cross it. If a straight line is fitted to each star and band and subtracted, the three rates become $\winstartratelin\pm\winstarterrlin$, $\winmidratelin\pm\winmiderrlin$, and $\winendratelin\pm\winenderrlin$, and the asymmetry of the confirmed runs becomes $\skewlin\pm\skewlinerr$; with a parabola it is $\skewpar\pm\skewparerr$ (Table~\ref{tab:baseline}). The asymmetry is thus significant for every baseline, but its size depends on how much of the slow variation of a star the baseline follows: about \skewlinlosspct\% of the pre-specified excess disappears with the line. An instrumental contribution is indicated early in the mission only and amounts to a few per cent of the runs.
+
+\subsection{Controls}\label{sec:controlresults}
+
+Of the \Npairs{} pairs of sample stars, \Npairscommon{} have common transits, \Ncommontransits{} in total. The correlation of simultaneous deviations is $\corrall\pm\corrallerr$, and simultaneous $3\sigma$ outliers are about 1.5 times as frequent as independence predicts, in both directions (Appendix~\ref{app:posthoc}). A common component of the measurement errors therefore exists but is small. Of the \Ndimevents{} dimming events in $G$, \Ndimnbalone{} are alone, none is shared, and \Ndimnbuntest{} are untestable; of the \Nbrevents{} brightening events, \Nbrnbalone{} are alone and none is shared; of the \Nruns{} weak runs, \Nrunsalone{} are alone and \Nrunscommon{} shared. No event of the main searches is thus caused by a disturbance common to the stars of a transit, although the comparison stars of the candidates are on average \candnbmean\% too faint in the event transits (Appendix~\ref{app:posthoc}). The control is blind to disturbances that depend on the star (Sect.~\ref{sec:instrument}).
+
+\begin{figure}
+\centering
+\includegraphics[width=\hsize]{abb/fig_ensemble.pdf}
+\caption{Properties of the weak dimming runs ({\posthoc}). \textbf{a} Excess of dimming over brightening runs confirmed in three bands, relative to chance, per 100 stars: for all usable stars, by variability entry in \textit{Gaia} DR4, by quarter of the chromospheric activity rank (Sect.~\ref{sec:rate}), and by the same quarters for stars without a variability entry. Error bars are standard errors over the stars. \textbf{b} Distribution of the ratio of the strengths in $\gbp$ and $\grp$ for the \Nrunratio{} confirmed dimming runs. Dashed lines mark grey events and extinction by interstellar-like dust, the solid line the median, and the shaded band the range of a black-body estimate for starspots (Sect.~\ref{sec:nature}).}
+\label{fig:ensemble}
+\end{figure}
+
+In the infrared comparison, none of the \Niruse{} usable stars with excess shows a dimming that satisfies the rule, against \irdimno{} of the \Nirno{} stars without excess; for brightenings, the cross-check of the plan, the numbers are \irbrx{} and \irbrno. Neither is a difference (one-sided Fisher probability \pirdim{} in both cases), as expected given the small number of stars with excess.
+
+%-----------------------------------------------------------------------
+\section{Discussion}\label{sec:discussion}
+
+\subsection{What are the candidates?}\label{sec:nature}
+
+Several observations point to magnetic activity. The candidates are G and K dwarfs. All are variable according to \textit{Gaia}, nearly all are classified as solar-like, most show rotational modulation, and all lie in the more active half of their colour class in chromospheric emission, the one indicator that does not derive from the light curves. The dimmings develop and fade over weeks to months and recur in some stars. They are chromatic in the sense and by the amount expected of cool spots. A black-body estimate for a photosphere of 5400\,K gives $R=\spotratiohigh$ for spots slightly cooler than the photosphere, \spotratiomid{} for spots 500\,K cooler, and \spotratiolow{} for spots at 4000\,K; the observed mean of the ten candidates of classes A and B with a measured colour is $\candratiomeannoc\pm\candratiomeannocerr$. The same ratio characterises ordinary activity as seen by \textit{Gaia}: \citet{MaizApellaniz2023} find a ratio of 1.43 between the dispersions in $\gbp$ and $\grp$ for solar-like variables and 1.06 for eclipsing binaries, and the median ratio of the weak dimming runs of Sect.~\ref{sec:ensemble} is \runratiomedian.
+
+The depths are large for spots but not unprecedented for active stars. In the black-body picture, with spots about 450\,K cooler than the photosphere as suggested by the mean colour, a dimming of 3\% in $G$ requires additional spots on about \spotfill\% of the visible disc. This is far beyond the present Sun, whose brightness varies by 0.1\% over the cycle, and beyond the long-term changes of most Sun-like \textit{Kepler} stars, which amount to a few tenths of a per cent \citep{Montet2017}; it places the candidates in the tail of the distribution of stellar activity. Changes of several per cent per year are known in that tail: \citet{PetzKochanek2025} and \citet{Petz2025} find them among main-sequence stars in ASAS-SN and interpret them as extreme cases of starspot variability.
+
+For one star the alternatives can be separated. The dimming of candidate 13 is real, and its amplitude between 0.5 and 4.6\,$\mu$m follows the contrast of a cool spot (Sect.~\ref{sec:candidates}). An opaque occulter, such as a ringed companion or an optically thick disc, would dim all bands equally and is excluded at 4.6\,$\mu$m by \thirteengreywtwosig$\sigma$. Interstellar-like grains would leave \dustwtwog{} of the optical dimming at 4.6\,$\mu$m and are disfavoured by \thirteendustwtwosig$\sigma$. Grains larger than about a micron, whose extinction is flatter in the optical and declines only in the infrared, are not excluded by the photometry; they would have to reproduce the spectrum of a spot by coincidence. The star is the most chromospherically active of the candidates (rank \thirteenactrank; its companion: \compactrank), and the blended TESS light of the pair is modulated by up to \tessampthirteen\% with periods of \tessperthirteenlo--\tessperthirteenhi{} days, so that the pair is probably young. In the black-body picture, the 7\% of August 2014 require additional spots on \thirteenspotfilllow--\thirteenspotfillmid\% of the visible disc, which then decayed over more than a year. Candidate 13 is thus best explained as an episode of exceptional spot coverage on a young, active K dwarf. Being the deepest and the best-characterised of the events, it makes the same explanation more likely for the others.
+
+Dust is not excluded for the other twelve. Their colours do not separate the two explanations: a cool spot and fine dust redden a star by similar amounts \citep{Boyajian2018}, the individual ratios are too uncertain to distinguish $R\approx1.4$ from 1.66, and circumstellar dust with larger grains would be greyer than interstellar dust. The nine candidates that can be tested have no infrared excess, but for these stars the test would have detected only an excess of more than \irwfourcandlo--\irwfourcandhi\% of the photospheric flux at 22\,$\mu$m or \irwthreecandlo--\irwthreecandhi\% at 12\,$\mu$m. Youth is a possible confounder, since active stars are on average younger and young stars more often have debris discs; but stars with an infrared excess show no larger ensemble excess than the others (Sect.~\ref{sec:ensemble}). What can be said is that nothing observed requires an explanation other than activity, and that the association with chromospheric emission is what spots predict.
+
+For candidate 12, TESS observed the event itself: it shows the star \twelvetess\% below the median of its sector when \textit{Gaia} measured it \twelvegaia\% below its five-year median, at a minimum of its rotational modulation (Appendix~\ref{app:others}). About a third of the \textit{Gaia} deviation at that visit is thus the momentary rotational phase of a spotted star, and the rest is a lower mean level, which TESS cannot measure because its light curves are normalised sector by sector. Time-resolved activity indicators, the DR4 epoch spectra, and continued photometric monitoring of these bright stars would settle individual cases; none of this has been done here.
+
+\subsection{Deep events and Boyajian's star}
+
+Within its domain of sensitivity, the search finds no star with an unexplained dimming of more than 7\%. The limit of one star in \ulworstinverse{} over 5.2\,yr for events of 10--40\% lasting 100--300 days is, to my knowledge, the first for a volume-limited sample with a measured efficiency. It is consistent with the absence of analogues of Boyajian's star among about 315\,000 \textit{Kepler} and K2 targets \citep{Boyajian2016,LaCourse2016}, which constrains deep events of days to weeks more strongly but without a quantified efficiency, and with the 81 dippers among 63 million stars of \citet{Tzanidakis2025}. The latter number, about one in a million, is not an occurrence rate, but it suggests that the true frequency of deep dimmings may lie two orders of magnitude below the present limit. A limit at that level requires several million stars with a comparable efficiency, which DR4 could provide for more distant stars at the price of lower precision.
+
+The limits do not reach the prototype. The expectation of \citet{Wyatt2018} that dust like that of Boyajian's star, seen at less favourable geometry, dims one star in 35\,000 by 1\% is not tested: the search has no efficiency at 1\%, and a single such star is expected in a sample of this size. Nor would the search have found Boyajian's star itself, which lies at about 450\,pc and is not part of the sample. Applied to its DR4 epoch photometry, the frozen chain finds no event ({\posthoc}; Appendix~\ref{app:posthoc}): the three faintest of its \tabvisits{} visits, two of them during the dips of 2017 that were followed from the ground \citep{Boyajian2018}, lie only \tabdeepthree--\tabdeepone\% below the baseline, each more strongly in $\gbp$ than in $\grp$ and each in a single visit. The limits of Sect.~\ref{sec:limits} thus constrain dimmings that last months, such as those of ASASSN-21qj or of the long-period occulters found by \citet{JoHantgen2026}, and not the days-long dips for which Boyajian's star is known.
+
+\subsection{Weak dimmings as a population}
+
+The ensemble test detects with high significance what the main search sees only at its threshold: Sun-like stars that are quiet by the criterion of this paper spend episodes of weeks to months 0.5\% to a few per cent below their median brightness, more strongly in the blue, and almost never correspondingly above it. The 13 candidates are the tip of this distribution, and the \exall{} excess runs per 100 stars, or \exlin{} if a linear change of each star is removed first, are its bulk.
+
+The dependences found afterwards are those of magnetic activity. The excess scales with every activity indicator, including the chromospheric one, over whose range it rises ninefold (\exactlinfactor-fold with a linear baseline); it is four to five times smaller for the hottest stars, which have shallow convective envelopes, than for the coolest; it nearly vanishes for stars above the main sequence; and it has the colour of solar-like variability. An asymmetry between dimmings and brightenings is what dark spots on a bright photosphere produce if a star is spotted for a minority of the time. It is the regime in which stars fade when they become more active \citep{Montet2017,Reinhold2019}, whereas a variability dominated by bright faculae would give the opposite sign. The equal numbers of fading and brightening trends (Sect.~\ref{sec:trends}) fit the same picture, and so do the equal numbers of both directions among the much stronger long-term variables of \citet{PetzKochanek2025} and \citet{Petz2025}.
+
+Three caveats limit this interpretation. The dependences are {\posthoc} descriptions and not tests. The photometric labels derive from the same light curves, so that a star with dimming runs is more likely to carry them; the chromospheric index is free of this circularity and shows the same dependence, but both it and the colour are correlated with magnitude in a volume-limited sample and hence with photometric precision. And the size of the excess depends on the baseline: about \skewlinlosspct\% of it disappears if a linear change of each star over the 5.2\,yr is removed, and a few per cent of the runs are probably instrumental (Sect.~\ref{sec:ensemble}); the greyer colour of the runs in stars without an activity label may be another sign of an instrumental contribution. The asymmetry itself, the pre-specified result, is robust against all three conditions fixed in advance.
+
+\subsection{Limitations}\label{sec:limitations}
+
+The main limitations are the following. (i) The search is sensitive to events of about 3\% or more that last between about a month and two years: shorter events fall between the visits, longer ones raise the scatter or shift the baseline, and at the threshold of 2\% the efficiency is a few per cent. (ii) Sixteen per cent of the sample are not usable, mostly for lack of valid visits, and the rates refer to the half of the sample without close neighbours, known companions, or infrared excess. (iii) The number of candidates depends on the reading of `known variable' in step 2, which was decided after the results were known: all candidates are variable according to \textit{Gaia}. (iv) The cleaning rule rests on the data model and on aggregate statistics, because the DR4 photometry paper is not yet available; the excess of too-faint measurements before the first two decontaminations shows that instrumental effects survive it. (v) The vetting is incomplete: there is no cross-match with the literature, independent photometry at the time of an event exists for three stars only, and the epoch spectra and the epoch astrometry of the candidates were not examined. (vi) The classes A to C, the effective sample, the injection grid, the depth-conditioned limits, and the analyses of chromospheric activity, of candidate 13, and of the baseline of the ensemble test were defined after the results were known. (vii) The pre-specification is documented but was not registered externally.
+
+%-----------------------------------------------------------------------
+\section{Conclusions}\label{sec:conclusions}
+
+A search of the \textit{Gaia} DR4 epoch photometry of the \Nsample{} FGK main-sequence stars within 100\,pc, specified before the light curves were inspected, gives the following results.
+
+\begin{enumerate}
+\item Thirteen of the \Neff{} stars without close neighbours, known companions, or infrared excess dimmed by \canddepthmin--\canddepthmax\% in at least two consecutive visits and in all three bands. This is \candratepct\% (\candratelo--\candratehi\%) of the stars in 5.2\,yr. All 13 are flagged as variable by \textit{Gaia}; had this flag been read as `known variable', none would remain. Five events begin in periods of degraded photometry early in the mission; two of them are suspected to be instrumental, and one is shown to be real.
+\item The candidates are G and K dwarfs, twelve of them solar-like variables, and all 13 lie in the more active half of their colour class in the chromospheric activity index that \textit{Gaia} measures spectroscopically; in the less active half, fewer than \ulactlower\% of the stars dimmed. The dimmings last weeks to months and have the colour of cool spots. Nothing requires circumstellar material; for twelve of the stars it is not excluded either.
+\item The deepest event, a 7\% dimming of the K dwarf HIP\,44814 from which the star recovered over 16 months, is intrinsic to the star: its common-proper-motion companion, measured in the same transits, stayed constant. The dimming is \thirteenbpg{} times as deep in $\gbp$, \thirteenrpg{} times in $\grp$, and \thirteenwtwog{} times at 4.6\,$\mu$m as in $G$. This is the signature of cool spots, here on an additional \thirteenspotfilllow--\thirteenspotfillmid\% of the disc, and excludes an opaque occulter.
+\item No dimming deeper than 7\% survives the vetting. Dimmings of 10--40\% lasting 100--300 days occurred in fewer than \ulworst\% of the stars, or one in \ulworstinverse, at 95\% confidence. Events shorter than ten days are not constrained, and Boyajian's star would not have been detected.
+\item No brightening of weeks to months is found; brightenings of 10\% lasting 100--300 days occurred in fewer than \ulbrtenhundred\% of the stars. Steady trends of 0.2--0.6\%\,yr$^{-1}$ are found in \trendratepct\% of the stars, in equal numbers in both directions.
+\item Below the threshold of the main search, weak dimming runs confirmed in three bands outnumber brightening runs by $\ensplanconfskew\pm\ensplanconfskewerr$ relative to chance, \exall{} per 100 stars. This pre-specified test passes all three conditions fixed in advance. The excess rises ninefold from the least to the most chromospherically active quarter of the stars. Its size depends on the baseline: with a straight line per star in place of the median, the asymmetry is $\skewlin\pm\skewlinerr$ and the rise \exactlinfactor-fold.
+\item Too-faint single measurements are twice as frequent before the first two mirror decontaminations of \textit{Gaia} as afterwards, most strongly for bright stars. Most are faint in $G$ and $\gbp$ and not in $\grp$; they are specific to the star and not shared by stars of the same transit, and they can agree between the two fields of view. Searches for dips in DR4 epoch photometry should require a confirmation in $\grp$ and treat events from 2014 and the first half of 2015 with caution even then.
+\end{enumerate}
+
+Quiet Sun-like stars, in short, do dim: by a few per cent in about six of ten thousand stars over five years and by smaller amounts far more often. The evidence points to their own spots: the stars that dim are the chromospherically active ones, and where the wavelength dependence could be measured, it is that of spots. Events of the kind that made Boyajian's star famous remain singular in the solar neighbourhood as far as \textit{Gaia} can tell: if they exist at durations of months, they are rarer than one in several thousand stars.
+
+\section*{Data availability}\label{sec:availability}
+
+The frozen plans, the lab notebook in German and English, all programs, and all result tables, including the complete lists of stars that satisfy each rule, the trend candidates, and the per-star results of the injection tests, are available at \url{https://github.com/wintermute422/gaia-dr4-quiet-star-anomalies}. The epoch photometry itself can be retrieved from the \textit{Gaia} archive with the programs provided.
+
+\begin{acknowledgements}
+The analysis programs, the literature survey, the data analysis, and the first draft of this paper were produced with the AI system Claude (Anthropic; model Claude Fable 5.2 for all work recorded in the version-controlled archive), working under the direction of the author. The author defined the question, took the decisions recorded in the pre-specification documents, inspected the candidates, and is responsible for the content of the paper.
+This work has made use of data from the European Space Agency (ESA) mission \textit{Gaia} (\url{https://www.cosmos.esa.int/gaia}), processed by the \textit{Gaia} Data Processing and Analysis Consortium (DPAC, \url{https://www.cosmos.esa.int/web/gaia/dpac/consortium}). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the \textit{Gaia} Multilateral Agreement.
+This paper includes data collected by the TESS mission, obtained from the Mikulski Archive for Space Telescopes (MAST) at the Space Telescope Science Institute; funding for the TESS mission is provided by the NASA Science Mission Directorate.
+This publication makes use of data products from the Wide-field Infrared Survey Explorer, a joint project of the University of California, Los Angeles, and the Jet Propulsion Laboratory/California Institute of Technology, funded by NASA, and of the NASA/IPAC Infrared Science Archive.
+It also uses photometry from the All-Sky Automated Survey for Supernovae (ASAS-SN).
+Software: NumPy \citep{Harris2020}, SciPy \citep{Virtanen2020}, pandas \citep{McKinney2010}, Matplotlib \citep{Hunter2007}, Astropy \citep{Astropy2022}.
+\end{acknowledgements}
+
+\bibliographystyle{aa}
+\bibliography{refs}
+
+%-----------------------------------------------------------------------
+\begin{appendix}
+
+\section{Pre-specification record}\label{app:prespec}
+
+Table~\ref{tab:timeline} lists the documents that specify the analysis, in the order in which they were fixed, and what had been seen of the data at each point. The documents are reproduced verbatim in the archive, in German (the binding version) and in English translation.
+
+\begin{table*}
+\caption{Pre-specification documents and the state of knowledge when each was fixed.}
+\label{tab:timeline}
+\centering
+\small
+\begin{tabular}{llp{6.6cm}p{6.6cm}}
+\hline\hline
+\noalign{\smallskip}
+Date (2026) & Document & Content & Data seen before\\
+\noalign{\smallskip}
+\hline
+\noalign{\smallskip}
+26 Nov. & Analysis plan & Question; sample; dimming rule (threshold then 5\%); vetting steps 1--5 and their order; injection test; report whatever the outcome; one permitted adjustment of the numbers & None (DR4 not yet released); DR3 source table for the sample count\\
+7 Dec. & Amendment & Threshold lowered from 5\% to 2\% & Aggregate statistics of 360 DR4 light curves (precision; number of stars triggering at both thresholds; recovery of injected events)\\
+9 Dec. & Supplement 1 & Brightening rule; definition of `visible in three bands' and colour classes; trend rule & Aggregate statistics of 5960 light curves\\
+11 Dec. & Cleaning rule & Conditions G1--G7 for single transits (Table~\ref{tab:cleaning}) & Data model; flag statistics of 7060 stars (641\,190 transits)\\
+17 Dec. & Supplement 2 & Neighbour control; ensemble test and its three conditions; infrared classification and comparison; checks per candidate; precision tables; `shared' is a label only & Aggregate statistics of 360 light curves; AllWISE photometry of the sample\\
+18 Dec. & (trial run) & Aggregate statistics of the control analyses for the 29\,680 stars downloaded by then, as permitted by supplement 2 & No star-level output\\
+19 Dec. & Main runs & All searches and controls on the full sample & Individual stars visible from this point\\
+\noalign{\smallskip}
+\hline
+\end{tabular}
+\tablefoot{The DR4 light curve of Boyajian's star, which is not part of the sample, was inspected on 2 December 2026 and was therefore known when all documents except the analysis plan were fixed.}
+\end{table*}
+
+The plan, written with DR3 \citep{GaiaDR3}, had counted \Nsampledrthree{} stars for the criteria of Sect.~\ref{sec:data}; DR4 gives \Nsample, and \Nsamplecommon{} stars are common to both lists. The stars that left the sample have a renormalised unit weight error above 1.4 in \fruwedrthreeonly\% of the cases, against \fruwedrthreeall\% in the DR3 list as a whole, which suggests that the difference arises mainly from sources with disturbed astrometry whose solutions changed between the releases. I did not investigate this further.
+
+The trend rule of supplement 1 reads in full: a star is a trend candidate if it has at least 30 visits over at least four years; a slope of at least 0.2\%\,yr$^{-1}$ in absolute value, at least five times its formal error and at least five times the scatter of the slopes of stars of the same magnitude; the same sign of the slope in the first and the second half of the time span; slopes of the same sign in $\gbp$ and $\grp$, each at least twice its error, with at least 20 visits per band; and a scatter about the line of at most 0.5\%. The visits of detected events are excluded from the fit, and single outliers are removed iteratively.
+
+The following choices were made on or after 19 December 2026 and are therefore not pre-specified.
+\begin{enumerate}
+\item The reading of `known variable' in step 2 (Sect.~\ref{sec:vetting}). The plan gives no definition. As implemented, the class SOLARLIKE, the table of rotational modulation, and the general variability flag are labels and not grounds for exclusion, and 13 candidates remain among \Neff{} stars. If the first two were grounds for exclusion, one candidate would remain among \Neffnone{} stars; if the general flag were, none among \Neffnovarflag. Two documents written before the main runs bear on this choice. The supplement of 9 December treats the rotation table as a label in the trend search. And a note in the version-controlled project files, committed on 10 December 2026 after reading \citet{Chornay2026}, says that the variability class is not a ground for exclusion but a useful additional column; this note is not part of the plan documents. The removal of the other classes under reading (a) is inconsequential: it concerns \Nclassonly{} usable stars that would otherwise have passed, none of which satisfies any of the search rules.
+\item Steps 3 and 5 were carried out with the \textit{Gaia} light curves, TESS, and, for one star, ASAS-SN. A cross-match with the literature and the follow-up observations of the plan are missing.
+\item Of the checks per candidate in supplement 2, the surroundings, the DR4 tables, the neighbour control, the infrared time series, and the outlier flags of the \textit{Gaia} pipeline were evaluated (Appendix~\ref{app:others}). Of the further DR4 time series, only the statistics of the epoch radial velocities were used; the epoch spectra and the epoch astrometry were not examined. The list of epochs used by the variability processing, which supplement 2 names together with the outlier flags, is not part of the downloaded data.
+\item The effective sample $\neff$ as denominator of the rates. The lab notebook entry of 19 December first referred the 13 candidates to the \Nusable{} usable stars, which gives \candrateusable\%.
+\item The grid of the injection test on the full sample and the limits conditioned on the measured depth (Sect.~\ref{sec:injection}). The test runs on 300--360 stars made before the main runs gave consistent efficiencies, for example 43\% for grey dimmings of 3\% lasting 100 days and 95\% for 10\% lasting 300 days, against \effthreehundred\% and \efftenthreehundred\% here.
+\item The comparison with the instrument history (Sect.~\ref{sec:instrument}), including the colour of the too-faint visits and the neighbour control split by time; the classes A to C; all subdivisions of the ensemble excess; the sensitivity of the infrared test; the diagnostics of Appendix~\ref{app:posthoc}; the limit on one-sided trends; the evaluation of the TESS light curves; and the test on Boyajian's star.
+\item The analyses made after the first complete draft of this paper: the comparison of candidate 13 with its companion and the wavelength dependence of its dimming; the chromospheric activity index and the ranks derived from it; the neighbour control by separation and for the event transits of the candidates; the agreement of the two fields of view; the count of near-duplicate entries; and, after a check of the instrument history against the DR4 documentation, the analysis of the runs at the two ends of the time range and the ensemble test with a linear or parabolic baseline. The design of the activity analysis (ranking by colour and input, halves and quarters) was fixed after the distribution of the index and the values of the 13 candidates had been seen and before any of the statistics reported here was computed.
+\end{enumerate}
+
+\section{Sample, cleaning rule, and the search without cleaning}\label{app:raw}
+
+\begin{table*}
+\caption{Cleaning rule for single transits, fixed on 11 December 2026.}
+\label{tab:cleaning}
+\centering
+\small
+\begin{tabular}{lp{7.3cm}p{8.3cm}}
+\hline\hline
+\noalign{\smallskip}
+No. & Condition for rejection & Meaning according to the data model\\
+\noalign{\smallskip}
+\hline
+\noalign{\smallskip}
+G1 & No $G$ flux, or \gtab{g\_n\_obs} $<8$ & Fewer than eight of the nine CCDs contributed\\
+G2 & \gtab{transit\_proc\_flags}, bits 0--3, not equal to 4 & Not the nominal image parameter determination\\
+G3 & \gtab{transit\_proc\_flags}, bit 7 or 10 & Source colour missing or doubtful, default colour used in the calibration\\
+G4 & \gtab{transit\_proc\_flags}, bit 11, 12, 14, or 15 & Dead columns, anomalously low samples, problem with the initial centroid or with the attitude\\
+G5 & \gtab{phot\_ccd\_proc\_flags} of any $G$ CCD, bit 1, 4, 5, or 8 & Predicted position missed, calibration replaced or failed, spacecraft event\\
+G6 & \gtab{transit\_acq\_flags}, bit 6 not set & Not the nominal window class for bright stars\\
+G7 & $(F_\mathrm{BP}+F_\mathrm{RP})/F_G$ deviates from its median for the star by more than 1\% and more than five times its robust scatter & Consistency of the three bands; rejects the transit in all bands\\
+BP, RP & Flux missing; window missing or truncated; CCD flag 1, 3, 4, 5, 8, or 13; \gtab{xp\_ccd\_info\_flags} $\neq0$ & As for $G$; in addition saturation and hot columns\\
+\noalign{\smallskip}
+\hline
+\end{tabular}
+\tablefoot{Bits are counted from 0. Not used: bits 6 and 7 of \gtab{phot\_ccd\_proc\_flags} (CCD observation excluded from the mean photometry of the source by a pre-filtering on flags, or rejected as an outlier when the mean photometry was computed) and \gtab{vari\_epoch\_flags}; flags that are set for nearly all or nearly no transits; and bit 3 of the $G$ CCD flags (no calibration for one CCD), for which the outlier rate is not raised.}
+\end{table*}
+
+Table~\ref{tab:cleaning} gives the cleaning rule. As promised when it was fixed, I report here what the search finds without it. Without cleaning, \Nrawusable{} stars are usable, among them \Ncolourflagrawusable{} of the \Ncolourflag{} stars with the colour flag, and \Nrawdimstars{} of them show \Nrawdimevents{} dimming events in $G$; with cleaning, the numbers are \Nusable{} and \Ndimstars{} stars. For brightenings the cleaning reduces the number of stars with an event in $G$ from \Nrawbrstars{} to \Nbrstars. The three-band rule is satisfied by \Nrawrule{} stars without cleaning and by \Ndimrule{} with it; \Nrawboth{} stars are in both lists.
+
+Fifteen of the \Nrawrule{} stars are not affected by steps 1, 2, and 4: twelve of the 13 candidates, the eclipsing binary found with TESS, and two stars that do not trigger after cleaning. Candidate 7 is missing because the scatter of its uncleaned light curve is slightly larger, so that only one visit exceeds $5\sigma$. The two additional stars are instrumental. In \textit{Gaia} DR4 4069746980613766144 ($G=8.5$), seven transits spread over 2016--2019 have a $G$ flux of 0.50--0.52 times the median while $\gbp$ and $\grp$ are unchanged and other transits of the same visits are normal. In \textit{Gaia} DR4 146523294635998208 ($G=9.7$), twelve transits spread over 2015--2019 lie at 0.91 times the median, most of them again without a counterpart in $\gbp$ and $\grp$. In both stars the consistency check rejects exactly these transits. The search without cleaning therefore contains no additional candidate, and in particular no dimming deeper than 7\% in a star that passes steps 1, 2, and 4, apart from the eclipsing binary.
+
+\begin{figure}
+\centering
+\includegraphics[width=\hsize]{abb/fig_sample.pdf}
+\caption{Sample and photometric quality. \textbf{a} Colour--absolute magnitude diagram of the \Nsample{} sample stars (density, logarithmic shading) with the selection limits (dashed). \textbf{b} Visit-to-visit scatter in $G$ of all stars with at least 30 visits as a function of magnitude, with the running median (solid line). Stars above the upper dashed line are excluded as too variable; below the lower dashed line the detection threshold is 2\%, above it $5\sigma$. Orange symbols mark the 13 dimming candidates in both panels.}
+\label{fig:sample}
+\end{figure}
+
+\section{Detection efficiencies for brightenings and trends}\label{app:efficiency}
+
+Tables~\ref{tab:effbright} and \ref{tab:efftrend} give the recovery fractions for injected brightenings and linear trends, measured as described in Sect.~\ref{sec:injection}. The efficiencies for brightenings are indistinguishable from those for grey dimmings (Fig.~\ref{fig:efficiency}).
+
+\begin{table}
+\caption{Detection efficiency (\%) for grey brightenings.}
+\label{tab:effbright}
+\centering
+\begin{tabular}{rrrrrrrr}
+\hline\hline
+\noalign{\smallskip}
+Height & \multicolumn{7}{c}{Duration (FWHM, days)}\\
+(\%) & 1 & 3 & 10 & 30 & 100 & 300 & 1000\\
+\noalign{\smallskip}
+\hline
+\noalign{\smallskip}
+\tabinput{tab/eff_bright}
+\noalign{\smallskip}
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}
+\caption{Detection efficiency (\%) for linear trends.}
+\label{tab:efftrend}
+\centering
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrr}
+\hline\hline
+\noalign{\smallskip}
+ & \multicolumn{7}{c}{Slope (\%\,yr$^{-1}$)}\\
+Injected trend & 0.1 & 0.2 & 0.3 & 0.5 & 0.75 & 1.0 & 2.0\\
+\noalign{\smallskip}
+\hline
+\noalign{\smallskip}
+\tabinput{tab/eff_trend}
+\noalign{\smallskip}
+\hline
+\end{tabular}
+\tablefoot{\tablefoottext{a}{Fraction of stars whose scatter exceeds the quietness limit of 2\% after the injection (grey fading).}}
+\end{table}
+
+\section{Stars that satisfy the dimming rule}\label{app:others}
+
+Table~\ref{tab:others} lists the 18 stars that satisfy the dimming rule and are removed by the vetting, and Table~\ref{tab:ids} gives identifiers and stellar parameters of the 13 candidates.
+
+\begin{table}
+\caption{Stars that satisfy the dimming rule and are explained by the vetting.}
+\label{tab:others}
+\centering
+\small
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{crcrrcrl}
+\hline\hline
+\noalign{\smallskip}
+DR4 \gtab{source\_id} & $G$ & Year & $n$ & $\delta_\mathrm{max}$ & 3 b. & $R$ & Reason\\
+\noalign{\smallskip}
+\hline
+\noalign{\smallskip}
+\tabinput{tab/rule_others}
+\noalign{\smallskip}
+\hline
+\end{tabular}
+\tablefoot{Year: first event visit; $n$: number of event visits; $\delta_\mathrm{max}$ in per cent; 3 b.: confirmed in three bands (yes) or untestable (n.t.). Reasons: N = \textit{Gaia} neighbour within 5\arcsec; M = entry in \gtab{nss\_multiplicity}; O = orbital solution; A = acceleration or non-linear spectroscopic solution; P = resolved pair; E = \textit{Gaia} eclipsing binary; S = variability class S (short timescale); T = eclipsing binary in TESS.}
+\end{table}
+
+\begin{table*}
+\caption{Identifiers and parameters of the 13 candidates.}
+\label{tab:ids}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrcccrccccll}
+\hline\hline
+\noalign{\smallskip}
+No. & RA & Dec & $\varpi$ & $M_G$ & $\log g$ & [M/H] & $\alpha$ & Rank & $P_\mathrm{rot}$ & $P_\mathrm{cyc}$ & TIC & Other name & $V$\\
+ & (deg) & (deg) & (mas) & (mag) & (cgs) & (dex) & (m\AA) & & (d) & (d) & & & (mag)\\
+\noalign{\smallskip}
+\hline
+\noalign{\smallskip}
+\tabinput{tab/candidates_ids}
+\noalign{\smallskip}
+\hline
+\end{tabular}
+\tablefoot{Positions, parallaxes, and astrophysical parameters from \textit{Gaia} DR4 (epoch J2017.5). $\alpha$: chromospheric activity index from the \ion{Ca}{ii} infrared triplet (\gtab{activityindex} of the DR4 table \gtab{ap\_emission}, converted from nm); Rank: its rank among stars of the same colour (Sect.~\ref{sec:rate}). $P_\mathrm{rot}$ and $P_\mathrm{cyc}$: rotation period and candidate activity cycle from the DR4 table of rotational modulation; `\ldots' = listed without a period, `--' = not listed. The period of candidate 13 rests on a single segment whose fitted amplitude of \thirteenprotamp\,mag is the dimming itself. TIC number and $V$ magnitude from the TESS Input Catalog.}
+\end{table*}
+
+The checks of supplement 2 for each candidate gave the following ({\posthoc} in their execution; the full tables are in the archive).
+
+\textit{Surroundings.} No candidate has a \textit{Gaia} neighbour within 5\arcsec{} (step 1). \Ncandnbten{} have neighbours between 5\arcsec{} and 10\arcsec, the brightest of which contributes \candnbtenmax\% of the light. The companion of candidate 13, at \compsep\arcsec, lies just outside the radius of 10\arcsec{} that supplement 2 prescribes for this check; it came to light through the crowding metric of the TESS light curves.
+
+\textit{TESS.} Light curves from the SPOC (2-minute cadence), TESS-SPOC, and QLP pipelines exist for \Ntesscand{} of the 13 candidates: \Ntesslc{} sector light curves (\Ntessspoc, \Ntesstessspoc, and \Ntessqlp) taken between \tessyearmin{} and \tessyearmax. Candidate 10 has none. No light curve shows eclipses. In bins of 2 hours, the deepest point of the SPOC and TESS-SPOC light curves of the ten candidates other than 12 and 13 lies at most \tessdeepmax\% below the median of the sector (candidate 12: \tesstwelvedeep\%; candidate 13: \tessthirteendeep\%), against \tessebdeeplo--\tessebdeephi\% for the eclipsing binary of Sect.~\ref{sec:dimmings}. The QLP light curves, which are detrended and unsuitable for slow changes, show nothing deeper than \tessqlpdeepmax\%, apart from an offset between the two orbits of one sector, which I regard as an artefact. The 5th-to-95th percentile range of the 2-hour bins within a sector is \tessspanlo--\tessspanhi\% for the ten candidates, \tesstwelvespanlo--\tesstwelvespanhi\% for candidate 12, and \tessthirteenspanlo--\tessthirteenspanhi\% for candidate 13. A Lomb--Scargle periodogram between 1 and 13 days of each SPOC and TESS-SPOC sector has a dominant peak (normalised height of at least 0.5) in at least half of the sectors for three candidates: candidate 1 (\tessperone{} days, peak-to-peak amplitude of the fitted sinusoid up to \tessampone\%), candidate 9 (\tesspernine{} days, \tessampnine\%), and candidate 12 (\tesspertwelve{} days, \tessamptwelve\%). For the other candidates except 13, the fitted amplitudes stay below \tessamprestmax\%. The light of candidate 13 is blended with that of its companion: according to the crowding metric of the light-curve files, the target contributes \tesscrowdthirteenlo--\tesscrowdthirteenhi{} of the flux in the aperture. The blended light curves show a modulation of up to \tessampthirteen\% with periods of \tessperthirteenlo--\tessperthirteenhi{} days that change from sector to sector, and it is not known which of the two stars varies. For candidate 2 the target contributes \tesscrowdtwolo--\tesscrowdtwohi{} of the flux, because of a star with $G=\tesstwonbg$ at \tesstwonbsep\arcsec; for all others the fraction is at least \tesscrowdothers. Candidate 4 is the quietest of the candidates in TESS and is not listed with rotational modulation, although its chromospheric rank is \fouractrank.
+
+\textit{Candidate 12.} TESS observed this star at 2-minute cadence in sectors 18 and 19, from 3 November to 23 December 2019, while its \textit{Gaia} event was in progress (event visits on 25 October and 6 December 2019). The SPOC light curves show a quasi-sinusoidal modulation with a period of \twelveperiod{} days (\twelveperiodlo--\twelveperiodhi{} days at half the height of the periodogram peak) and a peak-to-peak amplitude of \twelvespanlo--\twelvespanhi\% (5th to 95th percentile of 2-hour bins). The second event visit of \textit{Gaia}, at BJD\,2\,458\,824.39, falls on a minimum of this modulation: within one hour of it, the TESS flux is \twelvetess\% below the median of the sector, while the $G$ flux is \twelvegaia\% below its baseline. \textit{Gaia} lists the star with rotational modulation but without a period.
+
+\textit{Infrared time series.} Supplement 2 asks whether a star is brighter in the infrared around its optical event, as it might be if dust close to the star re-emitted the absorbed light at these wavelengths. The NEOWISE single-exposure photometry \citep{Mainzer2014}, combined per visit, gives \neovisitsmin--\neovisitsmax{} visits per candidate between 2014 and 2024, \neoeventmin--\neoeventmax{} of them within 200 days of the event. Their mean magnitude is compared with the median of the other visits, with an error from the scatter of the latter. The typical error of this difference at 3.4\,$\mu$m is \neoerrunsat\,mmag for unsaturated stars and \neoerrsat\,mmag for the \Nneosatone{} candidates that are saturated in this band; at 4.6\,$\mu$m it is \neoerrwtwo\,mmag, and one candidate is saturated. No candidate is brighter around its event by more than \neobrightmax{} standard errors in either band; the largest value belongs to candidate \neobrightmaxcand{} at 4.6\,$\mu$m, where it is saturated. Candidate 4 is \neofourwone\,mmag fainter at 3.4\,$\mu$m (\neofourwonesig$\sigma$) but \neofourwtwo\,mmag brighter at 4.6\,$\mu$m (\neofourwtwosig$\sigma$), which is not a consistent signal. Candidate 13 is fainter in both bands, by \neothirteenrulewone{} and \neothirteenrulewtwo\,mmag (\neothirteenrulewonesig$\sigma$ and \neothirteenrulewtwosig$\sigma$); this case is examined below.
+
+\textit{Candidate 13 and its companion.} HIP\,44814 (\textit{Gaia} DR4 5296896240321814144; $G=9.63$, $\bprp=1.07$, $T_\mathrm{eff}=5146$\,K) and HIP\,44817 (\textit{Gaia} DR4 5296896205962076416; $G=\compg$, $\bprp=\compbprp$, $T_\mathrm{eff}=\compteff$\,K) are separated by \compsep\arcsec, which is \compau\,au in projection at \compdist\,pc. Their parallaxes differ by \compdplx\,mas and their proper motions by \compdpm\,km\,s$^{-1}$, and their radial velocities are \thirteenrv{} and \comprv\,km\,s$^{-1}$: a physical pair. The companion is itself a usable sample star without an event, flagged by \textit{Gaia} as possibly variable. The neighbour control, which starts at 10\arcsec, had included it and labelled the event of candidate 13 `alone'.
+
+Figure~\ref{fig:thirteen} shows both light curves. The two stars were measured in the same field of view and CCD row in all \compNcommon{} common transits, with a median time difference of \compdt\,s; both measurements are valid in \compNcommonvalid{} of them. At the first visit (days 1693.9--1695.0), the \compfirstN{} transits of the candidate lie \compfirstlo--\compfirsthi\% below its median. The companion is within 0.5\% of its median in \compfirstwithin{} of them and \compfirstout\% below it in one, in all three bands; whether that single transit is an instrumental outlier or a brief dip of the companion cannot be decided. The candidate then recovers smoothly, across the decontaminations of days 1726 and 1979 and the refocusings of days 1757 and 2040, and reaches its later level after about \thirteenrecoverdays{} days. From then on its visits scatter by \thirteenscatterlate\% and those of the companion by 0.5\%, uncorrelated with each other (correlation coefficient \compcorr${}\pm\compcorrerr$).
+
+\begin{figure*}
+\centering
+\includegraphics[width=\hsize]{abb/fig_thirteen.pdf}
+\caption{Candidate 13 (HIP\,44814) and its companion (HIP\,44817) ({\posthoc}). \textbf{a} \textit{Gaia} $G$ flux per visit, relative to the median of each star, for the candidate (filled circles) and for the companion (open squares), which was measured in the same transits. Vertical lines mark the decontaminations (solid) and refocusings (dotted). \textbf{b} NEOWISE flux per visit, relative to the mean of the visits between days 2100 and 5200 (October 2015 to March 2024): candidate at 4.6\,$\mu$m ($W2$, filled circles) and at 3.4\,$\mu$m ($W1$, open diamonds), and companion at 4.6\,$\mu$m (open squares). Error bars are standard errors from the scatter of the single exposures.}
+\label{fig:thirteen}
+\end{figure*}
+
+\textit{Wavelength dependence of the dimming of candidate 13.} With the median of the \compNvisitslater{} visits after day 2200 as reference, the deficits of the \compNvisits{} earlier visits in $\gbp$ and $\grp$ are proportional to those in $G$, with slopes of $\thirteenbpg\pm\thirteenbpgerr$ and $\thirteenrpg\pm\thirteenrpgerr$ in a regression through the origin. This gives $R=\thirteenratiofit\pm\thirteenratiofiterr$; the ratio of the summed deficits, the estimator used for the events of the search, gives $\thirteenratiosum\pm\thirteenratiosumerr$. NEOWISE observed the star every six months. Relative to the 17 visits between days 2100 and 5200, the star is fainter in the first three visits (January 2014, July 2014, and January 2015) by $\neothirteenwone\pm\neothirteenwoneerr\%$ at 3.4\,$\mu$m and by $\neothirteenwtwo\pm\neothirteenwtwoerr\%$ at 4.6\,$\mu$m. Two reservations apply. The star is saturated at 3.4\,$\mu$m. And the NEOWISE photometry does not fully separate the two stars: their residuals at 4.6\,$\mu$m are correlated in the reference period (coefficient 0.69), with common deviations of 1--3\% in the mid-year visits from 2019 on (Fig.~\ref{fig:thirteen}b). The conservative measure is therefore the deficit relative to the companion, $\neothirteenreltwo\pm\neothirteenreltwoerr\%$ at 4.6\,$\mu$m (\neothirteenreltwosig$\sigma$); at 3.4\,$\mu$m this difference is too noisy to be useful. Any light of the companion in the measurement of the candidate would reduce the measured deficit. In the visit of January 2014, 227 days before the first \textit{Gaia} visit, the star is \neothirteenjanone\% and \neothirteenjantwo\% fainter in the two bands, \neothirteenjanonesig{} and \neothirteenjantwosig{} times the scatter of a visit.
+
+For the \Nthirteenirvisits{} NEOWISE visits that fall into the \textit{Gaia} time range before day 2200, with the $G$ deficit interpolated between the adjacent \textit{Gaia} visits, the deficit at 4.6\,$\mu$m is $\thirteenwtwog\pm\thirteenwtwogerr$ times that in $G$, and the deficit at 3.4\,$\mu$m $\thirteenwoneg\pm\thirteenwonegerr$ times. If the visit of July 2014 is added with the $G$ deficit of the first \textit{Gaia} visit 50 days later, the ratios are $\thirteenwtwogall\pm\thirteenwtwogallerr$ and $\thirteenwonegall\pm\thirteenwonegallerr$; relative to the companion, the ratio at 4.6\,$\mu$m is $\thirteenwtwogrel\pm\thirteenwtwogrelerr$ and $\thirteenwtwogrelall\pm\thirteenwtwogrelallerr$ in the two cases. The comparison values are black-body estimates at the effective wavelengths of the bands and no substitute for model atmospheres. A spot 200--1000\,K cooler than a photosphere of 5150\,K gives \spotbpglo--\spotbpghi{} in $\gbp$, \spotrpglo--\spotrpghi{} in $\grp$, $R=\spotthirteenratiolo$--\spotthirteenratiohi, \spotwoneglo--\spotwoneghi{} at 3.4\,$\mu$m, and \spotwtwoglo--\spotwtwoghi{} at 4.6\,$\mu$m. Interstellar-like dust gives $R=1.66$, \dustwoneg, and \dustwtwog{} \citep{WangChen2019}, and an opaque occulter unity throughout. The measured ratio at 4.6\,$\mu$m differs from the opaque case by \thirteengreywtwosig$\sigma$ and from interstellar-like dust by \thirteendustwtwosig$\sigma$ (\thirteendustwtwosigall$\sigma$ with the visit of July 2014); $R$ differs from unity by \thirteengreyratiosig$\sigma$ and does not distinguish spots from dust. In the same picture, the deficit of \thirteenfirstdepth\% in $G$ at the first visit corresponds to additional spots on \thirteenspotfilllow\% of the visible disc if they are 1000\,K cooler than the photosphere, and on \thirteenspotfillmid\% if they are 500\,K cooler.
+
+\textit{Outlier flags of the \textit{Gaia} pipeline.} In the event visits of the 13 candidates, \Nflageventseven{} of \Nflagevent{} valid $G$ transits (\fflageventseven\%) have at least one CCD observation that was rejected as an outlier when the mean photometry of the source was computed (bit 7 of \gtab{phot\_ccd\_proc\_flags}), against \Nflagotherseven{} of \Nflagother{} (\fflagotherseven\%) of the other valid transits of the same stars. At least one event transit is marked in this way for \Ncandflagseven{} of the 13 candidates; the exception is candidate 7. The pre-filtering flag (bit 6) is as frequent in the events as outside (\fflageventsix\% against \fflagothersix\%). The mean magnitudes of these stars in \gtab{gaia\_source} thus largely exclude the event transits. The flags show that the pipeline found the same measurements deviant, which is the reason why they were not used in the cleaning; they do not distinguish a dimming of the star from an instrumental one.
+
+\section{Post hoc diagnostics}\label{app:posthoc}
+
+\textit{Too-faint visits early in the mission.} Figure~\ref{fig:time}a shows how often a single visit lies more than 2\% below or above the baseline of its star, for the \Ntimestars{} stars with at least 30 valid $G$ transits and a single-transit scatter below 1\%. In the two intervals that end with the first and the second decontamination (days 1660--1740 and 1880--2000), too-faint visits occur at a rate of \darkearly{} per $10^4$, against \darklate{} per $10^4$ at other times, and too-bright visits at \brightearly{} against \brightlate{} per $10^4$. The effect is strongest for bright stars (\darkbrightstarsearly{} per $10^4$ for $5<G<9$ before the first decontamination, against \darkbrightstarslate{} from day 2100 on), and nothing comparable is seen before the third decontamination. The excess amounts to about \darkexcesspct\% of the visits in the two intervals. What follows describes it and does not explain it; the DR4 photometry paper may provide an explanation.
+
+\begin{figure}
+\centering
+\includegraphics[width=\hsize]{abb/fig_time.pdf}
+\caption{Time dependence of faint and bright deviations ({\posthoc}). \textbf{a} Number of visits more than 2\% fainter (black) or brighter (orange) than the baseline of their star, per $10^4$ visits, in bins of 40 days. \textbf{b} Weak dimming runs confirmed in three bands per $10^4$ visits, in bins of 100 days, for the pre-specified baseline (the median of each star; filled circles) and after subtraction of a straight line fitted to each star (open circles), and the chance expectation of the pre-specified test from permuted visits (grey line). Vertical lines mark decontaminations (D, solid) and refocusings (F, dotted). Error bars are Poisson uncertainties.}
+\label{fig:time}
+\end{figure}
+
+For the \Ntfstars{} usable stars whose detection threshold is 2\% ($\sigma_G\leq0.4\%$), I counted the visits with all three bands that lie more than 2\% below the baseline in $G$. Their rate is \tfgone{} per $10^4$ before the first decontamination and \tfgtwo{} before the second, against \tfgrest{} after day 2100. At these early visits, the median deviation is \tfbpone\% and \tfbptwo\% in $\gbp$ but \tfrpone\% and \tfrptwo\% in $\grp$, and in two thirds of them $\grp$ is less than 0.5\% below its baseline (\tfgnorpone{} and \tfgnorptwo{} per $10^4$, against \tfgnorprest{} later). Visits that are more than 2\% too faint in all three bands occur at rates of $\tfallone\pm\tfalloneerr$ and $\tfalltwo\pm\tfalltwoerr$ per $10^4$, against $\tfallrest\pm\tfallresterr$ later.
+
+Over the whole time range, the correlation of the simultaneous deviations of two sample stars is $\corrall\pm\corrallerr$ ($\corrclose\pm\corrcloseerr$ for pairs closer than 5\arcmin), and a too-faint $3\sigma$ outlier of one star coincides with one of the other in \outdarkboth{} of \outdark{} cases (\outdarkexp{} expected for independent stars), a too-bright one in \outbrightboth{} of \outbright{} (\outbrightexp{} expected). Within the two intervals, a too-faint outlier coincides with one of the other star in \nbearlydarkboth{} of \nbearlydark{} cases, \nbearlydarkratio{} times the number expected for independent stars. Outside the intervals there is no such excess (\nbrestdarkboth{} against \nbrestdarkexp{} expected), whereas simultaneous too-bright outliers are \nbrestbrightratio{} times as frequent as expected there as well. The correlation of simultaneous deviations is $\nbearlycorr\pm\nbearlycorrerr$ inside and $\nbrestcorr\pm\nbrestcorrerr$ outside the intervals. The shared fraction depends little on the separation: in the intervals it is \nbcloseearlypct\% for the \nbcloseearlypairs{} pairs between 10\arcsec{} and 1\arcmin{} (\nbcloseearlyboth{} of \nbcloseearlydark{} outliers, \nbcloseearlyexp{} expected) and \nbwideearlypct\% for pairs wider than 20\arcmin. Most affected measurements thus have an unaffected neighbour a few arcseconds to arcminutes away in the same transit.
+
+Among the visits of the same quiet stars with valid transits from both fields of view, the rate of too-faint visits is \teldarkone{} and \teldarktwo{} per $10^4$ in the two intervals and \teldarkrest{} at other times. In \ftelsingleearly\% of the too-faint visits of the intervals only one field of view is low and the other within 1\% of the baseline, against \ftelsinglerest\% at other times. But visits in which both are more than 2\% low and agree within one percentage point are more frequent as well: $\telagreeone\pm\telagreeoneerr$ and $\telagreetwo\pm\telagreetwoerr$ per $10^4$, against $\telagreerest\pm\telagreeresterr$ at other times. Of the \Ncandeventvisits{} event visits of the 13 candidates, \Ncandbothtel{} have valid transits from both fields of view (in \Ncandbothtelstars{} candidates), and the two agree within \candteldiffmax{} percentage points in all of them (median: \candteldiffmedian).
+
+\textit{Candidates 9 and 10.} The two stars of class C ($G=9.39$ and 8.35) are 3--4\% too faint at their first two visits and inconspicuous afterwards. In favour of a real dimming, the two fields of view agree within \candCteldiffmax{} percentage points in their event visits, both stars are as faint in $\grp$ as in $G$, and the second visit of each falls between the first decontamination and the first refocusing, when too-faint visits are rare (\Ntfgpost{} in \Ntfvisitspost{} visits of the quiet stars). Against it, the events are confined to the first three months of the mission and have no counterpart in the later behaviour of these stars, the band ratios of candidate 10 differ strongly between its two visits, and the \ninenbn{} simultaneous measurements of sample stars near candidate 9 are on average \ninenbmean\% too faint as well (\ninenbsig$\sigma$). The chromospheric ranks of the two stars, \candactC, are unremarkable among the candidates.
+
+\textit{Comparison stars of the candidates.} For the \Ncandalone{} candidates with sample stars measured in their event transits, these \Ncandnbmeas{} comparison measurements are on average \candnbmean\% too faint, with the same sign for \Ncandnbpos{} of the \Ncandalone{} candidates and the largest value for candidate 9 (\ninenbmean\%). Samples of the same sizes drawn from the other common transits of the same stars have a mean this large with a probability of \pcandnbmean, and a sum of normalised deviations as large as observed with a probability of \pcandnbz. This is weak evidence that a small part of the measured depths, of the order of a twentieth, is common to the stars of a transit.
+
+\textit{Near-duplicate entries.} Of the entries of the epoch photometry of the sample stars, \fduplicate\% lie within 5\,s of another entry of the same star that has a different transit identifier but the same field of view and CCD row; the two $G$ fluxes agree within \duplicateratio\% for 90\% of these pairs. The fraction is \fduplicatebright\% for $G<8$ and \fduplicatefaint\% for $12<G<13$. I have not found these pairs described in the documentation. They were not anticipated in the plans and count as separate transits throughout; because the flux of a visit is the median of its transits, this changes the weight of a passage within a visit and not the number of visits.
+
+\textit{Activity index.} The index is available for \factusable\% of the usable stars. The DR4 table records which set of stellar parameters was used for it (\gtab{activityindex\_input}): those of the module ESP-CS for \Nactespcs{} usable stars, of GSP-Phot for \Nactgspphot, and of GSP-Spec for \Nactgspspec. The median index of the usable stars is \actindexmedian\,m\AA{} and the 95th percentile \actindexhi\,m\AA; candidate 13 has \thirteenactindex\,m\AA{} and its companion \compactindex\,m\AA. A rank was assigned to the \Nactrank{} usable stars with at least 20 comparison stars. Of the 13 candidates, \Ncandacttop{} lie in the most active quarter, which by itself is not significant (probability \pcandacttop). By photometric label, the ensemble excess per 100 stars is $\exrotcyc\pm\exrotcycerr$ for stars listed with rotational modulation and a candidate activity cycle, $\exrotnocyc\pm\exrotnocycerr$ for those listed without a cycle, and $\exsolar\pm\exsolarerr$ for stars of class SOLARLIKE that are not in the rotation table. In the four quarters of the chromospheric rank it is $\exactqa\pm\exactqaerr$, $\exactqb\pm\exactqberr$, $\exactqc\pm\exactqcerr$, and $\exactqd\pm\exactqderr$ for all stars, and $\exactnoneqa\pm\exactnoneqaerr$, $\exactnoneqb\pm\exactnoneqberr$, $\exactnoneqc\pm\exactnoneqcerr$, and $\exactnoneqd\pm\exactnoneqderr$ for the stars without a photometric label. The excess does not increase further at the highest activity: it is $\exacttop\pm\exacttoperr$ per 100 stars for the most active 5\%, possibly because the thresholds of the test scale with the scatter of the star. Among the stars with a photometric variability entry, whose share rises from \factlabelqa\% in the least to \factlabelqd\% in the most active quarter, the excess is $\exactlabelqa\pm\exactlabelqaerr$ and $\exactlabelqd\pm\exactlabelqderr$ in these two quarters.
+
+\textit{Chance expectation of the ensemble test.} The permutations that define the chance expectation operate on the visits that remain after the events of the main searches have been removed. A single visit beyond the main-search threshold remains, because one visit is not an event. A permutation can place two such visits next to each other and thereby create a run that cannot exist in the real sequence, where it would have been an event and removed. The permutations contain on average \shufflestrongdark{} such dimming runs and \shufflestrongbright{} such brightening runs. The two nearly cancel in the asymmetry of all runs, and among the confirmed runs they change the asymmetry from $\ensplanconfskew\pm\ensplanconfskewerr$ to $\skewclean\pm\skewcleanerr$. They account for the apparent deficit of brightening runs in Table~\ref{tab:ensemble}: without them, chance predicts \brightexpclean{} brightening runs, and \brightreal{} are observed.
+
+\textit{Time dependence.} In the three windows of Sect.~\ref{sec:ensemble}, the numbers of confirmed dimming runs and their chance expectations are \winstartdark{} and \winstartexp{} (days 1650--2050), \winmiddark{} and \winmidexp{} (days 2050--3250), and \winenddark{} and \winendexp{} (days 3250--3750). Of the \ensplanconfdark{} confirmed dimming runs, \Nrunsconfearly{} begin in the two intervals before the first two decontaminations, which contain \fvisitsearly\% of the visits (binomial probability \prunsconfearly). The rate of single too-faint visits in the last 200 days is \darkend{} per $10^4$, against \darkmid{} in mid-mission, a much smaller rise than that of the runs.
+
+The enhancement is concentrated at the very ends of the light curves. Of the confirmed dimming runs, \Nrunsfirst{} contain the first visit of their star outside the events of the main searches and \Nrunslast{} the last, where \Nrunsedgeexp{} each are expected if the runs are placed uniformly among the visits of their star; for the \ensplanconfbright{} confirmed brightening runs the numbers are \Nbrightfirst{} and \Nbrightlast{} (expected: \Nbrightedgeexp{} each). The runs at the last visit are short: they have a median of \lastrunvisits{} visits and begin a median of \lastrunlead{} days before the end.
+
+The late rise is gradual: \runlateone, \runlatetwo, \runlatethree, and \runlatefour{} runs begin in the four 100-day bins from day 3250, against a mean of \runmidmean{} per bin in mid-mission. There is no step at the refocusings of 11 July 2017 (\stepfocusabefore{} runs begin in the 100 days before and \stepfocusaafter{} in the 100 days after) and of 3 December 2018 (\stepfocusbbefore{} and \stepfocusbafter), and the rise has been under way for 230 days when the precession of the scanning law is reversed on 17 July 2019 \citep[Sect.~1.3.2]{GaiaDR4doc}; \stepscanbefore{} and \stepscanafter{} runs begin in the 100 days before and after that date, a difference of about two standard deviations. The cadence of the visits is not the cause either. The rate of runs does depend on the interval between their first two visits: in mid-mission it is \cadrateshort{} per $10^4$ pairs of consecutive visits for intervals below 5 days (\cadNshort{} runs), \cadratelow{} for 5--10 days (\cadNlow{} runs in \cadpairslow{} pairs), \cadratepeak{} for 20--30 days, and \cadratelong{} beyond 100 days. I have not examined this dependence further; it is expected if the dimmings follow the rotation of the stars, so that two visits see the same hemisphere when they are a few days or about one rotation period apart, but a dependence on the scan direction would have to be excluded first. With the mid-mission rates, however, the distribution of the intervals predicts \cadpredearly{} runs in the early and \cadpredlate{} in the late window, against \winstartdark{} and \winenddark{} observed.
+
+What distinguishes the two ends is the activity of the stars. In the more active half by the chromospheric rank of Sect.~\ref{sec:rate}, \earlyactive{} runs begin in the early and \lateactive{} in the late window, where the mid-mission rate of these stars predicts \earlyactiveexp{} and \lateactiveexp; in the less active half, the numbers are \earlyquiet{} against \earlyquietexp{} and \latequiet{} against \latequietexp. The late rise is thus confined to the active stars, whereas the early enhancement is present in both halves (Poisson probability \pearlyquiet{} in the less active one).
+
+Slow changes of the stars produce this pattern, because the test measures deviations from the median over the whole time range: a star that fades or brightens over the years is farthest below its median at one end of the time range, and there dips that would otherwise stay below the threshold cross it. I therefore repeated the ensemble test after subtracting from each star and band a straight line or a parabola, fitted to the visits outside the events of the main searches with up to three rejections of visits that deviate by more than three times the scatter; the thresholds, the confirmation in three bands, and the permutations are unchanged. Table~\ref{tab:baseline} gives the result. With the line, the enhancement at the two ends is gone: the rates of runs in excess of chance in the three windows agree within two standard deviations, and neither half of the stars has more runs at either end than its mid-mission rate predicts (\linearlyquiet{} runs against \linearlyquietexp{} and \linlatequiet{} against \linlatequietexp{} in the less active half; \linearlyactive{} against \linearlyactiveexp{} and \linlateactive{} against \linlateactiveexp{} in the more active one). A concentration remains only at the very first and last visits, and the parabola removes that as well. The asymmetry of the confirmed runs is \skewlinsharepct\% of the pre-specified one with the line and \skewparsharepct\% with the parabola, and it continues to rise with chromospheric activity. The fitted slopes are small. In $G$, 68\% of them lie between \slopelo{} and \slopehi\%\,yr$^{-1}$; the median of their absolute values is \slopeall\%\,yr$^{-1}$ for all stars and \slopelost\%\,yr$^{-1}$ for the \Nstarsrunslost{} of the \Nstarsruns{} stars with a confirmed dimming run that have none after the subtraction, of which \fslopelostfading\% fade. Over half the time range, \slopelost\%\,yr$^{-1}$ amounts to 0.3\%, which is to be compared with the threshold of at least 0.5\%.
+
+Not all of the time dependence is stellar. An enhancement at one end only cannot come from slow changes of the stars, which fade as often as they brighten (Sect.~\ref{sec:trends}). The early enhancement in the less active half, \earlyquietexcess${}\pm{}$\earlyquietexcesserr{} runs without a counterpart at the end, is probably of this kind. So is the distribution of the events of the main search, for which the baseline matters little because their threshold is at least 2\%: of the \Ndimevents{} dimming events in $G$, \Ndimfirst{} contain the first visit of their star and \Ndimlast{} the last, where \Ndimedgeexp{} each are expected (Poisson probability $\pdimfirst$ for the first visit). I attribute both to the instrumental excess of Sect.~\ref{sec:instrument}. If the more active half contains as many such runs as the less active one, they make up about \earlyexcessbothpct\% of the confirmed dimming runs.
+
+\begin{table}
+\caption{Ensemble test for three definitions of the baseline ({\posthoc}).}
+\label{tab:baseline}
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\hline\hline
+\noalign{\smallskip}
+ & Median & Line & Parabola\\
+\noalign{\smallskip}
+\hline
+\noalign{\smallskip}
+\tabinput{tab/baseline}
+\noalign{\smallskip}
+\hline
+\end{tabular}
+\tablefoot{Runs confirmed in three bands. `Median' is the pre-specified test, repeated with a new set of permutations, so that the numbers differ slightly from those of Table~\ref{tab:ensemble} and Sect.~\ref{sec:ensemble}. For `Line' and `Parabola', a polynomial of first or second degree was fitted to each star and band and subtracted. The asymmetry refers to the chance expectation of the plan. Without the permuted runs made of two strong deviations it is $\skewcleanrerun\pm\skewcleanrerunerr$, $\skewcleanlin\pm\skewcleanlinerr$, and $\skewcleanpar\pm\skewcleanparerr$; the excess per $10^4$ visits is computed in this way.}
+\end{table}
+
+\begin{table}
+\caption{Scatter of single transits by magnitude.}
+\label{tab:precision}
+\centering
+\begin{tabular}{crc}
+\hline\hline
+\noalign{\smallskip}
+$G$ (mag) & Transits & Scatter (\%)\\
+\noalign{\smallskip}
+\hline
+\noalign{\smallskip}
+\tabinput{tab/precision}
+\noalign{\smallskip}
+\hline
+\end{tabular}
+\tablefoot{Scatter: 1.4826 times the median absolute deviation of single valid transits of usable stars from the baseline of their star.}
+\end{table}
+
+\textit{Boyajian's star.} As a test, I applied the frozen chain to the DR4 epoch photometry of Boyajian's star (\textit{Gaia} DR4 2081900940499099136): \tabvisits{} visits with a median spacing of \tabgap{} days and a scatter of \tabscatter\% in $G$. No event is found. The three faintest visits lie \tabdeepone\%, \tabdeeptwo\%, and \tabdeepthree\% below the baseline, in March 2018, June 2017, and August 2017, and \tabdeeponebp\%, \tabdeeptwobp\%, and \tabdeepthreebp\% in $\gbp$ against \tabdeeponerp\%, \tabdeeptworp\%, and \tabdeepthreerp\% in $\grp$; the two visits of 2017 fall into the series of dips of 1--2.5\% that were followed from the ground \citep{Boyajian2018}. The fitted trend, \tabtrend${}\pm\tabtrenderr$\%\,yr$^{-1}$, changes sign between the two halves of the time range (\tabtrendfirst{} and \tabtrendsecond\%\,yr$^{-1}$) and fails the steadiness condition of the trend rule.
+
+\textit{Precision.} Table~\ref{tab:precision} gives the scatter of single valid transits about the baseline for the usable stars, \Nsingle{} million transits in total. It is \precbright\% for $6<G<10$ and rises to \precverybrightmax\% for the brightest stars. The two fields of view differ slightly (\precfovone\% and \precfovtwo\%), as do the seven CCD rows (\precrowmin--\precrowmax\%). The mean deviation of all stars per half-year and field of view stays within $\pm\prechalfyear\%$, so that calibration drifts are negligible for the trend search.
+
+\end{appendix}
+
+\end{document}

@@ -24,3 +24,28 @@ desktop.ini
 
 # Fremde Abbildungen aus Veroeffentlichungen (Urheberrecht): nicht ins Archiv
 literatur/quellen/
+
+# Sammeldateien der Messreihen (liegen nur im Projektordner)
+*.pkl
+*.tar
+
+# TESS-Dateien von MAST: jederzeit neu ladbar (code/tess_kandidaten.py)
+daten/tess/
+
+# Vorlage der Zeitschrift A&A (Copyright EDP Sciences, all rights reserved):
+# von den Autorenseiten der Zeitschrift laden, siehe paper/README.md
+paper/aa.cls
+paper/aa.bst
+paper/linenoaa.sty
+
+# Nebenprodukte des LaTeX-Laufs
+paper/*.aux
+paper/*.blg
+paper/*.out
+paper/build*.log
+paper/bibtex.log
+paper/main.log
+
+# Vollstaendige Literaturverzeichnisse anderer Arbeiten (Zwischenstand des
+# Quellenabgleichs; die Belege daraus stehen in paper/quellen/bib_belege.csv)
+paper/quellen/bib_index.json

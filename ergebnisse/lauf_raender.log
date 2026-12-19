@@ -1,0 +1,88 @@
+NACHTRAEGLICH (post hoc), nicht Teil der festgeschriebenen Plaene.
+Brauchbare Sterne 34124; schwache Laeufe 1401, davon dunkel und bestaetigt 636, hell und bestaetigt 31
+
+1. Laeufe am ersten oder letzten Besuch (ausserhalb der Ereignisse der Hauptsuchen)
+bestaetigte dunkle Laeufe: am ersten Besuch 38, am letzten Besuch 41
+bestaetigte helle Laeufe: am ersten Besuch 0, am letzten Besuch 3
+Erwartung je Ende bei gleichmaessiger Lage (Summe ueber die Laeufe von 1 / (freie Besuche des Sterns - Besuche des Laufs + 1)): dunkel 15.5, hell 0.8
+Poisson-Wahrscheinlichkeit fuer so viele oder mehr: dunkel am ersten Besuch 9.5e-07, am letzten 5.2e-08; hell an einem der beiden Enden 0.22
+Laeufe am letzten Besuch: Beginn im Median 30 Tage vor dem letzten Besuch (Quartile 21 bis 52), Besuche im Median 2, hoechstens 9
+Laeufe am ersten Besuch: Ende im Median 64 Tage nach dem ersten Besuch (Quartile 34 bis 120), Besuche im Median 2, hoechstens 9
+Bestaetigte dunkle Laeufe je Zeitabschnitt (Beginn): alle | am ersten Besuch | am letzten Besuch
+  1650:   29 |  27 |   0
+  1750:   47 |  10 |   0
+  1850:   29 |   1 |   0
+  1950:   36 |   0 |   0
+  2050:   38 |   0 |   0
+  2150:   25 |   0 |   0
+  2250:   26 |   0 |   0
+  2350:   18 |   0 |   0
+  2450:   34 |   0 |   0
+  2550:   24 |   0 |   0
+  2650:   25 |   0 |   0
+  2750:   25 |   0 |   0
+  2850:   26 |   0 |   0
+  2950:   30 |   0 |   0
+  3050:   30 |   0 |   0
+  3150:   27 |   0 |   0
+  3250:   34 |   0 |   0
+  3350:   39 |   0 |   2
+  3450:   44 |   0 |  12
+  3550:   49 |   0 |  26
+  3650:    1 |   0 |   1
+
+2. Beginn bestaetigter dunkler Laeufe in den 100 Tagen vor und nach besonderen Tagen
+Nachfokussierung 11.07.2017 (Tag 2748): davor 24, danach 26; Besuche mit Nachfolger davor 71455, danach 72759
+Nachfokussierung 03.12.2018 (Tag 3259): davor 29, danach 32; Besuche mit Nachfolger davor 76393, danach 76157
+Abtastgesetz 17.07.2019 (Tag 3484): davor 35, danach 52; Besuche mit Nachfolger davor 74420, danach 70186
+
+3. Abstand der ersten beiden Besuche eines Laufs
+Abstand (Tage) | Besuchspaare Tag 2050-3250 | bestaetigte dunkle Laeufe | Laeufe je 10.000 Paare
+  0.5 bis 5:    7519 |    7 | 9.31
+  5.0 bis 10:   26793 |    2 | 0.75
+  10.0 bis 20:  111756 |   34 | 3.04
+  20.0 bis 30:  194483 |  121 | 6.22
+  30.0 bis 45:  280271 |  105 | 3.75
+  45.0 bis 70:   92303 |   33 | 3.58
+  70.0 bis 100:   56920 |   11 | 1.93
+  100.0 bis 10000:  100386 |   15 | 1.49
+Aus den Abstaenden vorhergesagte Laeufe je Zeitabschnitt (Raten aus Tag 2050-3250) | beobachtet
+  1650:    9.2 | 29
+  1750:   29.0 | 47
+  1850:   25.4 | 29
+  1950:   21.1 | 36
+  2050:   28.3 | 38
+  2150:   29.3 | 25
+  2250:   28.6 | 26
+  2350:   20.7 | 18
+  2450:   29.3 | 34
+  2550:   29.1 | 24
+  2650:   26.6 | 25
+  2750:   28.0 | 25
+  2850:   28.3 | 26
+  2950:   23.9 | 30
+  3050:   26.4 | 30
+  3150:   29.5 | 27
+  3250:   29.3 | 34
+  3350:   28.0 | 39
+  3450:   28.8 | 44
+  3550:   24.2 | 49
+  3650:    0.7 | 1
+Zeitfenster frueh (Tag 1650 bis 2050): aus den Abstaenden vorhergesagt 84.55, beobachtet 141
+Zeitfenster mitte (Tag 2050 bis 3250): aus den Abstaenden vorhergesagt 328.00, beobachtet 328
+Zeitfenster spaet (Tag 3250 bis 3750): aus den Abstaenden vorhergesagt 111.04, beobachtet 167
+
+4. Nach Viertel des Aktivitaetsrangs (bestaetigte dunkle Laeufe; Erwartung = Rate des Viertels in Tag 2050-3250 mal Besuche)
+Besuche: frueh 235884, mitte 870431, spaet 320068
+Viertel 1: 7778 Sterne; frueh 12 (erwartet 4.3), mitte 16, spaet 6 (erwartet 5.9); am ersten Besuch 1, am letzten 0
+Viertel 2: 8433 Sterne; frueh 19 (erwartet 13.3), mitte 49, spaet 16 (erwartet 18.0); am ersten Besuch 4, am letzten 3
+Viertel 3: 7814 Sterne; frueh 45 (erwartet 29.8), mitte 110, spaet 69 (erwartet 40.4); am ersten Besuch 12, am letzten 11
+Viertel 4: 7905 Sterne; frueh 60 (erwartet 38.5), mitte 142, spaet 74 (erwartet 52.2); am ersten Besuch 18, am letzten 27
+ruhigere Haelfte (Viertel 1 und 2): frueh 31 (erwartet 17.6; Poisson-Wahrscheinlichkeit fuer so viele oder mehr 0.0024), spaet 22 (erwartet 23.9; 0.68)
+aktivere Haelfte (Viertel 3 und 4): frueh 105 (erwartet 68.3; Poisson-Wahrscheinlichkeit fuer so viele oder mehr 2.3e-05), spaet 143 (erwartet 92.7; 7.5e-07)
+ruhigstes Viertel allein: frueh 12 (erwartet 4.3; Poisson-Wahrscheinlichkeit 0.0018)
+
+5. Ereignisse der Hauptsuche (in G) am ersten oder letzten Besuch ihres Sterns
+Verdunkelungen: 124 Ereignisse, am ersten Besuch 11, am letzten 1, bei gleichmaessiger Lage erwartet je 3.1 (Poisson-Wahrscheinlichkeit 0.00041 und 0.96)
+Verdunkelungen, in drei Farben bestaetigt: 25 Ereignisse, am ersten Besuch 3, am letzten 0, bei gleichmaessiger Lage erwartet je 0.6 (Poisson-Wahrscheinlichkeit 0.026 und 1)
+Aufhellungen: 98 Ereignisse, am ersten Besuch 8, am letzten 3, bei gleichmaessiger Lage erwartet je 2.5 (Poisson-Wahrscheinlichkeit 0.0041 und 0.45)

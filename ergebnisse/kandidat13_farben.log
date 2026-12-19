@@ -1,0 +1,52 @@
+Nachtraegliche Pruefung, nicht Teil der festgeschriebenen Plaene.
+Kandidat 13 (HIP 44814): Verdunkelung nach Wellenlaenge
+
+Gaia: 13 Besuche bis Tag 2200, 41 danach. Bezugswert (Median danach, gegen den Median aller Besuche): G +0.23 %, BP +0.32 %, RP +0.18 %; Streuung der Besuche danach: G 0.58 %, BP 0.90 %, RP 0.74 %
+  Tag      Jahr     Senkung G     BP     RP  (Prozent)
+  1694.57  2014.64     7.26   7.92   6.28
+  1772.50  2014.85     5.33   5.98   4.49
+  1794.29  2014.91     5.27   7.30   3.16
+  1858.46  2015.09     4.46   5.02   4.03
+  1888.98  2015.17     2.93   2.70   2.62
+  1925.93  2015.27     2.98   3.28   2.71
+  1956.21  2015.36     4.01   4.54   3.64
+  2025.93  2015.55     1.80   2.71   2.43
+  2051.67  2015.62     2.55   4.19   1.86
+  2090.63  2015.72     1.72   2.30   1.51
+  2110.88  2015.78     1.71   2.99  -0.47
+  2149.12  2015.88     0.57   3.68  -1.62
+  2172.08  2015.95     1.08   1.20   1.04
+Ausgleichsgerade gegen G: BP/G = 1.193 +- 0.067 (13 Besuche), RP/G = 0.812 +- 0.055 (13 Besuche); BP/RP = 1.47 +- 0.13
+Verhaeltnis der Summen (13 Besuche mit beiden Farben): BP/RP = 1.70 +- 0.18
+  Gegenprobe (Besuche 4000-mal neu gezogen): BP/RP der Geraden 16. bis 84. Hundertstel 1.34 bis 1.64
+Erster Besuch allein (Tag 1694.57, 9 Eintraege): G 7.26 %, BP 7.92 %, RP 6.28 %; BP/RP = 1.26
+
+NEOWISE: Bezug sind die 17 Besuche von Tag 2100 bis 5200.
+  Streuung eines Besuchs im Bezugszeitraum (Prozent): Kandidat W1 0.48, W2 0.48; Kandidat minus Begleiter W1 3.55, W2 0.82
+  Tag    Jahr     G (Gaia, gerade verbunden)   Kandidat W1    W2     Kandidat minus Begleiter W1    W2   (Senkung in Prozent)
+    1468 2014.02           --                    1.87   1.46                      3.17   1.14
+    1645 2014.50           --                    2.95   2.14                      2.59   2.64
+    1832 2015.02          4.79                   1.05   1.42                      2.90   1.19
+    2006 2015.49          2.44                   0.46   0.83                      0.09   0.83
+    2197 2016.01          0.84                   0.18  -0.65                     -0.05   0.23
+    2365 2016.47          0.93                  -0.32   0.32                      3.04   0.55
+    2561 2017.01          0.35                  -0.14  -0.93                      3.71  -0.05
+Kandidat allein, W1: Mittel der ersten drei Besuche (Januar 2014 bis Januar 2015) 1.96 +- 0.31 % dunkler als im Bezugszeitraum (6.3-facher Fehler)
+Kandidat allein, W2: Mittel der ersten drei Besuche (Januar 2014 bis Januar 2015) 1.67 +- 0.31 % dunkler als im Bezugszeitraum (5.4-facher Fehler)
+Kandidat minus Begleiter, W1: Mittel der ersten drei Besuche (Januar 2014 bis Januar 2015) 2.89 +- 2.32 % dunkler als im Bezugszeitraum (1.2-facher Fehler)
+Kandidat minus Begleiter, W2: Mittel der ersten drei Besuche (Januar 2014 bis Januar 2015) 1.66 +- 0.53 % dunkler als im Bezugszeitraum (3.1-facher Fehler)
+Begleiter allein, W2: Mittel der ersten drei Besuche -0.22 +- 1.06 % (positiv = dunkler)
+Besuch vom Januar 2014 (Tag 1468, 227 Tage vor dem ersten Gaia-Besuch): Kandidat W1 1.87 % (3.9-fache Streuung), W2 1.46 % (3.1-fache Streuung)
+Gleichlauf von W1 und W2 des Kandidaten im Bezugszeitraum: -0.16
+
+Verhaeltnis der Senkung im Infraroten zur Senkung in G (Gerade durch den Ursprung):
+  NEOWISE-Besuche innerhalb der Gaia-Messzeit bis Tag 2200: Tage 1832, 2006, 2197; G dort 4.79, 2.44, 0.84 %
+  dazu der Besuch vom Juli 2014 (Tag 1645), gerechnet mit dem ersten Gaia-Besuch 50 Tage spaeter (G 7.26 %)
+  Kandidat allein, W1/G, ohne Juli 2014 (3 Besuche): 0.21 +- 0.09
+  Kandidat allein, W1/G, mit Juli 2014 (4 Besuche): 0.34 +- 0.05
+  Kandidat allein, W2/G, ohne Juli 2014 (3 Besuche): 0.28 +- 0.09
+  Kandidat allein, W2/G, mit Juli 2014 (4 Besuche): 0.29 +- 0.05
+  Kandidat minus Begleiter, W1/G, ohne Juli 2014 (3 Besuche): 0.48 +- 0.65
+  Kandidat minus Begleiter, W1/G, mit Juli 2014 (4 Besuche): 0.40 +- 0.39
+  Kandidat minus Begleiter, W2/G, ohne Juli 2014 (3 Besuche): 0.27 +- 0.15
+  Kandidat minus Begleiter, W2/G, mit Juli 2014 (4 Besuche): 0.33 +- 0.09

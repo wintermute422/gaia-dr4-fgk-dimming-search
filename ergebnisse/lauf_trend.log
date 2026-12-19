@@ -1,0 +1,76 @@
+NACHTRAEGLICH (post hoc), nicht Teil der festgeschriebenen Plaene.
+Brauchbare Sterne 34124
+
+== wie festgeschrieben (Median) ==
+alle schwachen Laeufe: dunkel 1172 (Zufall 606.5; ohne 'starke' Paare 516.9), hell 229 (Zufall 312.2; ohne 'starke' Paare 220.0)
+in drei Farben bestaetigt: dunkel 636 (Zufall 160.2; ohne 'starke' Paare 154.6), hell 31 (Zufall 40.4; ohne 'starke' Paare 23.9)
+Schieflage bestaetigt, Zufall wie im Plan: 485.3 +- 23.1
+Schieflage bestaetigt, Zufall ohne 'starke' Paare: 474.4 +- 22.7
+bestaetigte dunkle Laeufe am ersten Besuch 38, am letzten 41; bestaetigte helle am ersten 0, am letzten 3
+bei gleichmaessiger Lage der Laeufe erwartet je Ende: dunkel 15.5, hell 0.8
+Zeitfenster anfang (Tag 1650 bis 2050): Besuche 235884, bestaetigte dunkle 141 (Zufall 27.0), helle 4 (Zufall 4.0), Schieflage 114.0 +- 11.7, je 10.000 Besuche 4.83 +- 0.50
+Zeitfenster mitte (Tag 2050 bis 3250): Besuche 870431, bestaetigte dunkle 328 (Zufall 95.6), helle 22 (Zufall 15.0), Schieflage 225.4 +- 17.5, je 10.000 Besuche 2.59 +- 0.20
+Zeitfenster ende (Tag 3250 bis 3750): Besuche 320068, bestaetigte dunkle 167 (Zufall 32.0), helle 5 (Zufall 4.9), Schieflage 134.9 +- 12.6, je 10.000 Besuche 4.22 +- 0.39
+
+== nach Abzug einer Geraden ==
+alle schwachen Laeufe: dunkel 926 (Zufall 602.3; ohne 'starke' Paare 442.9), hell 260 (Zufall 392.3; ohne 'starke' Paare 251.0)
+in drei Farben bestaetigt: dunkel 358 (Zufall 89.5; ohne 'starke' Paare 83.2), hell 31 (Zufall 51.7; ohne 'starke' Paare 28.6)
+Schieflage bestaetigt, Zufall wie im Plan: 289.2 +- 18.6
+Schieflage bestaetigt, Zufall ohne 'starke' Paare: 272.4 +- 17.7
+bestaetigte dunkle Laeufe am ersten Besuch 20, am letzten 18; bestaetigte helle am ersten 2, am letzten 2
+bei gleichmaessiger Lage der Laeufe erwartet je Ende: dunkel 8.6, hell 0.8
+Zeitfenster anfang (Tag 1650 bis 2050): Besuche 235884, bestaetigte dunkle 63 (Zufall 14.5), helle 7 (Zufall 4.7), Schieflage 46.2 +- 8.3, je 10.000 Besuche 1.96 +- 0.35
+Zeitfenster mitte (Tag 2050 bis 3250): Besuche 870431, bestaetigte dunkle 231 (Zufall 51.4), helle 20 (Zufall 17.9), Schieflage 177.5 +- 15.1, je 10.000 Besuche 2.04 +- 0.17
+Zeitfenster ende (Tag 3250 bis 3750): Besuche 320068, bestaetigte dunkle 64 (Zufall 17.3), helle 4 (Zufall 6.0), Schieflage 48.7 +- 8.1, je 10.000 Besuche 1.52 +- 0.25
+
+== nach Abzug einer Parabel ==
+alle schwachen Laeufe: dunkel 785 (Zufall 588.7; ohne 'starke' Paare 397.4), hell 288 (Zufall 449.4; ohne 'starke' Paare 265.8)
+in drei Farben bestaetigt: dunkel 239 (Zufall 65.7; ohne 'starke' Paare 57.2), hell 23 (Zufall 47.1; ohne 'starke' Paare 23.1)
+Schieflage bestaetigt, Zufall wie im Plan: 197.4 +- 15.5
+Schieflage bestaetigt, Zufall ohne 'starke' Paare: 181.9 +- 15.0
+bestaetigte dunkle Laeufe am ersten Besuch 7, am letzten 9; bestaetigte helle am ersten 0, am letzten 2
+bei gleichmaessiger Lage der Laeufe erwartet je Ende: dunkel 5.6, hell 0.6
+Zeitfenster anfang (Tag 1650 bis 2050): Besuche 235884, bestaetigte dunkle 29 (Zufall 9.9), helle 3 (Zufall 3.8), Schieflage 19.9 +- 5.6, je 10.000 Besuche 0.84 +- 0.24
+Zeitfenster mitte (Tag 2050 bis 3250): Besuche 870431, bestaetigte dunkle 174 (Zufall 35.5), helle 15 (Zufall 14.5), Schieflage 138.0 +- 13.3, je 10.000 Besuche 1.59 +- 0.15
+Zeitfenster ende (Tag 3250 bis 3750): Besuche 320068, bestaetigte dunkle 36 (Zufall 11.9), helle 5 (Zufall 4.8), Schieflage 23.9 +- 6.3, je 10.000 Besuche 0.75 +- 0.20
+
+Je Zeitabschnitt (100 Tage): Besuche | bestaetigte dunkle Laeufe echt (Zufall ohne 'starke'): Median | Gerade | Parabel
+  1650:   31671 |   29 (  3.7) |   13 (  2.0) |    6 (  1.3)
+  1750:   75634 |   47 (  8.4) |   25 (  4.7) |    6 (  3.1)
+  1850:   70749 |   29 (  8.2) |   14 (  4.5) |    7 (  3.0)
+  1950:   57830 |   36 (  6.6) |   11 (  3.4) |   10 (  2.4)
+  2050:   75147 |   38 (  8.2) |   21 (  4.5) |   21 (  3.2)
+  2150:   76357 |   25 (  8.3) |   15 (  4.6) |   14 (  3.1)
+  2250:   74304 |   26 (  8.2) |   19 (  4.3) |   15 (  2.9)
+  2350:   60923 |   18 (  6.8) |   13 (  3.4) |   10 (  2.4)
+  2450:   75035 |   34 (  8.1) |   23 (  4.3) |   17 (  2.8)
+  2550:   76530 |   24 (  8.0) |   19 (  4.2) |    8 (  3.0)
+  2650:   70776 |   25 (  7.7) |   21 (  3.9) |   10 (  2.7)
+  2750:   73316 |   25 (  8.3) |   23 (  4.6) |   13 (  3.1)
+  2850:   77216 |   26 (  8.7) |   22 (  4.6) |   14 (  3.3)
+  2950:   62631 |   30 (  6.8) |   18 (  4.0) |   15 (  2.7)
+  3050:   71968 |   30 (  8.2) |   21 (  4.5) |   20 (  3.1)
+  3150:   76228 |   27 (  8.3) |   16 (  4.6) |   17 (  3.1)
+  3250:   76783 |   34 (  8.8) |   11 (  4.8) |    8 (  3.2)
+  3350:   75207 |   39 (  8.3) |   14 (  4.4) |    9 (  3.1)
+  3450:   73954 |   44 (  8.3) |   14 (  4.4) |   10 (  3.0)
+  3550:   76641 |   49 (  6.3) |   22 (  3.5) |    9 (  2.4)
+  3650:   17483 |    1 (  0.3) |    3 (  0.2) |    0 (  0.1)
+
+angepasste Steigung in G (Prozent pro Jahr): Median 0.001, 16. bis 84. Hundertstel -0.042 bis 0.044; Betrag ueber 0,1 bei 14.9 % der Sterne
+Sterne mit bestaetigtem dunklem Lauf: 616; davon nach Abzug der Geraden ohne Lauf 295 (Betrag der Steigung im Median 0.120 Prozent pro Jahr, 51 % werden dunkler), weiter mit Lauf 321 (Betrag der Steigung im Median 0.045); alle Sterne: 0.023
+
+Schieflage der bestaetigten Laeufe je 100 Sterne (Zufall wie im Plan), alle Sterne und nach Viertel des Aktivitaetsrangs:
+wie festgeschrieben (Median): alle 1.42 +- 0.07; Viertel 1: 0.30 +- 0.08; Viertel 2: 0.72 +- 0.10; Viertel 3: 2.21 +- 0.17; Viertel 4: 2.73 +- 0.19; Faktor 9.0
+nach Abzug einer Geraden: alle 0.85 +- 0.06; Viertel 1: 0.23 +- 0.07; Viertel 2: 0.54 +- 0.09; Viertel 3: 1.15 +- 0.13; Viertel 4: 1.47 +- 0.15; Faktor 6.5
+nach Abzug einer Parabel: alle 0.58 +- 0.05; Viertel 1: 0.17 +- 0.06; Viertel 2: 0.36 +- 0.07; Viertel 3: 0.72 +- 0.10; Viertel 4: 1.02 +- 0.12; Faktor 5.8
+
+Bestaetigte dunkle Laeufe vor Tag 2050 im ruhigsten Viertel (Erwartung aus der Rate in Tag 2050-3250):
+wie festgeschrieben (Median): 12 (erwartet 4.3)
+nach Abzug einer Geraden: 6 (erwartet 3.0)
+nach Abzug einer Parabel: 5 (erwartet 2.4)
+
+Bestaetigte dunkle Laeufe am Anfang (vor Tag 2050) und am Ende (ab Tag 3250) nach Haelfte des Aktivitaetsrangs (Erwartung aus der Rate der Haelfte in Tag 2050-3250; Poisson-Wahrscheinlichkeit fuer so viele oder mehr):
+wie festgeschrieben (Median): ruhigere Haelfte frueh 31 (erwartet 17.6; 0.0024); ruhigere Haelfte spaet 22 (erwartet 23.9; 0.68); aktivere Haelfte frueh 105 (erwartet 68.3; 2.3e-05); aktivere Haelfte spaet 143 (erwartet 92.7; 7.5e-07)
+nach Abzug einer Geraden: ruhigere Haelfte frueh 18 (erwartet 14.9; 0.24); ruhigere Haelfte spaet 11 (erwartet 20.2; 0.99); aktivere Haelfte frueh 43 (erwartet 45.0; 0.64); aktivere Haelfte spaet 50 (erwartet 61.0; 0.93)
+nach Abzug einer Parabel: ruhigere Haelfte frueh 10 (erwartet 10.8; 0.64); ruhigere Haelfte spaet 8 (erwartet 14.7; 0.98); aktivere Haelfte frueh 18 (erwartet 33.3; 1); aktivere Haelfte spaet 26 (erwartet 45.2; 1)

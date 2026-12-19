@@ -1,14 +1,15 @@
 # Astropaper: Suche nach Sternen mit unerklärten Verdunkelungen
 
-Stand: 9. Dezember 2026. Gaia DR4 ist seit 2. Dezember 2026 da, die Messreihen werden geladen.
+Stand: 19. Dezember 2026. Alle Messreihen sind geladen, die Läufe mit den festgeschriebenen Regeln sind gelaufen, und der erste vollständige Entwurf des Papers liegt in `paper/` (nicht eingereicht).
 
 ## Ordner
 
 - `laborbuch/` Was wir gemacht haben, in Alltagssprache. Hier zuerst lesen. Die Pläne: `analyseplan.md` (Hauptsuche), `zusatzplan.md` (Zusatzsuchen) und `regel_einzelmessungen.md` (welche Messungen zählen). Dazu `zusatzplan2.md` (fünf Zusätze, festgeschrieben am 17. Dezember). Englische Fassung jedes Eintrags unter gleichem Dateinamen in `laborbuch/en/`; das deutsche Original gilt.
 - `code/` Die Programme (Python).
-- `daten/` Geladene Daten mit Herkunft.
+- `ergebnisse/` Protokolle und Tabellen aller Läufe, die Einzelblätter der 13 Kandidaten.
+- `daten/` Geladene Daten mit Herkunft: Stichprobe, Kataloge für die Filter, TESS-Dateien der Kandidaten (`tess/`), ASAS-SN (`asassn/`). In `daten/messreihen/` liegen alle Gaia-Messreihen: `stapel_alle.tar` (die 2.041 Stapel, wie sie vom Gaia-Archiv kamen) und `alle_messreihen.pkl` (dieselben Daten als eine Tabelle, gebaut von `code/messreihen_speicher.py` mit pandas 3.0). Messreihen und TESS-Dateien kommen nicht ins GitHub-Archiv.
 - `literatur/` Gelesene Arbeiten: `uebersicht.md` (Zusammenschau, hier zuerst lesen), `leseliste.md` (wann und wie gelesen), `boegen/` (ein Bewertungsbogen je Arbeit).
-- `paper/` Das Manuskript (noch leer).
+- `paper/` Das Manuskript für Astronomy & Astrophysics (Entwurf vom 19. Dezember 2026) samt den Programmen, die jede Zahl und jede Abbildung darin aus `ergebnisse/` erzeugen. Anleitung in `paper/README.md`. Die Vorlagendateien `aa.cls`, `aa.bst` und `linenoaa.sty` liegen zum Bauen hier, kommen aber wegen des Urheberrechts nicht ins GitHub-Archiv.
 - `abbildungen/` Die Bilder für die englische `README.md` (Startseite des GitHub-Archivs).
 
 ## Programme
@@ -34,6 +35,18 @@ Stand: 9. Dezember 2026. Gaia DR4 ist seit 2. Dezember 2026 da, die Messreihen w
 | `code/test_sammel.py`, `test_zusatz2.py` | Prüfen den Zusatzplan 2 mit eingesetzten Signalen |
 | `code/pruefpaket.py` | Prüfpaket für einen einzelnen Kandidaten (Umgebung, NEOWISE, weitere DR4-Zeitreihen) |
 | `code/readme_grafiken.py` | Zeichnet die Bilder für die README neu |
+| `code/messreihen_speicher.py`, `trefferquote.py` | Alle Messreihen als eine Tabelle; Trefferquote der ganzen Suche auf der ganzen Stichprobe (Einsetz-Test fürs Paper, Gitter nach den Läufen gewählt) |
+| `code/lade_doppelsterne.py`, `sterne_filter.py`, `lade_aktivitaet.py`, `lade_tic.py` | Kataloge für alle Sterne: Doppelstern-Tabellen, Filter 1, 2 und 4 je Stern (Nenner der Häufigkeit), Aktivitätsindex, TESS-Katalog |
+| `code/roh_suche.py` | Hauptsuche ohne die Regel für Einzelmessungen (Bericht fürs Paper) |
+| `code/paper_daten.py`, `paper_nachtrag.py` | Zwischendaten und Zählungen fürs Paper (nachträglich) |
+| `code/aktivitaet.py` | Nachträglich: Kandidaten und Sammeltest nach chromosphärischer Aktivität |
+| `code/begleiter_kandidat13.py`, `neowise_begleiter13.py`, `kandidat13_farben.py` | Nachträglich: Kandidat 13 und sein Begleitstern, Infrarot, Wellenlängenabhängigkeit |
+| `code/tess_kandidaten.py`, `tess_perioden.py`, `tess_nachbarn.py`, `tess_kopfzeilen.py`, `tess_kandidat12.py` | TESS-Lichtkurven der Kandidaten: Kennzahlen, Perioden, Fremdlicht, Kandidat 12 während seines Ereignisses |
+| `code/neowise_kandidaten.py`, `kandidaten_hinweise.py`, `kandidaten_durchgaenge.py` | Prüfungen je Kandidat: Infrarot im Zeitverlauf, Ausreißer-Hinweise der Gaia-Auswertung, Ereignisbesuche nach Teleskop und Vergleichssterne |
+| `code/zeit_farben.py`, `zeit_teleskope.py`, `nachbar_zeit.py`, `nachbar_abstand.py`, `doppelte_durchgaenge.py` | Nachträglich: Farbe und Teleskop-Übereinstimmung der zu dunklen frühen Besuche, Nachbar-Kontrolle nach Zeitraum und Abstand, doppelt geführte Einträge |
+| `code/sammel_nachtrag.py`, `lauf_raender.py`, `lauf_trend.py` | Nachträglich: Sammeltest nach der Zeit, Läufe an den Rändern der Messzeit, Sammeltest mit Gerade oder Parabel als Bezugslinie |
+| `code/tabbys_stern.py` | Nachträglich: Tabbys Stern mit der festgeschriebenen Kette |
+| `paper/zahlen.py`, `abbildungen.py`, `quellen/baue_bib.py`, `baue.sh` | Zahlen, Abbildungen, Literaturverzeichnis und PDF des Papers |
 | `code/einrichten.bat`, `status.bat`, `stoppen.bat` | Ladeprogramm auf dem Windows-Rechner einrichten, Stand ansehen, anhalten |
 
 ## Ausführen
@@ -41,3 +54,5 @@ Stand: 9. Dezember 2026. Gaia DR4 ist seit 2. Dezember 2026 da, die Messreihen w
 Einmalig: `pip install numpy scipy pandas matplotlib astropy astroquery requests`
 
 Dann im Ordner `code`: `python stichprobe.py` und `python test_kuenstlich.py`.
+
+Für Läufe über alle Sterne die Stapel aus `daten/messreihen/stapel_alle.tar` in einen Ordner `daten/messreihen/` neben `code/` entpacken. Das Paper bauen: siehe `paper/README.md`.

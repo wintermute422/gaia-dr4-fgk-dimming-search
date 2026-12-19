@@ -1,0 +1,265 @@
+\begin{thebibliography}{65}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+
+\bibitem[{Ansdell {et~al.}(2016)Ansdell, Gaidos, Rappaport,
+  {et~al.}}]{Ansdell2016}
+Ansdell, M., Gaidos, E., Rappaport, S.~A., {et~al.} 2016, \apj, 816, 69
+
+\bibitem[{{Astropy Collaboration} {et~al.}(2022){Astropy Collaboration},
+  Price-Whelan, Lim, {et~al.}}]{Astropy2022}
+{Astropy Collaboration}, Price-Whelan, A.~M., Lim, P.~L., {et~al.} 2022, \apj,
+  935, 167
+
+\bibitem[{Bell {et~al.}(2026)Bell, MacGregor, Howard, {et~al.}}]{Bell2026}
+Bell, A., MacGregor, M.~A., Howard, W.~S., {et~al.} 2026, arXiv e-prints,
+  arXiv:2612.25147
+
+\bibitem[{Bellm {et~al.}(2019)Bellm, Kulkarni, Graham, {et~al.}}]{Bellm2019}
+Bellm, E.~C., Kulkarni, S.~R., Graham, M.~J., {et~al.} 2019, \pasp, 131, 018002
+
+\bibitem[{Bodman {et~al.}(2018)Bodman, Wright, Boyajian, \& Ellis}]{Bodman2018}
+Bodman, E., Wright, J., Boyajian, T., \& Ellis, T. 2018, arXiv e-prints,
+  arXiv:1806.08842
+
+\bibitem[{Boyajian {et~al.}(2018)Boyajian, Alonso, Ammerman,
+  {et~al.}}]{Boyajian2018}
+Boyajian, T.~S., Alonso, R., Ammerman, A., {et~al.} 2018, \apjl, 853, L8
+
+\bibitem[{Boyajian {et~al.}(2016)Boyajian, LaCourse, Rappaport,
+  {et~al.}}]{Boyajian2016}
+Boyajian, T.~S., LaCourse, D.~M., Rappaport, S.~A., {et~al.} 2016, \mnras, 457,
+  3988
+
+\bibitem[{Caldwell {et~al.}(2020)Caldwell, Tenenbaum, Twicken,
+  {et~al.}}]{Caldwell2020}
+Caldwell, D.~A., Tenenbaum, P., Twicken, J.~D., {et~al.} 2020, Research Notes
+  of the AAS, 4, 201
+
+\bibitem[{Casagrande \& VandenBerg(2018)}]{Casagrande2018}
+Casagrande, L. \& VandenBerg, D.~A. 2018, \mnras, 479, L102
+
+\bibitem[{Chornay {et~al.}(2026)Chornay, Holl, Rimoldini,
+  {et~al.}}]{Chornay2026}
+Chornay, N., Holl, B., Rimoldini, L., {et~al.} 2026, arXiv e-prints,
+  arXiv:2612.02893
+
+\bibitem[{Cutri {et~al.}(2013)Cutri, Wright, Conrow, {et~al.}}]{Cutri2013}
+Cutri, R.~M., Wright, E.~L., Conrow, T., {et~al.} 2013, {Explanatory Supplement
+  to the AllWISE Data Release Products}, IPAC/Caltech
+
+\bibitem[{Deeg {et~al.}(2018)Deeg, Alonso, Nespral, \& Boyajian}]{Deeg2018}
+Deeg, H.~J., Alonso, R., Nespral, D., \& Boyajian, T. 2018, \aap, 610, L12
+
+\bibitem[{Distefano {et~al.}(2023)Distefano, Lanzafame, Brugaletta,
+  {et~al.}}]{Distefano2023}
+Distefano, E., Lanzafame, A.~C., Brugaletta, E., {et~al.} 2023, \aap, 674, A20
+
+\bibitem[{Distefano {et~al.}(2026)Distefano, Lanzafame, Lanza,
+  {et~al.}}]{Distefano2026}
+Distefano, E., Lanzafame, A.~C., Lanza, A.~F., {et~al.} 2026, \aap, in press
+
+\bibitem[{{ESA} \& {DPAC}(2026)}]{GaiaDR4doc}
+{ESA} \& {DPAC}. 2026, {Gaia Data Release 4 Documentation, release 1.0},
+  European Space Agency and Gaia Data Processing and Analysis Consortium,
+  \url{https://gea.esac.esa.int/archive/documentation/GDR4/}
+
+\bibitem[{{Gaia Collaboration} {et~al.}(2026){Gaia Collaboration}, Brown,
+  Vallenari, {et~al.}}]{GaiaDR4}
+{Gaia Collaboration}, Brown, A. G.~A., Vallenari, A., {et~al.} 2026, arXiv
+  e-prints, arXiv:2612.06191
+
+\bibitem[{{Gaia Collaboration} {et~al.}(2016){Gaia Collaboration}, Prusti,
+  de~Bruijne, Brown, {et~al.}}]{GaiaMission2016}
+{Gaia Collaboration}, Prusti, T., de~Bruijne, J. H.~J., Brown, A. G.~A.,
+  {et~al.} 2016, \aap, 595, A1
+
+\bibitem[{{Gaia Collaboration} {et~al.}(2021){Gaia Collaboration}, Smart,
+  Sarro, {et~al.}}]{GCNS2021}
+{Gaia Collaboration}, Smart, R.~L., Sarro, L.~M., {et~al.} 2021, \aap, 649, A6
+
+\bibitem[{{Gaia Collaboration} {et~al.}(2023){Gaia Collaboration}, Vallenari,
+  Brown, {et~al.}}]{GaiaDR3}
+{Gaia Collaboration}, Vallenari, A., Brown, A. G.~A., {et~al.} 2023, \aap, 674,
+  A1
+
+\bibitem[{Gavras {et~al.}(2026)Gavras, Rimoldini, Chornay,
+  {et~al.}}]{Gavras2026}
+Gavras, P., Rimoldini, L., Chornay, N., {et~al.} 2026, arXiv e-prints,
+  arXiv:2612.05842
+
+\bibitem[{Gehrels(1986)}]{Gehrels1986}
+Gehrels, N. 1986, \apj, 303, 336
+
+\bibitem[{Harris {et~al.}(2020)Harris, Millman, van~der Walt,
+  {et~al.}}]{Harris2020}
+Harris, C.~R., Millman, K.~J., van~der Walt, S.~J., {et~al.} 2020, \nat, 585,
+  357
+
+\bibitem[{Holl {et~al.}(2023)Holl, Fabricius, Portell, {et~al.}}]{Holl2023}
+Holl, B., Fabricius, C., Portell, J., {et~al.} 2023, \aap, 674, A25
+
+\bibitem[{Huang {et~al.}(2020{\natexlab{a}})Huang, Vanderburg, P{\'a}l,
+  {et~al.}}]{Huang2020a}
+Huang, C.~X., Vanderburg, A., P{\'a}l, A., {et~al.} 2020{\natexlab{a}},
+  Research Notes of the AAS, 4, 204
+
+\bibitem[{Huang {et~al.}(2020{\natexlab{b}})Huang, Vanderburg, P{\'a}l,
+  {et~al.}}]{Huang2020b}
+Huang, C.~X., Vanderburg, A., P{\'a}l, A., {et~al.} 2020{\natexlab{b}},
+  Research Notes of the AAS, 4, 206
+
+\bibitem[{Hunter(2007)}]{Hunter2007}
+Hunter, J.~D. 2007, Computing in Science \& Engineering, 9, 90
+
+\bibitem[{Jenkins {et~al.}(2016)Jenkins, Twicken, McCauliff,
+  {et~al.}}]{Jenkins2016}
+Jenkins, J.~M., Twicken, J.~D., McCauliff, S., {et~al.} 2016, Proc. SPIE, 9913,
+  99133E
+
+\bibitem[{JoHantgen {et~al.}(2026)JoHantgen, Rowan, For{\'e}s-Toribio,
+  {et~al.}}]{JoHantgen2026}
+JoHantgen, B., Rowan, D.~M., For{\'e}s-Toribio, R., {et~al.} 2026, The Open
+  Journal of Astrophysics, 9, 156224
+
+\bibitem[{Kenworthy {et~al.}(2023)Kenworthy, Lock, Kennedy,
+  {et~al.}}]{Kenworthy2023}
+Kenworthy, M., Lock, S., Kennedy, G., {et~al.} 2023, \nat, 622, 251
+
+\bibitem[{Kochanek {et~al.}(2017)Kochanek, Shappee, Stanek,
+  {et~al.}}]{Kochanek2017}
+Kochanek, C.~S., Shappee, B.~J., Stanek, K.~Z., {et~al.} 2017, \pasp, 129,
+  104502
+
+\bibitem[{LaCourse(2016)}]{LaCourse2016}
+LaCourse, D.~M. 2016, {The NASA K2 Mission has yet to observe an analog of
+  Tabby's Star}, Journal of Brief Ideas, Zenodo record 59494 (not refereed)
+
+\bibitem[{Lanzafame {et~al.}(2023)Lanzafame, Brugaletta, Fr{\'e}mat,
+  {et~al.}}]{Lanzafame2023}
+Lanzafame, A.~C., Brugaletta, E., Fr{\'e}mat, Y., {et~al.} 2023, \aap, 674, A30
+
+\bibitem[{Madurga-Favieres {et~al.}(2026)Madurga-Favieres, Str{\o}m, Wilson,
+  Heidari, \& Kiefer}]{Madurga2026}
+Madurga-Favieres, C., Str{\o}m, P.~A., Wilson, T.~G., Heidari, N., \& Kiefer,
+  F. 2026, arXiv e-prints, arXiv:2607.20643
+
+\bibitem[{Mahlke {et~al.}(2026)Mahlke, Balossi, Carry, \&
+  Tinaut-Ruano}]{Mahlke2026}
+Mahlke, M., Balossi, R., Carry, B., \& Tinaut-Ruano, F. 2026, arXiv e-prints,
+  arXiv:2612.11155
+
+\bibitem[{Mainzer {et~al.}(2014)Mainzer, Bauer, Cutri, {et~al.}}]{Mainzer2014}
+Mainzer, A., Bauer, J., Cutri, R.~M., {et~al.} 2014, \apj, 792, 30
+
+\bibitem[{Ma{\'\i}z~Apell{\'a}niz {et~al.}(2023)Ma{\'\i}z~Apell{\'a}niz,
+  Holgado, Pantaleoni~Gonz{\'a}lez, \& Caballero}]{MaizApellaniz2023}
+Ma{\'\i}z~Apell{\'a}niz, J., Holgado, G., Pantaleoni~Gonz{\'a}lez, M., \&
+  Caballero, J.~A. 2023, \aap, 677, A137
+
+\bibitem[{Marshall {et~al.}(2023)Marshall, Ertel, Kemper,
+  {et~al.}}]{Marshall2023}
+Marshall, J.~P., Ertel, S., Kemper, F., {et~al.} 2023, \apj, 954, 140
+
+\bibitem[{McKinney(2010)}]{McKinney2010}
+McKinney, W. 2010, in Proceedings of the 9th Python in Science Conference, ed.
+  S.~{van der Walt} \& J.~Millman, 56
+
+\bibitem[{Meng {et~al.}(2017)Meng, Rieke, Dubois, {et~al.}}]{Meng2017}
+Meng, H. Y.~A., Rieke, G., Dubois, F., {et~al.} 2017, \apj, 847, 131
+
+\bibitem[{Montet \& Simon(2016)}]{Montet2016}
+Montet, B.~T. \& Simon, J.~D. 2016, \apjl, 830, L39
+
+\bibitem[{Montet {et~al.}(2017)Montet, Tovar, \& Foreman-Mackey}]{Montet2017}
+Montet, B.~T., Tovar, G., \& Foreman-Mackey, D. 2017, \apj, 851, 116
+
+\bibitem[{Patel {et~al.}(2014)Patel, Metchev, \& Heinze}]{Patel2014}
+Patel, R.~I., Metchev, S.~A., \& Heinze, A. 2014, \apjs, 212, 10
+
+\bibitem[{Petz \& Kochanek(2025)}]{PetzKochanek2025}
+Petz, S. \& Kochanek, C.~S. 2025, \mnras, 539, 1065
+
+\bibitem[{Petz {et~al.}(2025)Petz, Kochanek, Stanek, {et~al.}}]{Petz2025}
+Petz, S., Kochanek, C.~S., Stanek, K.~Z., {et~al.} 2025, The Open Journal of
+  Astrophysics, 8, 146690
+
+\bibitem[{Rappaport {et~al.}(2019)Rappaport, Vanderburg, Kristiansen,
+  {et~al.}}]{Rappaport2019}
+Rappaport, S., Vanderburg, A., Kristiansen, M.~H., {et~al.} 2019, \mnras, 488,
+  2455
+
+\bibitem[{Reinhold {et~al.}(2019)Reinhold, Bell, Kuszlewicz, Hekker, \&
+  Shapiro}]{Reinhold2019}
+Reinhold, T., Bell, K.~J., Kuszlewicz, J., Hekker, S., \& Shapiro, A.~I. 2019,
+  \aap, 621, A21
+
+\bibitem[{Ricker {et~al.}(2015)Ricker, Winn, Vanderspek, {et~al.}}]{Ricker2015}
+Ricker, G.~R., Winn, J.~N., Vanderspek, R., {et~al.} 2015, Journal of
+  Astronomical Telescopes, Instruments, and Systems, 1, 014003
+
+\bibitem[{Riello {et~al.}(2021)Riello, De~Angeli, Evans, {et~al.}}]{Riello2021}
+Riello, M., De~Angeli, F., Evans, D.~W., {et~al.} 2021, \aap, 649, A3
+
+\bibitem[{Schaefer {et~al.}(2018)Schaefer, Bentley, Boyajian,
+  {et~al.}}]{Schaefer2018}
+Schaefer, B.~E., Bentley, R.~O., Boyajian, T.~S., {et~al.} 2018, \mnras, 481,
+  2235
+
+\bibitem[{Schmidt(2019)}]{Schmidt2019}
+Schmidt, E.~G. 2019, \apjl, 880, L7
+
+\bibitem[{Schmidt(2022)}]{Schmidt2022}
+Schmidt, E.~G. 2022, \aj, 163, 10
+
+\bibitem[{Shapiro {et~al.}(2014)Shapiro, Solanki, Krivova,
+  {et~al.}}]{Shapiro2014}
+Shapiro, A.~I., Solanki, S.~K., Krivova, N.~A., {et~al.} 2014, \aap, 569, A38
+
+\bibitem[{Shappee {et~al.}(2014)Shappee, Prieto, Grupe, {et~al.}}]{Shappee2014}
+Shappee, B.~J., Prieto, J.~L., Grupe, D., {et~al.} 2014, \apj, 788, 48
+
+\bibitem[{Simon {et~al.}(2018)Simon, Shappee, Pojmanski, {et~al.}}]{Simon2018}
+Simon, J.~D., Shappee, B.~J., Pojmanski, G., {et~al.} 2018, \apj, 853, 77
+
+\bibitem[{Socas-Navarro(2026)}]{SocasNavarro2026}
+Socas-Navarro, H. 2026, arXiv e-prints, arXiv:2609.02726
+
+\bibitem[{Tzanidakis {et~al.}(2023)Tzanidakis, Davenport, Bellm, \&
+  Wang}]{Tzanidakis2023}
+Tzanidakis, A., Davenport, J. R.~A., Bellm, E.~C., \& Wang, Y. 2023, \apj, 955,
+  69
+
+\bibitem[{Tzanidakis {et~al.}(2025)Tzanidakis, Davenport, Caplar,
+  {et~al.}}]{Tzanidakis2025}
+Tzanidakis, A., Davenport, J. R.~A., Caplar, N., {et~al.} 2025, \apj, 991, 118
+
+\bibitem[{Virtanen {et~al.}(2020)Virtanen, Gommers, Oliphant,
+  {et~al.}}]{Virtanen2020}
+Virtanen, P., Gommers, R., Oliphant, T.~E., {et~al.} 2020, Nature Methods, 17,
+  261
+
+\bibitem[{Wang \& Chen(2019)}]{WangChen2019}
+Wang, S. \& Chen, X. 2019, \apj, 877, 116
+
+\bibitem[{Wolk \& Guillochon(2026)}]{WolkGuillochon2026}
+Wolk, J. \& Guillochon, J. 2026, arXiv e-prints, arXiv:2612.21476
+
+\bibitem[{Wright {et~al.}(2010)Wright, Eisenhardt, Mainzer,
+  {et~al.}}]{Wright2010}
+Wright, E.~L., Eisenhardt, P. R.~M., Mainzer, A., {et~al.} 2010, \aj, 140, 1868
+
+\bibitem[{Wright(2018)}]{Wright2018}
+Wright, J.~T. 2018, Research Notes of the AAS, 2, 16
+
+\bibitem[{Wright \& Sigurdsson(2016)}]{WrightSigurdsson2016}
+Wright, J.~T. \& Sigurdsson, S. 2016, \apjl, 829, L3
+
+\bibitem[{Wyatt {et~al.}(2018)Wyatt, van Lieshout, Kennedy, \&
+  Boyajian}]{Wyatt2018}
+Wyatt, M.~C., van Lieshout, R., Kennedy, G.~M., \& Boyajian, T.~S. 2018,
+  \mnras, 473, 5286
+
+\bibitem[{Zhu \& Liu(2026)}]{ZhuLiu2026}
+Zhu, W. \& Liu, Q. 2026, arXiv e-prints, arXiv:2610.34806
+
+\end{thebibliography}

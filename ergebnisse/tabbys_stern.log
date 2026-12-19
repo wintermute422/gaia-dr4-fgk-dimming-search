@@ -1,0 +1,13 @@
+NACHTRAEGLICH (post hoc), nicht Teil der festgeschriebenen Plaene.
+Durchgaenge: 93, davon mit gueltigem G nach der Regel fuer Einzelmessungen: 88
+Besuche: roh 58, bereinigt 56; Tage 1767.4 bis 3660.2; mittlerer Abstand (Median) 32.8 Tage
+uebliche Schwankung (Prozent): G 0.36, BP 0.48, RP 0.42
+Schwelle der Hauptsuche: 2.00 Prozent; Verdunkelungen: 0, Aufhellungen: 0, zu unruhig: False
+tiefste Besuche (Tag, G, BP, RP in Prozent unter dem Normalwert):
+     3000.1   1.65   2.07   0.98
+     2719.9   1.43   2.18   0.90
+     2783.9   0.96   1.26   0.66
+     2741.8   0.79   0.72   0.57
+     2800.7   0.62   0.53   0.45
+Trend in G: -0.14 +- 0.04 Prozent pro Jahr; erste Haelfte -0.29, zweite Haelfte +0.32; stetig: False
+Trend in BP: -0.18 +- 0.05; in RP: -0.07 +- 0.03

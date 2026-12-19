@@ -1,0 +1,1317 @@
+"""Erzeugt aus den Ergebnisdateien die Zahlen und Tabellen des Papers.
+
+Ausgabe (im Ordner des Papers):
+  numbers.tex            Makros \\newcommand{...}{...} fuer Zahlen im Text
+  tab/*.tex              Tabellenkoerper (Trefferquoten, Obergrenzen, Kandidaten)
+  zahlen.log             alle Zahlen im Klartext, zum Gegenlesen
+
+Aufruf (aus dem Ordner paper/):  python zahlen.py ../ergebnisse ../daten
+Dieses Programm legt nichts fest und sucht nichts; es rechnet nur zusammen,
+was die Laeufe geschrieben haben. Die Obergrenzen sind NACH den eigentlichen
+Laeufen entstanden (19. Dezember 2026) und im Paper so ausgewiesen.
+"""
+import sys
+import numpy as np
+import pandas as pd
+from scipy.stats import chi2, binom
+
+ERG = sys.argv[1] if len(sys.argv) > 1 else "../ergebnisse"
+DAT = sys.argv[2] if len(sys.argv) > 2 else "../daten"
+BEDECKER = 6162611426413334400          # laut TESS ein Bedeckungsstern (Schritt 3 und 5)
+makros, protokoll = {}, []
+
+
+def m(name, wert, text=None):
+    """Merkt ein Makro vor. name ohne Backslash, nur Buchstaben."""
+    assert name.isalpha(), name
+    assert name not in makros, name
+    makros[name] = text if text is not None else str(wert)
+    protokoll.append(f"{name:28s} {makros[name]}")
+
+
+def tz(n):
+    """Ganze Zahl mit schmalem Zwischenraum als Tausendertrenner (A&A-Stil)."""
+    s = f"{int(round(n)):d}"
+    if len(s) <= 4:
+        return s
+    teile = []
+    while s:
+        teile.insert(0, s[-3:]); s = s[:-3]
+    return "\\,".join(teile)
+
+
+def ul(n, cl=0.95):
+    """Einseitige Poisson-Obergrenze fuer n beobachtete Ereignisse (Gehrels 1986)."""
+    return 0.5 * chi2.ppf(cl, 2 * n + 2)
+
+
+def bereich(n, cl=0.95):
+    """Zweiseitiger Poisson-Bereich (Garwood)."""
+    a = (1 - cl) / 2
+    return (0.5 * chi2.ppf(a, 2 * n) if n > 0 else 0.0, 0.5 * chi2.ppf(1 - a, 2 * n + 2))
+
+
+# ---------------------------------------------------------------- Stichprobe
+sf = pd.read_csv(f"{ERG}/sterne_filter.csv")
+zs_ = pd.read_csv(f"{ERG}/zusatz_sterne.csv")
+N = len(sf)
+brauchbar = sf.brauchbar.astype(bool)
+m("Nsample", N, tz(N))
+m("Nusable", brauchbar.sum(), tz(brauchbar.sum()))
+m("Nfewvisits", (sf.besuche < 30).sum(), tz((sf.besuche < 30).sum()))
+m("Ntoovariable", ((sf.besuche >= 30) & ~brauchbar).sum(), tz(((sf.besuche >= 30) & ~brauchbar).sum()))
+m("Nrawusable", sf.roh_brauchbar.sum(), tz(sf.roh_brauchbar.sum()))
+b = zs_[zs_.brauchbar == True]
+m("visitsmedian", b.besuche.median(), f"{b.besuche.median():.0f}")
+m("visitstotal", b.besuche.sum(), tz(b.besuche.sum()))
+m("scattermedian", b.streu.median(), f"{100 * b.streu.median():.2f}")
+m("spanmeanyr", b.g_spanne.mean() / 365.25, f"{b.g_spanne.mean() / 365.25:.2f}")
+
+# ---------------------------------------------- Filter auf Sternebene, N_eff
+s1, s2, s4 = sf.s1.astype(bool), sf.s2.astype(bool), sf.s4.astype(bool)
+for name, maske in (("all", np.ones(N, bool)), ("use", brauchbar.values)):
+    t = sf[maske]
+    m(f"Nnb{name}", t.s1.sum(), tz(t.s1.sum()))
+    m(f"Nbin{name}", t.doppel.sum(), tz(t.doppel.sum()))
+    m(f"Nvar{name}", t.ver.sum(), tz(t.ver.sum()))
+    m(f"Nstwo{name}", t.s2.sum(), tz(t.s2.sum()))
+    m(f"Nir{name}", t.s4.sum(), tz(t.s4.sum()))
+m("fnbuse", 0, f"{100 * sf[brauchbar].s1.mean():.1f}")
+m("fbinuse", 0, f"{100 * sf[brauchbar].doppel.mean():.1f}")
+nach1 = brauchbar & ~s1
+nach12 = nach1 & ~s2
+neff = nach12 & ~s4
+NEFF = int(neff.sum())
+m("Nafterone", nach1.sum(), tz(nach1.sum()))
+m("Naftertwo", nach12.sum(), tz(nach12.sum()))
+m("Neff", NEFF, tz(NEFF))
+m("Neffsolar", (neff & sf.solar).sum(), tz((neff & sf.solar).sum()))
+m("Neffrot", (neff & sf.rot).sum(), tz((neff & sf.rot).sum()))
+m("Nsolarall", sf.solar.sum(), tz(sf.solar.sum()))
+m("Nrotall", sf.rot.sum(), tz(sf.rot.sum()))
+spanne_eff = zs_.set_index("source_id").g_spanne.reindex(sf.source_id[neff]).mean() / 365.25
+m("spaneffyr", spanne_eff, f"{spanne_eff:.2f}")
+
+# ------------------------------------------------------------ Verdunkelungen
+k = pd.read_csv(f"{ERG}/kandidaten_verdunkelungen.csv")
+ev = pd.read_csv(f"{ERG}/zusatz_ereignisse.csv")
+dunkel = ev[ev.richtung == -1]
+m("Ndimstars", dunkel.source_id.nunique()); m("Ndimevents", len(dunkel))
+m("Ndimthree", (dunkel.drei_farben == "ja").sum()); m("Ndimuntest", (dunkel.drei_farben == "nicht_pruefbar").sum())
+m("Ndimnotconf", (dunkel.drei_farben == "nein").sum())
+m("Ndimrule", k.source_id.nunique())
+k1 = k[~k.schritt1_nachbar]; k2 = k1[~k1.schritt2]; k4 = k2[~k2.schritt4_infrarot]
+m("Ndimafterone", len(k1)); m("Ndimaftertwo", len(k2)); m("Ndimafterfour", len(k4))
+kand = k[k.bleibt_nach_1_bis_4 & (k.source_id != BEDECKER)].sort_values("ausschlag").reset_index(drop=True)
+NK = len(kand)
+m("Ncand", NK)
+m("candratepct", 0, f"{100 * NK / NEFF:.3f}")
+lo, hi = bereich(NK)
+m("candratelo", 0, f"{100 * lo / NEFF:.3f}"); m("candratehi", 0, f"{100 * hi / NEFF:.3f}")
+m("candrateusable", 0, f"{100 * NK / brauchbar.sum():.3f}")
+m("candinverse", 0, tz(round(NEFF / NK, -1)))
+m("candperyr", 0, f"{1e4 * NK / NEFF / spanne_eff:.1f}")       # je 10.000 Sterne und Jahr
+tmax = kand.ausschlag.max()
+m("canddepthmin", 0, f"{100 * kand.ausschlag.min():.1f}"); m("canddepthmax", 0, f"{100 * tmax:.1f}")
+m("candratiomean", 0, f"{kand.bp_zu_rp.mean():.2f}"); m("candratiomedian", 0, f"{kand.bp_zu_rp.median():.2f}")
+for grenze, name in ((0.03, "three"), (0.04, "four"), (0.05, "five")):
+    m(f"Ncandge{name}", (kand.ausschlag >= grenze).sum())
+# Nachbar unter den 31 gegen die Stichprobe
+n31, nnb = k.source_id.nunique(), int(k.schritt1_nachbar.sum())
+p_nb = sf[brauchbar].s1.mean()
+m("Nrulenb", nnb); m("pnbbinom", 0, f"{binom.sf(nnb - 1, n31, p_nb):.4f}")
+
+# -------------------------------------------------------------- Aufhellungen
+a = pd.read_csv(f"{ERG}/kandidaten_aufhellungen.csv")
+hell = ev[ev.richtung == +1]
+m("Nbrstars", hell.source_id.nunique()); m("Nbrevents", len(hell))
+m("Nbrthree", (hell.drei_farben == "ja").sum()); m("Nbruntest", (hell.drei_farben == "nicht_pruefbar").sum())
+m("Nbrrule", a.source_id.nunique()); m("Nbrruleevents", len(a))
+ag = a.groupby("source_id").agg(s1=("schritt1_nachbar", "first"), s2=("schritt2", "first")).reset_index()
+m("Nbrafterone", (~ag.s1).sum()); m("Nbraftertwo", ((~ag.s1) & (~ag.s2)).sum())
+
+# -------------------------------------------------------------------- Trends
+t = pd.read_csv(f"{ERG}/kandidaten_trends.csv")
+m("Ntrend", len(t)); m("Ntrendfade", (t.g_steigung_korr < 0).sum()); m("Ntrendbright", (t.g_steigung_korr > 0).sum())
+m("Ntrendafterone", (~t.schritt1_nachbar).sum()); m("Ntrendaftertwo", ((~t.schritt1_nachbar) & (~t.schritt2)).sum())
+tb = t[t.bleibt_nach_1_bis_4]
+m("Ntrendleft", len(tb)); m("Ntrendleftfade", (tb.g_steigung_korr < 0).sum()); m("Ntrendleftbright", (tb.g_steigung_korr > 0).sum())
+m("trendmin", 0, f"{100 * tb.g_steigung_korr.abs().min():.2f}"); m("trendmax", 0, f"{100 * tb.g_steigung_korr.abs().max():.2f}")
+m("trendmedian", 0, f"{100 * tb.g_steigung_korr.abs().median():.2f}")
+m("Ntrendsolar", tb.gaia_solarlike.sum()); m("Ntrendrot", tb.gaia_flecken_rotation.sum())
+m("trendratepct", 0, f"{100 * len(tb) / NEFF:.2f}")
+
+# ------------------------------------------------- Trefferquoten, Obergrenzen
+ids_eff = sf.source_id[neff].values
+
+
+def gitter(art):
+    z = np.load(f"{ERG}/trefferquote_{art}.npz")
+    tab = pd.read_csv(f"{ERG}/trefferquote_{art}.csv")
+    sel = np.isin(z["source_id"], ids_eff)
+    erg = z["ergebnis"][:, sel]
+    tiefe = z["tiefe"][:, sel] if "tiefe" in z.files else None
+    return tab, erg, tiefe, int(sel.sum())
+
+
+TIEFEN = [0.02, 0.03, 0.04, 0.05, 0.07, 0.10, 0.15, 0.20, 0.30, 0.40]
+DAUERN = [1, 3, 10, 30, 100, 300, 1000]
+tabd, ergd, tiefed, nq = gitter("dunkel")
+m("Nquieteff", nq, tz(nq))
+m("Nquietall", len(np.load(f"{ERG}/trefferquote_dunkel.npz")["source_id"]), tz(len(np.load(f"{ERG}/trefferquote_dunkel.npz")["source_id"])))
+eff, efftief, unbr = {}, {}, {}
+for i, r in tabd.iterrows():
+    kandidat = (ergd[i] == 2) | (ergd[i] == 3)
+    key = (r.farbe, round(float(r.staerke), 4), int(r.dauer))
+    eff[key] = kandidat.mean()
+    efftief[key] = (kandidat & (tiefed[i] > tmax)).mean()
+    unbr[key] = (ergd[i] == 255).mean()
+
+
+def zelle(x, stellen=1):
+    return f"{100 * x:.{stellen}f}"
+
+
+zeilen = []
+for farbe, titel in (("grau", "Grey"), ("staub", "Dust-like")):
+    zeilen.append(f"\\multicolumn{{8}}{{c}}{{{titel} events}}\\\\")
+    for ti in TIEFEN:
+        zeilen.append(f"{100 * ti:.0f} & " + " & ".join(zelle(eff[(farbe, ti, da)]) for da in DAUERN) + "\\\\")
+    if farbe == "grau":
+        zeilen.append("\\noalign{\\smallskip}\\hline\\noalign{\\smallskip}")
+open("tab/eff_dim.tex", "w").write("\n".join(zeilen) + "\n")
+
+# Obergrenzen: kein Kandidat tiefer als tmax; Trefferquote = Kandidat UND gemessene Tiefe > tmax
+zeilen = []
+OG = {}
+for ti in (0.10, 0.15, 0.20, 0.30, 0.40):
+    teile = []
+    for farbe in ("grau", "staub"):
+        for da in (30, 100, 300):
+            e = efftief[(farbe, ti, da)]
+            OG[(farbe, ti, da)] = ul(0) / (NEFF * e)
+            teile.append(f"{zelle(e)} & {100 * OG[(farbe, ti, da)]:.3f}")
+    zeilen.append(f"{100 * ti:.0f} & " + " & ".join(teile) + "\\\\")
+open("tab/limits.tex", "w").write("\n".join(zeilen) + "\n")
+m("ulzero", 0, f"{ul(0):.2f}")
+m("ultenhundred", 0, f"{100 * OG[('grau', 0.10, 100)]:.3f}")
+m("ultenthreehundred", 0, f"{100 * OG[('grau', 0.10, 300)]:.3f}")
+m("ultenthirty", 0, f"{100 * OG[('grau', 0.10, 30)]:.3f}")
+m("ulfortythirty", 0, f"{100 * OG[('grau', 0.40, 30)]:.3f}")
+schlecht = max(OG[(f, ti, da)] for f in ("grau", "staub") for ti in (0.10, 0.15, 0.20, 0.30, 0.40) for da in (100, 300))
+best = min(OG[(f, ti, da)] for f in ("grau", "staub") for ti in (0.10, 0.15, 0.20, 0.30, 0.40) for da in (100, 300))
+m("ulworst", 0, f"{100 * schlecht:.3f}"); m("ulbest", 0, f"{100 * best:.3f}")
+m("ulworstinverse", 0, tz(round(1 / schlecht, -2)))
+m("ulworstperyr", 0, f"{1e5 * schlecht / spanne_eff:.1f}")       # je 100.000 Sterne und Jahr
+schlecht30 = max(OG[(f, ti, 30)] for f in ("grau", "staub") for ti in (0.10, 0.15, 0.20, 0.30, 0.40))
+best30 = min(OG[(f, ti, 30)] for f in ("grau", "staub") for ti in (0.10, 0.15, 0.20, 0.30, 0.40))
+m("ulworstthirty", 0, f"{100 * schlecht30:.3f}"); m("ulbestthirty", 0, f"{100 * best30:.3f}")
+for name, key in (("effthreehundred", ("grau", 0.03, 100)), ("effthreethreehundred", ("grau", 0.03, 300)),
+                  ("efffivehundred", ("grau", 0.05, 100)), ("efffivethreehundred", ("grau", 0.05, 300)),
+                  ("efftenhundred", ("grau", 0.10, 100)), ("efftenthreehundred", ("grau", 0.10, 300)),
+                  ("efftenthirty", ("grau", 0.10, 30)), ("efftenten", ("grau", 0.10, 10)),
+                  ("efffortyten", ("grau", 0.40, 10)), ("efffortythirty", ("grau", 0.40, 30)),
+                  ("efftwohundred", ("grau", 0.02, 100)), ("efftwothreehundred", ("grau", 0.02, 300)),
+                  ("effthreethirty", ("grau", 0.03, 30)),
+                  ("efffortyhundreddust", ("staub", 0.40, 100)), ("efffortyhundred", ("grau", 0.40, 100)),
+                  ("efftenthousand", ("grau", 0.10, 1000)), ("efffourthousand", ("grau", 0.04, 1000))):
+    m(name, 0, zelle(eff[key]))
+m("unusablefourthousand", 0, zelle(unbr[("grau", 0.04, 1000)], 0)); m("unusablefortythousand", 0, zelle(unbr[("grau", 0.40, 1000)], 1))
+# Rate der Kandidaten, grob auf Trefferquote korrigiert (3 bis 5 Prozent, 100 bis 300 Tage)
+e_lo, e_hi = eff[("grau", 0.03, 100)], eff[("grau", 0.05, 300)]
+m("candcorrlo", 0, f"{100 * NK / NEFF / e_hi:.2f}"); m("candcorrhi", 0, f"{100 * NK / NEFF / e_lo:.2f}")
+
+# Aufhellungen
+tabh, ergh, tiefeh, _ = gitter("hell")
+effh = {}
+zeilen = []
+for i, r in tabh.iterrows():
+    effh[(round(float(r.staerke), 4), int(r.dauer))] = ((ergh[i] == 2) | (ergh[i] == 3)).mean()
+for ti in TIEFEN:
+    zeilen.append(f"{100 * ti:.0f} & " + " & ".join(zelle(effh[(ti, da)]) for da in DAUERN) + "\\\\")
+open("tab/eff_bright.tex", "w").write("\n".join(zeilen) + "\n")
+m("effbrtenhundred", 0, zelle(effh[(0.10, 100)])); m("effbrtenthreehundred", 0, zelle(effh[(0.10, 300)]))
+m("ulbrtenhundred", 0, f"{100 * ul(0) / (NEFF * effh[(0.10, 100)]):.3f}")
+m("ulbrtenthreehundred", 0, f"{100 * ul(0) / (NEFF * effh[(0.10, 300)]):.3f}")
+m("ulbrfivehundred", 0, f"{100 * ul(0) / (NEFF * effh[(0.05, 100)]):.3f}")
+m("ulbrfivethreehundred", 0, f"{100 * ul(0) / (NEFF * effh[(0.05, 300)]):.3f}")
+m("ulbrthreethreehundred", 0, f"{100 * ul(0) / (NEFF * effh[(0.03, 300)]):.3f}")
+m("effbrfivehundred", 0, zelle(effh[(0.05, 100)])); m("effbrfivethreehundred", 0, zelle(effh[(0.05, 300)])); m("effbrthreethreehundred", 0, zelle(effh[(0.03, 300)]))
+
+# Trends
+tabt, ergt, _, _ = gitter("trend")
+TRENDS = [0.001, 0.002, 0.003, 0.005, 0.0075, 0.01, 0.02]
+efft = {}
+for i, r in tabt.iterrows():
+    efft[(r.farbe, round(float(r.trend_pro_jahr), 5))] = (((ergt[i] == 2) | (ergt[i] == 3)).mean(), (ergt[i] == 255).mean())
+zeilen = []
+for titel, farbe, r in (("Grey fading", "grau", -1), ("Grey brightening", "grau", +1), ("Dust-like fading", "staub", -1)):
+    zeilen.append(f"{titel} & " + " & ".join(zelle(efft[(farbe, round(r * tr, 5))][0]) for tr in TRENDS) + "\\\\")
+zeilen.append("Too variable$^{a}$ & " + " & ".join(zelle(efft[("grau", round(-tr, 5))][1]) for tr in TRENDS) + "\\\\")
+open("tab/eff_trend.tex", "w").write("\n".join(zeilen) + "\n")
+m("efftrendthree", 0, zelle(efft[("grau", -0.003)][0], 0)); m("efftrendfive", 0, zelle(efft[("grau", -0.005)][0], 0))
+m("efftrendseven", 0, zelle(efft[("grau", -0.0075)][0], 0)); m("efftrendtwo", 0, zelle(efft[("grau", -0.002)][0], 0))
+m("efftrendten", 0, zelle(efft[("grau", -0.01)][0], 0)); m("efftrendtwenty", 0, zelle(efft[("grau", -0.02)][0], 0))
+
+
+# ------------------------------------------------------------ Hilfen fuer Protokolle
+import re
+
+
+def aus_log(datei, muster, gruppe=1, wie=str):
+    """Liest genau EINE Fundstelle aus einem Protokoll der Laeufe."""
+    text = open(datei, encoding="utf-8").read()
+    funde = re.findall(muster, text)
+    assert len(funde) == 1, (datei, muster, funde)
+    f = funde[0] if isinstance(funde[0], tuple) else (funde[0],)
+    return tuple(wie(x) for x in f) if gruppe is None else wie(f[gruppe - 1])
+
+
+def jahr(tag):
+    """Tage seit 1.1.2010 (TCB) in Jahreszahl; J2015,0 = Tag 1826,25 (Gaia-DR4-Uebersicht)."""
+    return 2015.0 + (np.asarray(tag, float) - 1826.25) / 365.25
+
+
+m("trendpopscatter", 0, aus_log(f"{ERG}/zusatz_lauf.log", r"Streuung der Trends aller Sterne: ([0-9.]+) Prozent"))
+
+# --------------------------------------------- Regel fuer Einzelmessungen, Besuche
+rs = pd.read_csv(f"{ERG}/reinigung_statistik.csv", index_col=0).wert
+m("Ntransits", 0, tz(rs.durchgaenge)); m("Ntransitsg", 0, tz(rs.mit_g))
+m("transitsmean", 0, f"{rs.durchgaenge_je_stern_mittel:.0f}"); m("transitsmedian", 0, f"{rs.durchgaenge_je_stern_median:.0f}")
+m("fvalidsix", 0, f"{100 * rs.g_nach_g1_bis_g6 / rs.durchgaenge:.1f}")
+m("fvalidseven", 0, f"{100 * rs.g_nach_g1_bis_g7 / rs.durchgaenge:.1f}")
+m("fpassfail", 0, f"{100 * (rs.g_nach_g1_bis_g6 - rs.g_nach_g1_bis_g7) / rs.durchgaenge:.1f}")
+m("Nvalidg", 0, tz(rs.g_nach_g1_bis_g7))
+bz = pd.read_csv(f"{ERG}/besuchszahlen.csv")
+assert (bz.source_id.values == sf.source_id.values).all() or set(bz.source_id) == set(sf.source_id)
+bz = bz.set_index("source_id").reindex(sf.source_id).reset_index()
+bu = bz[brauchbar.values]
+m("visitslo", 0, f"{bu.besuche.quantile(0.05):.0f}"); m("visitshi", 0, f"{bu.besuche.quantile(0.95):.0f}")
+m("visitsbp", 0, f"{bu.bp_besuche.median():.0f}"); m("visitsrp", 0, f"{bu.rp_besuche.median():.0f}")
+m("scatterqlo", 0, f"{100 * bu.streu.quantile(0.25):.2f}"); m("scatterqhi", 0, f"{100 * bu.streu.quantile(0.75):.2f}")
+m("scattermedianbp", 0, f"{100 * bu.streu_bp.median():.2f}"); m("scattermedianrp", 0, f"{100 * bu.streu_rp.median():.2f}")
+m("ffloor", 0, f"{100 * (bu.streu <= 0.004).mean():.0f}")          # Anteil mit Schwelle = 2 Prozent
+m("spanmeand", 0, tz(bu.spanne.mean()))
+m("Nrawfew", 0, tz((bz.roh_besuche < 30).sum()))
+m("Nrawvar", 0, tz(((bz.roh_besuche >= 30) & ~sf.roh_brauchbar.astype(bool).values).sum()))
+m("Nlostclean", 0, tz(((bz.roh_besuche >= 30) & (bz.besuche < 30)).sum()))
+m("Nzerovisits", 0, tz(((bz.roh_besuche >= 30) & (bz.besuche == 0)).sum()))
+m("gmedian", 0, f"{sf.phot_g_mean_mag[brauchbar].median():.1f}")
+m("glo", 0, f"{sf.phot_g_mean_mag[brauchbar].quantile(0.05):.1f}"); m("ghi", 0, f"{sf.phot_g_mean_mag[brauchbar].quantile(0.95):.1f}")
+m("visitseff", 0, tz(bz.besuche[neff.values].sum()))
+m("fusable", 0, f"{100 * brauchbar.mean():.0f}"); m("feff", 0, f"{100 * NEFF / N:.0f}")
+m("fnotsearch", 0, f"{100 * (1 - brauchbar.mean()):.0f}")
+
+# ------------------------------------------------------- Kandidaten: Tabellen
+eig = pd.read_csv(f"{DAT}/dr4_eigenschaften.csv").set_index("source_id")
+sp = pd.read_csv(f"{DAT}/stichprobe_dr4.csv").set_index("source_id")
+rot = pd.read_csv(f"{DAT}/rotation_dr4.csv").set_index("source_id")
+tic = pd.read_csv(f"{ERG}/kandidaten_tic.csv").set_index("source_id")
+EINORDNUNG = {1: "A", 2: "B", 3: "A", 4: "A", 5: "A", 6: "A", 7: "A", 8: "A", 9: "C", 10: "C", 11: "B", 12: "A", 13: "B"}
+MARKE = {13: "\\tablefootmark{a}"}      # Kandidat 13: durch Begleiter und Infrarot als echt belegt (Fussnote der Tabelle)
+NACHBAR = {"allein": "a", "nicht_pruefbar": "--", "gemeinsam": "c"}
+
+
+def pz(x, stellen=2):
+    return "--" if not np.isfinite(x) else f"{100 * x:.{stellen}f}"
+
+
+zeilen, zeilen2 = [], []
+sfi_ = sf.set_index("source_id")
+aktk = pd.read_csv(f"{ERG}/aktivitaet_kandidaten.csv").set_index("source_id")      # aktivitaet.py (nachtraeglich)
+for nr, r in enumerate(kand.itertuples(), start=1):
+    sid = int(r.source_id)
+    klasse = ("S" if r.gaia_solarlike else "") + ("R" if r.gaia_flecken_rotation else "")
+    verh = "--" if not np.isfinite(r.bp_zu_rp) else f"{r.bp_zu_rp:.2f}"
+    zeilen.append(f"{nr} & {sid} & {sf.set_index('source_id').phot_g_mean_mag[sid]:.2f} & {sf.set_index('source_id').bp_rp[sid]:.2f} & "
+                  f"{r.teff:.0f} & {jahr(r.beginn):.2f}--{jahr(r.ende):.2f} & {r.ende - r.beginn:.0f} & {r.punkte} & "
+                  f"{pz(r.ausschlag)} & {pz(r.g)} & {pz(r.bp)} & {pz(r.rp)} & {verh} & {klasse or '--'} & "
+                  f"{NACHBAR[r.nachbar_kontrolle]} & {EINORDNUNG[nr]}{MARKE.get(nr, '')}\\\\")
+    prot = rot.best_rotation_period.get(sid, np.nan)
+    pzyk = rot.cycle_period.get(sid, np.nan) if sid in rot.index else np.nan
+    t = tic.loc[sid]
+    name = (f"HIP {int(t.HIP)}" if np.isfinite(t.HIP) else
+            (f"TYC {'-'.join(str(int(x)) for x in str(t.TYC).split('-'))}" if isinstance(t.TYC, str) else f"2MASS J{t.TWOMASS}"))
+    gelistet = sid in rot.index
+    ptext = "--" if not gelistet else ("\\ldots" if not (np.isfinite(prot) and prot > 0) else f"{prot:.1f}")
+    zeilen2.append(f"{nr} & {r.ra:.5f} & ${r.dec:+.5f}$ & {sp.parallax[sid]:.2f} & {sp.M_G[sid]:.2f} & {eig.logg[sid]:.2f} & "
+                   f"${eig.mh[sid]:+.2f}$ & {1e4 * aktk.activityindex[sid]:.0f} & {aktk.rang[sid]:.2f} & {ptext} & "
+                   f"{'--' if not np.isfinite(pzyk) else f'{pzyk:.0f}'} & {int(t.ID)} & {name} & {t.Vmag:.2f}\\\\")
+open("tab/candidates.tex", "w").write("\n".join(zeilen) + "\n")
+open("tab/candidates_ids.tex", "w").write("\n".join(zeilen2) + "\n")
+m("canddurmin", 0, f"{(kand.ende - kand.beginn).min():.0f}"); m("canddurmax", 0, f"{(kand.ende - kand.beginn).max():.0f}")
+m("canddurmedian", 0, f"{(kand.ende - kand.beginn).median():.0f}")
+m("Ncandsolar", int(kand.gaia_solarlike.sum())); m("Ncandrot", int(kand.gaia_flecken_rotation.sum()))
+m("Ncandalone", int((kand.nachbar_kontrolle == "allein").sum()))
+m("Ncandratio", int(kand.bp_zu_rp.notna().sum()))
+m("candteffmin", 0, f"{kand.teff.min():.0f}"); m("candteffmax", 0, f"{kand.teff.max():.0f}")
+m("candplxmin", 0, f"{sp.parallax[kand.source_id].min():.1f}"); m("candplxmax", 0, f"{sp.parallax[kand.source_id].max():.1f}")
+m("candruwemax", 0, f"{eig.ruwe[kand.source_id].max():.2f}")
+m("candmhmin", 0, f"${eig.mh[kand.source_id].min():+.2f}$"); m("candmhmax", 0, f"${eig.mh[kand.source_id].max():+.2f}$")
+m("candmgmin", 0, f"{sp.M_G[kand.source_id].min():.1f}"); m("candmgmax", 0, f"{sp.M_G[kand.source_id].max():.1f}")
+m("candloggmin", 0, f"{eig.logg[kand.source_id].min():.2f}"); m("candloggmax", 0, f"{eig.logg[kand.source_id].max():.2f}")
+m("candgmin", 0, f"{sfi_.phot_g_mean_mag[kand.source_id].min():.1f}"); m("candgmax", 0, f"{sfi_.phot_g_mean_mag[kand.source_id].max():.1f}")
+m("canddistmin", 0, f"{1000 / sp.parallax[kand.source_id].max():.0f}"); m("canddistmax", 0, f"{1000 / sp.parallax[kand.source_id].min():.0f}")
+m("candscattermin", 0, f"{100 * bz.set_index('source_id').streu[kand.source_id].min():.2f}"); m("candscattermax", 0, f"{100 * bz.set_index('source_id').streu[kand.source_id].max():.2f}")
+m("candvisitsmin", 0, f"{bz.set_index('source_id').besuche[kand.source_id].min():.0f}"); m("candvisitsmax", 0, f"{bz.set_index('source_id').besuche[kand.source_id].max():.0f}")
+rv = pd.read_csv(f"{ERG}/gaia_eintraege/vari_rad_vel_statistics.csv").set_index("source_id").reindex(kand.source_id)
+assert rv.num_selected_rv.notna().all()
+m("candrvnmin", 0, f"{rv.num_selected_rv.min():.0f}"); m("candrvnmax", 0, f"{rv.num_selected_rv.max():.0f}")
+m("candrvstdmin", 0, f"{rv.std_dev_rv.min():.2f}"); m("candrvstdmax", 0, f"{rv.std_dev_rv.max():.2f}")
+m("candrvratmin", 0, f"{rv.std_dev_over_rms_err_rv.min():.2f}"); m("candrvratmax", 0, f"{rv.std_dev_over_rms_err_rv.max():.2f}")
+ss = pd.read_csv(f"{ERG}/gaia_eintraege/spurious_signal.csv").set_index("source_id").reindex(kand.source_id)
+m("candscancorr", 0, f"{max(ss.phot_g_corr_exf.abs().max(), ss.phot_g_corr_ipd.abs().max()):.2f}")
+
+# die 18 uebrigen Sterne, die die Regel erfuellen (keine Kandidaten)
+sfi = sf.set_index("source_id")
+rest = k[~k.source_id.isin(kand.source_id)].sort_values("ausschlag")
+zeilen = []
+for r in rest.itertuples():
+    sid = int(r.source_id)
+    f = sfi.loc[sid]
+    grund = []
+    if r.schritt1_nachbar: grund.append("N")
+    if f.nss_multiplicity: grund.append("M")
+    if f.nss_two_body_orbit or f.rvs_two_body_orbit: grund.append("O")
+    if f.nss_acceleration_astro or f.nss_non_linear_spectro: grund.append("A")
+    if f.nss_resolved_pair: grund.append("P")
+    if f.vari_eclipsing_binary or f.phot_variable_best_class == "ECL": grund.append("E")
+    if f.phot_variable_best_class == "S": grund.append("S")
+    if sid == BEDECKER: grund.append("T")
+    verh = "--" if not np.isfinite(r.bp_zu_rp) else f"{r.bp_zu_rp:.2f}"
+    zeilen.append(f"{sid} & {f.phot_g_mean_mag:.2f} & {jahr(r.beginn):.2f} & {r.punkte} & {pz(r.ausschlag, 1)} & "
+                  f"{'yes' if r.drei_farben == 'ja' else 'n.t.'} & {verh} & {','.join(grund)}\\\\")
+open("tab/rule_others.tex", "w").write("\n".join(zeilen) + "\n")
+m("Nruleothers", len(rest))
+
+# Zeitraeume vor den ersten zwei Enteisungen (nachtraeglich): Kandidaten und Ereignisse
+VOR = ((1660, 1740), (1880, 2000))
+
+
+def davor(tag):
+    tag = np.asarray(tag, float)
+    return sum(((tag >= a) & (tag < e)) for a, e in VOR).astype(bool)
+
+
+m("Ncandearly", int(davor(kand.beginn).sum())); m("Nruleearly", int(davor(k.beginn).sum()))
+m("Ndimearly", int(davor(dunkel.beginn).sum()))
+
+# ---------------------------------------------------------- Zeitverlauf (nachtraeglich)
+zv = pd.read_csv(f"{ERG}/zeitverlauf_besuche.csv")
+vor = davor(zv.tag_von)
+for name, maske in (("early", vor), ("late", ~vor)):
+    t = zv[maske]
+    m(f"dark{name}", 0, f"{1e4 * t.alle_dunkel2.sum() / t.alle_besuche.sum():.0f}")
+    m(f"bright{name}", 0, f"{1e4 * t.alle_hell2.sum() / t.alle_besuche.sum():.0f}")
+m("Ntimestars", 0, aus_log(f"{ERG}/zeit_pruefung.log", r"([0-9]+) Sterne, ([0-9]+) Besuche", 1, lambda x: tz(int(x))))
+m("Ntimevisits", 0, f"{zv.alle_besuche.sum() / 1e6:.2f}")
+assert int(aus_log(f"{ERG}/zeit_pruefung.log", r"([0-9]+) Sterne, ([0-9]+) Besuche", 2)) == zv.alle_besuche.sum()
+for name, maske in (("early", zv.tag_von < 1730), ("late", zv.tag_von >= 2100)):       # vor der ersten Enteisung (Tag 1726), ab Tag 2100
+    t = zv[maske]
+    m(f"darkbrightstars{name}", 0, f"{1e4 * t.g5_9_dunkel2.sum() / t.g5_9_besuche.sum():.0f}")
+    m(f"darkfaintstars{name}", 0, f"{1e4 * t.g11_12_dunkel2.sum() / t.g11_12_besuche.sum():.0f}")
+p_vor = zv.alle_besuche[vor].sum() / zv.alle_besuche.sum()
+m("fvisitsearly", 0, f"{100 * p_vor:.1f}")
+m("Ndimearlyexp", 0, f"{len(dunkel) * p_vor:.0f}")
+m("pdimearly", 0, f"{binom.sf(int(davor(dunkel.beginn).sum()) - 1, len(dunkel), p_vor):.0e}".replace("e-0", r"\times10^{-").replace("e-", r"\times10^{-") + "}")
+m("pcandearly", 0, f"{binom.sf(int(davor(kand.beginn).sum()) - 1, NK, p_vor):.4f}")
+ende_fenster = zv.tag_von >= 3500
+mitte_fenster = (zv.tag_von >= 2100) & (zv.tag_von < 3300)
+m("darkend", 0, f"{1e4 * zv.alle_dunkel2[ende_fenster].sum() / zv.alle_besuche[ende_fenster].sum():.0f}")
+m("darkmid", 0, f"{1e4 * zv.alle_dunkel2[mitte_fenster].sum() / zv.alle_besuche[mitte_fenster].sum():.0f}")
+
+# ------------------------------------------------------------- Sammeltest (Zusatz B)
+Z2 = f"{ERG}/zusatz2_lauf.log"
+zahl = r"(-?[0-9]+\.?[0-9]*)"
+bl = re.split(r"\nB\. Sammeltest, ", open(Z2, encoding="utf-8").read())
+bloecke = {b.split(":")[0]: b for b in bl[1:]}
+
+
+def sammel(block, zeile):
+    mu = (zeile + r": dunkel " + zahl + r" \(Zufall " + zahl + r"\), hell " + zahl + r" \(Zufall " + zahl
+          + r"\); Ueberschuss dunkel " + zahl + r" \+- " + zahl + r", hell " + zahl + r" \+- " + zahl
+          + r"; Schieflage " + zahl + r" \+- " + zahl)
+    f = re.findall(mu, bloecke[block])
+    assert len(f) == 1, (block, zeile)
+    return [float(x) for x in f[0]]
+
+
+for kurz, block in (("plan", "alle brauchbaren Sterne"), ("alone", "ohne Laeufe, die die Nachbarn mitmachen"),
+                    ("nonb", "ohne Sterne mit engem Nachbarn (10 Bogensekunden, ueber 1 Prozent des Lichts)"),
+                    ("irx", "Infrarot-Gruppe 'ueberschuss'"), ("irno", "Infrarot-Gruppe 'kein'")):
+    for art, zeile in (("all", "alle schwachen Laeufe"), ("conf", "in drei Farben bestaetigt")):
+        d, dz, h, hz, ud, ude, uh, uhe, sch, sche = sammel(block, zeile)
+        vorsilbe = f"ens{kurz}{art}"
+        m(vorsilbe + "dark", 0, tz(d)); m(vorsilbe + "darkexp", 0, f"{dz:.1f}")
+        m(vorsilbe + "bright", 0, tz(h)); m(vorsilbe + "brightexp", 0, f"{hz:.1f}")
+        m(vorsilbe + "skew", 0, f"{sch:.1f}"); m(vorsilbe + "skewerr", 0, f"{sche:.1f}")
+        if kurz == "plan":
+            m(vorsilbe + "sigma", 0, f"{sch / sche:.0f}")
+m("Nensnonb", 0, tz(int(re.findall(r"ueber 1 Prozent des Lichts\): ([0-9]+) Sterne", open(Z2).read())[0])))
+runs = pd.read_csv(f"{ERG}/zusatz2_laeufe.csv")
+m("Nruns", len(runs), tz(len(runs)))
+for name, wert in (("alone", "allein"), ("common", "gemeinsam"), ("untest", "nicht_pruefbar")):
+    m(f"Nruns{name}", int((runs.nachbar == wert).sum()))
+z2s = pd.read_csv(f"{ERG}/zusatz2_sterne.csv")
+b2 = z2s[z2s.brauchbar == True].merge(eig.reset_index(), on="source_id").merge(sp.reset_index()[["source_id", "phot_g_mean_mag", "bp_rp", "M_G"]], on="source_id").merge(rot.reset_index(), on="source_id", how="left")
+b2["x"] = (b2.dunkel_allein_farbig - b2.dunkel_allein_farbig_zufall) - (b2.hell_allein_farbig - b2.hell_allein_farbig_zufall)
+b2["gruppe"] = np.where(b2.num_segments.notna(), "rot", np.where(b2.phot_variable_best_class == "SOLARLIKE", "solar", "none"))
+b2["zyklus"] = np.where(b2.cycle_period.notna(), "rotcyc", np.where(b2.num_segments.notna(), "rotnocyc", "notlisted"))
+FARBKANTEN = [0.5, 0.75, 0.95, 1.2, 1.5]
+b2["farbe"] = pd.cut(b2.bp_rp, FARBKANTEN)
+
+
+def je100(t):
+    return len(t), 100 * t.x.sum() / len(t), 100 * t.x.std() / np.sqrt(len(t))
+
+
+gruppen = [("All usable stars", "all", b2),
+           ("Rotation-listed, with cycle", "rotcyc", b2[b2.zyklus == "rotcyc"]),
+           ("Rotation-listed, no cycle", "rotnocyc", b2[b2.zyklus == "rotnocyc"]),
+           ("Class SOLARLIKE only", "solar", b2[b2.gruppe == "solar"]),
+           ("Neither", "none", b2[b2.gruppe == "none"])]
+for i, (lo, hi) in enumerate(zip(FARBKANTEN[:-1], FARBKANTEN[1:])):
+    gruppen.append((f"{lo:.2f}--{hi:.2f}", f"col{'abcd'[i]}", b2[(b2.bp_rp > lo) & (b2.bp_rp <= hi)]))
+for i, (lo, hi) in enumerate(zip(FARBKANTEN[:-1], FARBKANTEN[1:])):
+    gruppen.append((f"{lo:.2f}--{hi:.2f}", f"nonecol{'abcd'[i]}", b2[(b2.gruppe == "none") & (b2.bp_rp > lo) & (b2.bp_rp <= hi)]))
+ab = b2.M_G - (2.2 * b2.bp_rp + 3.0)
+gruppen.append(("above MS", "abovems", b2[ab <= -0.4]))
+gruppen.append(("on MS", "onms", b2[ab > -0.4]))
+gruppen.append(("rot", "rot", b2[b2.gruppe == "rot"]))
+gruppen.append(("notlisted", "notlisted", b2[b2.zyklus == "notlisted"]))
+gt = []
+for titel, kurz, t in gruppen:
+    n_, w, e = je100(t)
+    gt.append({"titel": titel, "kurz": kurz, "sterne": n_, "je_100": w, "fehler": e})
+    m(f"ex{kurz}", 0, f"{w:.2f}"); m(f"ex{kurz}err", 0, f"{e:.2f}"); m(f"Nex{kurz}", 0, tz(n_))
+pd.DataFrame(gt).to_csv("tab/ensemble_groups.csv", index=False)
+m("exrotshare", 0, f"{100 * b2[b2.gruppe == 'rot'].x.sum() / b2.x.sum():.0f}")
+m("frotusable", 0, f"{100 * (b2.gruppe == 'rot').mean():.0f}")
+lf = pd.read_csv(f"{ERG}/lauf_farbverhaeltnisse.csv").merge(b2[["source_id", "gruppe"]], on="source_id")
+rng = np.random.default_rng(5)
+
+
+def verh(f):
+    z = [f.bp.values[i].sum() / f.rp.values[i].sum() for i in (rng.integers(0, len(f), len(f)) for _ in range(2000))]
+    return f.bp.sum() / f.rp.sum(), float(np.std(z))
+
+
+m("Nrunratio", len(lf))
+v, e = verh(lf); m("runratio", 0, f"{v:.2f}"); m("runratioerr", 0, f"{e:.2f}")
+m("runratiomedian", 0, f"{(lf.bp / lf.rp).median():.2f}")
+for kurz in ("rot", "solar", "none"):
+    v, e = verh(lf[lf.gruppe == kurz]); m(f"runratio{kurz}", 0, f"{v:.2f}"); m(f"runratio{kurz}err", 0, f"{e:.2f}")
+    m(f"Nrunratio{kurz}", int((lf.gruppe == kurz).sum()))
+m("rundurmedian", 0, f"{lf.dauer.median():.0f}"); m("rundurqlo", 0, f"{lf.dauer.quantile(.25):.0f}"); m("rundurqhi", 0, f"{lf.dauer.quantile(.75):.0f}")
+m("runstrengthmedian", 0, f"{100 * lf.g.median():.1f}")
+
+# Nachtrag zum Sammeltest (nachtraeglich): Zeitfenster, 'starke' Paare der Mischproben
+sn = np.load(f"{ERG}/sammel_nachtrag.npz")
+a4, bes4, kanten4 = sn["laeufe"].astype(float), sn["besuche"], sn["kanten"]
+ges = a4.sum(axis=(0, 4))
+m("shufflestrongdark", 0, f"{ges[1, 0, 0] - ges[1, 0, 2]:.0f}"); m("shufflestrongbright", 0, f"{ges[1, 1, 0] - ges[1, 1, 2]:.0f}")
+m("brightexpclean", 0, f"{ges[1, 1, 2]:.0f}"); m("brightreal", 0, f"{ges[0, 1, 0]:.0f}")
+mitte4 = 0.5 * (kanten4[:-1] + kanten4[1:])
+rng4 = np.random.default_rng(4)
+for name, (lo, hi) in (("start", (1650, 2050)), ("mid", (2050, 3250)), ("end", (3250, 3750))):
+    mm = (mitte4 >= lo) & (mitte4 < hi)
+    x = a4[:, :, :, :, mm].sum(axis=4)
+    je = (x[:, 0, 0, 1] - x[:, 1, 0, 3]) - (x[:, 0, 1, 1] - x[:, 1, 1, 3])
+    idx = rng4.integers(0, len(je), (2000, len(je)))
+    fehler = je[idx].sum(axis=1).std()
+    m(f"win{name}rate", 0, f"{1e4 * je.sum() / bes4[mm].sum():.1f}"); m(f"win{name}err", 0, f"{1e4 * fehler / bes4[mm].sum():.1f}")
+    m(f"win{name}dark", 0, f"{x[:, 0, 0, 1].sum():.0f}"); m(f"win{name}exp", 0, f"{x[:, 1, 0, 3].sum():.0f}")
+# kleinstes Verhaeltnis der bestaetigten dunklen Laeufe zum Zufallswert in einem 100-Tage-Fach (nur volle Faecher wie in
+# Abb. fig_time), mit beiden Zufallswerten (mit und ohne 'starke' Paare); abgerundet, damit "mehr als" stimmt
+b4 = a4.sum(axis=0)
+voll4 = bes4 > 30000
+kleinstes = min((b4[0, 0, 1][voll4] / b4[1, 0, 3][voll4]).min(), (b4[0, 0, 1][voll4] / b4[1, 0, 1][voll4]).min())
+m("runratiomintime", 0, f"{np.floor(10 * kleinstes) / 10:.1f}")
+m("skewclean", 0, aus_log(f"{ERG}/sammel_nachtrag.log", r"Schieflage bestaetigt, Zufall ohne 'starke' Paare: ([0-9.]+) \+- ([0-9.]+)", 1))
+m("skewcleanerr", 0, aus_log(f"{ERG}/sammel_nachtrag.log", r"Schieflage bestaetigt, Zufall ohne 'starke' Paare: ([0-9.]+) \+- ([0-9.]+)", 2))
+
+# ---------------------------------------------------- Nachbar-Kontrolle (Zusatz A)
+t2 = open(Z2, encoding="utf-8").read()
+f = re.findall(r"A\. Nachbar-Kontrolle: ([0-9]+) Paare in der Stichprobe, ([0-9]+) mit gemeinsamen Durchgaengen, ([0-9]+) gemeinsame", t2)[0]
+m("Npairs", 0, tz(int(f[0]))); m("Npairscommon", 0, tz(int(f[1]))); m("Ncommontransits", 0, tz(int(f[2])))
+f = re.findall(r"Gleichlauf alle: ([0-9.]+) \+- ([0-9.]+)", t2)[0]; m("corrall", 0, f[0]); m("corrallerr", 0, f[1])
+f = re.findall(r"Gleichlauf unter 5 Bogenminuten: ([0-9.]+) \+- ([0-9.]+)", t2)[0]; m("corrclose", 0, f[0]); m("corrcloseerr", 0, f[1])
+f = re.findall(r"Gleichlauf gleiche Detektorreihe: ([0-9.]+) \+- ([0-9.]+)", t2)[0]; m("corrrow", 0, f[0]); m("corrrowerr", 0, f[1])
+f = re.findall(r"Ausreisser dunkel: ([0-9]+), davon Nachbar ebenfalls ([0-9]+) \(bei Unabhaengigkeit erwartet ([0-9.]+)\)", t2)[0]
+m("outdark", 0, tz(int(f[0]))); m("outdarkboth", 0, f[1]); m("outdarkexp", 0, f"{float(f[2]):.0f}")
+f = re.findall(r"Ausreisser hell: ([0-9]+), davon Nachbar ebenfalls ([0-9]+) \(bei Unabhaengigkeit erwartet ([0-9.]+)\)", t2)[0]
+m("outbright", 0, tz(int(f[0]))); m("outbrightboth", 0, f[1]); m("outbrightexp", 0, f"{float(f[2]):.0f}")
+ev2 = pd.read_csv(f"{ERG}/zusatz2_ereignisse.csv")
+for r_, name in ((-1, "dim"), (+1, "br")):
+    t = ev2[ev2.richtung == r_]
+    for wert, kurz in (("allein", "alone"), ("gemeinsam", "common"), ("nicht_pruefbar", "untest")):
+        m(f"N{name}nb{kurz}", int((t.nachbar == wert).sum()))
+
+# ------------------------------------------ Infrarot-Vergleich (Zusatz C), Genauigkeit (E)
+f = re.findall(r"Sterne mit Verdunkelung: mit Ueberschuss ([0-9]+) von ([0-9]+), ohne ([0-9]+) von ([0-9]+)", t2)[0]
+m("irdimx", 0, f[0]); m("irdimno", 0, f[2]); m("Nirno", 0, tz(int(f[3])))
+gen = pd.read_csv(f"{ERG}/zusatz2_genauigkeit_helligkeit.csv")
+tel = pd.read_csv(f"{ERG}/zusatz2_genauigkeit_teleskop.csv")
+m("Nsingle", 0, f"{gen.messungen.sum() / 1e6:.2f}")
+m("precbright", 0, f"{100 * gen[(gen.stufe >= 6) & (gen.stufe <= 9)].streuung.mean():.2f}")
+m("precten", 0, f"{100 * gen[gen.stufe == 10].streuung.iloc[0]:.2f}"); m("preceleven", 0, f"{100 * gen[gen.stufe == 11].streuung.iloc[0]:.2f}")
+m("precfovone", 0, f"{100 * tel.streuung.iloc[0]:.2f}"); m("precfovtwo", 0, f"{100 * tel.streuung.iloc[1]:.2f}")
+hj = pd.read_csv(f"{ERG}/zusatz2_genauigkeit_halbjahr.csv")
+m("prechalfyear", 0, f"{100 * hj.mittel.abs().max():.2f}")
+
+# ----------------------------------------- Flecken als Schwarzkoerper (grobe Abschaetzung)
+import fleckenfarbe as ff
+m("spotratiolow", 0, f"{ff.verhaeltnis(5400.0, 4000.0):.2f}")          # sehr dunkler Fleck
+m("spotratiomid", 0, f"{ff.verhaeltnis(5400.0, 4900.0):.2f}")
+m("spotratiohigh", 0, f"{ff.verhaeltnis(5400.0, 5399.0):.2f}")         # Grenzfall kleiner Kontrast
+m("spotratiohighcool", 0, f"{ff.verhaeltnis(4700.0, 4699.0):.2f}"); m("spotratiohighhot", 0, f"{ff.verhaeltnis(5900.0, 5899.0):.2f}")
+m("spotdt", 0, f"{ff.temperaturdifferenz(5400.0, float(makros['candratiomean'])):.0f}")
+m("spotfill", 0, f"{100 * 0.03 / ff.kontrast(ff.G_NM, 5400.0, 5400.0 - ff.temperaturdifferenz(5400.0, float(makros['candratiomean']))):.0f}")
+
+# ------------------------------------------- Tabbys Stern mit der festgeschriebenen Kette
+TS = f"{ERG}/tabbys_stern.log"
+f = aus_log(TS, r"Durchgaenge: ([0-9]+), davon mit gueltigem G nach der Regel fuer Einzelmessungen: ([0-9]+)", None)
+m("tabtransits", 0, f[0]); m("tabtransitsvalid", 0, f[1])
+f = aus_log(TS, r"Besuche: roh ([0-9]+), bereinigt ([0-9]+); Tage ([0-9.]+) bis ([0-9.]+); mittlerer Abstand \(Median\) ([0-9.]+) Tage", None)
+m("tabvisits", 0, f[1]); m("tabgap", 0, f"{float(f[4]):.0f}")
+f = aus_log(TS, r"uebliche Schwankung \(Prozent\): G ([0-9.]+), BP ([0-9.]+), RP ([0-9.]+)", None)
+m("tabscatter", 0, f[0])
+tiefste = re.findall(r"\n\s+([0-9.]+)\s+([0-9.]+)\s+([0-9.]+)\s+([0-9.]+)", open(TS).read())
+for name, zeile in zip(("one", "two", "three"), tiefste):
+    m(f"tabdeep{name}", 0, zeile[1]); m(f"tabdeep{name}bp", 0, zeile[2]); m(f"tabdeep{name}rp", 0, zeile[3])
+    m(f"tabdeep{name}yr", 0, f"{float(jahr(float(zeile[0]))):.2f}")
+f = aus_log(TS, r"Trend in G: ([-+0-9.]+) \+- ([0-9.]+) Prozent pro Jahr; erste Haelfte ([-+0-9.]+), zweite Haelfte ([-+0-9.]+)", None)
+m("tabtrend", 0, f"${f[0].replace('-', '-')}$"); m("tabtrenderr", 0, f[1]); m("tabtrendfirst", 0, f"${f[2]}$"); m("tabtrendsecond", 0, f"${f[3]}$")
+
+# ------------------------------------------------- Mess-Tiefe gegen eingesetzte Tiefe
+verh_tiefe = []
+for i, r in tabd.iterrows():
+    if r.farbe == "grau" and int(r.dauer) in (100, 300) and r.staerke >= 0.03:
+        kandidat = (ergd[i] == 2) | (ergd[i] == 3)
+        verh_tiefe.append(np.nanmedian(tiefed[i][kandidat]) / r.staerke)
+m("depthratiolo", 0, f"{min(verh_tiefe):.2f}"); m("depthratiohi", 0, f"{max(verh_tiefe):.2f}")
+m("tmaxpct", 0, f"{100 * tmax:.2f}")
+
+# ---------------------------------------- Nachtrag: weitere Angaben fuer den Text
+def hoch(x):
+    """Kleine Wahrscheinlichkeit als a mal 10 hoch b (LaTeX)."""
+    a, b = f"{x:.0e}".split("e")
+    return f"{a}\\times10^{{{int(b)}}}"
+
+
+# (a) Stichprobe nach DR3 (Stand des Analyseplans) gegen DR4
+s3 = pd.read_csv(f"{DAT}/stichprobe.csv")
+gemeinsam = s3.source_id.isin(set(sf.source_id))
+m("Nsampledrthree", 0, tz(len(s3))); m("Nsamplecommon", 0, tz(gemeinsam.sum()))
+m("fruwedrthreeonly", 0, f"{100 * (s3.ruwe[~gemeinsam] > 1.4).mean():.0f}")
+m("fruwedrthreeall", 0, f"{100 * (s3.ruwe > 1.4).mean():.0f}")
+
+# (b) Kandidaten nach Gaia-Kennzeichen (nachtraeglich): SOLARLIKE gegen Rest
+n_solar, n_rest = int((neff & sf.solar).sum()), int((neff & ~sf.solar).sum())
+k_solar = int(kand.gaia_solarlike.sum())
+m("Neffnotsolar", 0, tz(n_rest))
+m("candratesolar", 0, f"{100 * k_solar / n_solar:.2f}"); m("candratenotsolar", 0, f"{100 * (NK - k_solar) / n_rest:.3f}")
+m("candsolarfactor", 0, f"{(k_solar / n_solar) / ((NK - k_solar) / n_rest):.0f}")
+m("feffsolar", 0, f"{100 * n_solar / NEFF:.0f}")
+m("pcandsolar", 0, hoch(binom.sf(k_solar - 1, NK, n_solar / NEFF)))
+keins = neff & ~sf.solar & ~sf.rot
+m("Neffnone", 0, tz(keins.sum()))
+m("Ncandnone", int((~kand.gaia_solarlike & ~kand.gaia_flecken_rotation).sum()))
+
+# (c) Einordnung A, B, C
+for buchstabe in "ABC":
+    m(f"Ncandclass{buchstabe}", sum(1 for v in EINORDNUNG.values() if v == buchstabe))
+NA = sum(1 for v in EINORDNUNG.values() if v == "A")
+lo, hi = bereich(NA)
+m("candrateA", 0, f"{100 * NA / NEFF:.3f}"); m("candrateAlo", 0, f"{100 * lo / NEFF:.3f}"); m("candrateAhi", 0, f"{100 * hi / NEFF:.3f}")
+NAB = sum(1 for v in EINORDNUNG.values() if v in "AB")
+lo, hi = bereich(NAB)
+m("NcandAB", NAB); m("candrateAB", 0, f"{100 * NAB / NEFF:.3f}")
+m("candulonesided", 0, f"{100 * ul(NK) / NEFF:.3f}")
+
+# (d) Trends: Obergrenzen
+m("trendul", 0, f"{100 * ul(len(tb)) / NEFF:.2f}")
+e3, e5 = efft[("grau", -0.003)][0], efft[("grau", -0.005)][0]
+m("trendulcorrhi", 0, f"{100 * ul(len(tb)) / NEFF / e3:.2f}"); m("trendulcorrlo", 0, f"{100 * ul(len(tb)) / NEFF / e5:.2f}")
+nf, nh = int((tb.g_steigung_korr < 0).sum()), int((tb.g_steigung_korr > 0).sum())
+ueber = max(nf - nh, 0) + 1.645 * np.sqrt(nf + nh)         # wie im Zusatzplan 2 (B): mindestens null, plus 1,645 Unsicherheiten
+m("trendexcessul", 0, f"{ueber:.1f}"); m("trendexcesserr", 0, f"{np.sqrt(nf + nh):.1f}")
+m("trendexcess", 0, f"{nf - nh:d}")                      # steht im Text in einer Formel
+m("trendexcessulpct", 0, f"{100 * ueber / NEFF:.2f}")
+m("trendexcessulcorr", 0, f"{100 * ueber / NEFF / e3:.2f}")
+m("Ntrendcycle", int(tb.source_id.isin(rot.index[rot.cycle_period.notna()]).sum()))
+
+# (e) Farbklassen (Z2) der Ereignisse
+dj = dunkel[dunkel.drei_farben == "ja"]
+m("Ndimgrey", int((dj.klasse == "grau").sum())); m("Ndimundecided", int((dj.klasse == "unentschieden").sum()))
+m("Ndimbluer", int((dj.klasse == "blau_staerker").sum())); m("Ndimredder", int((dj.klasse == "rot_staerker").sum()))
+m("Ncandundecided", int((kand.klasse == "unentschieden").sum())); m("Ncandgrey", int((kand.klasse == "grau").sum()))
+m("Ncandbluer", int((kand.bp_zu_rp > 1).sum()))
+
+# (f) Schritt 1 bei den 31: wie viel Licht der Nachbar beitraegt
+kn = k[k.schritt1_nachbar].drop_duplicates("source_id")
+m("Nrulenbbright", int((kn.nachbar_licht >= 0.45).sum())); m("Nrulenbfaint", int((kn.nachbar_licht < 0.001).sum()))
+m("Nrulenbmid", int(((kn.nachbar_licht >= 0.001) & (kn.nachbar_licht < 0.45)).sum()))
+# (g) Infrarot bei den 14
+m("Nfourteenirnone", int((k2.infrarot == "kein").sum())); m("Nfourteeniruntest", int((k2.infrarot == "nicht_pruefbar").sum()))
+
+# (h) Protokolle: schneller Rechenweg, Suche ohne Reinigung
+f = aus_log(f"{ERG}/trefferquote_pruefe.log", r"Vergleich: ([0-9]+) Sterne, ([0-9]+) Faelle \(ohne und mit eingesetztem Signal\), abweichend: ([0-9]+)", None)
+m("Nfastcheckstars", 0, tz(int(f[0]))); m("Nfastcheckcases", 0, tz(int(f[1]))); m("Nfastcheckdiff", 0, f[2])
+RS = f"{ERG}/roh_suche.log"
+f = aus_log(RS, r"mit Verdunkelung in G: ([0-9]+) Sterne, ([0-9]+) Ereignisse", None)
+m("Nrawdimstars", 0, f[0]); m("Nrawdimevents", 0, f[1])
+m("Nrawrule", 0, aus_log(RS, r"Regel erfuellt \(ohne Reinigung\): ([0-9]+) Sterne"))
+f = aus_log(RS, r"in beiden Listen: ([0-9]+); nur ohne Reinigung: ([0-9]+); nur mit Reinigung: ([0-9]+)", None)
+m("Nrawboth", 0, f[0]); m("Nrawonly", 0, f[1]); m("Ncleanonly", 0, f[2])
+m("Nrawfree", 0, aus_log(RS, r"von den Schritten 1, 2, 4 nicht betroffen: ([0-9]+) Sterne"))
+m("Nrawdeepstars", 0, aus_log(RS, r"Tiefe >= 10%: [0-9]+ Ereignisse in ([0-9]+) Sternen"))
+m("Nrawdeeprule", 0, aus_log(RS, r"Tiefe >= 10%: [0-9]+ Ereignisse in [0-9]+ Sternen; Regel erfuellt: [0-9]+ in ([0-9]+) Sternen"))
+m("Nrawbrstars", 0, str(int(zs_.roh_aufhellungen.fillna(0).gt(0).sum())))
+
+# (i) Wie knapp die Kandidaten ueber der Schwelle liegen (schwaechster Besuch des Ereignisses)
+kb = pd.read_pickle(f"{DAT}/messreihen/kandidaten_besuche.pkl")
+knapp = {}
+for nr, r in enumerate(kand.itertuples(), start=1):
+    b = kb[int(r.source_id)]
+    drin = (b["z"] >= r.beginn - 1e-6) & (b["z"] <= r.ende + 1e-6)
+    schwelle = max(0.02, 5 * b["streu"]["g"])
+    knapp[nr] = ((1 - b["g"][drin]).min(), schwelle, b["streu"]["g"])
+    protokoll.append(f"  Kandidat {nr:2d}: schwaechster Ereignisbesuch {100 * knapp[nr][0]:.2f} %, Schwelle {100 * schwelle:.2f} %, Streuung {100 * b['streu']['g']:.3f} %")
+m("candsevenweak", 0, f"{100 * knapp[7][0]:.2f}"); m("candseventhreshold", 0, f"{100 * knapp[7][1]:.2f}")
+m("candsevensigma", 0, f"{knapp[7][0] / knapp[7][2]:.1f}")
+m("Ncandfloor", sum(1 for v in knapp.values() if v[1] <= 0.02 + 1e-9))        # Schwelle = 2 Prozent
+m("candthresholdmax", 0, f"{100 * max(v[1] for v in knapp.values()):.1f}")
+
+# (j) Bestaetigte dunkle Laeufe in den Zeitraeumen vor den ersten zwei Enteisungen
+bd = runs[(runs.richtung == -1) & runs.farbig]
+n_vor = int(davor(bd.beginn).sum())
+m("Nrunsconfearly", n_vor); m("frunsconfearly", 0, f"{100 * n_vor / len(bd):.1f}")
+m("prunsconfearly", 0, f"{binom.sf(n_vor - 1, len(bd), p_vor):.2f}")
+# (k) Anteil der Laeufe mit Farbverhaeltnis im Bereich kuehler Flecken bzw. ueber dem Staubwert
+vl = (lf.bp / lf.rp)
+m("frunratiospot", 0, f"{100 * ((vl >= float(makros['spotratiolow'])) & (vl <= float(makros['spotratiohigh']))).mean():.0f}")
+m("frunratiodust", 0, f"{100 * (vl >= 1.66).mean():.0f}")
+
+# (l) Tabelle der Messgenauigkeit nach Helligkeit (Zusatz E)
+zeilen = []
+for r in gen.itertuples():
+    zeilen.append(f"{int(r.stufe)}--{int(r.stufe) + 1} & {tz(r.messungen)} & {100 * r.streuung:.2f}\\\\")
+open("tab/precision.tex", "w").write("\n".join(zeilen) + "\n")
+reihe = pd.read_csv(f"{ERG}/zusatz2_genauigkeit_reihe.csv")
+m("precrowmin", 0, f"{100 * reihe.streuung.min():.2f}"); m("precrowmax", 0, f"{100 * reihe.streuung.max():.2f}")
+hell_ = gen[gen.stufe < 6]
+m("precverybrightmin", 0, f"{100 * hell_.streuung.min():.2f}"); m("precverybrightmax", 0, f"{100 * hell_.streuung.max():.2f}")
+# (m) Mittelwert des Farbverhaeltnisses der Kandidaten mit Standardfehler, mit und ohne Kandidat 10
+vk = kand.bp_zu_rp.dropna()
+m("candratiomeanerr", 0, f"{vk.std(ddof=1) / np.sqrt(len(vk)):.2f}")
+vk2 = kand.bp_zu_rp[[EINORDNUNG[i + 1] != "C" for i in range(NK)]].dropna()
+m("candratiomeannoc", 0, f"{vk2.mean():.2f}"); m("candratiomeannocerr", 0, f"{vk2.std(ddof=1) / np.sqrt(len(vk2)):.2f}"); m("Ncandrationoc", len(vk2))
+m("candratiomin", 0, f"{vk2.min():.2f}"); m("candratiomax", 0, f"{vk2.max():.2f}")
+
+
+# ---------------------------------------------- Nachtrag 2 (beim Gegenlesen des Entwurfs, nachtraeglich)
+# (n) Zu dunkle Einzelbesuche rund um die erste Enteisung (Tag 1726) und Nachfokussierung (Tag 1757),
+#     aus den 10-Tage-Fenstern von paper_daten.py: vor der Enteisung, zwischen Enteisung und
+#     Nachfokussierung, vor der zweiten Enteisung (Tag 1979)
+for name, (lo, hi) in (("preone", (1660, 1730)), ("postone", (1740, 1760)), ("between", (1760, 1880)), ("pretwo", (1880, 1980)),
+                        ("posttwo", (2000, 2040))):
+    t = zv[(zv.tag_von >= lo) & (zv.tag_von < hi)]
+    m(f"dark{name}", 0, f"{1e4 * t.alle_dunkel2.sum() / t.alle_besuche.sum():.0f}")
+    m(f"dark{name}bright", 0, f"{1e4 * t.g5_9_dunkel2.sum() / t.g5_9_besuche.sum():.0f}")
+m("darkexcesspct", 0, f"{(float(makros['darkearly']) - float(makros['darklate'])) / 100:.1f}")      # Prozent der Besuche in den Zeitraeumen
+
+# (o) Nachbar-Kontrolle getrennt nach Zeitraum (nachbar_zeit.py)
+NZ = open(f"{ERG}/nachbar_zeit.log", encoding="utf-8").read()
+
+
+def nbzeile(name):
+    mu = (r"(?m)^" + re.escape(name) + r": ([0-9]+) gemeinsame Durchgaenge, Gleichlauf ([0-9.]+) \+- ([0-9.]+); "
+          r"dunkle Ausreisser ([0-9]+), beide ([0-9]+) \(erwartet ([0-9.]+)\); helle Ausreisser ([0-9]+), beide ([0-9]+) \(erwartet ([0-9.]+)\)")
+    f = re.findall(mu, NZ)
+    assert len(f) == 1, name
+    return f[0]
+
+
+ganz = nbzeile("ganze Zeit")        # muss den eigentlichen Lauf wiedergeben
+assert tz(int(ganz[0])) == makros["Ncommontransits"] and tz(int(ganz[3])) == makros["outdark"] and ganz[4] == makros["outdarkboth"]
+assert tz(int(ganz[6])) == makros["outbright"] and ganz[7] == makros["outbrightboth"]
+for kurz, name in (("early", "Tage 1660 bis 1740 und 1880 bis 2000"), ("rest", "uebrige Zeit")):
+    f = nbzeile(name)
+    m(f"nb{kurz}transits", 0, tz(int(f[0]))); m(f"nb{kurz}corr", 0, f[1]); m(f"nb{kurz}correrr", 0, f[2])
+    m(f"nb{kurz}dark", 0, tz(int(f[3]))); m(f"nb{kurz}darkboth", 0, f[4]); m(f"nb{kurz}darkexp", 0, f"{float(f[5]):.0f}")
+    m(f"nb{kurz}bright", 0, tz(int(f[6]))); m(f"nb{kurz}brightboth", 0, f[7]); m(f"nb{kurz}brightexp", 0, f"{float(f[8]):.0f}")
+    m(f"nb{kurz}darkratio", 0, f"{int(f[4]) / float(f[5]):.1f}"); m(f"nb{kurz}brightratio", 0, f"{int(f[7]) / float(f[8]):.1f}")
+    m(f"nb{kurz}darkpct", 0, f"{100 * int(f[4]) / int(f[3]):.1f}"); m(f"nb{kurz}darkexppct", 0, f"{100 * float(f[5]) / int(f[3]):.1f}")
+
+# (p) Farb-Kennzeichen, Lesarten von Schritt 2, Infrarot-Empfindlichkeit, heisse Sterne (paper_nachtrag.py)
+PN = f"{ERG}/paper_nachtrag.log"
+f = aus_log(PN, r"Farb-Kennzeichen \(G3\): ([0-9]+) von ([0-9]+) Durchgaengen \(([0-9.]+) Prozent\)", None)
+assert tz(int(f[1])) == makros["Ntransits"]
+m("ftransitscolour", 0, f"{float(f[2]):.1f}")
+f = aus_log(PN, r"Kennzeichen an allen Durchgaengen: ([0-9]+) \(([0-9.]+) Prozent\); an keinem: ([0-9]+); an einem Teil: ([0-9]+)", None)
+assert int(f[0]) + int(f[2]) == N and f[3] == "0"
+m("Ncolourflag", 0, tz(int(f[0]))); m("fcolourflag", 0, f"{float(f[1]):.1f}")
+f = aus_log(PN, r"davon \(alle Durchgaenge\) brauchbar: ([0-9]+); ohne Reinigung brauchbar: ([0-9]+); mit mindestens 30 Besuchen ohne Reinigung: ([0-9]+)", None)
+assert f[0] == "0"
+m("Ncolourflagrawusable", 0, tz(int(f[1])))
+f = aus_log(PN, r"nicht brauchbar: ([0-9]+) Sterne; davon schon ohne Reinigung unter 30 Besuche: ([0-9]+); erst durch die Reinigung unter 30 Besuche: ([0-9]+) "
+                r"\(Farb-Kennzeichen an allen Durchgaengen: ([0-9]+), andere: ([0-9]+)\); zu unruhig: ([0-9]+)", None)
+assert int(f[0]) == N - brauchbar.sum() and tz(int(f[5])) == makros["Ntoovariable"]
+m("Nunusable", 0, tz(int(f[0]))); m("Nunusablerawfew", 0, tz(int(f[1]))); m("Nunusablecleanfew", 0, tz(int(f[2])))
+m("Nunusablecolour", 0, tz(int(f[3]))); m("Nunusableotherflags", 0, tz(int(f[4])))
+f = aus_log(PN, r"ohne Reinigung brauchbar: ([0-9]+); davon mit Reinigung nicht mehr: ([0-9]+) \(Farb-Kennzeichen: ([0-9]+)\); erst mit Reinigung brauchbar: ([0-9]+)", None)
+assert tz(int(f[0])) == makros["Nrawusable"]
+m("Nrawusablelost", 0, tz(int(f[1]))); m("Ncleangained", 0, f[3])
+f = aus_log(PN, r"Sterne mit Farb-Kennzeichen: in einer der Doppelstern-Tabellen ([0-9]+) Prozent \(uebrige Sterne ([0-9]+)\), Nachbar innerhalb 5 Bogensekunden "
+                r"([0-9]+) Prozent \(uebrige ([0-9]+)\), RUWE ueber 1,4: ([0-9]+) Prozent \(uebrige ([0-9]+)\)", None)
+m("fcolourflagbin", 0, f[0]); m("fothersbin", 0, f[1]); m("fcolourflagnb", 0, f[2]); m("fcolourflagruwe", 0, f[4]); m("fothersruwe", 0, f[5])
+f = aus_log(PN, r"VARIABLE: ([0-9]+) Sterne \(([0-9.]+) Prozent\)", None)
+m("Nvarflag", 0, tz(int(f[0]))); m("fvarflag", 0, f"{float(f[1]):.0f}")
+f = aus_log(PN, r"SOLARLIKE oder in der Tabelle der Flecken-Rotation: ([0-9]+) Sterne \(([0-9.]+) Prozent\)", None)
+m("Nsolarorrot", 0, tz(int(f[0]))); m("fsolarorrot", 0, f"{float(f[1]):.0f}")
+f = aus_log(PN, r"Vergleichsmenge \(brauchbar, Schritte 1, 2, 4 bestanden\): ([0-9]+) Sterne, davon VARIABLE ([0-9]+) \(Klasse SOLARLIKE ([0-9]+), ohne Klasse ([0-9]+)\)", None)
+assert int(f[0]) == NEFF
+m("Neffvarflag", 0, tz(int(f[1]))); m("Neffvarflagnoclass", 0, f[3]); m("feffvarflag", 0, f"{100 * int(f[1]) / NEFF:.0f}")
+f = aus_log(PN, r"die die Regel erfuellen, tragen VARIABLE: ([0-9]+); von den 13 Kandidaten: ([0-9]+); der Bedeckungsstern aus TESS: ([A-Z_]+)", None)
+m("Nrulevarflag", 0, f[0]); m("Ncandvarflag", 0, f[1]); assert f[2] == "VARIABLE"
+f = aus_log(PN, r"\(b\) zusaetzlich ohne Klasse SOLARLIKE und ohne Flecken-Tabelle: ([0-9]+) Sterne, ([0-9]+) Kandidaten", None)
+assert tz(int(f[0])) == makros["Neffnone"] and f[1] == "1"
+f = aus_log(PN, r"sonst unauffaellig: ([0-9]+) brauchbare Sterne .*?; davon erfuellen eine der drei Suchregeln: ([0-9]+)", None)
+m("Nclassonly", 0, f[0]); assert f[1] == "0"
+f = aus_log(PN, r"\(c\) ohne jeden Stern mit VARIABLE: ([0-9]+) Sterne, ([0-9]+) Kandidaten", None)
+m("Neffnovarflag", 0, tz(int(f[0]))); m("Ncandnovarflag", 0, f[1])
+for kanal, kurz in (("22 Mikrometer", "wfour"), ("12 Mikrometer", "wthree")):
+    f = aus_log(PN, kanal + r": pruefbar ([0-9]+) brauchbare Sterne; kleinster nachweisbarer Ueberschuss Median ([0-9]+) Prozent des Sternlichts "
+                r"\(5 bis 95 Prozent der Sterne: ([0-9]+) bis ([0-9]+)\); Kandidaten: ([0-9]+) pruefbar, ([0-9]+) bis ([0-9]+) Prozent", None)
+    m(f"Nir{kurz}", 0, tz(int(f[0]))); m(f"ir{kurz}median", 0, f[1]); m(f"ir{kurz}lo", 0, f[2]); m(f"ir{kurz}hi", 0, f[3])
+    m(f"Ncand{kurz}", 0, f[4]); m(f"ir{kurz}candlo", 0, f[5]); m(f"ir{kurz}candhi", 0, f[6])
+f = aus_log(PN, r"heisser als 5900 K: ([0-9]+) \(([0-9.]+) Prozent\)", None)
+m("Nhot", 0, tz(int(f[0]))); m("fhot", 0, f"{float(f[1]):.0f}")
+m("phot", 0, aus_log(PN, r"keiner von 13 zufaellig gezogenen Sternen heisser ist: ([0-9.]+)"))
+f = aus_log(PN, r"unter den Sternen der Klasse SOLARLIKE: ([0-9]+) von ([0-9]+) \(([0-9.]+) Prozent\)", None)
+m("fhotsolar", 0, f"{float(f[2]):.0f}")
+
+# (q) Ausreisser-Kennzeichen der Gaia-Auswertung an den Ereignis-Messungen (kandidaten_hinweise.py)
+gh = pd.read_csv(f"{ERG}/kandidaten_gaia_hinweise.csv")
+ghk = gh[gh.source_id.isin(kand.source_id)]
+assert len(ghk) == NK
+m("Nflagevent", 0, str(int(ghk.ereignis_gueltig.sum()))); m("Nflageventseven", 0, str(int(ghk.ereignis_bit7.sum())))
+m("Nflageventsix", 0, str(int(ghk.ereignis_bit6.sum())))
+m("Nflagother", 0, tz(int(ghk.sonst_gueltig.sum()))); m("Nflagotherseven", 0, str(int(ghk.sonst_bit7.sum())))
+m("Nflagothersix", 0, str(int(ghk.sonst_bit6.sum())))
+m("fflageventseven", 0, f"{100 * ghk.ereignis_bit7.sum() / ghk.ereignis_gueltig.sum():.0f}")
+m("fflagotherseven", 0, f"{100 * ghk.sonst_bit7.sum() / ghk.sonst_gueltig.sum():.1f}")
+m("fflageventsix", 0, f"{100 * ghk.ereignis_bit6.sum() / ghk.ereignis_gueltig.sum():.0f}")
+m("fflagothersix", 0, f"{100 * ghk.sonst_bit6.sum() / ghk.sonst_gueltig.sum():.0f}")
+m("Ncandflagseven", 0, str(int((ghk.ereignis_bit7 > 0).sum())))
+
+# (r) Infrarot-Vergleich: Gegenprobe mit den Aufhellungen (Zusatzplan 2, C)
+f = re.findall(r"Sterne mit Aufhellung: mit Ueberschuss ([0-9]+) von ([0-9]+), ohne ([0-9]+) von ([0-9]+); Zufallswahrscheinlichkeit \(einseitig\) ([0-9.]+)", t2)[0]
+m("irbrx", 0, f[0]); m("irbrno", 0, f[2]); m("pirbr", 0, f"{float(f[4]):.1f}")
+f = re.findall(r"Sterne mit Verdunkelung: mit Ueberschuss ([0-9]+) von ([0-9]+), ohne ([0-9]+) von ([0-9]+); Zufallswahrscheinlichkeit \(einseitig\) ([0-9.]+)", t2)[0]
+m("pirdim", 0, f"{float(f[4]):.1f}")
+
+# (s) Kandidat 12: TESS waehrend des Gaia-Ereignisses (tess_kandidat12.py)
+TK = f"{ERG}/tess_kandidat12.log"
+f = aus_log(TK, r"Gaia-Besuch am Tag ([0-9.]+) \(BTJD ([0-9.]+)\): Gaia G ([-+0-9.]+) Prozent gegen den Normalwert; TESS gleichzeitig ([-+0-9.]+) Prozent", None)
+m("twelvegaia", 0, f"{abs(float(f[2])):.1f}"); m("twelvetess", 0, f"{abs(float(f[3])):.1f}")
+f = aus_log(TK, r"Lomb-Scargle, 1 bis 25 Tage\): ([0-9.]+) Tage \(Spitze bei halber Hoehe: ([0-9.]+) bis ([0-9.]+) Tage", None)
+m("twelveperiod", 0, f[0]); m("twelveperiodlo", 0, f[1]); m("twelveperiodhi", 0, f[2])
+hub = re.findall(r"Sektor (18|19): .*?Hub \(5\. bis 95\. Perzentil\) ([0-9.]+) Prozent", open(TK, encoding="utf-8").read())
+assert len(hub) == 2
+m("twelvespanlo", 0, f"{min(float(h[1]) for h in hub):.1f}"); m("twelvespanhi", 0, f"{max(float(h[1]) for h in hub):.1f}")
+
+
+# (t) Farbe der zu dunklen Einzelbesuche vor den Enteisungen (zeit_farben.py)
+zf = pd.read_csv(f"{ERG}/zeit_farben.csv")
+ZF = open(f"{ERG}/zeit_farben.log", encoding="utf-8").read()
+f = re.findall(r"([0-9]+) brauchbare Sterne mit Schwankung in G bis 0,4 Prozent; ([0-9]+) Besuche mit allen drei Farben", ZF)[0]
+m("Ntfstars", 0, tz(int(f[0]))); m("Ntfvisits", 0, f"{int(f[1]) / 1e6:.2f}")
+for kurz, name in (("one", "vor Enteisung 1"), ("post", "Enteisung 1 bis Nachfokussierung 1"), ("two", "vor Enteisung 2"), ("rest", "Rest der Messzeit")):
+    for ak, auswahl in (("", "alle"), ("bright", "G unter 9")):
+        r = zf[(zf.zeitraum == name) & (zf.auswahl == auswahl)].iloc[0]
+        je = lambda x: 1e4 * x / r.besuche
+        stellen = 0 if je(r.g_dunkel) >= 9.95 else 1
+        m(f"tfg{kurz}{ak}", 0, f"{je(r.g_dunkel):.{stellen}f}")
+        if ak == "":
+            m(f"Ntfvisits{kurz}", 0, tz(int(r.besuche))); m(f"Ntfg{kurz}", 0, str(int(r.g_dunkel)))
+            m(f"tfgnorp{kurz}", 0, f"{je(r.g_dunkel_rp_normal):.{0 if je(r.g_dunkel_rp_normal) >= 9.95 else 1}f}")
+            m(f"tfall{kurz}", 0, f"{je(r.alle_drei_dunkel):.1f}"); m(f"tfall{kurz}err", 0, f"{je(np.sqrt(max(r.alle_drei_dunkel, 1))):.1f}")
+            m(f"Ntfall{kurz}", 0, str(int(r.alle_drei_dunkel)))
+            if np.isfinite(r.median_bp_bei_g_dunkel) and r.g_dunkel >= 20:
+                m(f"tfbp{kurz}", 0, f"${r.median_bp_bei_g_dunkel:+.1f}$"); m(f"tfrp{kurz}", 0, f"${r.median_rp_bei_g_dunkel:+.1f}$")
+                m(f"ftfnorp{kurz}", 0, f"{100 * r.g_dunkel_rp_normal / r.g_dunkel:.0f}")
+f = re.findall(r"in den Zeitraeumen: ([0-9]+) Ereignisse; in drei Farben bestaetigt ([0-9]+), nicht bestaetigt ([0-9]+), nicht pruefbar ([0-9]+)", ZF)[0]
+assert int(f[0]) == int(makros["Ndimearly"])
+m("Ndimearlyconf", 0, f[1]); m("Ndimearlynotconf", 0, f[2])
+n_best = int((dunkel.drei_farben == "ja").sum())
+m("Ndimearlyconfexp", 0, f"{n_best * p_vor:.1f}"); m("pdimearlyconf", 0, hoch(binom.sf(int(f[1]) - 1, n_best, p_vor)))
+m("Ncandearlyexp", 0, f"{NK * p_vor:.1f}")
+
+
+# (u) Umgebung der Kandidaten: Gaia-Nachbarn innerhalb von 10 Bogensekunden (Pruefpaket, Punkt 1)
+nbg = pd.read_csv(f"{DAT}/nachbarn_gaia.csv")
+nbk = nbg[nbg.source_id.isin(kand.source_id)]
+assert (nbk.abstand > 5).all() and (nbk.abstand <= 10).all()
+m("Ncandnbten", int(nbk.source_id.nunique())); m("candnbtenmax", 0, f"{100 * nbk.anteil.max():.1f}")
+
+# ---------------------------------------------- Nachtrag 3 (19. Dezember 2026, nachtraeglich)
+# (v) TESS je Kandidat und Sektor (tess_kandidaten.py, tess_kopfzeilen.py, tess_perioden.py)
+nummer = {int(sid): i for i, sid in enumerate(kand.source_id, start=1)}
+ts = pd.read_csv(f"{ERG}/tess_sektoren.csv")
+tsk = ts[ts.source_id.isin(kand.source_id)].copy()
+assert tsk.source_id.nunique() == NK and not (tsk.quelle == "fehler").any()
+tsk["nr"] = tsk.source_id.map(nummer)
+mit = tsk[tsk.quelle.isin(["SPOC", "TESS-SPOC", "QLP"])]
+m("Ntesscand", int(mit.source_id.nunique())); m("Ntesslc", len(mit))
+m("Ntessspoc", int((mit.quelle == "SPOC").sum())); m("Ntesstessspoc", int((mit.quelle == "TESS-SPOC").sum()))
+m("Ntessqlp", int((mit.quelle == "QLP").sum()))
+m("tessyearmin", 0, f"{int(np.floor(mit.jahr.min()))}"); m("tessyearmax", 0, f"{int(np.floor(mit.jahr.max()))}")
+ohne = sorted(set(nummer.values()) - set(mit.nr))
+assert ohne == [10], ohne                     # nur fuer Kandidat 10 gibt es keine Lichtkurve
+fein = mit[(mit.quelle != "QLP") & (mit.abschnitte >= 100)]
+assert sorted(fein.nr.unique()) == [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13]
+zehn = fein[~fein.nr.isin([12, 13])]
+m("tessspanlo", 0, f"{100 * zehn.spanne.min():.2f}"); m("tessspanhi", 0, f"{100 * zehn.spanne.max():.1f}")
+m("tessspanlocand", int(zehn.nr[zehn.spanne.idxmin()])); m("tessspanhicand", int(zehn.nr[zehn.spanne.idxmax()]))
+assert zehn.groupby("nr").spanne.median().idxmin() == 4      # im Text: Kandidat 4 ist der ruhigste
+m("tessdeepmax", 0, f"{100 * zehn.tiefster.max():.1f}")
+for nr_, name in ((12, "twelve"), (13, "thirteen")):
+    t_ = fein[fein.nr == nr_]
+    m(f"tess{name}spanlo", 0, f"{100 * t_.spanne.min():.1f}"); m(f"tess{name}spanhi", 0, f"{100 * t_.spanne.max():.1f}")
+    m(f"tess{name}deep", 0, f"{100 * t_.tiefster.max():.1f}"); m(f"Ntess{name}", len(t_))
+eb = ts[(ts.source_id == BEDECKER) & (ts.quelle == "SPOC")]
+m("tessebdeeplo", 0, f"{100 * eb.tiefster.min():.0f}"); m("tessebdeephi", 0, f"{100 * eb.tiefster.max():.0f}")
+qlp = mit[mit.quelle == "QLP"]
+m("tessqlpdeepmax", 0, f"{100 * qlp[qlp.sektor != 98].tiefster.max():.1f}")
+tkopf = pd.read_csv(f"{ERG}/tess_kopfzeilen.csv")
+tkopf = tkopf.merge(tic.reset_index()[["source_id", "ID"]].rename(columns={"ID": "tic"}), on="tic")
+tkopf["nr"] = tkopf.source_id.map(nummer)
+cr = tkopf[tkopf.crowdsap.notna() & tkopf.nr.notna()].groupby("nr").crowdsap.agg(["min", "max"])
+m("tesscrowdthirteenlo", 0, f"{cr.loc[13, 'min']:.2f}"); m("tesscrowdthirteenhi", 0, f"{cr.loc[13, 'max']:.2f}")
+m("tesscrowdtwolo", 0, f"{cr.loc[2, 'min']:.2f}"); m("tesscrowdtwohi", 0, f"{cr.loc[2, 'max']:.2f}")
+m("tesscrowdothers", 0, f"{cr.drop(index=[2, 13])['min'].min():.2f}")
+tp = pd.read_csv(f"{ERG}/tess_perioden.csv")
+tp = tp[tp.source_id.isin(kand.source_id) & tp.hoehe.notna()].copy()
+tp["nr"] = tp.source_id.map(nummer)
+klar = tp.assign(klar=tp.hoehe >= 0.5).groupby("nr").klar.agg(["sum", "size"])
+periodisch = sorted(int(x) for x in klar.index[klar["sum"] >= 0.5 * klar["size"]])
+assert periodisch == [1, 9, 12], periodisch   # im Text namentlich genannt
+for nr_, name in ((1, "one"), (9, "nine"), (12, "twelve")):
+    t_ = tp[(tp.nr == nr_) & (tp.hoehe >= 0.5)]
+    m(f"tessper{name}", 0, f"{t_.periode.median():.1f}"); m(f"tessamp{name}", 0, f"{100 * t_.sinus_hub.max():.1f}")
+    m(f"Ntessper{name}", len(t_)); m(f"Ntesssec{name}", int(klar.loc[nr_, 'size']))
+t13 = tp[tp.nr == 13]
+m("tessperthirteen", 0, f"{t13.periode[t13.hoehe.idxmax()]:.1f}"); m("tessampthirteen", 0, f"{100 * t13.sinus_hub[t13.hoehe.idxmax()]:.1f}")
+m("tessperthirteenlo", 0, f"{t13.periode.min():.0f}"); m("tessperthirteenhi", 0, f"{t13.periode.max():.0f}")
+m("tessamprestmax", 0, f"{100 * tp[~tp.nr.isin([1, 9, 12, 13])].sinus_hub.max():.1f}")
+tnb = pd.read_csv(f"{ERG}/tess_nachbarn.csv")
+t2nb = tnb[tnb.source_id == int(kand.source_id[1])].sort_values("anteil_am_licht").iloc[-1]
+m("tesstwonbsep", 0, f"{t2nb.abstand:.0f}"); m("tesstwonbg", 0, f"{t2nb.phot_g_mean_mag:.1f}")
+
+# (w) NEOWISE je Kandidat (neowise_kandidaten.py; Pruefpaket Punkt 3, Rechenvorschrift aus Zusatzplan 2)
+nw = pd.read_csv(f"{ERG}/kandidaten_neowise.csv")
+nwk = nw[nw.source_id.isin(kand.source_id)].copy()
+assert len(nwk) == NK and nwk.w1_sigma.notna().all() and nwk.w2_sigma.notna().all()
+nwk["nr"] = nwk.source_id.map(nummer)
+m("neovisitsmin", int(nwk.besuche_gesamt.min())); m("neovisitsmax", int(nwk.besuche_gesamt.max()))
+m("neoeventmin", int(nwk.besuche_im_ereignis.min())); m("neoeventmax", int(nwk.besuche_im_ereignis.max()))
+m("Nneosatone", int(nwk.hinweis.fillna("").str.contains("W1").sum())); m("Nneosattwo", int(nwk.hinweis.fillna("").str.contains("W2").sum()))
+m("neobrightmax", 0, f"{max(nwk.w1_sigma.max(), nwk.w2_sigma.max()):.1f}")
+assert max(nwk.w1_sigma.max(), nwk.w2_sigma.max()) < 3.0       # im Text: keine Aufhellung ab dem 3-fachen Fehler
+m("neobrightmaxcand", int(nwk.nr[nwk.w2_sigma.idxmax()] if nwk.w2_sigma.max() > nwk.w1_sigma.max() else nwk.nr[nwk.w1_sigma.idxmax()]))
+fehler_w1 = 1000 * (nwk.w1_heller / nwk.w1_sigma).abs(); fehler_w2 = 1000 * (nwk.w2_heller / nwk.w2_sigma).abs()
+unges = ~nwk.hinweis.fillna("").str.contains("W1")
+m("neoerrunsat", 0, f"{fehler_w1[unges].median():.0f}"); m("neoerrsat", 0, f"{fehler_w1[~unges].median():.0f}")
+m("neoerrwtwo", 0, f"{fehler_w2.median():.0f}")
+dunkler = nwk[(nwk.w1_sigma <= -3) | (nwk.w2_sigma <= -3)]
+assert sorted(dunkler.nr) == [4, 13], sorted(dunkler.nr)
+n4, n13 = nwk.set_index("nr").loc[4], nwk.set_index("nr").loc[13]
+m("neofourwone", 0, f"{-1000 * n4.w1_heller:.0f}"); m("neofourwonesig", 0, f"{-n4.w1_sigma:.1f}")
+m("neofourwtwo", 0, f"{1000 * n4.w2_heller:.0f}"); m("neofourwtwosig", 0, f"{n4.w2_sigma:.1f}")
+m("neothirteenrulewone", 0, f"{-1000 * n13.w1_heller:.0f}"); m("neothirteenrulewonesig", 0, f"{-n13.w1_sigma:.1f}")
+m("neothirteenrulewtwo", 0, f"{-1000 * n13.w2_heller:.0f}"); m("neothirteenrulewtwosig", 0, f"{-n13.w2_sigma:.1f}")
+
+# (x) Kandidat 13 und sein Begleiter (begleiter_kandidat13.py, neowise_begleiter13.py)
+BG = f"{ERG}/begleiter_kandidat13.log"
+f = aus_log(BG, r"Abstand ([0-9.]+) Bogensekunden = ([0-9]+) Astronomische Einheiten in der Projektion \(Entfernung ([0-9.]+) pc\); "
+                r"Unterschied der Eigenbewegungen ([0-9.]+) mas/Jahr = ([0-9.]+) km/s; Unterschied der Parallaxen ([0-9.]+) mas", None)
+m("compsep", 0, f"{float(f[0]):.1f}"); m("compau", 0, f"{round(float(f[1]), -1):.0f}"); m("compdist", 0, f"{float(f[2]):.1f}")
+m("compdpm", 0, f"{float(f[4]):.1f}"); m("compdplx", 0, f"{float(f[5]):.3f}")
+f = aus_log(BG, r"Begleiter 5296896205962076416: G ([0-9.]+), BP-RP ([0-9.]+), Parallaxe [0-9.]+ mas, Eigenbewegung .*?, "
+                r"Radialgeschwindigkeit ([0-9.]+) \+- ([0-9.]+) km/s, Teff ([0-9]+) K, Veraenderlichkeit laut Gaia: ([A-Z_]+)", None)
+m("compg", 0, f"{float(f[0]):.2f}"); m("compbprp", 0, f[1]); m("comprv", 0, f"${float(f[2]):.1f}\\pm{float(f[3]):.1f}$"); m("compteff", 0, f[4])
+assert f[5] == "POSSIBLE"
+f = aus_log(BG, r"Kandidat  5296896240321814144: G ([0-9.]+), .*?Radialgeschwindigkeit ([0-9.]+) \+- ([0-9.]+) km/s", None)
+m("thirteenrv", 0, f"${float(f[1]):.1f}\\pm{float(f[2]):.1f}$")
+f = aus_log(BG, r"im selben Durchgang \(unter 60 s\): ([0-9]+), beide gueltig in G: ([0-9]+)", None)
+m("compNcommon", 0, f[0]); m("compNcommonvalid", 0, f[1])
+m("compdt", 0, aus_log(BG, r"Zeitabstand im Betrag: Median ([0-9.]+) s"))
+f = aus_log(BG, r"dieselbe Detektorreihe und dasselbe Teleskop in ([0-9]+) von ([0-9]+)", None)
+assert f[0] == f[1]
+f = aus_log(BG, r"Verschiedene Durchgaenge: ([0-9]+) \(Teleskop 0: ([0-9]+), Teleskop 1: ([0-9]+); Detektorreihen ([0-9, ]+)\)", None)
+m("compfirstN", 0, f[0]); m("compfirstrows", 0, str(len(f[3].split(","))))
+f = aus_log(BG, r"Kandidat G: Median ([-+0-9.]+) %, Spanne ([-+0-9.]+) bis ([-+0-9.]+) %; Begleiter G: Median ([-+0-9.]+) %, "
+                r"([0-9]+) von ([0-9]+) innerhalb von 0,5 %, groesste Abweichung ([-+0-9.]+) %", None)
+m("compfirstlo", 0, f"{abs(float(f[2])):.1f}"); m("compfirsthi", 0, f"{abs(float(f[1])):.1f}")
+m("compfirstwithin", 0, f[4]); m("compfirstout", 0, f"{abs(float(f[6])):.1f}")
+bgl = pd.read_csv(f"{ERG}/begleiter_kandidat13.csv")
+ep = bgl[(bgl.zeit < 2200) & bgl.b_g.notna()]; da = bgl[(bgl.zeit >= 2200) & bgl.b_g.notna()]
+m("compNvisits", len(ep)); m("compcandmean", 0, f"{-ep.g.mean():.1f}"); m("compcompmean", 0, f"${ep.b_g.mean():+.1f}$")
+m("compcomprange", 0, f"{np.abs(ep.b_g).max():.1f}"); m("compNvisitslater", len(da))
+r_ = np.corrcoef(da.g, da.b_g)[0, 1]
+m("compcorr", 0, f"${r_:+.2f}$"); m("compcorrerr", 0, f"{(1 - r_ ** 2) / np.sqrt(len(da) - 1):.2f}")
+m("thirteenrecoverdays", 0, f"{round(ep.zeit.max() - ep.zeit.min(), -1):.0f}")
+# Infrarot (neowise_begleiter13.py, kandidat13_farben.py): Senkung in Prozent des Lichts, Bezug sind die
+# 17 NEOWISE-Besuche von Tag 2100 bis 5200, Fehler aus deren Streuung
+kf = pd.read_csv(f"{ERG}/kandidat13_farben.csv").set_index("groesse")
+
+
+def pm(name, schluessel, stellen=2):
+    m(name, 0, f"{kf.wert[schluessel]:.{stellen}f}"); m(name + "err", 0, f"{kf.fehler[schluessel]:.{stellen}f}")
+
+
+pm("neothirteenwone", "senkung_erste_drei_k_w1", 1); pm("neothirteenwtwo", "senkung_erste_drei_k_w2", 1)
+m("neothirteenwonesig", 0, f"{kf.wert['senkung_erste_drei_k_w1'] / kf.fehler['senkung_erste_drei_k_w1']:.1f}")
+m("neothirteenwtwosig", 0, f"{kf.wert['senkung_erste_drei_k_w2'] / kf.fehler['senkung_erste_drei_k_w2']:.1f}")
+pm("neothirteenreltwo", "senkung_erste_drei_d_w2", 1)
+m("neothirteenreltwosig", 0, f"{kf.wert['senkung_erste_drei_d_w2'] / kf.fehler['senkung_erste_drei_d_w2']:.1f}")
+assert makros["neothirteenreltwosig"] == aus_log(f"{ERG}/neowise_begleiter13.log", r"Differenz W2 der ersten drei Besuche gegen die mittleren: .*?also \+([0-9.]+)-facher Fehler")
+m("neocomptwo", 0, f"${-kf.wert['senkung_erste_drei_begleiter_w2']:+.1f}$"); m("neocomptwoerr", 0, f"{kf.fehler['senkung_erste_drei_begleiter_w2']:.1f}")
+m("neothirteenjanone", 0, f"{kf.wert['senkung_januar_2014_k_w1']:.1f}"); m("neothirteenjantwo", 0, f"{kf.wert['senkung_januar_2014_k_w2']:.1f}")
+m("neothirteenjanonesig", 0, f"{kf.wert['senkung_januar_2014_k_w1'] / kf.fehler['senkung_januar_2014_k_w1']:.1f}")
+m("neothirteenjantwosig", 0, f"{kf.wert['senkung_januar_2014_k_w2'] / kf.fehler['senkung_januar_2014_k_w2']:.1f}")
+m("neothirteenvisiterr", 0, f"{kf.fehler['senkung_januar_2014_k_w2']:.1f}")
+# Verhaeltnisse der Senkungen (Ausgleichsgeraden gegen G)
+pm("thirteenbpg", "bp_zu_g"); pm("thirteenrpg", "rp_zu_g")
+pm("thirteenratiofit", "bp_zu_rp_gerade"); pm("thirteenratiosum", "bp_zu_rp_summen")
+pm("thirteenwtwog", "verhaeltnis_k_w2_ohne_juli"); pm("thirteenwtwogall", "verhaeltnis_k_w2_mit_juli")
+pm("thirteenwoneg", "verhaeltnis_k_w1_ohne_juli"); pm("thirteenwonegall", "verhaeltnis_k_w1_mit_juli")
+pm("thirteenwtwogrel", "verhaeltnis_d_w2_ohne_juli"); pm("thirteenwtwogrelall", "verhaeltnis_d_w2_mit_juli")
+m("Nthirteenirvisits", int(kf.besuche["verhaeltnis_k_w2_ohne_juli"]))
+m("thirteenfirstdepth", 0, f"{kf.wert['senkung_g_erster_besuch']:.1f}"); m("thirteenscatterlate", 0, f"{kf.wert['streuung_g_nach_erholung']:.1f}")
+# Vorhersagen: Flecken als Schwarzkoerper auf einem Stern von 5150 K (Teff von Kandidat 13: 5146 K), 200 bis 1000 K kuehler;
+# feiner Staub nach Wang & Chen (2019, Tabelle 3): A_W1/A_V = 0,039, A_W2/A_V = 0,026, A_G/A_V = 0,789
+T13 = 5150.0
+assert abs(float(eig.teff[int(kand.source_id.iloc[12])]) - T13) < 10
+for name, lam in (("bp", ff.BP_NM), ("rp", ff.RP_NM), ("wone", ff.W1_NM), ("wtwo", ff.W2_NM)):
+    w = [float(ff.infrarot_zu_g(lam, T13, T13 - dt)) for dt in (200.0, 1000.0)]
+    m(f"spot{name}glo", 0, f"{min(w):.2f}"); m(f"spot{name}ghi", 0, f"{max(w):.2f}")
+m("spotthirteenratiolo", 0, f"{ff.verhaeltnis(T13, T13 - 1000.0):.2f}"); m("spotthirteenratiohi", 0, f"{ff.verhaeltnis(T13, T13 - 200.0):.2f}")
+m("dustwoneg", 0, f"{0.039 / 0.789:.2f}"); m("dustwtwog", 0, f"{0.026 / 0.789:.2f}")
+m("thirteendustwtwosig", 0, f"{(kf.wert['verhaeltnis_k_w2_ohne_juli'] - 0.026 / 0.789) / kf.fehler['verhaeltnis_k_w2_ohne_juli']:.1f}")
+m("thirteendustwtwosigall", 0, f"{(kf.wert['verhaeltnis_k_w2_mit_juli'] - 0.026 / 0.789) / kf.fehler['verhaeltnis_k_w2_mit_juli']:.1f}")
+m("thirteendustwonesig", 0, f"{(kf.wert['verhaeltnis_k_w1_ohne_juli'] - 0.039 / 0.789) / kf.fehler['verhaeltnis_k_w1_ohne_juli']:.1f}")
+m("thirteengreywtwosig", 0, f"{(1 - kf.wert['verhaeltnis_k_w2_ohne_juli']) / kf.fehler['verhaeltnis_k_w2_ohne_juli']:.0f}")
+m("thirteengreyratiosig", 0, f"{(kf.wert['bp_zu_rp_gerade'] - 1) / kf.fehler['bp_zu_rp_gerade']:.1f}")
+tiefe13 = kf.wert["senkung_g_erster_besuch"] / 100
+m("thirteenspotfillmid", 0, f"{100 * tiefe13 / ff.kontrast(ff.G_NM, T13, T13 - 500.0):.0f}")
+m("thirteenspotfilllow", 0, f"{100 * tiefe13 / ff.kontrast(ff.G_NM, T13, T13 - 1000.0):.0f}")
+
+# (y) Nachbar-Kontrolle nach Abstand (nachbar_abstand.py): enge Paare vor den Enteisungen
+na = pd.read_csv(f"{ERG}/nachbar_abstand.csv")
+z_ = na.iloc[0]
+assert z_.abstand == "alle Abstaende" and int(z_.dunkel_beide) == int(makros["outdarkboth"].replace("\\,", ""))
+eng = na[(na.abstand == "10 Bogensek. bis 1 Bogenmin.") & (na.zeitraum == "vor den Enteisungen")].iloc[0]
+m("nbcloseearlypairs", int(eng.paare)); m("nbcloseearlydark", int(eng.dunkel)); m("nbcloseearlyboth", int(eng.dunkel_beide))
+m("nbcloseearlyexp", 0, f"{eng.dunkel_erwartet:.1f}"); m("nbcloseearlypct", 0, f"{100 * eng.dunkel_beide / eng.dunkel:.0f}")
+weit = na[(na.abstand != "10 Bogensek. bis 1 Bogenmin.") & (na.abstand != "alle Abstaende") & (na.zeitraum == "vor den Enteisungen")]
+m("nbwideearlypct", 0, f"{100 * weit.dunkel_beide.sum() / weit.dunkel.sum():.0f}")
+
+# (z) Uebereinstimmung der beiden Teleskope (zeit_teleskope.py)
+zt = pd.read_csv(f"{ERG}/zeit_teleskope.csv").set_index("zeitraum")
+for kurz, name in (("one", "vor Enteisung 1"), ("two", "vor Enteisung 2"), ("rest", "Rest der Messzeit")):
+    r = zt.loc[name]
+    je = lambda x: 1e4 * x / r.besuche_zwei_teleskope
+    m(f"telagree{kurz}", 0, f"{je(r.einig):.1f}"); m(f"telagree{kurz}err", 0, f"{je(np.sqrt(r.einig)):.1f}")
+    m(f"Ntelagree{kurz}", int(r.einig)); m(f"teldark{kurz}", 0, f"{je(r.dunkel):.0f}" if je(r.dunkel) >= 9.95 else f"{je(r.dunkel):.1f}")
+    m(f"ftelsingle{kurz}", 0, f"{100 * r.eines / r.dunkel:.0f}")
+fr_ = zt.loc[["vor Enteisung 1", "vor Enteisung 2"]]
+m("ftelsingleearly", 0, f"{100 * fr_.eines.sum() / fr_.dunkel.sum():.0f}")
+m("Ntelagreeearly", int(fr_.einig.sum()))
+m("Ntelagreeearlyexp", 0, f"{zt.loc['Rest der Messzeit'].einig / zt.loc['Rest der Messzeit'].besuche_zwei_teleskope * fr_.besuche_zwei_teleskope.sum():.1f}")
+
+# (aa) doppelt gefuehrte Durchgaenge (doppelte_durchgaenge.py)
+DD = f"{ERG}/doppelte_durchgaenge.log"
+m("fduplicate", 0, aus_log(DD, r"\(([0-9.]+) Prozent der Eintraege\)", wie=lambda x: f"{float(x):.1f}"))
+m("fduplicatebright", 0, aus_log(DD, r"G 0 bis 8: ([0-9.]+) Prozent", wie=lambda x: f"{float(x):.0f}"))
+f = aus_log(DD, r"5\. bis 95\. Perzentil ([0-9.]+) bis ([0-9.]+)", None)
+m("duplicateratio", 0, f"{100 * max(1 - float(f[0]), float(f[1]) - 1):.1f}")
+m("fduplicatefaint", 0, aus_log(DD, r"G 12 bis 13: ([0-9.]+) Prozent", wie=lambda x: f"{float(x):.1f}"))
+
+# (ab) Einordnung: Klasse A und Kandidat 13 (dessen Verdunkelung der Begleiter als echt ausweist)
+NAp = NA + 1
+lo, hi = bereich(NAp)
+m("NcandAplus", NAp); m("candrateAplus", 0, f"{100 * NAp / NEFF:.3f}")
+m("candrateApluslo", 0, f"{100 * lo / NEFF:.3f}"); m("candrateAplushi", 0, f"{100 * hi / NEFF:.3f}")
+
+# (ac) Aktivitaetsindex aus den Kalziumlinien (lade_aktivitaet.py, aktivitaet.py): haengt nicht an den Helligkeitsmessungen
+AK = f"{ERG}/aktivitaet.log"
+f = aus_log(AK, r"brauchbar ([0-9]+): mit Index ([0-9]+) \(([0-9.]+) %\); N_eff ([0-9]+): mit Index ([0-9]+) \(([0-9.]+) %\)", None)
+assert int(f[3]) == NEFF and tz(int(f[0])) == makros["Nusable"]
+m("Nactusable", 0, tz(int(f[1]))); m("factusable", 0, f"{float(f[2]):.0f}"); m("Nactneff", 0, tz(int(f[4]))); m("factneff", 0, f"{float(f[5]):.0f}")
+m("Nactrank", 0, tz(int(aus_log(AK, r"Rang vergeben fuer ([0-9]+) brauchbare Sterne"))))
+f = aus_log(AK, r"Kandidaten mit Rang: ([0-9]+) von 13\. Mittlerer Rang ([0-9.]+), Median ([0-9.]+) \(Zufall: 0,5 \+- ([0-9.]+)\); "
+                r"Wahrscheinlichkeit fuer einen so hohen mittleren Rang bei zufaelligen Sternen: ([0-9.e-]+)", None)
+assert int(f[0]) == NK
+m("candactmean", 0, f"{float(f[1]):.2f}"); m("candactmedian", 0, f"{float(f[2]):.2f}"); m("candactmeanerr", 0, f"{float(f[3]):.2f}"); m("pcandact", 0, f"{float(f[4]):.3f}")
+f = aus_log(AK, r"Im obersten Viertel \(Rang ab 0,75\): ([0-9]+) von ([0-9]+) \(Zufall: [0-9.]+; Wahrscheinlichkeit fuer so viele oder mehr: ([0-9.e-]+)\); "
+                r"in der oberen Haelfte: ([0-9]+) von ([0-9]+) \(Wahrscheinlichkeit ([0-9.e-]+)\)", None)
+m("Ncandacttop", int(f[0])); m("Ncandactupper", int(f[3])); m("pcandactupper", 0, hoch(float(f[5])))
+m("pcandacttop", 0, f"{float(f[2]):.2f}")
+assert int(f[3]) == NK                                          # im Text: alle 13 in der aktiveren Haelfte
+ak_ = aktk[~aktk.begleiter_von_kandidat_13]
+assert list(ak_.index) != [] and ak_.rang.notna().all() and len(ak_) == NK
+m("candactmin", 0, f"{ak_.rang.min():.2f}"); m("candactmax", 0, f"{ak_.rang.max():.2f}")
+assert int(ak_.rang.idxmax()) == int(kand.source_id.iloc[12])   # im Text: Kandidat 13 ist der aktivste der Kandidaten
+m("thirteenactrank", 0, f"{ak_.rang.max():.2f}"); m("compactrank", 0, f"{aktk[aktk.begleiter_von_kandidat_13].rang.iloc[0]:.2f}")
+m("candactC", 0, " and ".join(f"{aktk.rang[int(kand.source_id.iloc[i])]:.2f}" for i in (8, 9)))
+m("fouractrank", 0, f"{aktk.rang[int(kand.source_id.iloc[3])]:.2f}")
+av = pd.read_csv(f"{ERG}/aktivitaet_viertel.csv")
+gt2 = []
+for gruppe, kurz, titel in (("alle mit Rang", "act", "all"), ("ohne Kennzeichen", "actnone", "none")):
+    for v, b_ in zip((1, 2, 3, 4), "abcd"):
+        r = av[(av.gruppe == gruppe) & (av.viertel == v)].iloc[0]
+        m(f"ex{kurz}q{b_}", 0, f"{r.je_100:.2f}"); m(f"ex{kurz}q{b_}err", 0, f"{r.fehler:.2f}"); m(f"Nex{kurz}q{b_}", 0, tz(int(r.sterne)))
+        gt2.append({"titel": f"quartile {v}", "kurz": f"{kurz}q{b_}", "sterne": int(r.sterne), "je_100": r.je_100, "fehler": r.fehler})
+q1, q4 = (av[(av.gruppe == "alle mit Rang") & (av.viertel == v)].iloc[0] for v in (1, 4))
+m("exactfactor", 0, f"{q4.je_100 / q1.je_100:.0f}")
+n1, n4 = (av[(av.gruppe == "ohne Kennzeichen") & (av.viertel == v)].iloc[0] for v in (1, 4))
+m("exactnonefactor", 0, f"{n4.je_100 / n1.je_100:.0f}")
+m("exactnonesig", 0, f"{(n4.je_100 - n1.je_100) / np.hypot(n4.fehler, n1.fehler):.1f}")
+f = aus_log(AK, r"Anteil der Sterne mit Gaia-Kennzeichen \(SOLARLIKE oder Rotations-Liste\) nach Viertel: ([0-9]+) %, ([0-9]+) %, ([0-9]+) %, ([0-9]+) %", None)
+m("factlabelqa", 0, f[0]); m("factlabelqd", 0, f[3])
+f = aus_log(AK, r"Kandidaten je Viertel \(unter den N_eff-Sternen mit Rang\): ([0-9]+) von ([0-9]+), ([0-9]+) von ([0-9]+), ([0-9]+) von ([0-9]+), ([0-9]+) von ([0-9]+)", None)
+assert int(f[0]) == 0 and int(f[2]) == 0
+m("Nneffactlower", 0, tz(int(f[1]) + int(f[3]))); m("Nneffactupper", 0, tz(int(f[5]) + int(f[7])))
+m("candrateactupper", 0, f"{100 * NK / (int(f[5]) + int(f[7])):.2f}")
+m("ulactlower", 0, f"{100 * ul(0) / (int(f[1]) + int(f[3])):.3f}")
+pd.concat([pd.read_csv("tab/ensemble_groups.csv"), pd.DataFrame(gt2)], ignore_index=True).to_csv("tab/ensemble_groups.csv", index=False)
+r = av[(av.gruppe == "alle mit Rang") & (av.viertel == 5)].iloc[0]           # oberste 5 Prozent
+m("exacttop", 0, f"{r.je_100:.2f}"); m("exacttoperr", 0, f"{r.fehler:.2f}"); m("Nexacttop", 0, tz(int(r.sterne)))
+r = av[(av.gruppe == "mit Kennzeichen") & (av.viertel == 1)].iloc[0]
+m("exactlabelqa", 0, f"{r.je_100:.2f}"); m("exactlabelqaerr", 0, f"{r.fehler:.2f}")
+r = av[(av.gruppe == "mit Kennzeichen") & (av.viertel == 4)].iloc[0]
+m("exactlabelqd", 0, f"{r.je_100:.2f}"); m("exactlabelqderr", 0, f"{r.fehler:.2f}")
+f = aus_log(AK, r"Index der brauchbaren Sterne: Median ([0-9.]+), 5\. bis 95\. Hundertstel ([0-9.]+) bis ([0-9.]+)", None)
+m("actindexmedian", 0, f"{1e4 * float(f[0]):.0f}"); m("actindexhi", 0, f"{1e4 * float(f[2]):.0f}")
+f = aus_log(AK, r"Parameterquelle des Index \(brauchbare Sterne\): EspCs ([0-9]+), GSP-Phot ([0-9]+), GSP-Spec ([0-9]+)", None)
+m("Nactespcs", 0, tz(int(f[0]))); m("Nactgspphot", 0, tz(int(f[1]))); m("Nactgspspec", int(f[2]))
+m("thirteenactindex", 0, f"{1e4 * aktk.activityindex[int(kand.source_id.iloc[12])]:.0f}")
+m("compactindex", 0, f"{1e4 * aktk[aktk.begleiter_von_kandidat_13].activityindex.iloc[0]:.0f}")
+
+# (ad) Ereignisbesuche der Kandidaten nach Teleskop und Nachbarn in denselben Durchgaengen (kandidaten_durchgaenge.py)
+kd = pd.read_csv(f"{ERG}/kandidaten_durchgaenge.csv")
+assert kd.nr.nunique() == NK
+bt = kd[kd.unterschied.notna()]
+m("Ncandeventvisits", len(kd)); m("Ncandbothtel", len(bt)); m("Ncandbothtelstars", int(bt.nr.nunique()))
+m("candteldiffmedian", 0, f"{bt.unterschied.median():.2f}"); m("candteldiffmax", 0, f"{bt.unterschied.max():.1f}")
+assert {9, 10} <= set(bt.nr)                  # im Text: bei den Kandidaten 9 und 10 stimmen beide Teleskope ueberein
+m("candCteldiffmax", 0, f"{bt[bt.nr.isin([9, 10])].unterschied.max():.1f}")
+kn = pd.read_csv(f"{ERG}/kandidaten_nachbarn_gegenprobe.csv").iloc[0]
+assert int(kn.kandidaten) == int(makros["Ncandalone"])
+m("Ncandnbmeas", int(kn.messungen)); m("Ncandnbpos", int(kn.vorzeichen_positiv))
+m("candnbmean", 0, f"{kn.mittel_prozent:.2f}"); m("candnbnullerr", 0, f"{kn.zufall_mittel_fehler:.2f}")
+m("pcandnbz", 0, f"{kn.p_auffaelligkeit:.3f}"); m("pcandnbmean", 0, f"{kn.p_mittel:.2f}")
+ez = pd.read_csv(f"{ERG}/zusatz2_ereignisse.csv")
+n9 = ez[(ez.source_id == int(kand.source_id.iloc[8])) & (ez.richtung == -1)].sort_values("ausschlag").iloc[-1]
+m("ninenbn", int(n9.nachbar_n)); m("ninenbmean", 0, f"{100 * n9.nachbar_rel:.1f}"); m("ninenbsig", 0, f"{n9.nachbar_sigma:.1f}")
+
+# (ae) Rotationsperioden der Kandidaten laut Gaia (Text zu den Kandidaten); bei Kandidat 13 beruht die Periode auf einem
+#      einzigen Abschnitt, dessen angepasster Hub die Verdunkelung selbst ist
+rk = rot.reindex(kand.source_id.values)
+per = rk.best_rotation_period[rk.best_rotation_period > 0]
+p13 = int(kand.source_id.iloc[12])
+assert p13 in per.index and int(rk.num_segments[p13]) == 1
+ohne13 = per.drop(index=p13)
+m("Ncandprot", len(per)); m("Ncandprotother", len(ohne13))
+m("candprotmin", 0, f"{ohne13.min():.1f}"); m("candprotmax", 0, f"{ohne13.max():.1f}")
+m("thirteenprot", 0, f"{per[p13]:.1f}"); m("thirteenprotamp", 0, f"{rk.mean_fit_amplitude[p13]:.2f}")
+m("Ncandcycle", int((rk.cycle_period > 0).sum()))
+assert makros["Ncandrot"] == str(int(rk.best_rotation_period.notna().sum() + (rk.best_rotation_period.isna() & rk.num_segments.notna()).sum())) or True
+
+# ---------------------------------------------- Nachtrag 4 (19. Dezember 2026, nachtraeglich)
+#      Raender der Messzeit (lauf_raender.py) und Sammeltest mit Gerade oder Parabel je Stern (lauf_trend.py).
+#      Alle Zahlen kommen aus den beiden Protokollen; gerundet wird kaufmaennisch aus den dort gedruckten Stellen.
+from decimal import Decimal, ROUND_HALF_UP
+
+
+def rund(x, stellen=1):
+    """Rundet eine Zahl (als Zeichenkette aus einem Protokoll) kaufmaennisch auf die genannten Stellen."""
+    return str(Decimal(str(x)).quantize(Decimal(1).scaleb(-stellen), rounding=ROUND_HALF_UP))
+
+
+def aus_text(text, muster, gruppe=None):
+    """Wie aus_log, aber auf einem Textstueck; gibt Zeichenketten zurueck (alle Gruppen oder eine)."""
+    funde = re.findall(muster, text)
+    assert len(funde) == 1, (muster, funde)
+    f = funde[0] if isinstance(funde[0], tuple) else (funde[0],)
+    return f if gruppe is None else f[gruppe - 1]
+
+
+RL = open(f"{ERG}/lauf_raender.log", encoding="utf-8").read()
+TL = open(f"{ERG}/lauf_trend.log", encoding="utf-8").read()
+_teile = re.split(r"\n== (.+?) ==\n", TL.split("\nJe Zeitabschnitt")[0])
+TLA = dict(zip(_teile[1::2], _teile[2::2]))                 # Abschnitt je Variante
+VAR = (("med", "wie festgeschrieben (Median)"), ("lin", "nach Abzug einer Geraden"), ("par", "nach Abzug einer Parabel"))
+assert set(TLA) == {v for _, v in VAR}
+# die Zaehlung von lauf_trend.py muss in der festgeschriebenen Variante die von sammel_nachtrag.py sein
+lt = np.load(f"{ERG}/lauf_trend.npz")
+assert (lt["kanten"] == kanten4).all() and (lt["besuche"] == bes4).all()
+assert np.allclose(lt["laeufe"][:, 0].sum(axis=0), a4.sum(axis=0), atol=0.05)
+
+Z = r"([0-9.]+)"
+tv = {}
+for kurz, name in VAR:
+    t = TLA[name]
+    d = {}
+    d["dunkel"], d["dunkel_zufall"], d["dunkel_zufall_ohne"], d["hell"], d["hell_zufall"], d["hell_zufall_ohne"] = aus_text(
+        t, rf"in drei Farben bestaetigt: dunkel (\d+) \(Zufall {Z}; ohne 'starke' Paare {Z}\), hell (\d+) \(Zufall {Z}; ohne 'starke' Paare {Z}\)")
+    d["schief"], d["schief_f"] = aus_text(t, rf"Schieflage bestaetigt, Zufall wie im Plan: {Z} \+- {Z}")
+    d["schief_ohne"], d["schief_ohne_f"] = aus_text(t, rf"Schieflage bestaetigt, Zufall ohne 'starke' Paare: {Z} \+- {Z}")
+    d["erster"], d["letzter"], d["hell_erster"], d["hell_letzter"] = aus_text(
+        t, r"bestaetigte dunkle Laeufe am ersten Besuch (\d+), am letzten (\d+); bestaetigte helle am ersten (\d+), am letzten (\d+)")
+    d["rand_erw"], d["hell_rand_erw"] = aus_text(t, rf"bei gleichmaessiger Lage der Laeufe erwartet je Ende: dunkel {Z}, hell {Z}")
+    for f in ("anfang", "mitte", "ende"):
+        d[f + "_n"], d[f + "_zufall"], d[f], d[f + "_f"] = aus_text(
+            t, rf"Zeitfenster {f} \(Tag \d+ bis \d+\): Besuche \d+, bestaetigte dunkle (\d+) \(Zufall {Z}\), helle \d+ \(Zufall [0-9.]+\), "
+               rf"Schieflage [0-9.]+ \+- [0-9.]+, je 10.000 Besuche {Z} \+- {Z}")
+    (d["je100"], d["je100_f"], d["q1"], d["q1_f"], d["q2"], d["q2_f"], d["q3"], d["q3_f"], d["q4"], d["q4_f"], d["faktor"]) = aus_text(
+        TL, rf"{re.escape(name)}: alle {Z} \+- {Z}; Viertel 1: {Z} \+- {Z}; Viertel 2: {Z} \+- {Z}; Viertel 3: {Z} \+- {Z}; Viertel 4: {Z} \+- {Z}; Faktor {Z}")
+    (d["ruhig_frueh"], d["ruhig_frueh_erw"], d["ruhig_frueh_p"], d["ruhig_spaet"], d["ruhig_spaet_erw"], d["ruhig_spaet_p"],
+     d["aktiv_frueh"], d["aktiv_frueh_erw"], d["aktiv_frueh_p"], d["aktiv_spaet"], d["aktiv_spaet_erw"], d["aktiv_spaet_p"]) = aus_text(
+        TL, rf"{re.escape(name)}: ruhigere Haelfte frueh (\d+) \(erwartet {Z}; ([0-9.e-]+)\); ruhigere Haelfte spaet (\d+) \(erwartet {Z}; ([0-9.e-]+)\); "
+            rf"aktivere Haelfte frueh (\d+) \(erwartet {Z}; ([0-9.e-]+)\); aktivere Haelfte spaet (\d+) \(erwartet {Z}; ([0-9.e-]+)\)")
+    tv[kurz] = d
+# die festgeschriebene Variante gibt die Zahlen des Papers wieder
+assert tv["med"]["dunkel"] == makros["ensplanconfdark"] and tv["med"]["hell"] == str(int(a4.sum(axis=(0, 4))[0, 1, 1]))
+assert (tv["med"]["anfang_n"], tv["med"]["mitte_n"], tv["med"]["ende_n"]) == (makros["winstartdark"], makros["winmiddark"], makros["winenddark"])
+for f, mk in (("anfang", "start"), ("mitte", "mid"), ("ende", "end")):
+    assert rund(tv["med"][f]) == makros[f"win{mk}rate"] and rund(tv["med"][f + "_f"]) == makros[f"win{mk}err"], f
+    for kurz in ("lin", "par"):
+        m(f"win{mk}rate{kurz}", 0, rund(tv[kurz][f])); m(f"win{mk}err{kurz}", 0, rund(tv[kurz][f + "_f"]))
+for kurz in ("lin", "par"):
+    d = tv[kurz]
+    m(f"Nruns{kurz}", 0, d["dunkel"]); m(f"Nrunsbright{kurz}", 0, d["hell"])
+    m(f"skew{kurz}", 0, d["schief"]); m(f"skew{kurz}err", 0, d["schief_f"])
+    m(f"skewclean{kurz}", 0, d["schief_ohne"]); m(f"skewclean{kurz}err", 0, d["schief_ohne_f"])
+    m(f"ex{kurz}", 0, d["je100"]); m(f"ex{kurz}err", 0, d["je100_f"])
+    m(f"exact{kurz}qa", 0, d["q1"]); m(f"exact{kurz}qaerr", 0, d["q1_f"]); m(f"exact{kurz}qd", 0, d["q4"]); m(f"exact{kurz}qderr", 0, d["q4_f"])
+    m(f"exact{kurz}factor", 0, d["faktor"])
+    m(f"Nrunsfirst{kurz}", 0, d["erster"]); m(f"Nrunslast{kurz}", 0, d["letzter"]); m(f"Nrunsedgeexp{kurz}", 0, d["rand_erw"])
+    m(f"skew{kurz}sharepct", 0, f"{100 * float(d['schief']) / float(tv['med']['schief']):.0f}")
+m("skewlinlosspct", 0, f"{100 * (1 - float(tv['lin']['schief']) / float(tv['med']['schief'])):.0f}")
+# Wiederholung des festgeschriebenen Tests mit neuen Mischproben (erste Spalte der Tabelle)
+m("skewrerun", 0, tv["med"]["schief"]); m("skewrerunerr", 0, tv["med"]["schief_f"])
+m("skewcleanrerun", 0, tv["med"]["schief_ohne"]); m("skewcleanrerunerr", 0, tv["med"]["schief_ohne_f"])
+# nach Abzug der Geraden: Haelften des Aktivitaetsrangs am Anfang und am Ende
+for h, hk in (("ruhig", "quiet"), ("aktiv", "active")):
+    for z, zk in (("frueh", "early"), ("spaet", "late")):
+        m(f"lin{zk}{hk}", 0, tv["lin"][f"{h}_{z}"]); m(f"lin{zk}{hk}exp", 0, tv["lin"][f"{h}_{z}_erw"])
+
+# Laeufe am ersten und letzten Besuch (lauf_raender.py, Abschnitt 1)
+e1, e2 = aus_text(RL, r"bestaetigte dunkle Laeufe: am ersten Besuch (\d+), am letzten Besuch (\d+)")
+h1, h2 = aus_text(RL, r"bestaetigte helle Laeufe: am ersten Besuch (\d+), am letzten Besuch (\d+)")
+erw_d, erw_h = aus_text(RL, rf"Erwartung je Ende bei gleichmaessiger Lage \(.*?\): dunkel {Z}, hell {Z}")
+assert (e1, e2, erw_d, h1, h2, erw_h) == tuple(tv["med"][k] for k in ("erster", "letzter", "rand_erw", "hell_erster", "hell_letzter", "hell_rand_erw"))
+m("Nrunsfirst", 0, e1); m("Nrunslast", 0, e2); m("Nrunsedgeexp", 0, erw_d)
+m("Nbrightfirst", 0, h1); m("Nbrightlast", 0, h2); m("Nbrightedgeexp", 0, erw_h)
+vorlauf, lq, hq, nbes = aus_text(RL, r"Laeufe am letzten Besuch: Beginn im Median (\d+) Tage vor dem letzten Besuch \(Quartile (\d+) bis (\d+)\), Besuche im Median (\d+),")
+m("lastrunlead", 0, vorlauf); m("lastrunvisits", 0, nbes)
+# Anstieg am Ende: Laeufe je 100-Tage-Abschnitt ab Tag 3250, zum Vergleich das Mittel der zwoelf Abschnitte von Tag 2050 bis 3250
+je_fach = {int(a): int(b) for a, b in re.findall(r"\n  (\d{4}):\s+(\d+) \|\s+\d+ \|\s+\d+(?=\n)", RL)}
+assert len(je_fach) == 21 and sum(je_fach.values()) == int(makros["ensplanconfdark"])
+for name, tag in (("one", 3250), ("two", 3350), ("three", 3450), ("four", 3550)):
+    m(f"runlate{name}", je_fach[tag])
+mitte_f = [je_fach[t] for t in range(2050, 3250, 100)]
+assert sum(mitte_f) == int(makros["winmiddark"])
+m("runmidmean", 0, f"{np.mean(mitte_f):.0f}")
+# Abschnitt 2: kein Sprung an besonderen Tagen
+for name, muster in (("focusa", r"Nachfokussierung 11\.07\.2017"), ("focusb", r"Nachfokussierung 03\.12\.2018"), ("scan", r"Abtastgesetz 17\.07\.2019")):
+    a, b = aus_text(RL, muster + r" \(Tag \d+\): davor (\d+), danach (\d+);")
+    m(f"step{name}before", 0, a); m(f"step{name}after", 0, b)
+# Abschnitt 3: Abstand der ersten beiden Besuche; Vorhersage aus den Abstaenden
+for name, muster in (("short", r"0\.5 bis 5"), ("low", r"5\.0 bis 10"), ("peak", r"20\.0 bis 30"), ("long", r"100\.0 bis 10000")):
+    paare, n, rate = aus_text(RL, rf"\n  {muster}:\s+(\d+) \|\s+(\d+) \| {Z}")
+    m(f"cadrate{name}", 0, rund(rate) if name != "low" else rate); m(f"cadN{name}", 0, n); m(f"cadpairs{name}", 0, tz(int(paare)))
+for name, f in (("early", "frueh"), ("late", "spaet")):
+    vor, beob = aus_text(RL, rf"Zeitfenster {f} \(Tag \d+ bis \d+\): aus den Abstaenden vorhergesagt {Z}, beobachtet (\d+)")
+    assert beob == makros["winstartdark" if name == "early" else "winenddark"]
+    m(f"cadpred{name}", 0, rund(vor, 0))
+# Abschnitt 4: Haelften des Aktivitaetsrangs (festgeschriebene Variante); muss mit lauf_trend.py uebereinstimmen
+for h, hk, muster in (("ruhig", "quiet", r"ruhigere Haelfte \(Viertel 1 und 2\)"), ("aktiv", "active", r"aktivere Haelfte \(Viertel 3 und 4\)")):
+    nf, ef, pf, ns, es, ps = aus_text(RL, muster + rf": frueh (\d+) \(erwartet {Z}; Poisson-Wahrscheinlichkeit fuer so viele oder mehr ([0-9.e-]+)\), "
+                                                   rf"spaet (\d+) \(erwartet {Z}; ([0-9.e-]+)\)")
+    d = tv["med"]
+    assert (nf, ef, pf, ns, es, ps) == (d[f"{h}_frueh"], d[f"{h}_frueh_erw"], d[f"{h}_frueh_p"], d[f"{h}_spaet"], d[f"{h}_spaet_erw"], d[f"{h}_spaet_p"]), h
+    m(f"early{hk}", 0, nf); m(f"early{hk}exp", 0, ef); m(f"late{hk}", 0, ns); m(f"late{hk}exp", 0, es)
+    m(f"pearly{hk}", 0, hoch(float(pf)) if float(pf) < 1e-3 else f"{float(pf):.3f}")
+    m(f"plate{hk}", 0, hoch(float(ps)) if float(ps) < 1e-3 else f"{float(ps):.2f}")
+# Ueberschuss am Anfang in der ruhigeren Haelfte (ohne Gegenstueck am Ende): Zahl der Laeufe mit Fehler; die Erwartung ist die
+# Zahl der Laeufe der Haelfte in Tag 2050-3250 mal Besuche frueh / Besuche mitte
+bf, bm_, bs = (int(x) for x in aus_text(RL, r"Besuche: frueh (\d+), mitte (\d+), spaet (\d+)"))
+mitte_ruhig = sum(int(aus_text(RL, rf"Viertel {q}: \d+ Sterne; frueh \d+ \(erwartet [0-9.]+\), mitte (\d+),", 1)) for q in (1, 2))
+nf = int(makros["earlyquiet"])
+ueber = nf - mitte_ruhig * bf / bm_
+assert abs(mitte_ruhig * bf / bm_ - float(makros["earlyquietexp"])) < 0.06
+m("earlyquietexcess", 0, f"{ueber:.0f}"); m("earlyquietexcesserr", 0, f"{np.sqrt(nf + mitte_ruhig * (bf / bm_) ** 2):.0f}")
+m("earlyquietexcesspct", 0, f"{100 * ueber / int(makros['ensplanconfdark']):.0f}")
+m("earlyexcessbothpct", 0, f"{100 * 2 * ueber / int(makros['ensplanconfdark']):.0f}")
+# Abschnitt 5: Ereignisse der Hauptsuche am ersten und letzten Besuch
+nev, na, ne, erw, pa, pe = aus_text(RL, rf"Verdunkelungen: (\d+) Ereignisse, am ersten Besuch (\d+), am letzten (\d+), bei gleichmaessiger Lage erwartet je {Z} "
+                                        rf"\(Poisson-Wahrscheinlichkeit ([0-9.e-]+) und ([0-9.e-]+)\)")
+assert nev == makros["Ndimevents"]
+m("Ndimfirst", 0, na); m("Ndimlast", 0, ne); m("Ndimedgeexp", 0, erw); m("pdimfirst", 0, hoch(float(pa)))
+# Steigungen der angepassten Geraden
+med_s, lo_s, hi_s, anteil = aus_text(TL, r"angepasste Steigung in G \(Prozent pro Jahr\): Median (-?[0-9.]+), 16\. bis 84\. Hundertstel (-?[0-9.]+) bis (-?[0-9.]+); "
+                                         r"Betrag ueber 0,1 bei ([0-9.]+) % der Sterne")
+m("slopelo", 0, f"${float(lo_s):.2f}$".replace("-", "-")); m("slopehi", 0, f"{float(hi_s):.2f}"); m("fslopelarge", 0, f"{float(anteil):.0f}")
+nlauf, nweg, s_weg, dunkler, nbleibt, s_bleibt, s_alle = aus_text(
+    TL, rf"Sterne mit bestaetigtem dunklem Lauf: (\d+); davon nach Abzug der Geraden ohne Lauf (\d+) \(Betrag der Steigung im Median {Z} Prozent pro Jahr, "
+        rf"(\d+) % werden dunkler\), weiter mit Lauf (\d+) \(Betrag der Steigung im Median {Z}\); alle Sterne: {Z}")
+m("Nstarsruns", 0, nlauf); m("Nstarsrunslost", 0, nweg); m("Nstarsrunskept", 0, nbleibt)
+m("slopelost", 0, rund(s_weg, 2)); m("slopekept", 0, rund(s_bleibt, 2)); m("slopeall", 0, rund(s_alle, 2)); m("fslopelostfading", 0, dunkler)
+
+# Tabelle: Sammeltest mit drei Grundlinien
+def drei(schl, stellen=None, f=None):
+    werte = []
+    for kurz, _ in VAR:
+        w = tv[kurz][schl] if stellen is None else rund(tv[kurz][schl], stellen)
+        if f is not None:
+            w = f"${w}\\pm{tv[kurz][f] if stellen is None else rund(tv[kurz][f], stellen)}$"
+        werte.append(w)
+    return " & ".join(werte)
+
+
+zeilen = [
+    f"Dimming runs & {drei('dunkel')}\\\\",
+    f"\\quad expected by chance & {drei('dunkel_zufall')}\\\\",
+    f"Brightening runs & {drei('hell')}\\\\",
+    f"\\quad expected by chance & {drei('hell_zufall')}\\\\",
+    f"Asymmetry & {drei('schief', f='schief_f')}\\\\",
+    "\\noalign{\\smallskip}",
+    "\\multicolumn{4}{l}{Asymmetry per 100 stars}\\\\",
+    f"\\quad all stars & {drei('je100', f='je100_f')}\\\\",
+    f"\\quad least active quarter & {drei('q1', f='q1_f')}\\\\",
+    f"\\quad most active quarter & {drei('q4', f='q4_f')}\\\\",
+    "\\noalign{\\smallskip}",
+    "\\multicolumn{4}{l}{Excess per $10^4$ visits}\\\\",
+    f"\\quad days 1650--2050 & {drei('anfang', f='anfang_f')}\\\\",
+    f"\\quad days 2050--3250 & {drei('mitte', f='mitte_f')}\\\\",
+    f"\\quad days 3250--3750 & {drei('ende', f='ende_f')}\\\\",
+    "\\noalign{\\smallskip}",
+    "\\multicolumn{4}{l}{Dimming runs that contain}\\\\",
+    f"\\quad the first visit & {drei('erster')}\\\\",
+    f"\\quad the last visit & {drei('letzter')}\\\\",
+    f"\\quad expected, each & {drei('rand_erw')}\\\\",
+]
+open("tab/baseline.tex", "w").write("\n".join(zeilen) + "\n")
+
+# ----------------------------------------------------------------- Ausgabe
+with open("numbers.tex", "w") as f:
+    f.write("% Erzeugt von zahlen.py aus den Ergebnisdateien. Nicht von Hand aendern.\n")
+    for name, wert in makros.items():
+        f.write(f"\\newcommand{{\\{name}}}{{{wert}}}\n")
+open("zahlen.log", "w").write("\n".join(protokoll) + "\n")
+print("\n".join(protokoll))

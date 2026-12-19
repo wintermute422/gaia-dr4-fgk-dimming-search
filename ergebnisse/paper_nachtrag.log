@@ -1,0 +1,35 @@
+Nachtraegliche Angaben fuers Paper, nicht Teil der festgeschriebenen Plaene.
+
+1. Farb-Kennzeichen (G3): 137926 von 3715286 Durchgaengen (3.71 Prozent)
+   Sterne mit dem Kennzeichen an allen Durchgaengen: 1898 (4.65 Prozent); an keinem: 38907; an einem Teil: 0
+   davon (alle Durchgaenge) brauchbar: 0; ohne Reinigung brauchbar: 1072; mit mindestens 30 Besuchen ohne Reinigung: 1316
+   nicht brauchbar: 6681 Sterne; davon schon ohne Reinigung unter 30 Besuche: 3328; erst durch die Reinigung unter 30 Besuche: 2570 (Farb-Kennzeichen an allen Durchgaengen: 1316, andere: 1254); zu unruhig: 783
+   Kreuztabelle ohne Reinigung (Zeilen) gegen mit Reinigung (Spalten):
+   mit         brauchbar  zu unruhig  zu wenige
+   ohne                                        
+   brauchbar       34075          14       2283
+   zu unruhig         39         769        287
+   zu wenige          10           0       3328
+   ohne Reinigung brauchbar: 36372; davon mit Reinigung nicht mehr: 2297 (Farb-Kennzeichen: 1072); erst mit Reinigung brauchbar: 49
+   Sterne mit Farb-Kennzeichen: in einer der Doppelstern-Tabellen 80 Prozent (uebrige Sterne 32), Nachbar innerhalb 5 Bogensekunden 37 Prozent (uebrige 21), RUWE ueber 1,4: 60 Prozent (uebrige 10)
+
+2. Gaias Veraenderlichen-Kennzeichen (phot_variable_flag), ganze Stichprobe: {'NON_VARIABLE': 20677, 'NOT_AVAILABLE': 12, 'POSSIBLE': 3122, 'VARIABLE': 16994}
+   VARIABLE: 16994 Sterne (41.6 Prozent); nach bester Klasse: {'SOLARLIKE': 13708, 'ohne Klasse': 1614, 'S': 1529, 'ECL': 120, 'YSO': 12, 'EP': 9, 'RS': 2}
+   SOLARLIKE oder in der Tabelle der Flecken-Rotation: 13751 Sterne (33.7 Prozent); in der Flecken-Tabelle ohne Klasse SOLARLIKE: 43, davon in der Vergleichsmenge: 0
+   Vergleichsmenge (brauchbar, Schritte 1, 2, 4 bestanden): 21187 Sterne, davon VARIABLE 7833 (Klasse SOLARLIKE 7381, ohne Klasse 452)
+   von den 31 Sternen, die die Regel erfuellen, tragen VARIABLE: 28; von den 13 Kandidaten: 13; der Bedeckungsstern aus TESS: VARIABLE
+   Lesarten von Schritt 2 (bekannte Veraenderliche):
+      (a) wie umgesetzt: 21187 Sterne, 13 Kandidaten
+      (b) zusaetzlich ohne Klasse SOLARLIKE und ohne Flecken-Tabelle: 13806 Sterne, 1 Kandidaten
+      (c) ohne jeden Stern mit VARIABLE: 13354 Sterne, 0 Kandidaten
+   allein wegen einer Klasse (nicht SOLARLIKE) oder der Bedeckungsstern-Tabelle in Schritt 2 aussortiert, sonst unauffaellig: 236 brauchbare Sterne {'S': 226, 'EP': 5, 'ECL': 5}; davon erfuellen eine der drei Suchregeln: 0
+   Kandidaten ohne Klasse: [4810233977042500864]; ihr Kennzeichen: ['VARIABLE']
+
+3. Infrarot-Pruefung, Schwellen wie im Lauf: 22 Mikrometer 3.0 Sigma, 12 Mikrometer 5.0 Sigma
+   22 Mikrometer: pruefbar 20453 brauchbare Sterne; kleinster nachweisbarer Ueberschuss Median 57 Prozent des Sternlichts (5 bis 95 Prozent der Sterne: 15 bis 238); Kandidaten: 7 pruefbar, 23 bis 130 Prozent (Median 72)
+   12 Mikrometer: pruefbar 15251 brauchbare Sterne; kleinster nachweisbarer Ueberschuss Median 14 Prozent des Sternlichts (5 bis 95 Prozent der Sterne: 13 bis 20); Kandidaten: 6 pruefbar, 13 bis 18 Prozent (Median 16)
+   Infrarot-Einteilung der 13 Kandidaten: {'kein': 9, 'nicht_pruefbar': 4}
+
+4. Temperatur: 21053 der 21187 Sterne der Vergleichsmenge haben eine Angabe; heisser als 5900 K: 4810 (22.8 Prozent)
+   Wahrscheinlichkeit, dass keiner von 13 zufaellig gezogenen Sternen heisser ist: 0.034
+   unter den Sternen der Klasse SOLARLIKE: 831 von 7335 (11.3 Prozent); heissester Kandidat: 5881 K

@@ -10,8 +10,8 @@ Stars like the Sun are supposed to be boring. They shine steadily for billions o
 
 How common such stars are among the Sun's quiet neighbours is still an open question. Many known cases were found by accident, and the systematic searches so far go after deeper or shorter events, or do not start from a complete sample. This project takes **every** Sun-like star in the solar neighbourhood, looks at all of them with the same fixed rules, down to dimmings of 2 percent, and counts.
 
-> **Status, December 2026: work in progress, first numbers.**
-> The rules are fixed and tested. All 40,805 light curves have been downloaded and the searches were run on 19 December 2026 with the rules unchanged. Of 34,124 usable stars, 31 meet the dimming rule; 13 remain after the filters applied so far, all shallow (2.5 to 7 percent) and slow. No star meets the brightening rule once close pairs are removed. The cross-checks are not finished, so these numbers can still go down. No star in the sample was looked at individually before the runs.
+> **Status, 19 December 2026: first complete draft of the paper, not yet submitted or reviewed.**
+> The rules are fixed and tested. All 40,805 light curves have been downloaded and the searches were run on 19 December 2026 with the rules unchanged. Of 34,124 usable stars, 31 meet the dimming rule; 13 remain after the filters, all shallow (2.5 to 7 percent) and slow, and all on stars that Gaia itself flags as variable. Referred to the 21,187 stars in which a candidate could have been found at all, that is 0.061 percent (95 percent confidence: 0.033 to 0.105 percent). No star meets the brightening rule once close pairs are removed, and no dimming deeper than 7 percent survives the filters: dimmings of 10 to 40 percent lasting 100 to 300 days occurred in fewer than 0.018 percent of the stars. So far the evidence points to starspots on the more active stars. Nobody outside the project has checked the draft yet, so these numbers and their interpretation can still change. No star in the sample was looked at individually before the runs.
 
 ## The idea in four steps
 
@@ -40,7 +40,7 @@ So this search is honest about its blind spot. It is built for **long** events, 
   <img src="abbildungen/recovery_rates.png" alt="Table of recovery rates: dimmings of 100 days or longer are found in 45 to 97 percent of cases, dimmings of 10 days or shorter almost never" width="72%">
 </p>
 
-Anything lasting 100 days or more is found most of the time. Anything shorter than a few weeks is almost always missed. These numbers will be part of the final result, because a count of what was found only means something next to a count of what could have been found.
+Anything lasting 100 days or more is found most of the time. Anything shorter than a few weeks is almost always missed. These numbers are part of the result, because a count of what was found only means something next to a count of what could have been found. The final measurement, with signals injected into all usable stars, is in the paper draft and gives the same picture: 46 percent for a 3 percent dimming lasting 100 days, 97.5 percent for a 10 percent dimming lasting 300 days.
 
 ## The rule
 
@@ -92,10 +92,11 @@ The division of labour is simple. The AI writes the programs and explains every 
 | --- | --- |
 | [`laborbuch/`](laborbuch/) | Lab notebook and the plans that were fixed in advance. German originals, with an English translation of every entry in [`laborbuch/en/`](laborbuch/en/) ([main search plan](laborbuch/en/analyseplan.md), [additional searches](laborbuch/en/zusatzplan.md), [additional checks](laborbuch/en/zusatzplan2.md)). |
 | [`code/`](code/) | The Python programs: sample selection, search, tests with injected signals. |
-| [`daten/`](daten/) | The sample list and the Gaia DR4 measurements of Tabby's Star. |
+| [`daten/`](daten/) | The sample list, the catalogue tables used by the filters, and the Gaia DR4 measurements of Tabby's Star. |
+| [`ergebnisse/`](ergebnisse/) | Logs and result tables of all runs. |
 | [`literatur/`](literatur/) | Literature review: [overview](literatur/uebersicht.md), reading list and one assessment sheet per paper. In German. |
 | [`abbildungen/`](abbildungen/) | The figures on this page, drawn by [`code/readme_grafiken.py`](code/readme_grafiken.py). |
-| [`paper/`](paper/) | The manuscript. Still empty. |
+| [`paper/`](paper/) | The manuscript: first complete draft of 19 December 2026 ([PDF](paper/main.pdf)), with the programs that generate every number and figure in it from the result tables ([how to build](paper/README.md)). |
 
 The working language of the project is German; [`LIESMICH.md`](LIESMICH.md) is the German overview. The light curves of the individual stars (about 1 GB) are not stored here. They can be downloaded again from the Gaia archive at any time with the programs in `code/`.
 
@@ -112,10 +113,11 @@ The working language of the project is German; [`LIESMICH.md`](LIESMICH.md) is t
 | Five additional checks planned and tested (neighbour control, ensemble test, infrared comparison, per-candidate checks, precision) | Done, fixed on 17 December 2026 ([plan](laborbuch/en/zusatzplan2.md)) |
 | Light curves downloaded | Done: 40,805 of 40,805 stars on 18 December 2026 |
 | Searches run with the fixed rules | Done, 19 December 2026 ([notebook](laborbuch/en/2026-12-19_eigentliche_laeufe.md)) |
-| Cross-checks of the remaining candidates | Running |
-| Search, filtering, candidate list | Not started |
+| Search, filtering, candidate list | Done, 19 December 2026 |
+| Cross-checks of the remaining candidates | Done as far as the available data allow (TESS, NEOWISE, ASAS-SN); a cross-match with the literature is still missing |
+| Recovery rates and upper limits on the full sample | Done, 19 December 2026 |
 | Follow-up observations with a rented telescope | Not started |
-| Paper | Not started |
+| Paper | First complete draft, 19 December 2026 ([notebook](laborbuch/en/2026-12-19_paper_erster_entwurf.md)); not yet submitted |
 
 ## Data and acknowledgements
 

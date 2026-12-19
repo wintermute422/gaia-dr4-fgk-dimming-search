@@ -1,0 +1,7 @@
+Nachtraegliche Pruefung, nicht Teil der festgeschriebenen Plaene.
+Kandidat 12, Gaia DR4 563311284727700480, TIC 275458463
+Sektor 18: BTJD 1790.66 bis 1814.28, 258 Abschnitte von 2 Stunden, Hub (5. bis 95. Perzentil) 2.25 Prozent, tiefster Abschnitt -1.30 Prozent, hoechster +1.21 Prozent
+Sektor 19: BTJD 1816.09 bis 1841.15, 289 Abschnitte von 2 Stunden, Hub (5. bis 95. Perzentil) 2.33 Prozent, tiefster Abschnitt -1.48 Prozent, hoechster +1.25 Prozent
+   Gaia-Besuch am Tag 3626.89 (BTJD 1824.39): Gaia G -4.51 Prozent gegen den Normalwert; TESS gleichzeitig -1.44 Prozent gegen den Median des Sektors (60 Punkte in +-1 Stunde)
+Rotationsperiode aus den Sektoren 18 und 19 zusammen (Lomb-Scargle, 1 bis 25 Tage): 8.9 Tage (Spitze bei halber Hoehe: 8.3 bis 9.5 Tage; Staerke 0.84)
+Hub der angepassten Sinuskurve: 2.00 Prozent
