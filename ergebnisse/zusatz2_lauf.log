@@ -1,0 +1,96 @@
+Geladen 40805 von 40805 Sternen, brauchbar 34124
+
+A. Nachbar-Kontrolle: 31734 Paare in der Stichprobe, 23160 mit gemeinsamen Durchgaengen, 1127694 gemeinsame Durchgaenge
+   Gleichlauf alle: 0.013 +- 0.001 (1127694 Durchgaenge)
+   Gleichlauf unter 5 Bogenminuten: 0.020 +- 0.004 (64012 Durchgaenge)
+   Gleichlauf gleiche Detektorreihe: 0.014 +- 0.002 (208250 Durchgaenge)
+   Ausreisser dunkel: 23692, davon Nachbar ebenfalls 693 (bei Unabhaengigkeit erwartet 470.6)
+   Ausreisser hell: 19908, davon Nachbar ebenfalls 535 (bei Unabhaengigkeit erwartet 347.1)
+   Verdunkelungen: 124; Nachbar-Kontrolle: {'allein': 84, 'nicht_pruefbar': 40}
+   Aufhellungen: 98; Nachbar-Kontrolle: {'allein': 77, 'nicht_pruefbar': 21}
+
+B. Sammeltest, alle brauchbaren Sterne: 34124 Sterne
+   alle schwachen Laeufe: dunkel 1172 (Zufall 607.3), hell 229 (Zufall 315.8); Ueberschuss dunkel 564.7 +- 31.0, hell -86.8 +- 18.1; Schieflage 651.4 +- 35.6
+   in drei Farben bestaetigt: dunkel 636 (Zufall 160.4), hell 31 (Zufall 41.1); Ueberschuss dunkel 475.6 +- 22.9, hell -10.1 +- 6.4; Schieflage 485.8 +- 23.7
+
+   Schwache Laeufe: 1401; Nachbar-Kontrolle: {'allein': 987, 'nicht_pruefbar': 403, 'gemeinsam': 11}
+
+B. Sammeltest, ohne Laeufe, die die Nachbarn mitmachen: 34124 Sterne
+   alle schwachen Laeufe: dunkel 1163 (Zufall 607.3), hell 227 (Zufall 315.8); Ueberschuss dunkel 555.7 +- 31.1, hell -88.8 +- 18.0; Schieflage 644.4 +- 35.5
+   in drei Farben bestaetigt: dunkel 634 (Zufall 160.4), hell 31 (Zufall 41.1); Ueberschuss dunkel 473.6 +- 22.9, hell -10.1 +- 6.4; Schieflage 483.8 +- 23.7
+
+B. Sammeltest, ohne Sterne mit engem Nachbarn (10 Bogensekunden, ueber 1 Prozent des Lichts): 29568 Sterne
+   alle schwachen Laeufe: dunkel 877 (Zufall 329.4), hell 135 (Zufall 198.4); Ueberschuss dunkel 547.6 +- 26.2, hell -63.4 +- 14.7; Schieflage 611.0 +- 30.0
+   in drei Farben bestaetigt: dunkel 573 (Zufall 139.7), hell 21 (Zufall 27.1); Ueberschuss dunkel 433.4 +- 21.2, hell -6.1 +- 5.1; Schieflage 439.5 +- 21.8
+
+C. Infrarot-Vergleich. Schwellen: 22 Mikrometer 3.0 Sigma, 12 Mikrometer 5.0 Sigma
+   ganze Stichprobe: {'kein': 26109, 'nicht_pruefbar': 14467, 'ueberschuss': 229}
+   geladen und brauchbar: {'kein': 21898, 'nicht_pruefbar': 12037, 'ueberschuss': 189}
+   Sterne mit Verdunkelung: mit Ueberschuss 0 von 189, ohne 18 von 21898; Zufallswahrscheinlichkeit (einseitig) 1.000
+   Sterne mit Aufhellung: mit Ueberschuss 0 von 189, ohne 10 von 21898; Zufallswahrscheinlichkeit (einseitig) 1.000
+
+B. Sammeltest, Infrarot-Gruppe 'ueberschuss': 189 Sterne
+   alle schwachen Laeufe: dunkel 8 (Zufall 1.8), hell 2 (Zufall 1.4); Ueberschuss dunkel 6.2 +- 2.7, hell 0.6 +- 0.6; Schieflage 5.6 +- 2.8
+   in drei Farben bestaetigt: dunkel 3 (Zufall 0.4), hell 0 (Zufall 0.0); Ueberschuss dunkel 2.6 +- 1.7, hell 0.0 +- 0.0; Schieflage 2.6 +- 1.7
+
+B. Sammeltest, Infrarot-Gruppe 'kein': 21898 Sterne
+   alle schwachen Laeufe: dunkel 719 (Zufall 371.4), hell 103 (Zufall 169.4); Ueberschuss dunkel 347.6 +- 24.7, hell -66.4 +- 12.8; Schieflage 414.1 +- 28.0
+   in drei Farben bestaetigt: dunkel 423 (Zufall 104.9), hell 17 (Zufall 25.1); Ueberschuss dunkel 318.1 +- 18.7, hell -8.1 +- 5.1; Schieflage 326.2 +- 19.2
+
+E. Messgenauigkeit (Abweichung einer Einzelmessung vom Normalwert, in Prozent)
+   nach helligkeit:
+       messungen  mittel  streuung  fehler_mittel
+      stufe                                            
+      3         1331.0     0.0    0.8311         0.0286
+      4         5860.0     0.0    0.5623         0.0092
+      5        15109.0     0.0    0.3471         0.0035
+      6        71473.0     0.0    0.1727         0.0008
+      7       288374.0     0.0    0.1732         0.0004
+      8       627914.0     0.0    0.1713         0.0003
+      9       773049.0     0.0    0.1667         0.0002
+      10      811914.0     0.0    0.2208         0.0003
+      11      471581.0     0.0    0.2734         0.0005
+      12       18812.0     0.0    0.1874         0.0017
+   nach teleskop:
+          messungen  mittel  streuung  fehler_mittel
+      teleskop                                            
+      0         1552055.0  0.0004    0.1868         0.0002
+      1         1533362.0 -0.0005    0.2065         0.0002
+   nach reihe:
+       messungen  mittel  streuung  fehler_mittel
+      reihe                                            
+      1       442364.0 -0.0016    0.2143         0.0004
+      2       445973.0 -0.0032    0.2135         0.0004
+      3       427000.0 -0.0004    0.1993         0.0004
+      4       441804.0 -0.0009    0.1891         0.0004
+      5       436647.0  0.0000    0.1857         0.0004
+      6       431947.0  0.0046    0.1858         0.0004
+      7       459682.0  0.0028    0.1877         0.0003
+   nach halbjahr:
+                   messungen  mittel  fehler_mittel
+      halbjahr teleskop                                  
+      9        0          127986.0 -0.0090         0.0008
+               1          114397.0 -0.0093         0.0010
+      10       0          133004.0 -0.0007         0.0007
+               1          123926.0 -0.0098         0.0008
+      11       0          143858.0  0.0047         0.0006
+               1          144232.0  0.0023         0.0007
+      12       0          145219.0  0.0001         0.0006
+               1          145367.0  0.0000         0.0006
+      13       0          129794.0  0.0012         0.0006
+               1          130465.0  0.0000         0.0007
+      14       0          142334.0  0.0034         0.0006
+               1          143678.0  0.0000         0.0007
+      15       0          143711.0  0.0019         0.0006
+               1          144198.0  0.0000         0.0007
+      16       0          130260.0  0.0018         0.0006
+               1          130727.0  0.0000         0.0007
+      17       0          146639.0  0.0023         0.0006
+               1          146457.0  0.0002         0.0006
+      18       0          146461.0  0.0000         0.0006
+               1          146966.0 -0.0035         0.0007
+      19       0          147265.0  0.0000         0.0006
+               1          147258.0 -0.0032         0.0007
+      20       0           15524.0  0.0000         0.0020
+               1           15691.0 -0.0048         0.0021
+Tabellen geschrieben nach ../ergebnisse

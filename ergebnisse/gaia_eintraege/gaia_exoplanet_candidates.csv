@@ -1,0 +1,4 @@
+source_id,gaia_candidate_id,gaia_confirmed_id,known_system,origin,solution_type,comments
+5403108754321523712,Gaia-ASOI-01076,,,PDark,OrbitalAlternative,
+1768766767713132672,Gaia-ASOI-07869,,,LowmassProba,OrbitalAlternativeJerk,
+1878182708847960832,Gaia-ASOI-00257,,,ExoProba;PDark,Orbital;OrbitalAlternative,

@@ -1,0 +1,104 @@
+NACHTRAEGLICH: Ueberschuss bestaetigter dunkler Laeufe je 100 Sterne
+
+Gaia-Einstufung
+                           sterne  je_100  fehler
+gruppe                                           
+Flecken-Rotation gelistet   10173    2.60    0.17
+nur Klasse SOLARLIKE         1605    5.01    0.58
+weder noch                  22346    0.62    0.06
+
+Aktivitaetszyklus laut Gaia
+                      sterne  je_100  fehler
+zyklus                                      
+gelistet mit Zyklus     2623    3.89    0.38
+gelistet ohne Zyklus    7550    2.15    0.18
+nicht gelistet         23951    0.92    0.07
+
+Farbe BP-RP
+              sterne  je_100  fehler
+farbe                               
+(0.5, 0.75]     5982    0.42    0.10
+(0.75, 0.95]   10029    1.17    0.12
+(0.95, 1.2]     9362    1.83    0.14
+(1.2, 1.5]      8751    1.94    0.16
+
+Einstufung und Farbe
+                                        sterne  je_100  fehler
+gruppe                    farbe                               
+Flecken-Rotation gelistet (0.5, 0.75]      848    1.76    0.44
+                          (0.75, 0.95]    2440    3.48    0.38
+                          (0.95, 1.2]     3495    2.68    0.29
+                          (1.2, 1.5]      3390    2.08    0.26
+nur Klasse SOLARLIKE      (0.5, 0.75]       53    7.34    4.36
+                          (0.75, 0.95]     284    5.35    1.44
+                          (0.95, 1.2]      518    6.19    1.09
+                          (1.2, 1.5]       750    3.90    0.77
+weder noch                (0.5, 0.75]     5081    0.12    0.08
+                          (0.75, 0.95]    7305    0.24    0.07
+                          (0.95, 1.2]     5349    0.85    0.13
+                          (1.2, 1.5]      4611    1.52    0.19
+
+Helligkeit G
+                 sterne  je_100  fehler
+phot_g_mean_mag                        
+(3, 8]             4040    0.25    0.12
+(8, 9]             6806    0.77    0.11
+(9, 10]            8702    1.61    0.15
+(10, 11]           9022    1.86    0.15
+(11, 14]           5554    2.04    0.20
+
+Zahl der Besuche
+           sterne  je_100  fehler
+besuche                          
+(29, 35]    14085    0.97    0.09
+(35, 40]     5119    0.96    0.15
+(40, 50]     4515    1.65    0.20
+(50, 60]    10259    2.10    0.15
+(60, 300]     122    6.54    2.14
+
+uebliche Schwankung
+                 sterne  je_100  fehler
+streu                                  
+(0.0, 0.001]       8790    0.02    0.01
+(0.001, 0.0015]    7594    0.30    0.07
+(0.0015, 0.002]    3744    1.61    0.22
+(0.002, 0.003]     3202    3.57    0.35
+(0.003, 0.005]     3963    3.93    0.32
+(0.005, 0.02]      6831    1.90    0.18
+
+Abstand von der Hauptreihe (mag, negativ = heller)
+               sterne  je_100  fehler
+(-1.6, -0.8]     3519    0.10    0.11
+(-0.8, -0.4]     3614    0.25    0.10
+(-0.4, -0.15]    2909    1.18    0.22
+(-0.15, 0.15]    4411    1.25    0.19
+(0.15, 0.4]      4840    1.90    0.20
+(0.4, 0.8]      11296    2.07    0.14
+(0.8, 1.6]       3535    1.58    0.22
+
+Metallgehalt
+              sterne  je_100  fehler
+mh                                  
+(-3.0, -0.5]     810    0.32    0.37
+(-0.5, -0.2]    3150    0.55    0.16
+(-0.2, 0.0]    12194    1.12    0.10
+(0.0, 0.2]     11433    1.75    0.13
+(0.2, 1.0]      6378    1.97    0.19
+
+galaktische Breite (Betrag)
+          sterne  je_100  fehler
+b                               
+(0, 10]     6303    1.57    0.16
+(10, 20]    5718    1.38    0.16
+(20, 40]   10509    1.47    0.13
+(40, 60]    7244    1.37    0.15
+(60, 90]    4350    1.18    0.19
+
+Farbverhaeltnis BP/RP der 634 bestaetigten dunklen Laeufe: Median der Einzelwerte 1.43
+   alle: 1.35 +- 0.04 (634 Laeufe)
+   Flecken-Rotation gelistet: 1.40 +- 0.01 (351 Laeufe)
+   nur Klasse SOLARLIKE: 1.47 +- 0.02 (103 Laeufe)
+   weder noch: 1.20 +- 0.09 (180 Laeufe)
+   Dauer der Laeufe (Tage): Median 34, mittlere 50 Prozent 25 bis 63
+   Staerke in G: Median 1.37 Prozent
+   Laeufe je 200 Tage ab Tag 1650: [63, 68, 67, 45, 55, 52, 53, 56, 72, 97]

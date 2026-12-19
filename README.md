@@ -10,8 +10,8 @@ Stars like the Sun are supposed to be boring. They shine steadily for billions o
 
 How common such stars are among the Sun's quiet neighbours is still an open question. Many known cases were found by accident, and the systematic searches so far go after deeper or shorter events, or do not start from a complete sample. This project takes **every** Sun-like star in the solar neighbourhood, looks at all of them with the same fixed rules, down to dimmings of 2 percent, and counts.
 
-> **Status, December 2026: work in progress, no results yet.**
-> The rules are fixed and tested. All 40,805 light curves have been downloaded (18 December 2026); the real runs are still to come. No star in the sample has been looked at individually, on purpose. This page will be updated when there is something measured to report.
+> **Status, December 2026: work in progress, first numbers.**
+> The rules are fixed and tested. All 40,805 light curves have been downloaded and the searches were run on 19 December 2026 with the rules unchanged. Of 34,124 usable stars, 31 meet the dimming rule; 13 remain after the filters applied so far, all shallow (2.5 to 7 percent) and slow. No star meets the brightening rule once close pairs are removed. The cross-checks are not finished, so these numbers can still go down. No star in the sample was looked at individually before the runs.
 
 ## The idea in four steps
 
@@ -111,6 +111,8 @@ The working language of the project is German; [`LIESMICH.md`](LIESMICH.md) is t
 | Rule for discarding individual measurements | Done, fixed on 11 December 2026 ([rule](laborbuch/en/regel_einzelmessungen.md)) |
 | Five additional checks planned and tested (neighbour control, ensemble test, infrared comparison, per-candidate checks, precision) | Done, fixed on 17 December 2026 ([plan](laborbuch/en/zusatzplan2.md)) |
 | Light curves downloaded | Done: 40,805 of 40,805 stars on 18 December 2026 |
+| Searches run with the fixed rules | Done, 19 December 2026 ([notebook](laborbuch/en/2026-12-19_eigentliche_laeufe.md)) |
+| Cross-checks of the remaining candidates | Running |
 | Search, filtering, candidate list | Not started |
 | Follow-up observations with a rented telescope | Not started |
 | Paper | Not started |

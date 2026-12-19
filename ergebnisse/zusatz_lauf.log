@@ -1,0 +1,11 @@
+Geladen 40805 von 40805 Sternen, brauchbar 34124
+Sterne mit Verdunkelung 116, mit Aufhellung 60
+Zum Vergleich ohne Bereinigung: brauchbar 36372, mit Verdunkelung 226, mit Aufhellung 299; durch die Regel nicht mehr pruefbar 2248
+  Verdunkelungen: 124; in drei Farben sichtbar 25, nicht sichtbar 93, nicht pruefbar 6
+    Farbklassen der sichtbaren: {'unentschieden': 20, 'grau': 5}
+  Aufhellungen: 98; in drei Farben sichtbar 18, nicht sichtbar 77, nicht pruefbar 3
+    Farbklassen der sichtbaren: {'unentschieden': 8, 'grau': 8, 'blau_staerker': 2}
+Trendkandidaten 100: dunkler 47, heller 53
+  Farbklassen: {'unentschieden': 97, 'blau_staerker': 2, 'nicht_pruefbar': 1}
+Streuung der Trends aller Sterne: 0.035 Prozent pro Jahr
+Tabellen geschrieben nach ../ergebnisse
