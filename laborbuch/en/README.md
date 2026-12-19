@@ -18,5 +18,6 @@ Each file here is the English translation of the German file with the same name 
 | [2026-12-18_probelauf_zusatzplan2.md](2026-12-18_probelauf_zusatzplan2.md) | Dry run of additional plan 2 on 29,680 stars (aggregate numbers only) |
 | [2026-12-19_nachtraegliche_flecken_pruefung.md](2026-12-19_nachtraegliche_flecken_pruefung.md) | Post hoc starspot check (not part of the fixed plans) |
 | [2026-12-19_eigentliche_laeufe.md](2026-12-19_eigentliche_laeufe.md) | The real runs on all 40,805 stars: candidates, filters, ensemble finding, post hoc relationships |
+| [2026-12-19_einzelansicht_13_kandidaten.md](2026-12-19_einzelansicht_13_kandidaten.md) | Individual inspection of the 13 candidates (step 5), ASAS-SN, and a post hoc finding: deep visits cluster before the decontaminations |
 
 Words used throughout: a *visit* is one pass of the star through Gaia's field of view. A *light curve* is the series of brightness measurements of one star. The *sample* is the fixed list of 40,805 stars that are searched. G, BP and RP are Gaia's three colour bands (all light, blue, red).

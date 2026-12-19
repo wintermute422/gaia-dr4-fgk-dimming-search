@@ -28,6 +28,8 @@ Stand: 9. Dezember 2026. Gaia DR4 ist seit 2. Dezember 2026 da, die Messreihen w
 | `code/zusatz2_lauf.py` | Wendet den Zusatzplan 2 auf alle geladenen Sterne an (`--probe` für Sammelzahlen) |
 | `code/kandidaten_pruefung.py` | Filterschritte 1 bis 4 des Analyseplans für die Kandidaten der eigentlichen Läufe, TESS-Abruf für Schritt 5 |
 | `code/zusammenhaenge.py` | Nachträgliche Auswertung, nicht Teil der festgeschriebenen Pläne: Überschuss des Sammeltests nach Sterneigenschaften, Farbe und Zeit |
+| `code/einzelansicht.py` | Schritt 5: ein Blatt je verbleibendem Kandidaten (Gaia in drei Farben, ASAS-SN), holt mit `--asassn` die ASAS-SN-Messreihen |
+| `code/zeit_pruefung.py` | Nachträgliche Prüfung, nicht Teil der festgeschriebenen Pläne: Häufigkeit tiefer Einzelbesuche über die Messzeit (Enteisungen des Satelliten) |
 | `code/flecken_pruefung.py` | Nachträgliche Zusatzprüfung, nicht Teil der festgeschriebenen Pläne: Sitzt der Überschuss des Sammeltests bei Sternen, die Gaia als fleckig-rotierend führt? |
 | `code/test_sammel.py`, `test_zusatz2.py` | Prüfen den Zusatzplan 2 mit eingesetzten Signalen |
 | `code/pruefpaket.py` | Prüfpaket für einen einzelnen Kandidaten (Umgebung, NEOWISE, weitere DR4-Zeitreihen) |
