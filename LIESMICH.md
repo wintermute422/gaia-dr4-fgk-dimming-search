@@ -26,6 +26,7 @@ Stand: 9. Dezember 2026. Gaia DR4 ist seit 2. Dezember 2026 da, die Messreihen w
 | `code/lade_zusatzdaten.py` | Lädt Eigenbewegung, Infrarot-Katalog AllWISE und enge Nachbarsterne für die Stichprobe |
 | `code/nachbarn.py`, `sammeltest.py`, `infrarot.py`, `genauigkeit.py` | Zusatzplan 2: Nachbar-Kontrolle, Sammeltest, Infrarot-Einteilung, Messgenauigkeit |
 | `code/zusatz2_lauf.py` | Wendet den Zusatzplan 2 auf alle geladenen Sterne an (`--probe` für Sammelzahlen) |
+| `code/flecken_pruefung.py` | Nachträgliche Zusatzprüfung, nicht Teil der festgeschriebenen Pläne: Sitzt der Überschuss des Sammeltests bei Sternen, die Gaia als fleckig-rotierend führt? |
 | `code/test_sammel.py`, `test_zusatz2.py` | Prüfen den Zusatzplan 2 mit eingesetzten Signalen |
 | `code/pruefpaket.py` | Prüfpaket für einen einzelnen Kandidaten (Umgebung, NEOWISE, weitere DR4-Zeitreihen) |
 | `code/readme_grafiken.py` | Zeichnet die Bilder für die README neu |
