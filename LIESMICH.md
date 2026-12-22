@@ -1,6 +1,6 @@
 # Astropaper: Suche nach Sternen mit unerklärten Verdunkelungen
 
-Stand: 22. Dezember 2026. Alle Messreihen sind geladen, die Läufe mit den festgeschriebenen Regeln sind gelaufen, und das Paper liegt nach einer internen Begutachtung in überarbeiteter Fassung in `paper/` (nicht eingereicht, nicht extern begutachtet). Die Ergebnisse stehen auf der [Startseite](README.md) (englisch).
+Stand: 23. Dezember 2026. Alle Messreihen sind geladen, die Läufe mit den festgeschriebenen Regeln sind gelaufen, und das Paper liegt nach einer internen Begutachtung in überarbeiteter Fassung in `paper/` (nicht eingereicht, nicht extern begutachtet). Die Ergebnisse stehen auf der [Startseite](README.md) (englisch).
 
 ## Ordner
 
@@ -9,7 +9,7 @@ Stand: 22. Dezember 2026. Alle Messreihen sind geladen, die Läufe mit den festg
 - `ergebnisse/` Protokolle und Tabellen aller Läufe, die Einzelblätter der 13 Kandidaten.
 - `daten/` Geladene Daten mit Herkunft: Stichprobe, Kataloge für die Filter, TESS-Dateien der Kandidaten (`tess/`), ASAS-SN (`asassn/`). In `daten/messreihen/` liegen alle Gaia-Messreihen: `stapel_alle.tar` (die 2.041 Stapel, wie sie vom Gaia-Archiv kamen) und `alle_messreihen.pkl` (dieselben Daten als eine Tabelle, gebaut von `code/messreihen_speicher.py` mit pandas 3.0). Messreihen und TESS-Dateien kommen nicht ins GitHub-Archiv.
 - `literatur/` Gelesene Arbeiten: `uebersicht.md` (Zusammenschau, hier zuerst lesen), `leseliste.md` (wann und wie gelesen), `boegen/` (ein Bewertungsbogen je Arbeit).
-- `paper/` Das Manuskript für Astronomy & Astrophysics (überarbeiteter Entwurf vom 22. Dezember 2026) samt den Programmen, die jede Zahl und jede Abbildung darin aus `ergebnisse/` erzeugen. Anleitung in `paper/README.md`. Die Vorlagendateien `aa.cls`, `aa.bst` und `linenoaa.sty` liegen zum Bauen hier, kommen aber wegen des Urheberrechts nicht ins GitHub-Archiv.
+- `paper/` Das Manuskript für Astronomy & Astrophysics (überarbeiteter Entwurf vom 23. Dezember 2026) samt den Programmen, die jede Zahl und jede Abbildung darin aus `ergebnisse/` erzeugen. Anleitung in `paper/README.md`. Die Vorlagendateien `aa.cls`, `aa.bst` und `linenoaa.sty` liegen zum Bauen hier, kommen aber wegen des Urheberrechts nicht ins GitHub-Archiv.
 - `abbildungen/` Die Bilder für die englische `README.md` (Startseite des GitHub-Archivs).
 
 ## Programme
@@ -50,7 +50,7 @@ Englische, nach Zweck geordnete Übersicht: [`code/README.md`](code/README.md). 
 | `code/gutachten_*.py`, `ereignisbesuche.py` | Nachträglich: Nachrechnungen zur internen Begutachtung des ersten Entwurfs (andere Schwellen, Zufallserwartung, Vergleich mit Gaia DR3, ausgeschlossene unruhige Sterne); Ergebnisse in `ergebnisse/gutachten/` |
 | `code/unruhige_*.py` | Nachträglich: Einzelprüfung der elf tiefen Verdunkelungen unter den ausgeschlossenen unruhigen Sternen (Abruf, Kennzahlen, Bewegungsgruppen, weite Begleiter, Einordnung der tiefen Besuche, Rotationsphase); Ergebnisse in `ergebnisse/unruhige/` |
 | `code/kandidaten_asassn_genauigkeit.py` | Nachträglich: Wie genau sich ein Gaia-Besuch der Kandidaten mit ASAS-SN vergleichen lässt |
-| `code/fremdgutachten_pruefungen.py`, `kandidat13_w2_kalibrierung.py` | Nachträglich: Rechnungen zum Gutachten eines anderen KI-Systems (Rundung der Grenzen, Aktivität gegen Vergleichssterne, Infrarot-Kalibrierung bei Kandidat 13) |
+| `code/fremdgutachten_pruefungen.py`, `kandidat13_w2_kalibrierung.py`, `kandidat13_w2_vergleichssterne.py` | Nachträglich: Rechnungen zum Gutachten eines anderen KI-Systems (Rundung der Grenzen, Aktivität gegen Vergleichssterne, Infrarot-Kalibrierung bei Kandidat 13 und sein Vergleich mit acht Sternen der Umgebung) |
 | `code/tabbys_stern.py` | Nachträglich: Tabbys Stern mit der festgeschriebenen Kette |
 | `paper/zahlen.py`, `abbildungen.py`, `quellen/baue_bib.py`, `baue.sh` | Zahlen, Abbildungen, Literaturverzeichnis und PDF des Papers |
 | `code/einrichten.bat`, `status.bat`, `stoppen.bat` | Ladeprogramm auf dem Windows-Rechner einrichten, Stand ansehen, anhalten |

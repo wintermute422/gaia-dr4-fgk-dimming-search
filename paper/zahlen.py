@@ -52,6 +52,13 @@ def og(x, stellen=3):
     return f"{np.ceil(float(x) * q - 1e-9) / q:.{stellen}f}"
 
 
+def ug(x, stellen=1):
+    """Eine Untergrenze nach aussen runden (abrunden), damit "mindestens" auch nach dem Runden stimmt
+    (fuenfte Nachpruefung des Gutachters vom 23.12.2026, V-4: 2,97 war zu 3,0 gerundet)."""
+    q = 10 ** stellen
+    return f"{np.floor(float(x) * q + 1e-9) / q:.{stellen}f}"
+
+
 def bereich(n, cl=0.95):
     """Zweiseitiger Poisson-Bereich (Garwood)."""
     a = (1 - cl) / 2
@@ -201,6 +208,7 @@ for ti in (0.10, 0.15, 0.20, 0.30, 0.40):
     zeilen.append(f"{100 * ti:.0f} & " + " & ".join(teile) + "\\\\")
 open("tab/limits.tex", "w").write("\n".join(zeilen) + "\n")
 m("ulzero", 0, f"{ul(0):.2f}")
+assert f"{ul(0):.3f}" == "2.996"       # die Zahl in der Formel von Abschnitt 3.5 und in der Fussnote der Tabelle der Obergrenzen (V-3)
 m("ultenhundred", 0, og(100 * OG[('grau', 0.10, 100)], 3))
 m("ultenthreehundred", 0, og(100 * OG[('grau', 0.10, 300)], 3))
 m("ultenthirty", 0, og(100 * OG[('grau', 0.10, 30)], 3))
@@ -2658,7 +2666,7 @@ assert _kz.aufnahmen_paar >= 0.98 * _kz.aufnahmen_k
 m("xrpairdef", 0, f"{_kz.dp_w2_a_mittel:.1f}"); m("xrpairdeferr", 0, f"{_kz.dp_w2_a_fehler:.1f}"); m("xrpairdefsig", 0, f"{_kz.dp_w2_a_sigma:.1f}")
 _ohne = [(_kz[f"dp_w2_a_ohne{i}_mittel"], _kz[f"dp_w2_a_ohne{i}_fehler"]) for i in (0, 1, 2)]
 m("xrpairdefwolo", 0, f"{min(a for a, b in _ohne):.1f}"); m("xrpairdefwohi", 0, f"{max(a for a, b in _ohne):.1f}")
-m("xrpairdefwosig", 0, f"{min(a / b for a, b in _ohne):.1f}")
+m("xrpairdefwosig", 0, ug(min(a / b for a, b in _ohne), 1))      # "at least": abgerundet (V-4; der kleinste Wert ist 2,97)
 assert min(a / b for a, b in _ohne) >= 2.9 and _kz.dp_w2_a_folgen_groesser == 0 and _kz.d_w2_a_folgen_groesser == 0 and _kz.k_w2_a_folgen_groesser == 0
 m("xrNtriples", int(_kz.dp_w2_a_folgen)); m("xrtriplemax", 0, f"{_kz.dp_w2_a_folgen_max:.1f}")
 # die bisherige Angabe (Mittel je Besuch) bleibt daneben stehen
@@ -2703,7 +2711,7 @@ _kl = open(f"{ERG}/kandidat13_w2_kalibrierung.log", encoding="utf-8").read()
 _p1 = re.search(r"W2 2014\.3 bis 2016\.0: 5\. bis 95\. Hundertstel ([-+0-9.]+) bis ([-+0-9.]+)", _kl)
 _p2 = re.search(r"W2 2016\.0 bis 2020\.0: 5\. bis 95\. Hundertstel ([-+0-9.]+) bis ([-+0-9.]+)", _kl)
 _zlo, _zhi = min(float(_p1.group(1)), float(_p2.group(1))), max(float(_p1.group(2)), float(_p2.group(2)))
-m("xrzptablo", 0, f"{_zlo:.0f}"); m("xrzptabhi", 0, f"{_zhi:.0f}"); m("xrzptabpct", 0, f"{100 * (1 - 10 ** (-0.4 * _zhi / 1000)):.1f}")
+m("xrzptablo", 0, f"{_zlo:.0f}"); m("xrzptabhi", 0, f"{_zhi:.0f}"); m("xrzptabpct", 0, og(100 * (1 - 10 ** (-0.4 * _zhi / 1000)), 1))     # "up to": aufgerundet
 assert -10 < _zlo < 0 < _zhi < 20
 # die Gaia-Farben allein gegen einen grauen Koerper (aus kandidat13_farben.log, schon im Paper)
 assert float(makros["thirteengreyratiosig"]) > 3
@@ -2752,7 +2760,15 @@ m("xrtvglo", 0, f"{_pz.f_g_lo:.0f}"); m("xrtvghi", 0, f"{_pz.f_g_hi:.0f}"); m("x
 m("xrtvrplo", 0, f"{_pz.f_rp_lo:.0f}"); m("xrtvrphi", 0, f"{_pz.f_rp_hi:.0f}"); m("xrtvfracmin", 0, f"{_pz.f_anteil_lo:.1f}")
 m("xrtvrestfracmax", 0, f"{_pz.f_rest_anteil_max:.1f}"); m("xrtvrestbpmax", 0, f"{_pz.f_rest_bp_max:.0f}"); m("xrtvrestrpmax", 0, f"{_pz.f_rest_rp_max:.0f}")
 m("xrtvrestglo", 0, f"{_pz.f_rest_g_lo:.0f}"); m("xrtvrestghi", 0, f"{_pz.f_rest_g_hi:.0f}")
-assert _pz.f_rest_anteil_max < 0.2 and _pz.f_anteil_lo > 0.75      # "less than a fifth" und "corresponding deficits" im Text
+assert _pz.f_anteil_lo > 0.75                                       # "corresponding deficits" im Text
+# V-5: Bei den sechs uebrigen liegt das kleinere der beiden Farbdefizite unter einem Fuenftel von G, das groessere aber nicht bei allen
+# (BP 5,8 % gegen 14,6 % in G bei einem Stern). Der Text nennt deshalb die Betraege: BP und RP gegen G.
+_us = pd.read_csv(f"{GZ}/unruhige_sterne.csv")
+_us = _us[(_us.laeufe_ueber_10 > 0) & ~_us.alle_farben.astype(bool)]
+assert len(_us) == 6 and _pz.f_rest_anteil_max < 0.2
+assert (_us[["tiefe_bp_median", "tiefe_rp_median"]].max(axis=1) < 0.5 * _us.tiefe_g_median).all()
+assert _us.tiefe_bp_median.max() <= float(makros["xrtvrestbpmax"]) and _us.tiefe_rp_median.max() <= float(makros["xrtvrestrpmax"])   # "at most"
+assert _us.tiefe_g_median.min() >= float(makros["xrtvrestglo"]) and _us.tiefe_g_median.max() <= float(makros["xrtvrestghi"])     # Spanne nach aussen
 assert _pz.f_eff_tief == 1 and _pz.f_eb_tief2 < 10 < _pz.f_eb_tief1      # im wirksamen Nenner: nur der Bedeckungsstern, zweiter Besuch knapp unter 10 %
 m("xrebsecond", 0, f"{_pz.f_eb_tief2:.1f}")
 # ---- R21: alle schwachen Laeufe und bestaetigte Laeufe getrennt (sammel_nachtrag.log)
@@ -2797,6 +2813,71 @@ assert -_dz.bg_mittel_g / _dz.bg_mittel_fg < 2                                  
 # Wiederholungsstichproben mit freier Periode
 m("xebootfree", 0, f"{_dz.boot_frei_beide:.0f}"); m("xebootfreetwo", 0, f"{_dz.boot_frei_beide_02:.0f}")
 assert _dz.boot_fest_beide >= float(makros["einphboot"]) and _dz.boot_frei_beide < _dz.boot_fest_beide
+
+# ----------------------------------------------------------------- Fuenfte Nachpruefung des Gutachters (23.12.2026), Punkt V-6
+# Kandidat 13 in NEOWISE W2 gegen Vergleichssterne der Umgebung statt gegen den Begleiter. NACHTRAEGLICH (post hoc).
+# Zuerst vom Gutachter gerechnet (gutachten/nachpruefung/i15), hier aus code/kandidat13_w2_vergleichssterne.py.
+_vz = pd.read_csv(f"{ERG}/kandidat13_w2_vergleichssterne_zahlen.csv").set_index("groesse").wert
+assert int(_vz.n_sauber) == 9 and int(_vz.n_benutzt) == 8 and int(_vz.aufnahmen_k) == int(_kz.aufnahmen_k)
+m("xvNclean", 0, wort(int(_vz.n_sauber))); m("xvNcomp", 0, wort(int(_vz.n_benutzt))); m("xvNcompdigit", int(_vz.n_benutzt))
+m("xvNothers", 0, wort(int(_vz.n_benutzt) - 1))
+m("xvscatexcl", 0, f"{_vz.streu_entfallen:.1f}"); m("xvscatlo", 0, f"{_vz.streu_min_benutzt:.1f}"); m("xvscathi", 0, f"{_vz.streu_max_benutzt:.1f}")
+assert _vz.streu_entfallen > 2.0 > 2 * _vz.streu_max_benutzt          # die Grenze von 2 % trennt deutlich
+m("xvwlo", 0, f"{np.floor(10 * _vz.w2_min) / 10:.1f}"); m("xvwhi", 0, f"{np.ceil(10 * _vz.w2_max) / 10:.1f}")
+m("xvNframes", int(_vz.aufnahmen_mit_nullpunkt))
+m("xvdefa", 0, f"{_vz.k_besuch1:.1f}"); m("xvdefb", 0, f"{_vz.k_besuch2:.1f}"); m("xvdefc", 0, f"{_vz.k_besuch3:.1f}")
+m("xvdef", 0, f"{_vz.k_mittel:.1f}"); m("xvdeferr", 0, f"{_vz.k_fehler:.1f}"); m("xvdefsig", 0, f"{_vz.k_sigma:.1f}")
+m("xvdeferrord", 0, f"{_vz.k_fehler_gew:.1f}"); m("xvdefsigord", 0, f"{_vz.k_sigma_gew:.1f}")
+m("xvdeftwo", 0, f"{_vz.k_mittel:.2f}"); m("xvdeferrtwo", 0, f"{_vz.k_fehler:.2f}"); m("xvdeferrordtwo", 0, f"{_vz.k_fehler_gew:.2f}")   # Anhang: zwei Stellen
+assert _vz.k_sigma_gew < _vz.k_sigma and _vz.k_sigma_gew > 3.5      # die vorsichtigere der beiden Angaben ist die mit der gewoehnlichen Streuung
+m("xvNref", int(_vz.k_nref)); m("xvNtriples", int(_vz.k_gruppen)); m("xvrankodds", 0, tz(_vz.k_rang_eins_zu))
+assert int(_vz.k_n3) == 3 and int(_vz.k_nref) == 17 and _vz.k_jeder_fruehe_dunkler == 1 and _vz.k_gruppen_groesser == 0
+assert _vz.k_frueh_min > _vz.k_bezug_max and int(_vz.k_rang_eins_zu) == 1140
+m("xvrefmax", 0, f"{_vz.k_bezug_max:.1f}")
+m("xvloostarlo", 0, f"{_vz.ohne_stern_min:.1f}"); m("xvloostarhi", 0, f"{_vz.ohne_stern_max:.1f}"); m("xvloostarsig", 0, ug(_vz.ohne_stern_sigma_min, 1))
+m("xvloovisitlo", 0, f"{min(_vz.k_ohne_besuch1_mittel, _vz.k_ohne_besuch2_mittel, _vz.k_ohne_besuch3_mittel):.1f}")
+m("xvloovisithi", 0, f"{max(_vz.k_ohne_besuch1_mittel, _vz.k_ohne_besuch2_mittel, _vz.k_ohne_besuch3_mittel):.1f}")
+m("xvloovisitsig", 0, ug(min(_vz.k_ohne_besuch1_sigma, _vz.k_ohne_besuch2_sigma, _vz.k_ohne_besuch3_sigma), 1))
+m("xvsinglelo", 0, f"{_vz.einzeln_min:.1f}"); m("xvsinglehi", 0, f"{_vz.einzeln_max:.1f}")
+assert _vz.einzeln_gruppen_groesser == 0
+# die Vergleichssterne selbst, jeder gegen die anderen sieben: Spanne nach aussen gerundet
+m("xvselflo", 0, f"{abs(np.floor(10 * _vz.selbst_min) / 10):.1f}"); m("xvselfhi", 0, f"{np.ceil(10 * _vz.selbst_max) / 10:.1f}")
+m("xvselfmean", 0, f"{abs(_vz.selbst_mittel):.1f}")
+assert _vz.selbst_min < 0 < _vz.selbst_max and max(abs(_vz.selbst_min), _vz.selbst_max) < 0.6 * _vz.k_mittel and abs(_vz.selbst_mittel) < 0.05
+m("xvseas", 0, f"{_vz.k_jz_mittel:.1f}"); m("xvseaserr", 0, f"{_vz.k_jz_fehler:.1f}"); m("xvseassig", 0, f"{_vz.k_jz_sigma:.1f}")
+# Summe aus Kandidat und Begleiter, Begleiter allein
+m("xvsum", 0, f"{_vz.s_mittel:.1f}"); m("xvsumerr", 0, f"{_vz.s_fehler:.1f}"); m("xvsumsig", 0, f"{min(_vz.s_sigma, _vz.s_sigma_gew):.1f}")
+m("xvsumexp", 0, f"{_vz.s_erwartet:.1f}"); m("xvfrac", 0, f"{100 * _vz.anteil_kandidat:.0f}")
+assert _vz.s_gruppen_groesser == 0 and abs(_vz.s_mittel - _vz.s_erwartet) < _vz.s_fehler          # "as expected"
+m("xvcomp", 0, f"{_vz.b_mittel:.1f}"); m("xvcomperr", 0, f"{max(_vz.b_fehler, _vz.b_fehler_gew):.1f}")
+m("xvswap", 0, f"{abs(_vz.b_bei_tausch):.1f}"); m("xvswapsig", 0, ug(_vz.b_abstand_tausch * _vz.b_fehler / max(_vz.b_fehler, _vz.b_fehler_gew), 1))
+assert abs(_vz.b_mittel) < max(_vz.b_fehler, _vz.b_fehler_gew) and _vz.b_bei_tausch < -1.0      # Begleiter unveraendert; ein Tausch waere sichtbar
+# langsame Aenderung im Bezugszeitraum
+m("xvtrend", 0, f"{abs(_vz.k_trend):.2f}"); m("xvtrenderr", 0, f"{_vz.k_trend_fehler:.2f}")
+m("xvtrenddef", 0, f"{_vz.k_gegen_gerade:.1f}"); m("xvtrenddeferr", 0, f"{_vz.k_gegen_gerade_fehler:.1f}"); m("xvtrenddefsig", 0, f"{_vz.k_gegen_gerade_sigma:.1f}")
+m("xvsumtrenddef", 0, f"{_vz.s_gegen_gerade:.1f}"); m("xvsumtrenddeferr", 0, f"{_vz.s_gegen_gerade_fehler:.1f}")
+m("xvsumtrenddefsig", 0, f"{_vz.s_gegen_gerade_sigma:.1f}")
+m("xvcompdrift", 0, f"{_vz.b_trend:.2f}"); m("xvcompdrifterr", 0, og(_vz.b_trend_fehler, 2))      # Fehler aufgerundet: 0,137 +- 0,055 soll nicht wie 2,8 Fehler aussehen
+assert _vz.k_trend < 0 and abs(_vz.k_trend) < 2 * _vz.k_trend_fehler and _vz.b_trend > 2 * _vz.b_trend_fehler     # Kandidat: nicht gesichert; Begleiter: ja
+assert abs(_vz.s_trend) < 2 * _vz.s_trend_fehler and 2 < _vz.k_gegen_gerade_sigma < 2.5 and _vz.s_gegen_gerade_sigma > 3
+# Berichtigung nach Tabelle 2 an den Vergleichssternen selbst
+m("xvcorrcomp", 0, f"{_vz.korr_vergleich_berichtigt:.1f}"); m("xvrawcomp", 0, f"{abs(_vz.korr_vergleich_roh):.1f}")
+assert _vz.korr_vergleich_roh < 0 < _vz.korr_vergleich_berichtigt and int(_vz.korr_n_besuche) == 2
+assert abs(_vz.korr_kandidat_berichtigt - float(makros["xrcorrdef"])) < 0.06                    # derselbe berichtigte Wert wie in 4.2
+m("xvcandraw", 0, f"{_vz.korr_kandidat_roh:.1f}"); m("xvcandrel", 0, f"{_vz.korr_kandidat_roh - _vz.korr_vergleich_roh:.1f}")
+# Verhaeltnis zu G mit dieser Reihe
+m("xvwg", 0, f"{_vz.wg:.2f}"); m("xvwgerr", 0, f"{_vz.wg_fehler:.2f}"); m("xvwgwo", 0, f"{_vz.wg_ohne:.2f}"); m("xvwgwoerr", 0, f"{_vz.wg_ohne_fehler:.2f}")
+m("xvwgwosig", 0, f"{_vz.wg_ohne_abstand:.1f}"); m("xvwgwosigord", 0, f"{_vz.wg_gew_ohne_abstand:.1f}")
+assert float(makros["xrwgwosiglo"]) <= round(_vz.wg_gew_ohne_abstand, 1) and round(_vz.wg_ohne_abstand, 1) <= float(makros["xrwgwosighi"])   # "inside the range"
+assert abs(100 * _vz.wg_hebel_max - float(makros["xrleverage"])) < 1.0
+# Guete der Profilanpassung (R08 des fremden Gutachtens)
+m("xvchiearlylo", 0, f"{_vz.guete_k_chi_frueh_min:.1f}"); m("xvchiearlyhi", 0, f"{_vz.guete_k_chi_frueh_max:.1f}")
+m("xvchireflo", 0, f"{_vz.guete_k_chi_bezug_min:.1f}"); m("xvchirefhi", 0, f"{_vz.guete_k_chi_bezug_max:.1f}")
+m("xvnbref", 0, f"{100 * _vz.guete_k_nb2_bezug:.0f}")
+assert _vz.guete_k_sat_max == 0 and _vz.guete_b_sat_max == 0 and _vz.guete_k_nb2_frueh == 1 and _vz.guete_k_na_frueh == 0 and _vz.guete_k_na_bezug == 0
+assert _vz.guete_k_chi_bezug_min < _vz.guete_k_chi_frueh_min and _vz.guete_k_chi_frueh_max < _vz.guete_k_chi_bezug_max      # frueh innerhalb der Spanne
+m("xvnbdef", 0, f"{_vz.k_nb2_mittel:.1f}")
+assert abs(_vz.k_nb2_mittel - _vz.k_mittel) < 0.1
 
 # ----------------------------------------------------------------- Ausgabe
 with open("numbers.tex", "w") as f:

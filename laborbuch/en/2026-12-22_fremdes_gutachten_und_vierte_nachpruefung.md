@@ -432,3 +432,25 @@ I did not adopt the proposed title. Chris decided the title on 21 December.
 - `paper/zahlen.py` (about 160 new numbers with consistency checks),
   `paper/numbers.tex`, `paper/quellen/baue_bib.py`, `paper/refs.bib`,
   `paper/main.tex`, `paper/main.pdf`, `paper/README.md`.
+
+## Addendum of 23 December 2026, 00:45 CET
+
+The fifth re-check by the internal reviewer found three places in this entry
+that are not right, and two have been superseded since. Details in the entry
+`2026-12-23_fuenfte_nachpruefung_vergleichssterne.md`.
+
+- Section 1, item 3: "12 implemented, 12 in part" was counted too
+  favourably. Two points (R02 and R08) themselves named what was missing.
+  Correct for the build of 23:10: 10 implemented, 14 in part, 2 open, one
+  with Chris. Since the build of 23 December, 00:33: 11 and 13.
+- Section 3.1, table: "at least 3.0 standard errors" is 2.97 and was rounded
+  inward. The paper now says "at least 2.9".
+- Section 6, last paragraph: "up to 1.4%" is 1.43%. The paper now says "up
+  to 1.5%".
+- Section 3.1, row "corrected with the table": the 2.3 ± 0.3% are too high
+  by about 0.3. The same correction makes eight comparison stars 0.3% too faint
+  at these two visits.
+- Section 11: the quality of the profile fit and comparison stars other than
+  the companion have been done. Against eight comparison stars the candidate
+  is 1.72 ± 0.36% fainter in the three early visits; with a line allowed in
+  the reference period, 1.3 ± 0.6%.

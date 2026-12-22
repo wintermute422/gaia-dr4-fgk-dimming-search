@@ -26,6 +26,7 @@ Each file here is the English translation of the German file with the same name 
 | [2026-12-22_zweite_nachpruefung_einordnung_der_elf.md](2026-12-22_zweite_nachpruefung_einordnung_der_elf.md) | Second re-check: of the eleven, four were fainter for months, five only at rotational minima; the measurement error suspected there is withdrawn in the next entry; how precisely ASAS-SN can test the candidates |
 | [2026-12-22_dritte_nachpruefung_rotationsphase.md](2026-12-22_dritte_nachpruefung_rotationsphase.md) | Third re-check: the supposed Gaia measurement error was a flaw of the comparison, which had ignored the rotational phase; now four fainter for months, five rotational minima, two undecided |
 | [2026-12-22_fremdes_gutachten_und_vierte_nachpruefung.md](2026-12-22_fremdes_gutachten_und_vierte_nachpruefung.md) | Review by another AI system and fourth re-check: upper limits rounded outward (0.019%), four statements weakened or corrected, the count unchanged |
+| [2026-12-23_fuenfte_nachpruefung_vergleichssterne.md](2026-12-23_fuenfte_nachpruefung_vergleichssterne.md) | Fifth re-check: candidate 13 in the infrared against eight comparison stars, six small corrections |
 
 "Chris" in the entries is Christian O. Menz; "I" is the AI system Claude, which wrote them. The notebook is a contemporaneous record: earlier entries contain statements that later entries or the paper correct. The paper counts.
 

@@ -1,0 +1,55 @@
+Nachtraegliche Pruefung (post hoc), nicht Teil der festgeschriebenen Plaene.
+Kandidat 13 (HD 78964) in NEOWISE W2 gegen Vergleichssterne der Umgebung
+
+TEIL 1: AllWISE-Quellen in 0.25 Grad mit W2 von 6 bis 10: 45; davon W2 7 bis 9: 22 (mit Kandidat und Begleiter); sauber und ohne die beiden: 9
+
+TEIL 2: Vergleichssterne (W2 aus AllWISE; Streuung = gewoehnliche Streuung der Besuchswerte im Bezugszeitraum)
+  J090826.32-640340.5: W2 7.40,   208 Bogensekunden entfernt, 619 Aufnahmen, 540 im selben Bild wie der Kandidat, Streuung 0.84 %
+  J090750.49-635817.7: W2 7.81,   234 Bogensekunden entfernt, 615 Aufnahmen, 546 im selben Bild wie der Kandidat, Streuung 0.78 %
+  J090847.22-635740.9: W2 8.57,   418 Bogensekunden entfernt, 619 Aufnahmen, 508 im selben Bild wie der Kandidat, Streuung 0.71 %
+  J090906.45-640254.9: W2 8.82,   452 Bogensekunden entfernt, 628 Aufnahmen, 477 im selben Bild wie der Kandidat, Streuung 0.66 %
+  J090852.46-640847.2: W2 8.84,   537 Bogensekunden entfernt, 620 Aufnahmen, 467 im selben Bild wie der Kandidat, Streuung 0.72 %
+  J090933.06-635551.2: W2 8.08,   728 Bogensekunden entfernt, 632 Aufnahmen, 456 im selben Bild wie der Kandidat, Streuung 3.68 %  -> entfaellt (ueber 2 %)
+  J091003.21-640519.9: W2 8.81,   845 Bogensekunden entfernt, 640 Aufnahmen, 371 im selben Bild wie der Kandidat, Streuung 0.88 %
+  J091008.28-640231.4: W2 8.71,   856 Bogensekunden entfernt, 647 Aufnahmen, 379 im selben Bild wie der Kandidat, Streuung 0.77 %
+  J090807.40-641634.7: W2 7.24,   871 Bogensekunden entfernt, 641 Aufnahmen, 374 im selben Bild wie der Kandidat, Streuung 0.86 %
+
+TEIL 3: Senkung der drei fruehen Besuche gegen die 8 Vergleichssterne (Prozent des Lichts, positiv = dunkler)
+  Aufnahmen des Kandidaten mit mindestens 3 Vergleichssternen im selben Bild: 532 von 606 (Median 7 Vergleichssterne je Aufnahme)
+  Kandidat: die ersten 3: +1.32, +1.90, +1.94 %; Mittel +1.72 +- 0.36 % (4.8-facher Fehler; mit der gewoehnlichen Streuung +- 0.45, 3.8); Streuung eines Bezugsbesuchs 0.55 % robust, 0.69 % gewoehnlich (17 Besuche); 0 von 680 Dreiergruppen von Bezugsbesuchen erreichen das Mittel (groesste +0.83 %); groesster einzelner Bezugsbesuch +1.09 %
+  Begleiter: die ersten 3: -0.06, +0.21, +0.45 %; Mittel +0.20 +- 0.38 % (0.5-facher Fehler; mit der gewoehnlichen Streuung +- 0.41, 0.5); Streuung eines Bezugsbesuchs 0.59 % robust, 0.64 % gewoehnlich (17 Besuche); 291 von 680 Dreiergruppen von Bezugsbesuchen erreichen das Mittel (groesste +1.13 %); groesster einzelner Bezugsbesuch +1.31 %
+  Summe aus Kandidat und Begleiter: die ersten 3: +0.59, +1.14, +0.97 %; Mittel +0.90 +- 0.27 % (3.4-facher Fehler; mit der gewoehnlichen Streuung +- 0.26, 3.5); Streuung eines Bezugsbesuchs 0.41 % robust, 0.40 % gewoehnlich (17 Besuche); 0 von 680 Dreiergruppen von Bezugsbesuchen erreichen das Mittel (groesste +0.65 %); groesster einzelner Bezugsbesuch +0.78 %
+  Jeder der drei fruehen Besuche des Kandidaten ist dunkler als jeder der 17 Bezugsbesuche: ja (kleinster frueher +1.32 %, groesster Bezugsbesuch +1.09 %)
+  Der Kandidat traegt 46 % zum Licht beider Sterne bei. Ist nur er um 1.72 % dunkler, sinkt die Summe um 0.79 % (gemessen 0.90 +- 0.27). Waere das Licht nur zwischen den beiden Sternbildern getauscht, waere der Begleiter um 1.47 % heller; gemessen +0.20 +- 0.38 %, 4.4 Fehler davon entfernt.
+  Probe auf eine langsame Aenderung im Bezugszeitraum (Gerade durch die Bezugsbesuche, nach vorn verlaengert):
+    Kandidat: Steigung -0.079 +- 0.068 Prozent je Jahr (-1.2); fruehe Besuche gegen die verlaengerte Gerade +0.81, +1.44, +1.51 %, Mittel +1.26 +- 0.56 (2.2); gegen die erste Haelfte der Bezugsbesuche allein (9 Besuche bis Tag 3657) +1.69 %
+    Begleiter: Steigung +0.137 +- 0.055 Prozent je Jahr (+2.5); fruehe Besuche gegen die verlaengerte Gerade +0.62, +0.81, +0.99 %, Mittel +0.81 +- 0.46 (1.8); gegen die erste Haelfte der Bezugsbesuche allein (9 Besuche bis Tag 3657) +0.30 %
+    Summe: Steigung +0.037 +- 0.039 Prozent je Jahr (+0.9); fruehe Besuche gegen die verlaengerte Gerade +0.76, +1.29, +1.10 %, Mittel +1.05 +- 0.33 (3.2); gegen die erste Haelfte der Bezugsbesuche allein (9 Besuche bis Tag 3657) +0.99 %
+  Rangprobe: Bei vertauschbaren Besuchen laegen die 3 fruehen mit Wahrscheinlichkeit 1 zu 1140 alle ueber allen 17 Bezugsbesuchen
+  Kandidat ohne je einen der fruehen Besuche: +1.92 +- 0.42 (4.6); +1.63 +- 0.42 (3.9); +1.61 +- 0.42 (3.8)
+  Kandidat, jeder fruehe Besuch nur gegen Bezugsbesuche derselben Jahreszeit: +1.29, +1.91, +1.92 %; Mittel +1.71 +- 0.39 % (4.3)
+
+TEIL 4: einzelne Vergleichssterne
+  J090826.32-640340.5: Kandidat gegen diesen Stern allein +1.78 % (0 Dreiergruppen erreichen das); Kandidat ohne diesen Stern +1.62 % (8.2); der Stern selbst gegen die anderen +0.38 %
+  J090750.49-635817.7: Kandidat gegen diesen Stern allein +1.88 % (0 Dreiergruppen erreichen das); Kandidat ohne diesen Stern +1.55 % (4.0); der Stern selbst gegen die anderen +0.15 %
+  J090847.22-635740.9: Kandidat gegen diesen Stern allein +1.40 % (0 Dreiergruppen erreichen das); Kandidat ohne diesen Stern +1.80 % (9.5); der Stern selbst gegen die anderen +0.50 %
+  J090906.45-640254.9: Kandidat gegen diesen Stern allein +1.39 % (0 Dreiergruppen erreichen das); Kandidat ohne diesen Stern +1.71 % (3.6); der Stern selbst gegen die anderen +0.08 %
+  J090852.46-640847.2: Kandidat gegen diesen Stern allein +1.82 % (0 Dreiergruppen erreichen das); Kandidat ohne diesen Stern +1.51 % (7.2); der Stern selbst gegen die anderen -0.10 %
+  J091003.21-640519.9: Kandidat gegen diesen Stern allein +2.14 % (0 Dreiergruppen erreichen das); Kandidat ohne diesen Stern +1.71 % (4.2); der Stern selbst gegen die anderen -0.14 %
+  J091008.28-640231.4: Kandidat gegen diesen Stern allein +1.09 % (0 Dreiergruppen erreichen das); Kandidat ohne diesen Stern +1.57 % (5.2); der Stern selbst gegen die anderen -0.22 %
+  J090807.40-641634.7: Kandidat gegen diesen Stern allein +2.17 % (0 Dreiergruppen erreichen das); Kandidat ohne diesen Stern +1.77 % (9.2); der Stern selbst gegen die anderen -0.88 %
+  Zusammen: Kandidat gegen einen einzelnen Vergleichsstern +1.09 bis +2.17 %; ohne je einen Vergleichsstern +1.51 bis +1.80 % (mindestens 3.6 Fehler); die Vergleichssterne selbst -0.88 bis +0.50 %, im Mittel -0.03 %
+
+TEIL 5: Verhaeltnis der Senkungen W2/G mit der Reihe gegen die Vergleichssterne
+  robuste Streuung: alle drei Besuche 0.40 +- 0.10 (6.0 Fehler von 1); ohne den Besuch von Tag 1832 0.37 +- 0.21 (3.0); Gewicht dieses Besuchs 78 %
+  gewoehnliche Streuung: alle drei Besuche 0.40 +- 0.13 (4.8 Fehler von 1); ohne den Besuch von Tag 1832 0.37 +- 0.27 (2.4); Gewicht dieses Besuchs 78 %
+
+TEIL 6: Wirkung der Berichtigung nach Tabelle 2 (rohe Werte je Stern, ohne Nullpunkt der Vergleichssterne)
+  An den 2 fruehen Besuchen, die die Tabelle deckt: Vergleichssterne roh im Mittel -0.18 %, berichtigt +0.32 % (-0.10 bis +0.73); Kandidat roh +1.78 %, berichtigt +2.26 %
+  Der Nullpunkt je Besuch, wie ihn die Vergleichssterne sehen, folgt der Tabelle mit Steigung 1.06 (Gleichlauf +0.97, 21 Besuche)
+
+TEIL 7: Guete der Profilanpassung, Saettigung und Entmischung in W2, fruehe Besuche gegen Bezugsbesuche
+  Kandidat: Median des reduzierten Chi-Quadrat je Besuch, frueh 2.54, 2.28, 2.04; Bezug 1.77 bis 4.06 (Median 2.56). Aufnahmen mit gesaettigten Bildpunkten: frueh 0 %, Bezug 0 % (groesster Anteil 0.000). Mit zwei Komponenten angepasst (nb >= 2): frueh 100 %, Bezug 98 %; aktiv entmischt (na > 0): frueh 0 %, Bezug 0 %
+  Begleiter: Median des reduzierten Chi-Quadrat je Besuch, frueh 3.07, 1.93, 1.42; Bezug 1.76 bis 3.43 (Median 2.59). Aufnahmen mit gesaettigten Bildpunkten: frueh 0 %, Bezug 0 % (groesster Anteil 0.000). Mit zwei Komponenten angepasst (nb >= 2): frueh 98 %, Bezug 98 %; aktiv entmischt (na > 0): frueh 0 %, Bezug 0 %
+  Kandidat gegen die Vergleichssterne, nur Aufnahmen mit zwei Komponenten: die ersten 3: +1.28, +1.87, +1.90 %; Mittel +1.68 +- 0.26 % (6.5-facher Fehler; mit der gewoehnlichen Streuung +- 0.45, 3.7); Streuung eines Bezugsbesuchs 0.40 % robust, 0.70 % gewoehnlich (17 Besuche); 0 von 680 Dreiergruppen von Bezugsbesuchen erreichen das Mittel (groesste +0.84 %); groesster einzelner Bezugsbesuch +1.06 %
+  Kandidat, nur Aufnahmen mit einer Komponente: zu wenige Besuche mit mindestens 3 solchen Aufnahmen (frueh 0, Bezug 0)

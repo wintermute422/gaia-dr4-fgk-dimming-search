@@ -436,3 +436,25 @@ Nicht übernommen habe ich den vorgeschlagenen Titel. Den Titel hat Chris am
 - `paper/zahlen.py` (rund 160 neue Zahlen mit Prüfbedingungen),
   `paper/numbers.tex`, `paper/quellen/baue_bib.py`, `paper/refs.bib`,
   `paper/main.tex`, `paper/main.pdf`, `paper/README.md`.
+
+## Nachtrag vom 23.12.2026, 00:45 Uhr MEZ
+
+Die fünfte Nachprüfung des internen Gutachters hat in diesem Eintrag drei
+Stellen gefunden, die nicht stimmen, und zwei sind seither überholt.
+Einzelheiten im Eintrag `2026-12-23_fuenfte_nachpruefung_vergleichssterne.md`.
+
+- Abschnitt 1, Punkt 3: "12 umgesetzt, 12 zum Teil" war zu günstig gezählt.
+  Zwei Punkte (R02 und R08) nannten selbst, was fehlt. Richtig für den Bau
+  von 23:10 Uhr: 10 umgesetzt, 14 zum Teil, 2 offen, einer bei Chris. Seit
+  dem Bau vom 23.12., 00:33 Uhr: 11 und 13.
+- Abschnitt 3.1, Tabelle: "mindestens 3,0 Standardfehler" ist 2,97 und war
+  nach innen gerundet. Das Paper sagt jetzt "at least 2.9".
+- Abschnitt 6, letzter Absatz: "bis 1,4 %" ist 1,43 %. Das Paper sagt jetzt
+  "up to 1.5%".
+- Abschnitt 3.1, Zeile "um die Tabelle berichtigt": Die 2,3 ± 0,3 % sind um
+  etwa 0,3 zu hoch. Dieselbe Berichtigung macht acht Vergleichssterne an
+  diesen zwei Besuchen um 0,3 % zu dunkel.
+- Abschnitt 11: Die Güte der Profilanpassung und Vergleichssterne außer dem
+  Begleiter sind nachgeholt. Gegen acht Vergleichssterne ist der Kandidat in
+  den drei frühen Besuchen 1,72 ± 0,36 % dunkler; mit einer erlaubten
+  Geraden im Bezugszeitraum 1,3 ± 0,6 %.

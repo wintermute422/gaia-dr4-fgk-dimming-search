@@ -22,7 +22,7 @@ Tables and logs written by the programs in [`../code/`](../code/README.md). Logs
 | `trefferquote_*` | Recovery rates of inserted dimmings (`dunkel`), brightenings (`hell`) and trends (`trend`); the `.npz` files hold the outcome per star |
 | `kandidaten_*`, `gaia_eintraege/`, `neowise/` | Checks of single candidates: single measurements, neighbours, catalogue entries, infrared |
 | `tess_*` | TESS light curves of the candidates: sectors, periods, blending; the eclipsing binary V1177 Cen |
-| `begleiter_kandidat13.*`, `kandidat13_farben.*`, `neowise_begleiter13.*`, `kandidat13_w2_kalibrierung*` | Candidate 13 (HD 78964) and its companion, with the check of the NEOWISE calibration |
+| `begleiter_kandidat13.*`, `kandidat13_farben.*`, `neowise_begleiter13.*`, `kandidat13_w2_kalibrierung*`, `kandidat13_w2_vergleichssterne*` | Candidate 13 (HD 78964) and its companion, with the check of the NEOWISE calibration and the comparison with eight nearby stars |
 | `aktivitaet*`, `zusammenhaenge.log` | Relation to stellar activity and other properties |
 | `zeit*`, `nachbar_*`, `doppelte_durchgaenge.log` | Traces of the instrument in the data |
 | `sammel_nachtrag.*`, `lauf_*` | Follow-up analyses of the ensemble test |

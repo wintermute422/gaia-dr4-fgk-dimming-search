@@ -1,7 +1,7 @@
 # Paper draft
 
 "How often do nearby FGK dwarfs dim? A search of *Gaia* DR4 epoch photometry within 100 pc with pre-specified detection rules",
-by Christian O. Menz. Revised draft of 22 December 2026, in the layout of *Astronomy & Astrophysics*. Not submitted, not peer reviewed.
+by Christian O. Menz. Revised draft of 23 December 2026, in the layout of *Astronomy & Astrophysics*. Not submitted, not peer reviewed.
 
 The first complete draft of 19 December 2026 was revised after an internal review of 21 December 2026. What the review
 found, what was changed, and what was cut is recorded in the lab notebook
@@ -62,10 +62,22 @@ concern what the numbers are said to mean, and most of them hold. What changed i
 - The detection efficiency depends strongly on the number of visits: for the event that sets the main limit it is
   63% for stars with 30 to 34 visits and 95% for stars with 45 or more.
 
+A fifth re-check on 23 December 2026 found no wrong number in that build and six small points
+([German](../laborbuch/2026-12-23_fuenfte_nachpruefung_vergleichssterne.md),
+[English](../laborbuch/en/2026-12-23_fuenfte_nachpruefung_vergleichssterne.md);
+`../code/kandidat13_w2_vergleichssterne.py`). Five concern wording and rounding, for example a formula that printed
+3.0 where 2.996 was used, and a lower bound of 2.97 standard errors that was quoted as "at least 3.0". The sixth is a
+new measurement, asked for by the external review and first made by the internal reviewer: against eight field stars
+in the same NEOWISE frames, instead of against its companion, candidate 13 is 1.7 ± 0.4% fainter at 4.6 µm in its
+three early visits (4.8 standard errors with the robust scatter of the later visits, 3.8 with their standard
+deviation), and 1.3 ± 0.6% if a linear trend over the later visits is allowed for. The summed light of candidate and
+companion falls by 0.9 ± 0.3%. What the paper says about the cause is unchanged: an opaque occulter is disfavoured,
+not excluded.
+
 | File | Content |
 |---|---|
 | `main.tex` | The complete source of the text. It contains no hand-typed result: every number is a macro from `numbers.tex`, and the larger tables are read from `tab/`. |
-| `main.pdf` | The built draft (26 pages: 14 of main text with references, 12 of appendices). This exceeds the limit of A&A (12 + 8); the text has not been shortened to fit, because the choice of journal is open. |
+| `main.pdf` | The built draft (27 pages: 14 of main text with references, 13 of appendices). This exceeds the limit of A&A (12 + 8); the text has not been shortened to fit, because the choice of journal is open. |
 | `numbers.tex`, `tab/` | Written by `zahlen.py` from the files in `../ergebnisse/` (including `../ergebnisse/gutachten/`, the calculations made for the revision) and `../daten/`. Do not edit by hand. |
 | `zahlen.log` | The same numbers as a plain list, one macro per line. |
 | `abb/` | Figures, drawn by `abbildungen.py` (`fleckenfarbe.py` is the black-body estimate for starspots used by `zahlen.py` and in one of the figures). |
@@ -86,7 +98,7 @@ python abbildungen.py ../ergebnisse ../daten # abb/*.pdf and abb/*.png (optional
 bash baue.sh main                            # main.pdf
 ```
 
-`zahlen.py` contains about 340 consistency checks and stops with an error if one of them fails, for example if a
+`zahlen.py` contains about 370 consistency checks and stops with an error if one of them fails, for example if a
 number quoted in a sentence no longer agrees with the table it comes from.
 
 `zahlen.py` and `abbildungen.py` need the light curves of the stars that satisfy the search rule
@@ -115,6 +127,12 @@ the single NEOWISE exposures of the candidate and its companion and the zero-poi
 `../ergebnisse/fremdgutachten/pruefungen_zahlen.csv` (written by `../code/fremdgutachten_pruefungen.py`) holds the
 remaining recomputations: activity ranks against matched control stars, efficiency by number of visits, median depths
 per band of the excluded stars, and the counts of the trend and ensemble sections.
+
+One more input was added on 23 December 2026. `../ergebnisse/kandidat13_w2_vergleichssterne_zahlen.csv` (written by
+`../code/kandidat13_w2_vergleichssterne.py`) holds the comparison of candidate 13 with field stars. That program reads
+an extract of the AllWISE catalogue around the candidate and the single NEOWISE exposures of nine stars, also from
+`../daten/neowise13/` (not in the archive; the option `--abruf` fetches them again from IRSA, which takes about ten
+minutes), and it uses the exposures and the residuals that `kandidat13_w2_kalibrierung.py` has stored there.
 
 The A&A class files (`aa.cls`, `aa.bst`, `linenoaa.sty`; version 9.4 of 27 November 2025) are copyrighted by
 EDP Sciences and therefore not included here. They are part of the LaTeX macro package on the A&A author pages
