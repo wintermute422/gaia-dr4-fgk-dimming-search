@@ -1,0 +1,25 @@
+NACHTRAEGLICH (post hoc), Anlass: Gutachten vom 21.12.2026 (G-012, G-036). Aendert nichts an der festgeschriebenen Suche.
+Kandidat  1: 196 Eintraege, 196 Zeilen in EPOCH_FLAGS_VARI; gueltig 195; Ereignis-Durchgaenge 3, davon in G benutzt 2 (nicht benutzt: 0 Paar-Eintraege, 1 einzelne); uebrige gueltige 192, benutzt 185; nur mit benutzten: 57 Besuche (statt 57), Regel erfuellt: ja (auch BP/RP nur benutzte: ja)
+Kandidat  2: 79 Eintraege, 79 Zeilen in EPOCH_FLAGS_VARI; gueltig 76; Ereignis-Durchgaenge 3, davon in G benutzt 3 (nicht benutzt: 0 Paar-Eintraege, 0 einzelne); uebrige gueltige 73, benutzt 73; nur mit benutzten: 53 Besuche (statt 53), Regel erfuellt: ja (auch BP/RP nur benutzte: ja)
+Kandidat  3: 102 Eintraege, 102 Zeilen in EPOCH_FLAGS_VARI; gueltig 98; Ereignis-Durchgaenge 3, davon in G benutzt 1 (nicht benutzt: 0 Paar-Eintraege, 2 einzelne); uebrige gueltige 95, benutzt 84; nur mit benutzten: 39 Besuche (statt 40), Regel erfuellt: nein (auch BP/RP nur benutzte: nein)
+Kandidat  4: 74 Eintraege, 74 Zeilen in EPOCH_FLAGS_VARI; gueltig 69; Ereignis-Durchgaenge 2, davon in G benutzt 2 (nicht benutzt: 0 Paar-Eintraege, 0 einzelne); uebrige gueltige 67, benutzt 66; nur mit benutzten: 35 Besuche (statt 35), Regel erfuellt: ja (auch BP/RP nur benutzte: ja)
+Kandidat  5: 65 Eintraege, 65 Zeilen in EPOCH_FLAGS_VARI; gueltig 62; Ereignis-Durchgaenge 3, davon in G benutzt 2 (nicht benutzt: 0 Paar-Eintraege, 1 einzelne); uebrige gueltige 59, benutzt 54; nur mit benutzten: 33 Besuche (statt 33), Regel erfuellt: nein (auch BP/RP nur benutzte: nein)
+Kandidat  6: 110 Eintraege, 110 Zeilen in EPOCH_FLAGS_VARI; gueltig 102; Ereignis-Durchgaenge 2, davon in G benutzt 2 (nicht benutzt: 0 Paar-Eintraege, 0 einzelne); uebrige gueltige 100, benutzt 83; nur mit benutzten: 52 Besuche (statt 54), Regel erfuellt: ja (auch BP/RP nur benutzte: ja)
+Kandidat  7: 65 Eintraege, 65 Zeilen in EPOCH_FLAGS_VARI; gueltig 62; Ereignis-Durchgaenge 4, davon in G benutzt 2 (nicht benutzt: 2 Paar-Eintraege, 0 einzelne); uebrige gueltige 58, benutzt 54; nur mit benutzten: 31 Besuche (statt 32), Regel erfuellt: nein (auch BP/RP nur benutzte: nein)
+Kandidat  8: 92 Eintraege, 92 Zeilen in EPOCH_FLAGS_VARI; gueltig 88; Ereignis-Durchgaenge 4, davon in G benutzt 3 (nicht benutzt: 0 Paar-Eintraege, 1 einzelne); uebrige gueltige 84, benutzt 79; nur mit benutzten: 32 Besuche (statt 32), Regel erfuellt: ja (auch BP/RP nur benutzte: ja)
+Kandidat  9: 67 Eintraege, 67 Zeilen in EPOCH_FLAGS_VARI; gueltig 63; Ereignis-Durchgaenge 4, davon in G benutzt 2 (nicht benutzt: 2 Paar-Eintraege, 0 einzelne); uebrige gueltige 59, benutzt 57; nur mit benutzten: 29 Besuche (statt 30), Regel erfuellt: nein (auch BP/RP nur benutzte: nein)
+Kandidat 10: 132 Eintraege, 132 Zeilen in EPOCH_FLAGS_VARI; gueltig 126; Ereignis-Durchgaenge 7, davon in G benutzt 2 (nicht benutzt: 5 Paar-Eintraege, 0 einzelne); uebrige gueltige 119, benutzt 92; nur mit benutzten: 38 Besuche (statt 40), Regel erfuellt: nein (auch BP/RP nur benutzte: nein)
+Kandidat 11: 71 Eintraege, 71 Zeilen in EPOCH_FLAGS_VARI; gueltig 71; Ereignis-Durchgaenge 3, davon in G benutzt 3 (nicht benutzt: 0 Paar-Eintraege, 0 einzelne); uebrige gueltige 68, benutzt 68; nur mit benutzten: 30 Besuche (statt 30), Regel erfuellt: ja (auch BP/RP nur benutzte: ja)
+Kandidat 12: 99 Eintraege, 99 Zeilen in EPOCH_FLAGS_VARI; gueltig 96; Ereignis-Durchgaenge 4, davon in G benutzt 4 (nicht benutzt: 0 Paar-Eintraege, 0 einzelne); uebrige gueltige 92, benutzt 88; nur mit benutzten: 54 Besuche (statt 55), Regel erfuellt: ja (auch BP/RP nur benutzte: ja)
+Kandidat 13: 104 Eintraege, 104 Zeilen in EPOCH_FLAGS_VARI; gueltig 92; Ereignis-Durchgaenge 13, davon in G benutzt 8 (nicht benutzt: 5 Paar-Eintraege, 0 einzelne); uebrige gueltige 79, benutzt 75; nur mit benutzten: 53 Besuche (statt 54), Regel erfuellt: ja (auch BP/RP nur benutzte: ja)
+
+Alle 13: Ereignis-Durchgaenge 55, davon von VariPipe in G benutzt 36 (65 %), nicht benutzt 19 (davon Paar-Eintraege 14, einzelne 5)
+Uebrige gueltige Durchgaenge derselben Sterne: 1145, davon benutzt 1058 (92 %)
+Einzelne (nicht in einem Paar stehende) Ereignis-Durchgaenge, die VariPipe nicht benutzt hat:
+   Kandidat  1, Tag 2891.4454: G -2.22 %
+   Kandidat  3, Tag 2218.3898: G -2.71 %
+   Kandidat  3, Tag 2244.8776: G -2.35 %
+   Kandidat  5, Tag 3418.2627: G -2.73 %
+   Kandidat  8, Tag 3484.8966: G -3.10 %
+Regel nur mit den in G benutzten Durchgaengen: 8 der 13 erfuellen sie weiter (nicht mehr: 3, 5, 7, 9, 10)
+Regel, wenn auch BP und RP nur aus benutzten Durchgaengen stammen: 8 der 13 (nicht mehr: 3, 5, 7, 9, 10)

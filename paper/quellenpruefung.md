@@ -1,6 +1,6 @@
 # Pruefliste der Quellen des Papers
 
-Erzeugt von `quellen/baue_bib.py` (Stand 19. Dezember 2026). Jede Zeile ist eine Quelle
+Erzeugt von `quellen/baue_bib.py` (Stand 22. Dezember 2026, nach dem Gutachten um elf Quellen ergaenzt). Jede Zeile ist eine Quelle
 aus `refs.bib`. Spalte "geprueft":
 
 - **crossref**: Eintrag des Verlags bei Crossref ueber die DOI einzeln abgerufen und Zeitschrift, Band, Seite und Jahr verglichen.
@@ -9,11 +9,15 @@ aus `refs.bib`. Spalte "geprueft":
 - **arxiv**: es gibt nur den arXiv-Eintrag; die Arbeit wird als Vorabdruck zitiert.
 - **seite**: auf der Internetseite der Quelle selbst gelesen.
 
-Nicht zitiert, weil nicht am Original pruefbar: De u. a. 2023, Radick u. a. 2018, Schaefer 2016, Hippke u. a. 2016,
-Lund u. a. 2016 sowie Projektseiten ohne Begutachtung.
+Nicht zitiert, weil nicht am Original pruefbar: De u. a. 2023, Schaefer 2016, Hippke u. a. 2016, Lund u. a. 2016,
+Radick u. a. 1998, Hall u. a. 2009 und Strassmeier 2009 (bei den letzten drei ist der Crossref-Eintrag bestaetigt, der Text
+war aber nicht zugaenglich) sowie Projektseiten ohne Begutachtung.
 
 Vor der Einreichung noch einmal pruefen: alle Vorabdrucke (inzwischen erschienen?), Band und Seite von Distefano u. a. 2026
 (Gaia-DR4-Aktivitaet), der Vorabdruck der Gaia-DR4-Uebersicht.
+
+Von den 80 Eintraegen in `refs.bib` zitiert das Paper zurzeit 74 (aus `main.tex` gelesen), darunter 10 Vorabdrucke: Bodman2018, GaiaDR4, Gavras2026, Chornay2026, Fabricius2026, Bell2026, WolkGuillochon2026, Mahlke2026, BurdgeHouseholder2026, Liu2026.
+In `refs.bib`, aber zurzeit nicht zitiert: Tzanidakis2023, Shapiro2014, Evans2018, Madurga2026, SocasNavarro2026, ZhuLiu2026.
 
 | Schluessel | Arbeit | Fundstelle | arXiv | DOI | geprueft | Bemerkung |
 |---|---|---|---|---|---|---|
@@ -21,7 +25,7 @@ Vor der Einreichung noch einmal pruefen: alle Vorabdrucke (inzwischen erschienen
 | Montet2016 | Montet, B. T. u. a. 2016 | apjl 830, L39 | arXiv:1608.01316 | 10.3847/2041-8205/830/2/L39 | bib |  |
 | Simon2018 | Simon, J. D. u. a. 2018 | apj 853, 77 | arXiv:1708.07822 | 10.3847/1538-4357/aaa0c1 | bib |  |
 | WrightSigurdsson2016 | Wright, J. T. u. a. 2016 | apjl 829, L3 | arXiv:1609.03505 | 10.3847/2041-8205/829/1/L3 | bib |  |
-| Wright2018 | Wright, J. T. u. a. 2018 | Research Notes of the AAS 2, 16 | arXiv:1809.00693 | 10.3847/2515-5172/aaa83e | crossref |  |
+| Wright2018 | Wright, J. T. 2018 | Research Notes of the AAS 2, 16 | arXiv:1809.00693 | 10.3847/2515-5172/aaa83e | crossref |  |
 | Wyatt2018 | Wyatt, M. C. u. a. 2018 | mnras 473, 5286 | arXiv:1710.05929 | 10.1093/mnras/stx2713 | crossref |  |
 | Boyajian2018 | Boyajian, T. S. u. a. 2018 | apjl 853, L8 | arXiv:1801.00732 | 10.3847/2041-8213/aaa405 | crossref |  |
 | Deeg2018 | Deeg, H. J. u. a. 2018 | aap 610, L12 | arXiv:1801.00720 | 10.1051/0004-6361/201732453 | crossref |  |
@@ -36,8 +40,8 @@ Vor der Einreichung noch einmal pruefen: alle Vorabdrucke (inzwischen erschienen
 | JoHantgen2026 | JoHantgen, B. u. a. 2026 | The Open Journal of Astrophysics 9, 156224 | arXiv:2507.19594 | 10.33232/001c.156224 | crossref | erschienen 4.2.2026 |
 | PetzKochanek2025 | Petz, S. u. a. 2025 | mnras 539, 1065 | arXiv:2501.14058 | 10.1093/mnras/staf587 | bib |  |
 | Petz2025 | Petz, S. u. a. 2025 | The Open Journal of Astrophysics 8, 146690 | arXiv:2507.07174 | 10.33232/001c.146690 | crossref |  |
-| Schmidt2019 | Schmidt, E. G. u. a. 2019 | apjl 880, L7 | - | 10.3847/2041-8213/ab2e77 | bib |  |
-| Schmidt2022 | Schmidt, E. G. u. a. 2022 | aj 163, 10 | arXiv:2111.01208 | 10.3847/1538-3881/ac3416 | bib |  |
+| Schmidt2019 | Schmidt, E. G. 2019 | apjl 880, L7 | - | 10.3847/2041-8213/ab2e77 | bib |  |
+| Schmidt2022 | Schmidt, E. G. 2022 | aj 163, 10 | arXiv:2111.01208 | 10.3847/1538-3881/ac3416 | bib |  |
 | Tzanidakis2023 | Tzanidakis, A. u. a. 2023 | apj 955, 69 | arXiv:2306.12409 | 10.3847/1538-4357/aceda7 | bib |  |
 | Rappaport2019 | Rappaport, S. u. a. 2019 | mnras 488, 2455 | arXiv:1906.11268 | 10.1093/mnras/stz1772 | bib |  |
 | Kenworthy2023 | Kenworthy, M. u. a. 2023 | nat 622, 251 | arXiv:2310.08360 | 10.1038/s41586-023-06573-9 | bib |  |
@@ -74,15 +78,26 @@ Vor der Einreichung noch einmal pruefen: alle Vorabdrucke (inzwischen erschienen
 | Bellm2019 | Bellm, E. C. u. a. 2019 | pasp 131, 018002 | arXiv:1902.01932 | 10.1088/1538-3873/aaecbe | bib |  |
 | Evans2018 | Evans, D. W. u. a. 2018 | aap 616, A4 | arXiv:1804.09368 | 10.1051/0004-6361/201832756 | bib |  |
 | Madurga2026 | Madurga-Favieres, C. u. a. 2026 | arXiv e-print | arXiv:2607.20643 | - | arxiv | laut arXiv von MNRAS angenommen |
-| SocasNavarro2026 | Socas-Navarro, H. u. a. 2026 | arXiv e-print | arXiv:2609.02726 | - | arxiv |  |
+| SocasNavarro2026 | Socas-Navarro, H. 2026 | arXiv e-print | arXiv:2609.02726 | - | arxiv |  |
 | ZhuLiu2026 | Zhu, W. u. a. 2026 | arXiv e-print | arXiv:2610.34806 | - | arxiv |  |
-| Gehrels1986 | Gehrels, N. u. a. 1986 | apj 303, 336 | - | 10.1086/164079 | crossref |  |
+| Gehrels1986 | Gehrels, N. 1986 | apj 303, 336 | - | 10.1086/164079 | crossref |  |
 | Jenkins2016 | Jenkins, J. M. u. a. 2016 | Proc. SPIE 9913, 99133E | - | 10.1117/12.2233418 | crossref |  |
 | Huang2020a | Huang, C. X. u. a. 2020 | Research Notes of the AAS 4, 204 | - | 10.3847/2515-5172/abca2e | crossref |  |
 | Huang2020b | Huang, C. X. u. a. 2020 | Research Notes of the AAS 4, 206 | - | 10.3847/2515-5172/abca2d | crossref |  |
 | Caldwell2020 | Caldwell, D. A. u. a. 2020 | Research Notes of the AAS 4, 201 | - | 10.3847/2515-5172/abc9b3 | crossref |  |
-| Hunter2007 | Hunter, J. D. u. a. 2007 | Computing in Science & Engineering 9, 90 | - | 10.1109/MCSE.2007.55 | bib |  |
+| Hunter2007 | Hunter, J. D. 2007 | Computing in Science & Engineering 9, 90 | - | 10.1109/MCSE.2007.55 | bib |  |
+| Lockwood2007 | Lockwood, G. W. u. a. 2007 | apjs 171, 260 | arXiv:astro-ph/0703408 | 10.1086/516752 | crossref | Volltext (arXiv) am 21.12.2026 gelesen |
+| Radick2018 | Radick, R. R. u. a. 2018 | apj 855, 75 | - | 10.3847/1538-4357/aaaae3 | crossref | nur die Zusammenfassung gelesen (Crossref-Eintrag, 21.12.2026); traegt nur die Aussage, dass junge aktive Sterne dunkler werden, wenn ihre Kalzium-Emission steigt |
+| McQuillan2014 | McQuillan, A. u. a. 2014 | apjs 211, 24 | arXiv:1402.5694 | 10.1088/0067-0049/211/2/24 | crossref | Zusammenfassung gelesen |
+| Evans2023 | Evans, D. W. u. a. 2023 | aap 674, A4 | arXiv:2206.05591 | 10.1051/0004-6361/202244204 | crossref | Zusammenfassung gelesen |
+| Rappaport2018 | Rappaport, S. u. a. 2018 | mnras 474, 1453 | arXiv:1708.06069 | 10.1093/mnras/stx2735 | crossref | Zusammenfassung gelesen |
+| Ansdell2019 | Ansdell, M. u. a. 2019 | mnras 483, 3579 | arXiv:1811.12414 | 10.1093/mnras/sty3289 | crossref | Zusammenfassung gelesen |
+| Stassun2019 | Stassun, K. G. u. a. 2019 | aj 158, 138 | arXiv:1905.10694 | 10.3847/1538-3881/ab3467 | crossref | Zusammenfassung gelesen |
+| Berdyugina2005 | Berdyugina, S. V. 2005 | Living Reviews in Solar Physics 2, 8 | - | 10.12942/lrsp-2005-8 | crossref | Volltext beim Verlag am 21.12.2026 gelesen; Crossref nennt keine Seite, die Artikelnummer 8 steht in der DOI |
+| BurdgeHouseholder2026 | Burdge, K. B. u. a. 2026 | arXiv e-print | arXiv:2612.20959 | - | arxiv | laut arXiv bei The Open Journal of Astrophysics eingereicht; Zusammenfassung gelesen |
+| Liu2026 | Liu, B. 2026 | arXiv e-print | arXiv:2612.10405 | - | arxiv | Vorabdruck vom 7.12.2026, noch nicht begutachtet; am 21.12.2026 bei der Literatursuche gefunden; Kurzfassung und Abschnitte 1, 2, 4.1, 4.4, 4.9, 5.1, 5.5, 6.3 gelesen (21. und 22.12.2026) |
 | McKinney2010 | McKinney 2010 | Proc. 9th Python in Science Conf., 56 | - | 10.25080/Majora-92bf1922-00a | crossref | |
 | Cutri2013 | Cutri u. a. 2013 | Explanatory Supplement to the AllWISE Data Release Products | - | - | seite | Autoren und Stand ('Last update: 6 January 2014') auf der IRSA-Seite des Supplements gelesen; Jahr 2013 = Jahr der Datenfreigabe, nicht gesondert nachgeprueft |
 | LaCourse2016 | LaCourse 2016 | Journal of Brief Ideas, Zenodo-Eintrag 59494 | - | - | seite | nicht begutachtet; Volltext am 10.12.2026 ganz gelesen (von Chris aus dem Original kopiert) |
 | GaiaDR4doc | ESA & DPAC 2026 | Gaia Data Release 4 Documentation, release 1.0 | - | - | seite | Titelseite gelesen (Herausgeber 'European Space Agency (ESA) and Gaia Data Processing and Analysis Consortium (DPAC)', Stand 30.11.2026); Abschnitte 1.3.1, 1.3.2 und 1.3.4 am 19.12.2026 abgerufen und gelesen. Die Seite 'Credit and citation instructions' nennt keine eigene Zitierweise fuer die Dokumentation |
+| Watson2006 | Watson u. a. 2006 | Society for Astronomical Sciences Annual Symposium 25, 47 | - | - | seite | Zitierweise fuer das VSX, wie sie die AAVSO selbst verlangt (Dokument 'Data Usage' vom 1.10.2025, Abschnitt 'Recommended Acknowledgements', am 21.12.2026 gelesen); der Katalogeintrag des HEASARC zum VSX nennt dieselbe Arbeit (Kennung 2006SASS...25...47W). Die Arbeit selbst wurde nicht gelesen; sie wird nur als Nachweis des Verzeichnisses zitiert, kein Satz des Papers ruht auf ihrem Inhalt |

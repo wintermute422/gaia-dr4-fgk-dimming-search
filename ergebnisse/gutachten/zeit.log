@@ -1,0 +1,100 @@
+NACHTRAEGLICH (post hoc), Anlass: Gutachten vom 21.12.2026 (G-013, G-020, G-028). Aendert nichts an der festgeschriebenen Suche.
+brauchbare Sterne 34124, Besuche 1426848; mehr als 2 % zu dunkel 69.3 je 10^4, mehr als 2 % zu hell 41.0 je 10^4
+
+1. Abschnitte des Papers (Tage 1660 bis 1740 und 1880 bis 2000) gegen die uebrige Zeit
+  Abschnitte des Papers                          Besuche    97975  dunkel  1037 =  105.8 +-  3.3   hell   452 =   46.1 +-  2.2  je 10^4
+  uebrige Zeit                                   Besuche  1328873  dunkel  8856 =   66.6 +-  0.7   hell  5399 =   40.6 +-  0.6  je 10^4
+  Anteil der Besuche in den Abschnitten: 6.9 %; Verhaeltnis der Raten zu dunkler Besuche 1.59; zusaetzlich zu dunkel: 39.2 je 10^4 (= 0.39 % der Besuche dort); zu hell: Verhaeltnis 1.14
+  Zum Vergleich die engere Auswahl von zeit_pruefung.py (Entwurf vom 19.12.): 78,4 gegen 38,8 je 10^4, Verhaeltnis 2,02, zusaetzlich 39,6 je 10^4
+  feinere Abschnitte:
+  Tage 1660 bis 1726                             Besuche    27359  dunkel   330 =  120.6 +-  6.6   hell   146 =   53.4 +-  4.4  je 10^4
+  Tage 1726 bis 1740: keine Besuche
+  Tage 1740 bis 1880                             Besuche   101264  dunkel   808 =   79.8 +-  2.8   hell   462 =   45.6 +-  2.1  je 10^4
+  Tage 1880 bis 1979                             Besuche    69051  dunkel   690 =   99.9 +-  3.8   hell   303 =   43.9 +-  2.5  je 10^4
+  Tage 1979 bis 2000                             Besuche     1565  dunkel    17 =  108.6 +- 26.3   hell     3 =   19.2 +- 11.1  je 10^4
+  Tage 2000 bis 2010                             Besuche     7091  dunkel    44 =   62.1 +-  9.4   hell    18 =   25.4 +-  6.0  je 10^4
+  Tage 2010 bis 2040                             Besuche    22147  dunkel   169 =   76.3 +-  5.9   hell   124 =   56.0 +-  5.0  je 10^4
+  Tage 2040 bis 2100                             Besuche    45026  dunkel   304 =   67.5 +-  3.9   hell   192 =   42.6 +-  3.1  je 10^4
+  Tage 2100 bis 3400                             Besuche   947054  dunkel  6047 =   63.9 +-  0.8   hell  3717 =   39.2 +-  0.6  je 10^4
+  Tage 3400 bis 3550                             Besuche   112141  dunkel   789 =   70.4 +-  2.5   hell   449 =   40.0 +-  1.9  je 10^4
+  Tage 3550 bis 3700                             Besuche    94150  dunkel   695 =   73.8 +-  2.8   hell   437 =   46.4 +-  2.2  je 10^4
+  Nach der ersten Dekontamination (Tage 1740 bis 1880) liegt die Rate beim 1.25-Fachen der Rate der Tage 2100 bis 3400
+  Zwischen der zweiten Dekontamination (Tag 1979) und Tag 2000: erster Besuch am Tag 1997.2, 1565 Besuche, 17 zu dunkel; erwartet nach der Rate der Tage 2100 bis 3400: 10.0
+
+2. Randeffekt des Medians: Rate nach der Nummer des Besuchs
+  Besuch 1 bis 1 vom Anfang                      Besuche    34124  dunkel   388 =  113.7 +-  5.8   hell   192 =   56.3 +-  4.1  je 10^4
+  Besuch 2 bis 2 vom Anfang                      Besuche    34124  dunkel   261 =   76.5 +-  4.7   hell   149 =   43.7 +-  3.6  je 10^4
+  Besuch 3 bis 4 vom Anfang                      Besuche    68248  dunkel   604 =   88.5 +-  3.6   hell   301 =   44.1 +-  2.5  je 10^4
+  Besuch 5 bis 8 vom Anfang                      Besuche   136496  dunkel  1115 =   81.7 +-  2.4   hell   617 =   45.2 +-  1.8  je 10^4
+  Besuch 9 bis 15 vom Anfang                     Besuche   238868  dunkel  1625 =   68.0 +-  1.7   hell  1048 =   43.9 +-  1.4  je 10^4
+  Besuch 1 bis 1 vom Ende                        Besuche    34124  dunkel   248 =   72.7 +-  4.6   hell   171 =   50.1 +-  3.8  je 10^4
+  Besuch 2 bis 2 vom Ende                        Besuche    34124  dunkel   249 =   73.0 +-  4.6   hell   150 =   44.0 +-  3.6  je 10^4
+  Besuch 3 bis 4 vom Ende                        Besuche    68248  dunkel   512 =   75.0 +-  3.3   hell   295 =   43.2 +-  2.5  je 10^4
+  Besuch 5 bis 8 vom Ende                        Besuche   136496  dunkel   933 =   68.4 +-  2.2   hell   519 =   38.0 +-  1.7  je 10^4
+  Besuch 9 bis 15 vom Ende                       Besuche   238868  dunkel  1491 =   62.4 +-  1.6   hell   899 =   37.6 +-  1.3  je 10^4
+  innere Besuche (ab dem 16. von beiden Enden)   Besuche   403128  dunkel  2467 =   61.2 +-  1.2   hell  1510 =   37.5 +-  1.0  je 10^4
+  erster Besuch gegen innere: zu dunkel 1.86-fach, zu hell 1.50-fach; letzter Besuch gegen innere: zu dunkel 1.19-fach, zu hell 1.34-fach
+  erster Besuch vor Tag 1726                     Besuche    25207  dunkel   298 =  118.2 +-  6.8   hell   121 =   48.0 +-  4.4  je 10^4
+  erster Besuch ab Tag 1740                      Besuche     8917  dunkel    90 =  100.9 +- 10.6   hell    71 =   79.6 +-  9.4  je 10^4
+  Besuche vor Tag 1726: 27359, davon unter den ersten drei ihres Sterns: 27326 (nicht: 33)
+  Tage 1880 bis 1979, alle Besuche               Besuche    69051  dunkel   690 =   99.9 +-  3.8   hell   303 =   43.9 +-  2.5  je 10^4
+  Tage 1880 bis 1979, ab dem 5. Besuch           Besuche    51567  dunkel   499 =   96.8 +-  4.3   hell   221 =   42.9 +-  2.9  je 10^4
+  Tage 1880 bis 1979 ab dem 5. Besuch gegen innere Besuche: 1.58-fach; kleinste Nummer eines Besuchs in diesem Abschnitt: 1, Median 6
+  zu helle Besuche vor Tag 1726 gegen die Tage 2100 bis 3400: 53.4 gegen 39.2 je 10^4 (1.36-fach)
+
+3. Rate getrennt nach Besuchen mit und ohne Paar-Eintraege (Doppel-Detektionen)
+  Abschnitte des Papers, Besuch ohne Paar-Eintrag Besuche    68416  dunkel   757 =  110.6 +-  4.0   hell   356 =   52.0 +-  2.8  je 10^4
+  Abschnitte des Papers, Besuch mit Paar-Eintrag Besuche    29559  dunkel   280 =   94.7 +-  5.7   hell    96 =   32.5 +-  3.3  je 10^4
+  Abschnitte des Papers, Besuch nur aus Paar-Eintraegen Besuche     6370  dunkel   117 =  183.7 +- 17.0   hell    30 =   47.1 +-  8.6  je 10^4
+  uebrige Zeit, Besuch ohne Paar-Eintrag         Besuche  1224358  dunkel  8213 =   67.1 +-  0.7   hell  5037 =   41.1 +-  0.6  je 10^4
+  uebrige Zeit, Besuch mit Paar-Eintrag          Besuche   104515  dunkel   643 =   61.5 +-  2.4   hell   362 =   34.6 +-  1.8  je 10^4
+  uebrige Zeit, Besuch nur aus Paar-Eintraegen   Besuche    23947  dunkel   224 =   93.5 +-  6.2   hell   139 =   58.0 +-  4.9  je 10^4
+  Tage 1880 bis 1979: Anteil der Besuche mit Paar-Eintrag 19.9 %, zu dunkel 99.9 je 10^4
+  Tage 2000 bis 2010: Anteil der Besuche mit Paar-Eintrag 16.3 %, zu dunkel 62.1 je 10^4
+  Tage 2010 bis 2040: Anteil der Besuche mit Paar-Eintrag 7.2 %, zu dunkel 76.3 je 10^4
+
+4. Die beiden Zeitfenster der Kandidaten 9 und 10 (Tage 1714,5 bis 1718,5 und 1748,5 bis 1753,0)
+  brauchbare Sterne mit einem Besuch in beiden Fenstern: 1918 (mehr als ein Besuch in einem Fenster: 12); der Besuch im ersten Fenster ist der erste der Messreihe bei 1799
+    Fenster 1: Median der Abweichung -0.083 %; mehr als 2 % zu dunkel 1.6 %, mehr als 2 % zu hell 0.5 %
+    Fenster 2: Median der Abweichung +0.003 %; mehr als 2 % zu dunkel 0.8 %, mehr als 2 % zu hell 0.3 %
+  in beiden Fenstern mehr als 2 % zu dunkel: 6 Sterne
+     4460288666059348224  G  8.35  Tag 1717.04: -3.52 %   Tag 1751.87: -3.91 %   sigma_G 0.41 %   uebrige Besuche zu dunkel: 0 von 38   <- Kandidat 10
+     3199082102385646464  G 11.38  Tag 1715.50: -3.12 %   Tag 1748.75: -2.98 %   sigma_G 1.14 %   uebrige Besuche zu dunkel: 10 von 34
+     5059349158319689344  G  6.64  Tag 1716.55: -2.94 %   Tag 1748.72: -4.30 %   sigma_G 1.85 %   uebrige Besuche zu dunkel: 9 von 44
+     3395780162751888640  G  9.39  Tag 1715.60: -2.80 %   Tag 1749.52: -3.33 %   sigma_G 0.42 %   uebrige Besuche zu dunkel: 0 von 28   <- Kandidat 9
+     4360173184550058112  G  9.98  Tag 1716.05: -2.49 %   Tag 1749.94: -2.71 %   sigma_G 1.24 %   uebrige Besuche zu dunkel: 2 von 29
+     3221067421499896832  G  9.80  Tag 1717.63: -2.33 %   Tag 1752.28: -2.27 %   sigma_G 1.02 %   uebrige Besuche zu dunkel: 0 von 30
+  (1) erwartet, wenn die Besuche eines Sterns unabhaengig sind (Summe der f_i^2 aus den uebrigen Besuchen): 1.31; P(>= 6) = 2.3e-03
+  (2) dieselben Sterne, spaetere aufeinanderfolgende Besuchspaare: 62 von 64939 beide zu dunkel = 9.55 je 10^4; erwartet fuer 1918 Paare: 1.83; P(>= 6) = 1.1e-02
+  (3) alle brauchbaren Sterne: beide Besuche eines aufeinanderfolgenden Paars mehr als 2 % zu dunkel
+      erstes Paar, erster Besuch vor Tag 1726       49 von    25207 = 19.44 +- 2.78 je 10^4
+      erstes Paar, erster Besuch ab Tag 1740        18 von     8917 = 20.19 +- 4.76 je 10^4
+      erstes Paar, alle                             67 von    34124 = 19.63 +- 2.40 je 10^4
+      letztes Paar                                  48 von    34124 = 14.07 +- 2.03 je 10^4
+      innere Paare                                1385 von  1324476 = 10.46 +- 0.28 je 10^4
+      erwartet fuer 1918 erste Paare nach der Rate aller ersten Paare: 3.77; P(>= 6) = 0.18
+      Hinweis: bei 1760 der 1918 Sterne sind die beiden Fensterbesuche der erste und der zweite Besuch der Messreihe (bei den sechs Sternen: 6)
+  Sterne, die in beiden Fenstern hoechstens 6 Stunden vor oder nach Kandidat 9 gemessen wurden: 78; Median der Abweichung -0.141 % und +0.025 %; mehr als 2 % zu dunkel: 0 und 0; Kandidat selbst -2.80 % und -3.33 %
+  Sterne, die in beiden Fenstern hoechstens 6 Stunden vor oder nach Kandidat 10 gemessen wurden: 43; Median der Abweichung -0.007 % und -0.051 %; mehr als 2 % zu dunkel: 0 und 0; Kandidat selbst -3.52 % und -3.91 %
+
+5. Fuenf-Tage-Abschnitte um die Tage 1953 bis 1959 (Hinweis eines fremden Projekts vor den Hauptlaeufen)
+  Tage 1940 bis 1945                             Besuche     1214  dunkel    16 =  131.8 +- 32.9   hell     9 =   74.1 +- 24.7  je 10^4
+  Tage 1945 bis 1950                             Besuche     3338  dunkel    29 =   86.9 +- 16.1   hell    10 =   30.0 +-  9.5  je 10^4
+  Tage 1950 bis 1955                             Besuche     3732  dunkel    34 =   91.1 +- 15.6   hell    14 =   37.5 +- 10.0  je 10^4
+  Tage 1955 bis 1960                             Besuche     3092  dunkel    37 =  119.7 +- 19.7   hell    18 =   58.2 +- 13.7  je 10^4
+  Tage 1960 bis 1965                             Besuche     3917  dunkel    32 =   81.7 +- 14.4   hell    16 =   40.8 +- 10.2  je 10^4
+  Tage 1965 bis 1970                             Besuche     3625  dunkel    39 =  107.6 +- 17.2   hell    17 =   46.9 +- 11.4  je 10^4
+  Tage 1970 bis 1975                             Besuche     3373  dunkel    28 =   83.0 +- 15.7   hell     7 =   20.8 +-  7.8  je 10^4
+  Tage 1975 bis 1980                             Besuche     1774  dunkel    14 =   78.9 +- 21.1   hell     8 =   45.1 +- 15.9  je 10^4
+  Tage 1953 bis 1959                             Besuche     3745  dunkel    37 =   98.8 +- 16.2   hell    18 =   48.1 +- 11.3  je 10^4
+  Tage 1880 bis 1979 ohne 1953 bis 1959          Besuche    65306  dunkel   653 =  100.0 +-  3.9   hell   285 =   43.6 +-  2.6  je 10^4
+  im Fenster erwartet nach der Rate des uebrigen zweiten Abschnitts: 37.4, gezaehlt 37; P(>= 37) = 0.55
+
+6. Zweiter Abschnitt vor und nach den weiteren Aenderungen an Bord (DR4-Dokumentation, Abschnitt 1.3.4: neue Software der Video-Verarbeitungseinheiten 24. bis 28. April 2015 = Tage 1939 bis 1943; AF1-Parameter 11. und 20. Mai 2015 = Tage 1956 und 1965)
+  Tage 1880 bis 1939 (vor der neuen Software)    Besuche    44265  dunkel   454 =  102.6 +-  4.8   hell   203 =   45.9 +-  3.2  je 10^4
+  Tage 1880 bis 1939 (vor der neuen Software), ab 5. Besuch Besuche    30701  dunkel   294 =   95.8 +-  5.6   hell   134 =   43.6 +-  3.8  je 10^4
+  Tage 1943 bis 1979 (nach der neuen Software)   Besuche    22851  dunkel   213 =   93.2 +-  6.4   hell    90 =   39.4 +-  4.2  je 10^4
+  Tage 1943 bis 1979 (nach der neuen Software), ab 5. Besuch Besuche    19603  dunkel   189 =   96.4 +-  7.0   hell    78 =   39.8 +-  4.5  je 10^4
+  Tage 1965 bis 1979 (nach der zweiten AF1-Aenderung) Besuche     8772  dunkel    81 =   92.3 +- 10.3   hell    32 =   36.5 +-  6.4  je 10^4
+  Tage 1965 bis 1979 (nach der zweiten AF1-Aenderung), ab 5. Besuch Besuche     7127  dunkel    68 =   95.4 +- 11.6   hell    27 =   37.9 +-  7.3  je 10^4
+  vor der neuen Software, ab dem 5. Besuch, gegen innere Besuche (61.2 je 10^4): 1.56-fach; Zahl bei der Rate der inneren Besuche: 187.9, gezaehlt 294, P(>= 294) = 5.2e-13

@@ -1,0 +1,99 @@
+NACHTRAEGLICH (post hoc), Anlass: Gutachten vom 21.12.2026 (G-022, G-024, G-026, G-030, G-031, G-033). Aendert nichts an der festgeschriebenen Suche.
+
+Teil ASAS-SN (G-022): Kandidat 3 in ASAS-SN (V) waehrend des Gaia-Ereignisses
+  Gaia: Ereignisbesuche an den Tagen 2218.35, 2244.88 mit -2.61 %, -2.35 % in G
+  ASAS-SN: 280 Messungen der Kameras bd, bh, Tage 1418 bis 3254
+    Fenster Ereignis +- 3 Tage, Kamera bd: 3 Messungen im Ereignis, 96 sonst (Streuung 13 mmag); im Ereignis +16.3 +- 7.5 mmag dunkler = +1.5 +- 0.7 %
+    Fenster Ereignis +- 3 Tage, Kamera bh: 10 Messungen im Ereignis, 171 sonst (Streuung 10 mmag); im Ereignis +12.6 +- 3.4 mmag dunkler = +1.2 +- 0.3 %
+    Fenster Ereignis +- 3 Tage, gewichtet ueber die Kameras: 13 Messungen, +1.2 +- 0.3 % dunkler (4.3 sigma); Gaia im Mittel der Ereignisbesuche 2.5 % in G
+    Fenster Ereignis +- 10 Tage, Kamera bd: 3 Messungen im Ereignis, 96 sonst (Streuung 13 mmag); im Ereignis +16.3 +- 7.5 mmag dunkler = +1.5 +- 0.7 %
+    Fenster Ereignis +- 10 Tage, Kamera bh: 15 Messungen im Ereignis, 166 sonst (Streuung 9 mmag); im Ereignis +10.0 +- 2.5 mmag dunkler = +0.9 +- 0.2 %
+    Fenster Ereignis +- 10 Tage, gewichtet ueber die Kameras: 18 Messungen, +1.0 +- 0.2 % dunkler (4.6 sigma); Gaia im Mittel der Ereignisbesuche 2.5 % in G
+  nach Naechten gemittelt: 280 Naechte, davon 13 im Ereignis (+- 3 Tage); Streuung der Nachtmittel 10 mmag; im Ereignis +1.2 +- 0.3 % dunkler (4.5 sigma)
+  Fenster gleicher Laenge (33 Tage) an 102 anderen Stellen der Messreihe: Mittel von -8.6 bis +32.7 mmag, Streuung 6.8 mmag; das Ereignis-Fenster liegt bei +13.5 mmag; mindestens so dunkel sind 7 der 102 Fenster (7 %)
+  Mittel ueber je 60 Tage (mindestens 5 Messungen, 17 Abschnitte): Abschnitt mit dem Ereignis +8.6 mmag (21 Messungen); andere Abschnitte von -4.4 bis +8.9 mmag; mindestens so dunkel wie der Ereignis-Abschnitt: 2, mindestens 7 mmag dunkler als der Median: 2
+
+Teil Aktivitaet (G-024): Rang der Kandidaten im chromosphaerischen Index
+  wirksamer Nenner 21187: mit Rang 20598, ohne 589; Kandidaten mit Rang: 13
+  Sterne des Nenners in der aktiveren Haelfte (Rang > 0,5): 9615 = 46.7 %; im aktivsten Viertel (> 0,75): 22.2 %
+  Raenge der Kandidaten: 0.69 0.67 0.57 0.80 0.73 0.83 0.80 0.70 0.61 0.78 0.51 0.83 0.92; Mittel 0.725; alle ueber 0,5: True
+  Wahrscheinlichkeit, dass 13 zufaellige Sterne des Nenners alle ueber 0,5 liegen: 5.0e-05 (mit 0,5 statt 0.467: 1.2e-04); die Grenze 0,5 wurde nach Ansicht der Werte gezogen, die Zahl ist beschreibend
+  Wahrscheinlichkeit fuer einen mittleren Rang von mindestens 0.725 bei 13 zufaelligen Sternen des Nenners (1000000 Ziehungen): 7.3e-04 (mittlerer Rang im Nenner 0.484)
+  nach Vierteln des Rangs (0 bis 0,25 ... 0,75 bis 1): Sterne des Nenners 5163, 5815, 5049, 4571; Kandidaten 0, 0, 7, 6
+  im aktivsten Viertel: 6 von 13, erwartet 2.9; P(mindestens so viele) = 0.05
+
+Teil Begleiter (G-026): Kandidat 13 und sein Begleiter in denselben Durchgaengen
+  gemeinsame Besuche: 54 (Kandidat 54, Begleiter 56 Besuche)
+  bis Tag 2200: 13 gemeinsame Besuche, letzter am Tag 2172.1 (2015-12-13); Kandidat im Mittel -2.97 % (von -7.03 bis -0.34 %), Begleiter im Mittel +0.04 %, groesste Abweichung 0.97 %
+  Jahr 2016 (Tage 2200 bis 2570): 11 gemeinsame Besuche
+     Tag  2206.1 (2016-01-16): Kandidat -0.52 %, Begleiter G +2.41 %, BP +1.69 %, RP +1.85 %  <- Begleiter mehr als 1,4 % zu hell
+     Tag  2237.0 (2016-02-16): Kandidat -0.16 %, Begleiter G +1.46 %, BP +0.37 %, RP +2.81 %  <- Begleiter mehr als 1,4 % zu hell
+     Tag  2267.0 (2016-03-16): Kandidat +0.00 %, Begleiter G +0.00 %, BP +0.04 %, RP  +nan %
+     Tag  2304.5 (2016-04-23): Kandidat -0.01 %, Begleiter G +0.10 %, BP +0.32 %, RP -0.16 %
+     Tag  2335.5 (2016-05-24): Kandidat +0.12 %, Begleiter G +0.27 %, BP +0.59 %, RP +0.21 %
+     Tag  2368.2 (2016-06-26): Kandidat -0.80 %, Begleiter G +0.57 %, BP +0.28 %, RP +1.85 %
+     Tag  2404.7 (2016-08-01): Kandidat +0.13 %, Begleiter G +2.20 %, BP +1.60 %, RP +3.48 %  <- Begleiter mehr als 1,4 % zu hell
+     Tag  2468.0 (2016-10-03): Kandidat +0.53 %, Begleiter G +3.67 %, BP +1.63 %, RP +2.84 %  <- Begleiter mehr als 1,4 % zu hell
+     Tag  2488.1 (2016-10-24): Kandidat -0.29 %, Begleiter G +0.98 %, BP +0.92 %, RP +0.45 %
+     Tag  2525.7 (2016-11-30): Kandidat -0.24 %, Begleiter G +0.75 %, BP +0.85 %, RP +0.44 %
+     Tag  2549.9 (2016-12-24): Kandidat -0.36 %, Begleiter G -0.02 %, BP -0.13 %, RP -0.05 %
+  ab Tag 2200 (41 Besuche): Begleiter robuste Streuung 0.48 %, Standardabweichung 0.93 %, mehr als 1,4 % zu hell: 4, mehr als 1,4 % zu dunkel: 0; Kandidat robuste Streuung 0.58 %, Standardabweichung 0.59 %; Korrelation der beiden -0.20
+  bei den 4 hellen Besuchen des Begleiters liegt der Kandidat zwischen -0.52 und +0.53 %
+
+Teil Dauer (G-030): untere und obere Grenze der Dauer jedes Ereignisses
+  Kandidat  1: davor Tag 2837 -1.4 %; Ereignis Tage 2864 bis 2891 (-2.5 -2.4 %); danach Tag 2950 -0.6 %; Dauer mindestens 28, hoechstens 113 Tage; mehr als 1 % zu dunkel in 3 Besuchen in Folge ueber 55 Tage
+  Kandidat  2: davor Tag 1922 -1.2 %; Ereignis Tage 1961 bis 2021 (-2.5 -2.1 %); danach Tag 2046 -1.5 %; Dauer mindestens 60, hoechstens 125 Tage; mehr als 1 % zu dunkel in 9 Besuchen in Folge ueber 317 Tage
+  Kandidat  3: davor Tag 2193 -1.5 %; Ereignis Tage 2218 bis 2245 (-2.6 -2.3 %); danach Tag 2392 -1.1 %; Dauer mindestens 27, hoechstens 199 Tage; mehr als 1 % zu dunkel in 4 Besuchen in Folge ueber 199 Tage
+  Kandidat  4: davor Tag 2078 -1.7 %; Ereignis Tage 2104 bis 2130 (-2.1 -2.6 %); danach Tag 2254 -1.6 %; Dauer mindestens 26, hoechstens 177 Tage; mehr als 1 % zu dunkel in 4 Besuchen in Folge ueber 177 Tage
+  Kandidat  5: davor Tag 3310 -0.9 %; Ereignis Tage 3405 bis 3418 (-2.6 -2.8 %); danach Tag 3455 -1.5 %; Dauer mindestens 14, hoechstens 145 Tage; mehr als 1 % zu dunkel in 3 Besuchen in Folge ueber 51 Tage
+  Kandidat  6: davor Tag 2472 -1.2 %; Ereignis Tage 2533 bis 2546 (-3.1 -3.0 %); danach Tag 2586 -1.8 %; Dauer mindestens 14, hoechstens 114 Tage; mehr als 1 % zu dunkel in 7 Besuchen in Folge ueber 235 Tage
+  Kandidat  7: davor Tag 3010 -1.3 %; Ereignis Tage 3040 bis 3062 (-2.4 -3.1 %); danach Tag 3208 -0.3 %; Dauer mindestens 23, hoechstens 199 Tage; mehr als 1 % zu dunkel in 3 Besuchen in Folge ueber 53 Tage
+  Kandidat  8: davor Tag 3317 -1.1 %; Ereignis Tage 3451 bis 3485 (-2.1 -3.1 %); danach Tag 3502 -0.6 %; Dauer mindestens 34, hoechstens 185 Tage; mehr als 1 % zu dunkel in 3 Besuchen in Folge ueber 168 Tage
+  Kandidat  9: davor kein Besuch (Beginn der Reihe); Ereignis Tage 1716 bis 1750 (-2.8 -3.3 %); danach Tag 1908 -0.4 %; Dauer mindestens 34, hoechstens offen Tage; mehr als 1 % zu dunkel in 2 Besuchen in Folge ueber 34 Tage
+  Kandidat 10: davor kein Besuch (Beginn der Reihe); Ereignis Tage 1717 bis 1752 (-3.5 -3.9 %); danach Tag 1822 -0.1 %; Dauer mindestens 35, hoechstens offen Tage; mehr als 1 % zu dunkel in 2 Besuchen in Folge ueber 35 Tage
+  Kandidat 11: davor Tag 1887 -2.3 %; Ereignis Tage 1911 bis 1939 (-4.2 -3.5 %); danach Tag 2070 -0.7 %; Dauer mindestens 29, hoechstens 183 Tage; mehr als 1 % zu dunkel in 3 Besuchen in Folge ueber 52 Tage
+  Kandidat 12: davor Tag 3556 -2.3 %; Ereignis Tage 3584 bis 3627 (-3.3 -4.5 %); danach Tag 3653 -2.5 %; Dauer mindestens 43, hoechstens 97 Tage; mehr als 1 % zu dunkel in 6 Besuchen in Folge ueber 184 Tage
+  Kandidat 13: davor kein Besuch (Beginn der Reihe); Ereignis Tage 1695 bis 1858 (-7.0 -5.1 -5.0 -4.2 %); danach Tag 1889 -2.7 %; Dauer mindestens 164, hoechstens offen Tage; mehr als 1 % zu dunkel in 11 Besuchen in Folge ueber 416 Tage
+  untere Grenze: 14 bis 60 Tage (ohne Kandidat 13; dieser 164); zwei Ereignisbesuche bei 12 der 13
+  obere Grenze (nur die 10 Ereignisse mit Besuch davor und danach): 97 bis 199 Tage; ohne Besuch davor: Kandidaten 9, 10, 13
+  Besuch davor: -0.9 bis -2.3 %; mehr als 0,5 % zu dunkel bei 10 von 10; Besuch danach (alle 13): -0.1 bis -2.7 %, mehr als 0,5 % zu dunkel bei 10 von 13
+  Folge von Besuchen mehr als 1 % unter dem Normalwert um das Ereignis: 2 bis 11 Besuche, 34 bis 416 Tage (Median 168)
+  weitere Folge von mindestens zwei Besuchen mehr als 1 % unter dem Normalwert: Kandidat 3: Tage 2720 bis 2725 (-1.4 -1.8 %)
+  weitere Folge von mindestens zwei Besuchen mehr als 1 % unter dem Normalwert: Kandidat 6: Tage 1793 bis 1834 (-1.2 -1.0 %)
+  weitere Folgen haben 2 der 13 (Kandidaten 3, 6); nur einzelne weitere Besuche mehr als 1 % unter dem Normalwert: Kandidaten 2, 4, 7, 10, 11, 12, 13; keinen weiteren solchen Besuch: Kandidaten 1, 5, 8, 9
+
+Teil Farbe (G-031): Verhaeltnis R der Tiefen in BP und RP
+  R je Kandidat (formaler Fehler aus der Schwankung des Sterns in BP und RP): 1: 1.33 +- 0.29; 2: 1.45 +- 0.32; 4: 1.32 +- 0.18; 5: 1.50 +- 0.32; 6: 1.36 +- 0.25; 7: 1.52 +- 0.29; 8: 1.46 +- 0.22; 9: 1.31 +- 0.22; 10: 0.97 +- 0.15; 11: 1.35 +- 0.28; 12: 1.48 +- 0.26; 13: 1.46 +- 0.21
+  ohne gemeinsame Messung in BP und RP: Kandidat 3
+  alle mit Farbe: 12 Werte, Mittel 1.376 +- 0.043, Median 1.41, Streuung 0.148, formale Fehler 0.15 bis 0.32
+  ohne Kandidat 10: 11 Werte, Mittel 1.413 +- 0.024, Median 1.45, Streuung 0.078, formale Fehler 0.18 bis 0.32
+    chi^2 der 11 Werte um ihr Mittel mit den formalen Fehlern: 1.04 bei 10 Freiheitsgraden; so klein oder kleiner mit Wahrscheinlichkeit 2.0e-04; formale Fehler im Median 3.3-mal so gross wie die Streuung
+    Abstand des Mittels vom Wert fuer interstellaren Staub (1,66): 10.5 Standardfehler; von 1 (grau): 17.5; Einzelwerte unter 1,66 um 1.8 bis 4.5 Streuungen
+    Kandidat 10: R = 0.97, 5.4 Streuungen unter den uebrigen (mit dem formalen Fehler von Kandidat 10: 3.0 sigma)
+
+Teil NEOWISE (G-033): Infrarot bei den zwoelf uebrigen Kandidaten (Flecken sagen ein Defizit voraus)
+  W1, Besuche innerhalb von 200 Tagen um das Ereignis gegen die uebrigen: 12 Kandidaten, gewichtetes Mittel +4.6 +- 1.3 mmag dunkler; nur die 6 nicht ueberbelichteten: +4.8 +- 1.4 mmag
+  W2, Besuche innerhalb von 200 Tagen um das Ereignis gegen die uebrigen: 12 Kandidaten, gewichtetes Mittel +1.1 +- 1.4 mmag dunkler; nur die 11 nicht ueberbelichteten: +1.7 +- 1.4 mmag
+  W1, nicht ueberbelichtete (6): mit dem eigenen Fenster +4.8 mmag; mit dem Fenster eines anderen Kandidaten (5 Vertauschungen): Mittel +1.4, Streuung 0.5, groesster Wert +2.4 mmag; mindestens so gross wie der echte Wert: 0
+  W2, nicht ueberbelichtete (11): mit dem eigenen Fenster +1.7 mmag; mit dem Fenster eines anderen Kandidaten (10 Vertauschungen): Mittel -1.3, Streuung 1.3, groesster Wert +1.3 mmag; mindestens so gross wie der echte Wert: 0
+  W1, nicht ueberbelichtete Sterne (6): gestapelte Steigung +0.371 +- 0.112 (chi^2 je Freiheitsgrad 1.9); Gegenprobe mit der Gaia-Reihe eines anderen Kandidaten (5 Vertauschungen): Mittel +0.056, Streuung 0.183, groesster Wert +0.372; mindestens so gross wie der echte Wert: 1
+  W2, nicht ueberbelichtete Sterne (11): gestapelte Steigung +0.409 +- 0.105 (chi^2 je Freiheitsgrad 2.3); Gegenprobe mit der Gaia-Reihe eines anderen Kandidaten (10 Vertauschungen): Mittel +0.123, Streuung 0.178, groesster Wert +0.415; mindestens so gross wie der echte Wert: 1
+  Steigung Infrarot gegen G (Groessenklassen je Groessenklasse; Flecken wie bei Kandidat 13: 0,2 bis 0,3; Staub nahe am Stern: null oder negativ). NEOWISE-Besuche zaehlen, wenn die beiden naechsten Gaia-Besuche hoechstens 120 Tage auseinander liegen.
+    Kandidat  1: W1 -0.08 +- 0.58 (10 Besuche, ueberbelichtet); W2 -0.60 +- 0.56 (10 Besuche)
+    Kandidat  2: W1 +0.50 +- 0.18 (10 Besuche); W2 +0.05 +- 0.22 (10 Besuche)
+    Kandidat  3: W1 +0.29 +- 0.22 (10 Besuche); W2 +0.52 +- 0.24 (10 Besuche)
+    Kandidat  4: W1 +0.43 +- 0.20 (9 Besuche); W2 +0.38 +- 0.19 (9 Besuche)
+    Kandidat  5: W1 +0.73 +- 0.21 (9 Besuche); W2 +0.58 +- 0.21 (9 Besuche)
+    Kandidat  6: W1 -0.91 +- 1.80 (11 Besuche, ueberbelichtet); W2 +0.18 +- 0.37 (11 Besuche)
+    Kandidat  7: W1 +0.01 +- 0.16 (8 Besuche); W2 +0.20 +- 0.16 (8 Besuche)
+    Kandidat  8: W1 +0.54 +- 0.32 (9 Besuche); W2 +1.03 +- 0.18 (9 Besuche)
+    Kandidat  9: W1 +0.60 +- 0.34 (8 Besuche, ueberbelichtet); W2 -0.03 +- 0.48 (8 Besuche)
+    Kandidat 10: W1 -7.11 +- 4.22 (10 Besuche, ueberbelichtet); W2 +1.38 +- 0.57 (10 Besuche, ueberbelichtet)
+    Kandidat 11: W1 +0.98 +- 1.26 (9 Besuche, ueberbelichtet); W2 +0.44 +- 0.30 (9 Besuche)
+    Kandidat 12: W1 +0.35 +- 0.24 (11 Besuche, ueberbelichtet); W2 +0.25 +- 0.21 (11 Besuche)
+    Kandidat 13: W1 +0.20 +- 0.16 (11 Besuche, ueberbelichtet); W2 +0.24 +- 0.16 (11 Besuche)
+  W1, die zwoelf ohne Kandidat 13: 12 Sterne, gewichtetes Mittel der Steigung +0.371 +- 0.085 (Fehler mit der Streuung skaliert; chi^2 je Freiheitsgrad 1.3); ungewichtet -0.304 +- 0.634; positiv bei 9 von 12
+  W1, davon nicht ueberbelichtet: 6 Sterne, gewichtetes Mittel der Steigung +0.371 +- 0.112 (Fehler mit der Streuung skaliert; chi^2 je Freiheitsgrad 1.9); ungewichtet +0.418 +- 0.101; positiv bei 6 von 6
+  W2, die zwoelf ohne Kandidat 13: 12 Sterne, gewichtetes Mittel der Steigung +0.423 +- 0.105 (Fehler mit der Streuung skaliert; chi^2 je Freiheitsgrad 2.3); ungewichtet +0.365 +- 0.146; positiv bei 10 von 12
+  W2, davon nicht ueberbelichtet: 11 Sterne, gewichtetes Mittel der Steigung +0.409 +- 0.105 (Fehler mit der Streuung skaliert; chi^2 je Freiheitsgrad 2.3); ungewichtet +0.273 +- 0.124; positiv bei 9 von 11
+  zum Vergleich Kandidat 13 mit demselben Verfahren (ohne den Begleiter als Bezug): W1 +0.20 +- 0.16, W2 +0.24 +- 0.16

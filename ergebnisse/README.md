@@ -1,0 +1,29 @@
+# Results
+
+Tables and logs written by the programs in [`../code/`](../code/README.md). Logs and column names are in German; `source_id` is the Gaia DR4 identifier. Every number in the paper is read from these files.
+
+## Start here
+
+| File | Contents |
+| --- | --- |
+| [`einzelansicht/`](einzelansicht/) | One sheet per candidate ([all 13 as PDF](einzelansicht/alle_13_kandidaten.pdf)); `dr3_vergleich` compares them with the older Gaia release |
+| `kandidaten_verdunkelungen.csv` | All stars that satisfy the dimming rule, with the outcome of each filter |
+| `kandidaten_aufhellungen.csv`, `kandidaten_trends.csv` | The same for brightenings and slow trends |
+| `zusatz_lauf.log`, `zusatz2_lauf.log` | Logs of the main runs of 19 December 2026 |
+
+## All files by topic
+
+| Files | Contents |
+| --- | --- |
+| `zusatz_sterne.csv`, `zusatz_ereignisse.csv`, `zusatz_trends.csv` | Main searches: one row per star, per event, per trend |
+| `zusatz2_*.csv` | Additional checks: neighbour control, ensemble test, precision |
+| `sterne_filter.csv` | Filter outcome for every star of the sample (denominator of the fractions) |
+| `besuchszahlen.csv`, `reinigung_statistik.csv`, `roh_*` | Visits per star, effect of the cleaning rule, search without cleaning |
+| `trefferquote_*` | Recovery rates of inserted dimmings (`dunkel`), brightenings (`hell`) and trends (`trend`); the `.npz` files hold the outcome per star |
+| `kandidaten_*`, `gaia_eintraege/`, `neowise/` | Checks of single candidates: single measurements, neighbours, catalogue entries, infrared |
+| `tess_*` | TESS light curves of the candidates: sectors, periods, blending; the eclipsing binary V1177 Cen |
+| `begleiter_kandidat13.*`, `kandidat13_farben.*`, `neowise_begleiter13.*` | Candidate 13 (HD 78964) and its companion |
+| `aktivitaet*`, `zusammenhaenge.log` | Relation to stellar activity and other properties |
+| `zeit*`, `nachbar_*`, `doppelte_durchgaenge.log` | Traces of the instrument in the data |
+| `sammel_nachtrag.*`, `lauf_*` | Follow-up analyses of the ensemble test |
+| [`gutachten/`](gutachten/) | Robustness checks prompted by the internal review: other thresholds, chance level, comparison with DR3, the stars excluded as too variable |

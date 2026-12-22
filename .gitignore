@@ -49,3 +49,8 @@ paper/main.log
 # Vollstaendige Literaturverzeichnisse anderer Arbeiten (Zwischenstand des
 # Quellenabgleichs; die Belege daraus stehen in paper/quellen/bib_belege.csv)
 paper/quellen/bib_index.json
+
+# Interne Begutachtung: Bericht und Antwort noch in Arbeit; Arbeitsdateien des Umbaus
+/gutachten/
+paper/umbau/
+*_vor_gutachten*

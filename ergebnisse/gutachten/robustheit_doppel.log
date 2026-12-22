@@ -1,0 +1,89 @@
+NACHTRAEGLICH (post hoc), Anlass: Gutachten vom 21.12.2026. Aendert nichts an der festgeschriebenen Suche.
+Sterne 40805, brauchbar 34124, wirksamer Nenner 21187, Kandidaten im Nenner 13
+
+=== G-011: Doppel-Detektionen (Eintraege < 5 s neben einem anderen Eintrag desselben Sterns; nachtraeglich) ===
+  Eintraege 3715286, mit Zeit in G 3706378; in einem Paar: 387972 (10.44 % aller Eintraege, 10.47 % der Eintraege mit Zeit); Paare: 193986
+  Zum Vergleich: aufeinanderfolgende Eintraege desselben Sterns mit 5 s bis 105 min Abstand: 1611
+  Anteil der Paar-Eintraege nach Zeit (Tage seit 1.1.2010):
+    Tage 1600 bis 1700:    75108 Eintraege,  43.2 % in Paaren
+    Tage 1700 bis 1800:   170617 Eintraege,  27.0 % in Paaren
+    Tage 1800 bis 1900:   195234 Eintraege,  17.5 % in Paaren
+    Tage 1900 bis 2000:   147494 Eintraege,  20.6 % in Paaren
+    Tage 2000 bis 2010:    19873 Eintraege,  15.9 % in Paaren
+    Tage 2010 bis 2020:    18769 Eintraege,   7.9 % in Paaren
+    Tage 2020 bis 2100:   153513 Eintraege,   6.6 % in Paaren
+    Tage 2100 bis 2400:   571346 Eintraege,   7.5 % in Paaren
+    Tage 2400 bis 2800:   722711 Eintraege,   8.4 % in Paaren
+    Tage 2800 bis 3200:   729006 Eintraege,   8.3 % in Paaren
+    Tage 3200 bis 3700:   902707 Eintraege,   7.3 % in Paaren
+    Tage 1660 bis 1740:   134525 Eintraege,  45.7 % in Paaren
+    Tage 1880 bis 2000:   189911 Eintraege,  20.2 % in Paaren
+    Tage 1600 bis 2010:   608326 Eintraege,  24.0 % in Paaren
+    Tage 2010 bis 3700:  3098052 Eintraege,   7.8 % in Paaren
+    ausserhalb der beiden fruehen Abschnitte: 8.5 %
+  Anteil nach Helligkeit, vor und ab Tag 2010 (4. Juli 2015):
+    G  0 bis  8: alle  29.3 %, vor Tag 2010  32.6 %, danach  28.7 %
+    G  8 bis  9: alle  14.5 %, vor Tag 2010  23.9 %, danach  12.8 %
+    G  9 bis 10: alle   5.8 %, vor Tag 2010  20.2 %, danach   2.9 %
+    G 10 bis 11: alle   6.1 %, vor Tag 2010  26.0 %, danach   2.1 %
+    G 11 bis 12: alle   4.0 %, vor Tag 2010  20.9 %, danach   0.7 %
+    G 12 bis 13: alle   0.6 %, vor Tag 2010   3.1 %, danach   0.1 %
+  Besuche brauchbarer Sterne: 1426848; davon nur aus Paar-Eintraegen: 30317 (2.12 %)
+ohne alle Paar-Eintraege                     brauchbar  32484  Nenner  20224  Regelsterne  27  im Nenner  10  davon von den 13:  9 (nicht mehr: 5 7 9 10), Bedecker ja, neu 0
+    Kandidat  1: Besuche  57, sigma_G 0.440 %, erfuellt die Regel: ja
+    Kandidat  2: Besuche  53, sigma_G 0.352 %, erfuellt die Regel: ja
+    Kandidat  3: Besuche  40, sigma_G 0.389 %, erfuellt die Regel: ja
+    Kandidat  4: Besuche  35, sigma_G 0.317 %, erfuellt die Regel: ja
+    Kandidat  5: Besuche  33, sigma_G 0.542 %, erfuellt die Regel: nein
+    Kandidat  6: Besuche  52, sigma_G 0.530 %, erfuellt die Regel: ja
+    Kandidat  7: Besuche  31, sigma_G 0.457 %, erfuellt die Regel: nein
+    Kandidat  8: Besuche  32, sigma_G 0.303 %, erfuellt die Regel: ja
+    Kandidat  9: Besuche  29, sigma_G 0.433 %, erfuellt die Regel: nein
+    Kandidat 10: Besuche  38, sigma_G 0.401 %, erfuellt die Regel: nein
+    Kandidat 11: Besuche  30, sigma_G 0.642 %, erfuellt die Regel: ja
+    Kandidat 12: Besuche  54, sigma_G 0.610 %, erfuellt die Regel: ja
+    Kandidat 13: Besuche  53, sigma_G 0.873 %, erfuellt die Regel: ja
+je Paar nur der erste Eintrag                brauchbar  33992  Nenner  21107  Regelsterne  29  im Nenner  12  davon von den 13: 11 (nicht mehr: 5 7), Bedecker ja, neu 0
+    Kandidat  1: Besuche  57, sigma_G 0.440 %, erfuellt die Regel: ja
+    Kandidat  2: Besuche  53, sigma_G 0.352 %, erfuellt die Regel: ja
+    Kandidat  3: Besuche  40, sigma_G 0.364 %, erfuellt die Regel: ja
+    Kandidat  4: Besuche  35, sigma_G 0.317 %, erfuellt die Regel: ja
+    Kandidat  5: Besuche  33, sigma_G 0.542 %, erfuellt die Regel: nein
+    Kandidat  6: Besuche  54, sigma_G 0.516 %, erfuellt die Regel: ja
+    Kandidat  7: Besuche  32, sigma_G 0.490 %, erfuellt die Regel: nein
+    Kandidat  8: Besuche  32, sigma_G 0.303 %, erfuellt die Regel: ja
+    Kandidat  9: Besuche  30, sigma_G 0.452 %, erfuellt die Regel: ja
+    Kandidat 10: Besuche  40, sigma_G 0.454 %, erfuellt die Regel: ja
+    Kandidat 11: Besuche  30, sigma_G 0.642 %, erfuellt die Regel: ja
+    Kandidat 12: Besuche  55, sigma_G 0.641 %, erfuellt die Regel: ja
+    Kandidat 13: Besuche  54, sigma_G 0.836 %, erfuellt die Regel: ja
+  Ereignisbesuche der 13 Kandidaten: gueltige G-Eintraege und Anteil in Paaren
+    Kandidat  1, Tag  2863.70: 1 Eintraege, davon 0 in Paaren; G -2.46 %, ohne Paar-Eintraege -2.46 %
+    Kandidat  1, Tag  2891.48: 2 Eintraege, davon 0 in Paaren; G -2.37 %, ohne Paar-Eintraege -2.37 %
+    Kandidat  2, Tag  1961.44: 2 Eintraege, davon 0 in Paaren; G -2.52 %, ohne Paar-Eintraege -2.52 %
+    Kandidat  2, Tag  2021.36: 1 Eintraege, davon 0 in Paaren; G -2.07 %, ohne Paar-Eintraege -2.07 %
+    Kandidat  3, Tag  2218.35: 2 Eintraege, davon 0 in Paaren; G -2.61 %, ohne Paar-Eintraege -2.61 %
+    Kandidat  3, Tag  2244.88: 1 Eintraege, davon 0 in Paaren; G -2.35 %, ohne Paar-Eintraege -2.35 %
+    Kandidat  4, Tag  2104.36: 1 Eintraege, davon 0 in Paaren; G -2.13 %, ohne Paar-Eintraege -2.13 %
+    Kandidat  4, Tag  2130.11: 1 Eintraege, davon 0 in Paaren; G -2.65 %, ohne Paar-Eintraege -2.65 %
+    Kandidat  5, Tag  3404.58: 1 Eintraege, davon 0 in Paaren; G -2.56 %, ohne Paar-Eintraege -2.56 %
+    Kandidat  5, Tag  3418.17: 2 Eintraege, davon 0 in Paaren; G -2.79 %, ohne Paar-Eintraege -2.79 %
+    Kandidat  6, Tag  2532.66: 1 Eintraege, davon 0 in Paaren; G -3.09 %, ohne Paar-Eintraege -3.09 %
+    Kandidat  6, Tag  2546.34: 1 Eintraege, davon 0 in Paaren; G -3.03 %, ohne Paar-Eintraege -3.03 %
+    Kandidat  7, Tag  3039.59: 2 Eintraege, davon 0 in Paaren; G -2.43 %, ohne Paar-Eintraege -2.43 %
+    Kandidat  7, Tag  3062.30: 2 Eintraege, davon 2 in Paaren; G -3.10 %, ohne Paar-Eintraege +nan %
+    Kandidat  8, Tag  3451.00: 2 Eintraege, davon 0 in Paaren; G -2.05 %, ohne Paar-Eintraege -2.05 %
+    Kandidat  8, Tag  3484.93: 2 Eintraege, davon 0 in Paaren; G -3.14 %, ohne Paar-Eintraege -3.14 %
+    Kandidat  9, Tag  1715.60: 2 Eintraege, davon 2 in Paaren; G -2.80 %, ohne Paar-Eintraege +nan %
+    Kandidat  9, Tag  1749.52: 2 Eintraege, davon 0 in Paaren; G -3.33 %, ohne Paar-Eintraege -3.33 %
+    Kandidat 10, Tag  1717.04: 3 Eintraege, davon 3 in Paaren; G -3.52 %, ohne Paar-Eintraege +nan %
+    Kandidat 10, Tag  1751.87: 4 Eintraege, davon 2 in Paaren; G -3.91 %, ohne Paar-Eintraege -3.90 %
+    Kandidat 11, Tag  1910.59: 1 Eintraege, davon 0 in Paaren; G -4.16 %, ohne Paar-Eintraege -4.16 %
+    Kandidat 11, Tag  1939.29: 2 Eintraege, davon 0 in Paaren; G -3.46 %, ohne Paar-Eintraege -3.46 %
+    Kandidat 12, Tag  3584.32: 2 Eintraege, davon 0 in Paaren; G -3.30 %, ohne Paar-Eintraege -3.30 %
+    Kandidat 12, Tag  3626.89: 2 Eintraege, davon 0 in Paaren; G -4.51 %, ohne Paar-Eintraege -4.51 %
+    Kandidat 13, Tag  1694.57: 9 Eintraege, davon 5 in Paaren; G -7.03 %, ohne Paar-Eintraege -6.94 %
+    Kandidat 13, Tag  1772.50: 1 Eintraege, davon 0 in Paaren; G -5.10 %, ohne Paar-Eintraege -5.10 %
+    Kandidat 13, Tag  1794.29: 2 Eintraege, davon 0 in Paaren; G -5.04 %, ohne Paar-Eintraege -5.04 %
+    Kandidat 13, Tag  1858.46: 1 Eintraege, davon 0 in Paaren; G -4.23 %, ohne Paar-Eintraege -4.23 %
+  Ereignis-Eintraege zusammen: 55, davon in Paaren 14; Ereignisbesuche nur aus Paaren: 3 von 28

@@ -1,0 +1,91 @@
+NACHTRAEGLICH (post hoc), Anlass: Gutachten vom 21.12.2026 (G-027). Aendert nichts an der festgeschriebenen Suche.
+Abruf gaiadr4.spurious_signal am Gaia-Archiv der ESA: 40803 Zeilen fuer 40803 der 40805 Sterne
+wirksamer Nenner: 21187 Sterne, mit Eintrag 21187
+
+=== Korrelation von G mit dem Farbueberschuss-Faktor (phot_g_corr_exf) ===
+  Nenner: 21187 Werte (mindestens 11 Messungen); Median 0.326, 90 % unter 0.585, 95 % unter 0.649, 99 % unter 0.769
+    Kandidat  1:   -0.002   Rang im Nenner 0.07
+    Kandidat  2:    0.142   Rang im Nenner 0.22
+    Kandidat  3:    0.353   Rang im Nenner 0.55
+    Kandidat  4:    0.200   Rang im Nenner 0.30
+    Kandidat  5:    0.093   Rang im Nenner 0.16
+    Kandidat  6:    0.151   Rang im Nenner 0.23
+    Kandidat  7:    0.178   Rang im Nenner 0.27
+    Kandidat  8:    0.456   Rang im Nenner 0.73
+    Kandidat  9:   -0.057   Rang im Nenner 0.04
+    Kandidat 10:    0.024   Rang im Nenner 0.09
+    Kandidat 11:    0.250   Rang im Nenner 0.37
+    Kandidat 12:    0.129   Rang im Nenner 0.20
+    Kandidat 13:   -0.180   Rang im Nenner 0.01
+  ueber dem 90. Perzentil des Nenners: 0 von 13 (Nr. -); erwartet 1.3; P(so viele oder mehr) = 1.000
+  ueber dem 95. Perzentil des Nenners: 0 von 13 (Nr. -); erwartet 0.7; P(so viele oder mehr) = 1.000
+  mittlerer Rang 0.25 (Spanne 0.01 bis 0.73)
+
+=== Betrag der Korrelation von G mit dem Bildform-Modell (abs_ipd) ===
+  Nenner: 21187 Werte (mindestens 11 Messungen); Median 0.111, 90 % unter 0.304, 95 % unter 0.390, 99 % unter 0.570
+    Kandidat  1:    0.319   Rang im Nenner 0.91
+    Kandidat  2:    0.038   Rang im Nenner 0.19
+    Kandidat  3:    0.223   Rang im Nenner 0.80
+    Kandidat  4:    0.115   Rang im Nenner 0.51
+    Kandidat  5:    0.005   Rang im Nenner 0.02
+    Kandidat  6:    0.031   Rang im Nenner 0.15
+    Kandidat  7:    0.096   Rang im Nenner 0.44
+    Kandidat  8:    0.352   Rang im Nenner 0.93
+    Kandidat  9:    0.373   Rang im Nenner 0.94
+    Kandidat 10:    0.198   Rang im Nenner 0.75
+    Kandidat 11:    0.471   Rang im Nenner 0.97
+    Kandidat 12:    0.052   Rang im Nenner 0.25
+    Kandidat 13:    0.074   Rang im Nenner 0.35
+  ueber dem 90. Perzentil des Nenners: 4 von 13 (Nr. 1 8 9 11); erwartet 1.3; P(so viele oder mehr) = 0.034
+  ueber dem 95. Perzentil des Nenners: 1 von 13 (Nr. 11); erwartet 0.7; P(so viele oder mehr) = 0.487
+  mittlerer Rang 0.56 (Spanne 0.02 bis 0.97)
+
+=== Signifikanz des Abtastwinkel-Signals (phot_g_scanangle_sig24) ===
+  Nenner: 18596 Werte (mindestens 11 Messungen); Median 2.586, 90 % unter 4.644, 95 % unter 5.569, 99 % unter 7.833
+    Kandidat  1:    4.611   Rang im Nenner 0.90
+    Kandidat  2:    1.489   Rang im Nenner 0.08
+    Kandidat  3:    2.770   Rang im Nenner 0.56
+    Kandidat  4:      nan   Rang im Nenner nan
+    Kandidat  5:    3.846   Rang im Nenner 0.81
+    Kandidat  6:    1.805   Rang im Nenner 0.19
+    Kandidat  7:    3.003   Rang im Nenner 0.63
+    Kandidat  8:    4.268   Rang im Nenner 0.87
+    Kandidat  9:    2.820   Rang im Nenner 0.58
+    Kandidat 10:    2.855   Rang im Nenner 0.59
+    Kandidat 11:    4.291   Rang im Nenner 0.87
+    Kandidat 12:    2.748   Rang im Nenner 0.56
+    Kandidat 13:    4.715   Rang im Nenner 0.91
+  ueber dem 90. Perzentil des Nenners: 1 von 12 (Nr. 13); erwartet 1.2; P(so viele oder mehr) = 0.718
+  ueber dem 95. Perzentil des Nenners: 0 von 12 (Nr. -); erwartet 0.6; P(so viele oder mehr) = 1.000
+  mittlerer Rang 0.63 (Spanne 0.08 bis 0.91)
+
+=== Amplitude des Abtastwinkel-Modells (mag) (phot_g_scanangle_ampl24) ===
+  Nenner: 18596 Werte (mindestens 11 Messungen); Median 0.002, 90 % unter 0.008, 95 % unter 0.013, 99 % unter 0.028
+    Kandidat  1:    0.003   Rang im Nenner 0.67
+    Kandidat  2:    0.002   Rang im Nenner 0.58
+    Kandidat  3:    0.003   Rang im Nenner 0.67
+    Kandidat  4:      nan   Rang im Nenner nan
+    Kandidat  5:    0.029   Rang im Nenner 0.99
+    Kandidat  6:    0.002   Rang im Nenner 0.60
+    Kandidat  7:    0.018   Rang im Nenner 0.97
+    Kandidat  8:    0.005   Rang im Nenner 0.83
+    Kandidat  9:    0.005   Rang im Nenner 0.84
+    Kandidat 10:    0.010   Rang im Nenner 0.93
+    Kandidat 11:    0.018   Rang im Nenner 0.97
+    Kandidat 12:    0.005   Rang im Nenner 0.81
+    Kandidat 13:    0.015   Rang im Nenner 0.96
+  ueber dem 90. Perzentil des Nenners: 5 von 12 (Nr. 5 7 10 11 13); erwartet 1.2; P(so viele oder mehr) = 0.004
+  ueber dem 95. Perzentil des Nenners: 4 von 12 (Nr. 5 7 11 13); erwartet 0.6; P(so viele oder mehr) = 0.002
+  mittlerer Rang 0.82 (Spanne 0.58 bis 0.99)
+
+=== Schwellen der DR4-Dokumentation (Abschnitt 15.19.5) ===
+  Nenner: Kriterium der Tabelle 15.11 (G <= 15 mag) erfuellt bei 332 von 21187 (1.57 %); |r_ipd| > 0.6: 155; r_exf > 0.6: 1807
+  Kandidaten: Kriterium der Tabelle 15.11 (G <= 15 mag) erfuellt bei 0 von 13 (0.00 %); |r_ipd| > 0.6: 0; r_exf > 0.6: 0
+  groesste Werte der Kandidaten: |r_ipd| 0.47 (Nr. 11), r_exf 0.46 (Nr. 8), sig24 4.72 (Nr. 13), astro_scanangle_sig35 4.41
+  ohne Wert fuer sig24: Kandidat 4 (das Archiv gibt die Groessen des Abtastwinkel-Modells nur an, wenn sig24 mindestens 1 ist; ein fehlender Wert heisst also: kein Signal); im Nenner fehlt der Wert bei 2591 von 21187 Sternen
+  Vorzeichen von r_ipd der Kandidaten: 1:-0.32 2:+0.04 3:+0.22 4:+0.11 5:+0.00 6:+0.03 7:+0.10 8:-0.35 9:+0.37 10:-0.20 11:-0.47 12:-0.05 13:-0.07
+  Zahl der Messungen (ohne Anfangsphase) der Kandidaten: 1:184 2:77 3:82 4:67 5:50 6:86 7:58 8:63 9:59 10:94 11:69 12:89 13:87
+
+=== |r_ipd| und Schwankung im Nenner ===
+  Rangkorrelation zwischen sigma_G und |r_ipd|: +0.167 (n = 21187)
+  Vergleich nur mit den 6182 Sternen des Nenners, die mindestens so stark schwanken wie der ruhigste Kandidat (sigma_G >= 0.283 %): 90 % unter 0.367; Kandidaten darueber: 2 (Nr. 9 11), P = 0.379; mittlerer Rang 0.51

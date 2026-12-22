@@ -1,0 +1,67 @@
+NACHTRAEGLICH (post hoc), Anlass: Gutachten vom 21.12.2026 (G-004, G-005, G-025). Aendert nichts an der festgeschriebenen Suche.
+Abfragen am Gaia-Archiv der ESA am 21.12.2026
+
+Teil DR3: Kennzeichen aus Gaia DR3 (2022) fuer die Sterne der Stichprobe
+  Stichprobe 40805: mit DR3-Quelle 40805, ohne 0; mehr als eine DR3-Zuordnung bei 2727; DR3-Kennung gleich der DR4-Kennung bei 38523; Zuordnung nicht als wahrscheinlich markiert: 747
+  phot_variable_flag in DR3: NOT_AVAILABLE 35351, VARIABLE 5454
+  wirksamer Nenner (Lesart a): 21187 Sterne; davon in DR3 als veraenderlich gekennzeichnet: 2978 (14.1 %); ohne DR3-Quelle: 0
+    DR3-Klassen dieser Sterne: SOLAR_LIKE 2871, (keine) 80, RS 24, EP 3
+    in DR3 in der Liste der Rotationsmodulation: 199
+  die 13 Kandidaten:
+    Kandidat  1  DR3 5615710563195818880  phot_variable_flag NOT_AVAILABLE  Klasse -  Rotationsmodulation nein
+    Kandidat  2  DR3 4810233977042500864  phot_variable_flag VARIABLE  Klasse SOLAR_LIKE (0.13)  Rotationsmodulation nein
+    Kandidat  3  DR3 5162104361086822912  phot_variable_flag VARIABLE  Klasse SOLAR_LIKE (0.20)  Rotationsmodulation nein
+    Kandidat  4  DR3 3123914505352843648  phot_variable_flag VARIABLE  Klasse SOLAR_LIKE (0.12)  Rotationsmodulation nein
+    Kandidat  5  DR3 4000122399630461696  phot_variable_flag NOT_AVAILABLE  Klasse -  Rotationsmodulation nein
+    Kandidat  6  DR3 5773607957721186560  phot_variable_flag VARIABLE  Klasse SOLAR_LIKE (0.27)  Rotationsmodulation nein
+    Kandidat  7  DR3 4238621005872738944  phot_variable_flag NOT_AVAILABLE  Klasse -  Rotationsmodulation nein
+    Kandidat  8  DR3 2760001067366695808  phot_variable_flag NOT_AVAILABLE  Klasse -  Rotationsmodulation nein
+    Kandidat  9  DR3 3395780162751888640  phot_variable_flag NOT_AVAILABLE  Klasse -  Rotationsmodulation nein
+    Kandidat 10  DR3 4460288666059348224  phot_variable_flag NOT_AVAILABLE  Klasse -  Rotationsmodulation nein
+    Kandidat 11  DR3 966080462906745856  phot_variable_flag NOT_AVAILABLE  Klasse -  Rotationsmodulation nein
+    Kandidat 12  DR3 563311284727700480  phot_variable_flag VARIABLE  Klasse SOLAR_LIKE (0.30)  Rotationsmodulation nein
+    Kandidat 13  DR3 5296896240321814144  phot_variable_flag VARIABLE  Klasse RS (0.31)  Rotationsmodulation nein
+  Lesart 'in DR3 als veraenderlich gekennzeichnet' zusaetzlich entfernt: Nenner 18209, Kandidaten 7 (Nr. 1, 5, 7, 8, 9, 10, 11); Anteil 0.038 % (95 %: 0.015 bis 0.079 %)
+    in DR3 schon als veraenderlich gekennzeichnet: Nr. 2, 3, 4, 6, 12, 13
+    der Bedeckungsstern 6162611426413334400: DR3 phot_variable_flag NOT_AVAILABLE
+    von den in DR3 gekennzeichneten Sternen des Nenners liegen 99 % ueber dem Median der Schwankung; Median sigma_G gekennzeichnet 0.658 %, nicht gekennzeichnet 0.126 %
+    Kandidat  2 in gaiadr3.vari_summary: 43 Messungen ueber 930 Tage, G von 10.743 bis 10.778 mag (Spanne 0.034 mag = 3.2 %)
+    Kandidat  3 in gaiadr3.vari_summary: 41 Messungen ueber 907 Tage, G von 11.134 bis 11.176 mag (Spanne 0.042 mag = 3.9 %)
+    Kandidat  4 in gaiadr3.vari_summary: 29 Messungen ueber 962 Tage, G von 10.274 bis 10.314 mag (Spanne 0.040 mag = 3.8 %)
+    Kandidat  6 in gaiadr3.vari_summary: 51 Messungen ueber 978 Tage, G von 8.584 bis 8.631 mag (Spanne 0.047 mag = 4.4 %)
+    Kandidat 12 in gaiadr3.vari_summary: 53 Messungen ueber 944 Tage, G von 9.433 bis 9.458 mag (Spanne 0.024 mag = 2.3 %)
+    Kandidat 13 in gaiadr3.vari_summary: 47 Messungen ueber 989 Tage, G von 9.601 bis 9.696 mag (Spanne 0.094 mag = 9.1 %)
+
+Teil Hipparcos: Eintraege der Kandidaten im Hipparcos-Katalog (1997) und in der neuen Reduktion (2007)
+  Sterne mit Hipparcos-Nummer: 4 von 14 (die uebrigen sind keine Hipparcos-Sterne)
+  HIP 44814 = HD 78964 (Kandidat 13; Abstand der Zuordnung 0.01 Bogensekunden)
+     V 9.82, B-V 0.856, Spektraltyp G8/K0III:; Hp 9.9799 +- 0.0046, Streuung - mag bei - Beobachtungen, Hp von - bis -
+     Veraenderlichkeit: Feld H6 (grob) -, Typ H52 D (D = durch Duplizitaet bedingt), Periode -
+     Mehrfachsystem: CCDM 09080-6402 (Herkunft I), Systeme 2.0, Komponenten 1, Kennzeichen H59 C (C = Komponentenloesung, G = Beschleunigungsloesung), Abstand - Bogensekunden, Positionswinkel - Grad, Unterschied in Hp - mag
+     Eigenbewegung 1997 (-49.11 +- 4.95, 32.72 +- 5.22) mas/Jahr; Gaia DR4 (-53.77, 26.66); Unterschied (+0.9, +1.2) sigma; Parallaxe 1997 18.33 +- 4.73, Gaia DR4 16.54 mas; RUWE 0.98
+     neue Reduktion 2007: Loesungstyp Sn = 95.0 (5 = Standardloesung mit fuenf Parametern, 95 = Loesung fuer Komponenten eines Doppelsterns); Spalten der Tabelle: hip, ic, ra, dec, ra_rad, de_rad, plx, pm_ra, pm_de, e_ra_rad, e_de_rad, e_plx, e_pm_ra, e_pm_de ...
+  HIP 44817 = HD 78977 (Begleiter von Kandidat 13; Abstand der Zuordnung 0.01 Bogensekunden)
+     V 9.49, B-V 0.841, Spektraltyp G8/K0III:; Hp 9.6460 +- 0.0045, Streuung 0.069 mag bei 124.0 Beobachtungen, Hp von 9.6 bis 9.84
+     Veraenderlichkeit: Feld H6 (grob) -, Typ H52 D (D = durch Duplizitaet bedingt), Periode -
+     Mehrfachsystem: CCDM 09080-6402 (Herkunft I), Systeme 2.0, Komponenten 1, Kennzeichen H59 C (C = Komponentenloesung, G = Beschleunigungsloesung), Abstand - Bogensekunden, Positionswinkel - Grad, Unterschied in Hp - mag
+     Eigenbewegung 1997 (-55.11 +- 3.92, 25.58 +- 4.05) mas/Jahr; Gaia DR4 (-51.26, 24.20); Unterschied (-1.0, +0.3) sigma; Parallaxe 1997 14.28 +- 3.66, Gaia DR4 16.54 mas; RUWE 0.93
+     neue Reduktion 2007: Loesungstyp Sn = 95.0 (5 = Standardloesung mit fuenf Parametern, 95 = Loesung fuer Komponenten eines Doppelsterns); Spalten der Tabelle: hip, ic, ra, dec, ra_rad, de_rad, plx, pm_ra, pm_de, e_ra_rad, e_de_rad, e_plx, e_pm_ra, e_pm_de ...
+  HIP 73372 = HD 131218 (Kandidat 6; Abstand der Zuordnung 0.00 Bogensekunden)
+     V 8.71, B-V 0.660, Spektraltyp G3V; Hp 8.8447 +- 0.0023, Streuung 0.023 mag bei 172.0 Beobachtungen, Hp von 8.81 bis 8.89
+     Veraenderlichkeit: Feld H6 (grob) -, Typ H52 - (D = durch Duplizitaet bedingt), Periode -
+     Mehrfachsystem: CCDM 14596-7831 (Herkunft I), Systeme 1.0, Komponenten 1, Kennzeichen H59 G (C = Komponentenloesung, G = Beschleunigungsloesung), Abstand - Bogensekunden, Positionswinkel - Grad, Unterschied in Hp - mag
+     Eigenbewegung 1997 (-28.15 +- 0.78, 2.27 +- 0.79) mas/Jahr; Gaia DR4 (-27.11, 2.41); Unterschied (-1.3, -0.2) sigma; Parallaxe 1997 17.94 +- 0.90, Gaia DR4 17.77 mas; RUWE 0.97
+     neue Reduktion 2007: Loesungstyp Sn = 5.0 (5 = Standardloesung mit fuenf Parametern, 95 = Loesung fuer Komponenten eines Doppelsterns); Spalten der Tabelle: hip, ic, ra, dec, ra_rad, de_rad, plx, pm_ra, pm_de, e_ra_rad, e_de_rad, e_plx, e_pm_ra, e_pm_de ...
+  HIP 80936 = HD 149028 (Kandidat 10; Abstand der Zuordnung 0.00 Bogensekunden)
+     V 8.52, B-V 0.760, Spektraltyp G; Hp 8.6588 +- 0.0022, Streuung 0.023 mag bei 149.0 Beobachtungen, Hp von 8.62 bis 8.7
+     Veraenderlichkeit: Feld H6 (grob) -, Typ H52 - (D = durch Duplizitaet bedingt), Periode -
+     Mehrfachsystem: CCDM - (Herkunft -), Systeme -, Komponenten 1, Kennzeichen H59 - (C = Komponentenloesung, G = Beschleunigungsloesung), Abstand - Bogensekunden, Positionswinkel - Grad, Unterschied in Hp - mag
+     Eigenbewegung 1997 (-85.95 +- 1.05, 56.32 +- 0.93) mas/Jahr; Gaia DR4 (-85.07, 55.33); Unterschied (-0.8, +1.1) sigma; Parallaxe 1997 20.62 +- 1.21, Gaia DR4 20.79 mas; RUWE 1.01
+     neue Reduktion 2007: Loesungstyp Sn = 5.0 (5 = Standardloesung mit fuenf Parametern, 95 = Loesung fuer Komponenten eines Doppelsterns); Spalten der Tabelle: hip, ic, ra, dec, ra_rad, de_rad, plx, pm_ra, pm_de, e_ra_rad, e_de_rad, e_plx, e_pm_ra, e_pm_de ...
+
+Teil RUWE: Hinweise auf unaufgeloeste Begleiter, die die Filter des Plans nicht benutzen
+  wirksamer Nenner: 21187 Sterne; RUWE > 1,4: 917 (4.3 %), > 5: 451, fehlt: 35; mehrgipflige Bilder > 10 %: 77; doppellinig > 0,1: 5; eines davon: 959 (4.5 %)
+  alle brauchbaren Sterne: 34124 Sterne; RUWE > 1,4: 3055 (9.0 %), > 5: 1447, fehlt: 4384; mehrgipflige Bilder > 10 %: 992; doppellinig > 0,1: 286; eines davon: 3763 (11.0 %)
+  Sterne ueber 2 % Schwankung, die die Filter bestehen: 260 Sterne; RUWE > 1,4: 29 (11.2 %), > 5: 16, fehlt: 7; mehrgipflige Bilder > 10 %: 8; doppellinig > 0,1: 5; eines davon: 36 (13.8 %)
+  die 13 Kandidaten: RUWE 0.95 bis 1.04; mehrgipflige Bilder hoechstens 0 %; doppellinig hoechstens 0.00; mit Hinweis: 0
+  Nenner ohne die Sterne mit Hinweis: 20228; 13 Kandidaten = 0.064 % (95 %: 0.034 bis 0.110 %)

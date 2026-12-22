@@ -136,6 +136,7 @@ Gelesen für die Zusätze zum ersten Paper (Laborbuch vom 17. Dezember).
 | Bell u. a. 2026, Kometen bei extremen Trümmerscheiben | 2612.25147 | Volltext, Modellteil überflogen | mittel | `boegen/Bell2026_exokometen_extreme_truemmerscheiben.md` |
 | Wolk & Guillochon 2026, viermonatige Bedeckung eines M-Zwergs | 2612.21476 | Volltext, ausgewählte Abschnitte | mittel bis hoch | `boegen/WolkGuillochon2026_m_zwerg_viermonatige_bedeckung.md` |
 | Patel u. a. 2014, warme Trümmerscheiben mit WISE | 1403.3435 | Volltext, Abschnitt II | hoch | `boegen/Patel2014_wise_warme_truemmerscheiben.md` |
+| Liu 2026, 17 Jahre lange Verdunkelung von YZ Cep auf Harvard-Platten (gefunden am 21.12.2026) | 2612.10405 | ausgewählte Abschnitte | mittel | `boegen/Liu2026_yz_cep_harvard_platten.md` |
 
 Nur aus Kurzfassung oder Seitenzusammenfassung bekannt, noch ohne Bogen:
 Elghamry 2026 (ELG-64, alphaXiv), Kochenin (GitHub, gaia-dr4-anomalies),

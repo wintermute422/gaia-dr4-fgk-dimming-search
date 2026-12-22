@@ -1,7 +1,7 @@
 # Paper draft
 
-"How often do quiet Sun-like stars dim? A pre-specified search of *Gaia* DR4 epoch photometry within 100 pc",
-by Christian O. Menz. Draft of 19 December 2026 for *Astronomy & Astrophysics*. Not submitted.
+"How often do nearby FGK dwarfs dim? A search of *Gaia* DR4 epoch photometry within 100 pc with pre-specified detection rules",
+by Christian O. Menz. Revised draft of 22 December 2026 for *Astronomy & Astrophysics*. Not submitted, not peer reviewed.
 
 | File | Content |
 |---|---|
@@ -14,7 +14,7 @@ by Christian O. Menz. Draft of 19 December 2026 for *Astronomy & Astrophysics*. 
 | `quellenpruefung.md` | For each reference: what was checked against the original, and where (in German). |
 | `quellen/` | How the references were checked. `hole_arxiv.py` fetched the arXiv record of each cited paper (`ids.txt`, `arxiv_angaben.json`); `bib_abgleich.py` looked the same papers up in the reference lists of other papers; `bib_belege.py` wrote `bib_belege.csv`, which names every such entry for the 32 references checked in that way. Rows marked "nein" there cite the preprint or, for Ricker et al., the 2014 conference version of the same paper. |
 | `baue.sh` | Builds the PDF (pdflatex, bibtex, pdflatex twice). |
-| `abstract_woerter.py` | Counts the words of the abstract. The journal class allows 300 and counts 299. |
+| `abstract_woerter.py` | Counts the words of the abstract. The journal class allows 300. |
 
 ## How to rebuild
 

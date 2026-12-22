@@ -6,7 +6,8 @@ Regel des Projekts: Es werden keine einzelnen Sterne der Stichprobe gezeigt.
 Die Bilder zeigen nur
   - die Stichprobe als Ganzes (Himmelskarte, Farben-Helligkeits-Diagramm),
   - Tabbys Stern (gehoert nicht zur Stichprobe),
-  - Trefferquoten aus dem Probelauf (Zahlen aus dem Laborbuch vom 7.12.2026),
+  - Trefferquoten des Einsetz-Tests auf der ganzen Stichprobe (Zahlen des
+    Papers, paper/tab/eff_dim.tex),
   - ein Schaubild der Suchregel mit ERFUNDENEN Daten (steht im Bild).
 """
 import os
@@ -164,22 +165,29 @@ def tabbys_stern():
 
 # ------------------------------------------------------------- Trefferquoten
 def trefferquoten():
-    # Laborbuch 7.12.2026, Schwelle 2 Prozent, 323 echte Messreihen mit
-    # eingesetzten kuenstlichen Verdunkelungen. Anteil wiedergefunden in %.
-    dauer = ["3 days", "10 days", "30 days", "100 days", "300 days"]
-    tiefe = ["3 %", "7 %", "10 %", "20 %", "40 %"]
-    quote = np.array([[0, 0, 3, 45, 68],
-                      [0, 1, 18, 75, 88],
-                      [0, 1, 23, 87, 95],
-                      [0, 2, 40, 96, 94],
-                      [0, 3, 47, 97, 92]])
+    # Einsetz-Test auf der ganzen Stichprobe (trefferquote.py, graue
+    # Verdunkelungen). Gelesen wird Tabelle paper/tab/eff_dim.tex, die
+    # paper/zahlen.py schreibt, damit Bild und Paper dieselben Zahlen zeigen.
+    # Spalten dort: Tiefe, dann Dauer 1, 3, 10, 30, 100, 300, 1000 Tage.
+    dauer = ["10 days", "30 days", "100 days", "300 days", "1000 days"]
+    tiefen = [3, 5, 10, 20, 40]
+    zeilen = {}
+    with open(os.path.join(PROJEKT, "paper", "tab", "eff_dim.tex")) as f:
+        for zeile in f:
+            if "Dust-like" in zeile:
+                break
+            teile = zeile.strip().rstrip("\\").split("&")
+            if len(teile) == 8:
+                zeilen[int(teile[0])] = [float(x) for x in teile[3:]]
+    tiefe = [f"{t} %" for t in tiefen]
+    quote = np.array([zeilen[t] for t in tiefen])
     fig = plt.figure(figsize=(8.2, 5.6))
     ax = fig.add_axes([0.16, 0.12, 0.78, 0.62])
     ax.imshow(quote, cmap=BLAU_RAMPE, vmin=0, vmax=100, aspect="auto",
               origin="lower")
     for i in range(5):
         for j in range(5):
-            ax.text(j, i, f"{quote[i, j]} %", ha="center", va="center",
+            ax.text(j, i, f"{quote[i, j]:.0f} %", ha="center", va="center",
                     fontsize=12, fontweight="medium",
                     color="#0d1117" if quote[i, j] > 60 else TEXT)
     ax.set_xticks(range(5), dauer); ax.set_yticks(range(5), tiefe)
@@ -193,8 +201,8 @@ def trefferquoten():
     ax.set_ylabel("How deep it is")
     titel(fig, "What the search can and cannot see",
           "Share of artificial dimmings recovered after injecting them into "
-          "323 real Gaia DR4\nlight curves (test run, 7 Dec 2026). Short "
-          "events slip through the gaps between visits.", x=0.06)
+          "the real light curves.\nShort events slip through the gaps between "
+          "visits, very long ones hide in the star's own scatter.", x=0.06)
     speichern(fig, "recovery_rates.png")
 
 

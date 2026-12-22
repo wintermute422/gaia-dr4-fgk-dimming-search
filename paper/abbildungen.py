@@ -71,7 +71,7 @@ def fig_sample():
     bz = pd.read_csv(f"{ERG}/besuchszahlen.csv").merge(sp[["source_id", "phot_g_mean_mag"]], on="source_id")
     kand = kandidaten().merge(sp[["source_id", "phot_g_mean_mag", "bp_rp", "M_G"]], on="source_id")
     kand = kand.merge(bz[["source_id", "streu"]], on="source_id")
-    fig, (a, b) = plt.subplots(2, 1, figsize=(SPALTE, 4.55), gridspec_kw={"hspace": 0.30})
+    fig, (a, b) = plt.subplots(2, 1, figsize=(SPALTE, 4.0), gridspec_kw={"hspace": 0.33})
 
     h = a.hist2d(sp.bp_rp, sp.M_G, bins=[np.linspace(0.5, 1.5, 81), np.linspace(2.4, 8.0, 113)],
                  cmap=FOLGE, norm=LogNorm(vmin=1, vmax=120), rasterized=True)
@@ -95,7 +95,7 @@ def fig_sample():
     med = [100 * t.streu[(t.phot_g_mean_mag >= lo) & (t.phot_g_mean_mag < hi)].median() for lo, hi in zip(kanten[:-1], kanten[1:])]
     b.plot(mitte, med, color=TINTE, lw=1.1)
     b.text(11.2, 0.115, "median", fontsize=7, rotation=18)
-    for wert, text in ((2.0, "quietness limit (2%)"), (0.4, r"$5\sigma = 2\%$")):
+    for wert, text in ((2.0, "scatter limit (2%)"), (0.4, r"$5\sigma = 2\%$")):
         b.axhline(wert, color=GRAU, lw=0.6, ls=(0, (4, 2)))
         b.text(4.15, wert * 1.12, text, color=GRAU, fontsize=7)
     b.plot(kand.phot_g_mean_mag, 100 * kand.streu, "o", ms=4.2, mfc=ORANGE, mec="white", mew=0.7, zorder=5)
@@ -115,14 +115,21 @@ def fig_efficiency():
     tab = pd.read_csv(f"{ERG}/trefferquote_dunkel.csv")
     sel = np.isin(z["source_id"], sf.source_id[neff].values)
     erg = z["ergebnis"][:, sel]
+    # zwei zusaetzliche Dauern (500 und 700 Tage), nach dem Gutachten gerechnet (code/gutachten_dauer_zwischen.py)
+    zz = np.load(f"{ERG}/gutachten/trefferquote_dauer_zwischen.npz")
+    tabz = pd.read_csv(f"{ERG}/gutachten/trefferquote_dauer_zwischen.csv")
+    assert np.array_equal(zz["source_id"], z["source_id"])
+    ergz = zz["ergebnis"][:, sel]
     tiefen = [0.02, 0.03, 0.04, 0.05, 0.07, 0.10, 0.15, 0.20, 0.30, 0.40]
-    dauern = [1, 3, 10, 30, 100, 300, 1000]
+    dauern = [1, 3, 10, 30, 100, 300, 500, 700, 1000]
     fig, achsen = plt.subplots(1, 2, figsize=(SEITE, 2.75), sharey=True, gridspec_kw={"wspace": 0.06})
     for ax, farbe, titel in zip(achsen, ("grau", "staub"), ("Grey events", "Dust-like events")):
         feld = np.full((len(tiefen), len(dauern)), np.nan)
-        for i, r in tab.iterrows():
-            if r.farbe == farbe:
-                feld[tiefen.index(round(float(r.staerke), 4)), dauern.index(int(r.dauer))] = 100 * ((erg[i] == 2) | (erg[i] == 3)).mean()
+        for tabelle, ergebnis in ((tab, erg), (tabz, ergz)):
+            for i, r in tabelle.iterrows():
+                if r.farbe == farbe:
+                    feld[tiefen.index(round(float(r.staerke), 4)), dauern.index(int(r.dauer))] = 100 * ((ergebnis[i] == 2) | (ergebnis[i] == 3)).mean()
+        assert np.isfinite(feld).all()
         ax.pcolormesh(np.arange(len(dauern) + 1), np.arange(len(tiefen) + 1), feld, cmap=FOLGE, vmin=0, vmax=100,
                       edgecolors="white", linewidth=1.2)
         for i in range(len(tiefen)):
@@ -146,7 +153,7 @@ def fig_efficiency():
 def fig_candidates():
     kand = kandidaten()
     bes = pd.read_pickle(f"{DAT}/messreihen/kandidaten_besuche.pkl")
-    fig, achsen = plt.subplots(4, 4, figsize=(SEITE, 5.1), sharex=True, sharey=True,
+    fig, achsen = plt.subplots(3, 5, figsize=(SEITE, 3.7), sharex=True, sharey=True,
                                gridspec_kw={"wspace": 0.05, "hspace": 0.07})
     achsen = achsen.ravel()
     stil = {"bp": dict(marker="v", color=BLAU, ms=2.3), "rp": dict(marker="s", color=ROT, ms=2.0),
@@ -159,6 +166,11 @@ def fig_candidates():
             for tag in tage:
                 ax.axvline(jahr(tag), color=HELLGRAU, lw=0.5, ls="-" if art == "D" else (0, (1.5, 1.5)), zorder=1)
         ax.axhline(0, color=GRAU, lw=0.4, zorder=1)
+        # Schwelle der Suchregel in G: max(2 %, 5 sigma_G); sigma_G wie in der Suche (1,4826 x MAD der Besuche)
+        g_ = np.asarray(t["g"], float); g_ = g_[np.isfinite(g_)]
+        streu = 1.4826 * np.median(np.abs(g_ - np.median(g_)))
+        assert abs(streu - float(t["streu"]["g"])) < 1e-9, (nr, streu, t["streu"]["g"])
+        ax.axhline(-100 * max(0.02, 5 * streu), color=TINTE, lw=0.5, ls=(0, (4, 2)), zorder=1)
         ax.plot(x, 100 * (t["g"] - 1), color=TINTE, lw=0.4, alpha=0.6, zorder=2)
         for kanal in ("bp", "rp", "g"):
             ax.plot(x, 100 * (t[kanal] - 1), ls="none", mew=0, zorder=3 if kanal != "g" else 4, **stil[kanal])
@@ -170,12 +182,12 @@ def fig_candidates():
     for ax in achsen[13:]:
         ax.axis("off")
     # Die Achsenbeschriftung der untersten belegten Felder
-    for ax in achsen[9:13]:
+    for ax in achsen[8:13]:
         ax.tick_params(labelbottom=True)
     fig.text(0.008, 0.5, "Flux relative to the median (%)", rotation=90, va="center", fontsize=8)
-    fig.text(0.38, 0.012, "Year", ha="center", fontsize=8)
-    leg = achsen[14]
-    y0 = 0.86
+    fig.text(0.34, 0.012, "Year", ha="center", fontsize=8)
+    leg = achsen[13]
+    y0 = 0.83
     for i, (kanal, text) in enumerate((("g", "$G$"), ("bp", r"$G_{\rm BP}$"), ("rp", r"$G_{\rm RP}$"))):
         leg.plot([0.02], [y0 - 0.13 * i], transform=leg.transAxes, ls="none", mew=0, clip_on=False, **{**stil[kanal], "ms": 4})
         leg.text(0.10, y0 - 0.13 * i, text, transform=leg.transAxes, va="center", fontsize=8)
@@ -185,7 +197,9 @@ def fig_candidates():
     leg.text(0.10, y0 - 0.52, "decontamination", transform=leg.transAxes, va="center", fontsize=8)
     leg.plot([0.02, 0.02], [y0 - 0.69, y0 - 0.61], transform=leg.transAxes, color=GRAU, lw=0.7, ls=(0, (1.5, 1.5)), clip_on=False)
     leg.text(0.10, y0 - 0.65, "refocusing", transform=leg.transAxes, va="center", fontsize=8)
-    fig.subplots_adjust(left=0.055, right=0.995, top=0.995, bottom=0.065)
+    leg.plot([-0.02, 0.06], [y0 - 0.78, y0 - 0.78], transform=leg.transAxes, color=TINTE, lw=0.5, ls=(0, (4, 2)), clip_on=False)
+    leg.text(0.10, y0 - 0.78, "threshold of the rule in $G$", transform=leg.transAxes, va="center", fontsize=8)
+    fig.subplots_adjust(left=0.055, right=0.995, top=0.994, bottom=0.087)
     speichere(fig, "fig_candidates")
 
 
@@ -193,7 +207,7 @@ def fig_candidates():
 def fig_ensemble():
     g = pd.read_csv("tab/ensemble_groups.csv").set_index("kurz")
     lf = pd.read_csv(f"{ERG}/lauf_farbverhaeltnisse.csv")
-    fig, (a, b) = plt.subplots(2, 1, figsize=(SPALTE, 4.35), gridspec_kw={"hspace": 0.31, "height_ratios": [1.5, 1.0]})
+    fig, (a, b) = plt.subplots(2, 1, figsize=(SPALTE, 3.7), gridspec_kw={"hspace": 0.36, "height_ratios": [1.6, 1.0]})
     viertel = ("Lowest quarter", "Second quarter", "Third quarter", "Highest quarter")
     zeilen = [("all", "All usable stars"), None,
               ("rotcyc", "Rotation table, with cycle"), ("rotnocyc", "Rotation table, no cycle"),
@@ -250,7 +264,7 @@ def fig_time():
     zv = pd.read_csv(f"{ERG}/zeitverlauf_besuche.csv")
     sn = np.load(f"{ERG}/sammel_nachtrag.npz")
     a4, bes4, kanten4 = sn["laeufe"].astype(float), sn["besuche"], sn["kanten"]
-    fig, (a, b) = plt.subplots(2, 1, figsize=(SPALTE, 4.3), sharex=True, gridspec_kw={"hspace": 0.07})
+    fig, (a, b) = plt.subplots(2, 1, figsize=(SPALTE, 3.8), sharex=True, gridspec_kw={"hspace": 0.07})
 
     breite = 4                                    # 4 x 10 Tage
     n = len(zv) // breite
@@ -319,7 +333,7 @@ def fig_thirteen():
     def fehler(spalte):
         return 100.0 * (10 ** (0.4 * n[spalte] / 1000.0) - 1.0)
 
-    fig, (a, b) = plt.subplots(2, 1, figsize=(SEITE, 3.5), sharex=True, gridspec_kw={"hspace": 0.07})
+    fig, (a, b) = plt.subplots(2, 1, figsize=(SEITE, 3.1), sharex=True, gridspec_kw={"hspace": 0.07})
     for ax in (a, b):
         for art, tage in EINGRIFFE.items():
             for tag in tage:

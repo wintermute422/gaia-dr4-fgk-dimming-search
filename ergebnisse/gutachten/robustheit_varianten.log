@@ -1,0 +1,37 @@
+NACHTRAEGLICH (post hoc), Anlass: Gutachten vom 21.12.2026. Aendert nichts an der festgeschriebenen Suche.
+Sterne 40805, brauchbar 34124, wirksamer Nenner 21187, Kandidaten im Nenner 13
+
+=== G-002, G-007: Regelsterne bei anderen Festlegungen (nachtraeglich; Schritte 3 und 5 nicht gerechnet) ===
+wie festgeschrieben (2 %, 5 sigma, 2 Besuche) brauchbar  34124  Nenner  21187  Regelsterne  31  im Nenner  14  davon von den 13: 13 (nicht mehr: -), Bedecker ja, neu 0
+Mindesttiefe 1.5 %                           brauchbar  34124  Nenner  21187  Regelsterne  50  im Nenner  25  davon von den 13: 13 (nicht mehr: -), Bedecker ja, neu 11
+Mindesttiefe 2.5 %                           brauchbar  34124  Nenner  21187  Regelsterne  25  im Nenner   8  davon von den 13:  7 (nicht mehr: 1 2 3 4 7 8), Bedecker ja, neu 0
+Mindesttiefe 3.0 %                           brauchbar  34124  Nenner  21187  Regelsterne  19  im Nenner   6  davon von den 13:  5 (nicht mehr: 1 2 3 4 5 7 8 9), Bedecker ja, neu 0
+Mindesttiefe 4.0 %                           brauchbar  34124  Nenner  21187  Regelsterne  14  im Nenner   2  davon von den 13:  1 (nicht mehr: 1 2 3 4 5 6 7 8 9 10 11 12), Bedecker ja, neu 0
+Mindesttiefe 5.0 %                           brauchbar  34124  Nenner  21187  Regelsterne  13  im Nenner   2  davon von den 13:  1 (nicht mehr: 1 2 3 4 5 6 7 8 9 10 11 12), Bedecker ja, neu 0
+Vielfaches der Schwankung 4.0                brauchbar  34124  Nenner  21187  Regelsterne  58  im Nenner  28  davon von den 13: 13 (nicht mehr: -), Bedecker ja, neu 14
+Vielfaches der Schwankung 4.5                brauchbar  34124  Nenner  21187  Regelsterne  36  im Nenner  15  davon von den 13: 13 (nicht mehr: -), Bedecker ja, neu 1
+Vielfaches der Schwankung 5.5                brauchbar  34124  Nenner  21187  Regelsterne  24  im Nenner  10  davon von den 13:  9 (nicht mehr: 1 7 11 12), Bedecker ja, neu 0
+Vielfaches der Schwankung 6.0                brauchbar  34124  Nenner  21187  Regelsterne  19  im Nenner   7  davon von den 13:  6 (nicht mehr: 1 2 5 6 7 11 12), Bedecker ja, neu 0
+Vielfaches der Schwankung 7.0                brauchbar  34124  Nenner  21187  Regelsterne  13  im Nenner   3  davon von den 13:  2 (nicht mehr: 1 2 3 4 5 6 7 9 11 12 13), Bedecker ja, neu 0
+mindestens 3 Besuche in Folge                brauchbar  34124  Nenner  21187  Regelsterne   3  im Nenner   1  davon von den 13:  1 (nicht mehr: 1 2 3 4 5 6 7 8 9 10 11 12), Bedecker nein, neu 0
+mindestens 31 Besuche je Stern               brauchbar  31892  Nenner  19816  Regelsterne  29  im Nenner  12  davon von den 13: 11 (nicht mehr: 9 11), Bedecker ja, neu 0
+mindestens 33 Besuche je Stern               brauchbar  26667  Nenner  16541  Regelsterne  26  im Nenner  10  davon von den 13:  9 (nicht mehr: 7 8 9 11), Bedecker ja, neu 0
+mindestens 35 Besuche je Stern               brauchbar  21887  Nenner  13510  Regelsterne  24  im Nenner   9  davon von den 13:  8 (nicht mehr: 5 7 8 9 11), Bedecker ja, neu 0
+mindestens 40 Besuche je Stern               brauchbar  15613  Nenner   9524  Regelsterne  18  im Nenner   7  davon von den 13:  7 (nicht mehr: 4 5 7 8 9 11), Bedecker nein, neu 0
+
+=== G-010: Regel mit einer Geraden je Stern als Normalwert (nachtraeglich) ===
+Gerade, Schwankung wie festgeschrieben       brauchbar  34124  Nenner  21187  Regelsterne  30  im Nenner   9  davon von den 13:  8 (nicht mehr: 2 7 8 11 12), Bedecker ja, neu 0
+Gerade, Schwankung neu bestimmt              brauchbar  34124  Nenner  21187  Regelsterne  26  im Nenner  12  davon von den 13:  8 (nicht mehr: 2 5 8 11 12), Bedecker ja, neu 3
+    Kandidat  1: Schwelle fest 2.22 %, neu 2.00 %, tiefster Besuch unter der Geraden 2.48 %
+    Kandidat  2: Schwelle fest 2.00 %, neu 2.29 %, tiefster Besuch unter der Geraden 1.78 %
+    Kandidat  3: Schwelle fest 2.00 %, neu 2.00 %, tiefster Besuch unter der Geraden 2.60 %
+    Kandidat  4: Schwelle fest 2.00 %, neu 2.00 %, tiefster Besuch unter der Geraden 2.55 %
+    Kandidat  5: Schwelle fest 2.28 %, neu 2.52 %, tiefster Besuch unter der Geraden 2.57 %
+    Kandidat  6: Schwelle fest 2.58 %, neu 2.36 %, tiefster Besuch unter der Geraden 2.86 %
+    Kandidat  7: Schwelle fest 2.38 %, neu 2.00 %, tiefster Besuch unter der Geraden 2.87 %
+    Kandidat  8: Schwelle fest 2.00 %, neu 2.00 %, tiefster Besuch unter der Geraden 2.71 %
+    Kandidat  9: Schwelle fest 2.09 %, neu 2.00 %, tiefster Besuch unter der Geraden 3.19 %
+    Kandidat 10: Schwelle fest 2.07 %, neu 2.17 %, tiefster Besuch unter der Geraden 4.22 %
+    Kandidat 11: Schwelle fest 3.21 %, neu 3.37 %, tiefster Besuch unter der Geraden 3.84 %
+    Kandidat 12: Schwelle fest 3.20 %, neu 3.37 %, tiefster Besuch unter der Geraden 3.84 %
+    Kandidat 13: Schwelle fest 4.18 %, neu 3.38 %, tiefster Besuch unter der Geraden 6.09 %

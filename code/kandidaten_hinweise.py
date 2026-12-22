@@ -13,7 +13,14 @@ bei wie vielen davon mindestens einer der neun G-Detektoren Bit 6 oder Bit 7
 traegt, und dieselben Zahlen ausserhalb des Ereignisses.
 
 Die Liste vari_epoch_flags steht nicht in den geladenen Messreihen und ist
-hier nicht ausgewertet.
+hier nicht ausgewertet (nachgeholt am 21.12.2026 in gutachten_vari_flags.py).
+
+Berichtigt am 21. Dezember 2026 (Gutachten, Befund G-036): Die Durchgaenge
+eines Ereignisses werden ueber die Zugehoerigkeit zu den Ereignisbesuchen
+bestimmt (ereignisbesuche.py), nicht mehr ueber ein Zeitfenster von einem
+halben Tag um die mittleren Zeiten. Das Zeitfenster liess beim ersten Besuch
+von Kandidat 13, der laenger als einen Tag dauert, einen Durchgang aus
+(54 statt 55 Ereignis-Durchgaenge).
 
 Aufruf im Ordner code:  python kandidaten_hinweise.py
 Ausgabe: ../ergebnisse/kandidaten_gaia_hinweise.csv
@@ -23,6 +30,8 @@ import zipfile
 import numpy as np
 import pandas as pd
 import reinigung as rg
+import trefferquote as tq
+import ereignisbesuche as eb
 
 ERG, ORDNER = "../ergebnisse", "../daten/messreihen"
 
@@ -41,6 +50,7 @@ if __name__ == "__main__":
     k = k[k.bleibt_nach_1_bis_4].sort_values("ausschlag")
     liste = pd.read_csv("../daten/stapel_liste.csv", dtype=str)
     wo = {int(s): r.stapel for r in liste.itertuples() for s in r.source_ids.split()}
+    D = tq.lade()
     zeilen = []
     for sid, ereignisse in k.groupby("source_id", sort=False):
         d = lies_stapel(wo[int(sid)])
@@ -52,7 +62,7 @@ if __name__ == "__main__":
         t = d.g_obs_time.values.astype(float)
         im = np.zeros(len(d), bool)
         for e in ereignisse.itertuples():
-            im |= (t >= e.beginn - 0.5) & (t <= e.ende + 0.5)
+            im |= eb.dazu(t, eb.spannen(D, sid, e.beginn, e.ende))
         zeilen.append({"source_id": sid, "ausschlag": ereignisse.ausschlag.max(),
                        "ereignis_durchgaenge": int((im & np.isfinite(t)).sum()), "ereignis_gueltig": int((im & g).sum()),
                        "ereignis_bit6": int((im & g & b6).sum()), "ereignis_bit7": int((im & g & b7).sum()),

@@ -1,0 +1,11 @@
+NACHTRAEGLICH (post hoc), Anlass: Gutachten vom 21.12.2026 (G-004, G-005, G-025). Aendert nichts an der festgeschriebenen Suche.
+Abfragen am Gaia-Archiv der ESA am 21.12.2026
+
+Teil Nachbarn: Gegenprobe zu Schritt 1 mit Gaia DR4 (weitere Quellen innerhalb von 5 Bogensekunden)
+  Sterne des wirksamen Nenners: 21187; Stern selbst nicht in der Antwort gefunden: 0
+  mit mindestens einer weiteren DR4-Quelle innerhalb von 5 Bogensekunden: 1974 (9.32 %); Nachbarn insgesamt 2404
+    (zum Vergleich: Schritt 1 hat mit den DR3-Nachbarn 8838 Sterne der Stichprobe entfernt; die Nachbar-Tabelle des Projekts hat 43484 Zeilen)
+    Abstand: Median 2.19 Bogensekunden; unter 1 Bogensekunde: 278; Nachbar ohne G-Helligkeit: 0
+    Nachbarn mit mindestens 1 % des Lichts des Sterns: 74 bei 56 Sternen; mit mindestens 10 %: 4 bei 4 Sternen; Median des Lichtanteils 0.007 %
+  Kandidaten mit einer weiteren DR4-Quelle innerhalb von 5 Bogensekunden: 0
+  Nenner ohne diese Sterne: 19213; Kandidaten 13 = 0.068 % (95 %: 0.036 bis 0.116 %)

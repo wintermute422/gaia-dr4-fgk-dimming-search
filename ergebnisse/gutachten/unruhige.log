@@ -1,0 +1,39 @@
+NACHTRAEGLICH (post hoc), Anlass: Gutachten vom 21.12.2026 (G-048, G-023). Aendert nichts an der festgeschriebenen Suche.
+Sterne mit mindestens 30 Besuchen und sigma_G > 2 %: 783; Median sigma_G 3.1 %, 90. Perzentil 5.5 %, groesster Wert 31.3 %
+  davon Nachbar < 5 Bogensekunden (Schritt 1): 249; Schritt 2 (Lesart a): 494 (Doppelstern-Tabellen 448, Veraenderliche anderer Klassen 146); Infrarot-Ueberschuss: 8
+  bestehen die Schritte 1, 2 (a) und 4: 260  (Gaia-Klasse SOLARLIKE: 253, mit Rotationsmodulation verzeichnet: 209)
+  zum Vergleich wirksamer Nenner: 21187 Sterne, SOLARLIKE 35 %, mit Rotationsmodulation 30 %
+
+Regel der Hauptsuche ohne die Grenze von 2 % (Schwelle 5 sigma): 0 der 260 Sterne erfuellen sie (kleinste Schwelle in der Gruppe 10.1 %, Median 16.0 %)
+Mindestens zwei Besuche in Folge mehr als 10 % unter dem Normalwert: 17 Sterne
+  (b) nach dem Verhaeltnis der Tiefen: in allen drei Farben (BP und RP je mindestens 0.3 der Tiefe in G): 11; nur in G: 6; nicht pruefbar: 0; mit der Forderung 0,5 statt 0.3: 11 und 6
+      kleinster Farbanteil der Sterne 'alle drei Farben': 0.79 bis 0.97; der Sterne 'nur in G': -0.08 bis 0.19
+  (a) nach dem Kriterium der Hauptsuche (3 sigma der eigenen Schwankung in BP und RP, fuer diese Sterne ungeeignet): 8 mit mindestens einer bestaetigten Folge, 9 ohne
+   4837303163043957248  G  6.67  BP-RP 0.74  dM -0.87  sigma_G  2.3 %  tiefster Besuch 23.8 %  Folgen 7 (laengste 4 Besuche ueber mindestens 127 Tage)  Median der tiefen Besuche G 22.6 BP  0.0 RP -0.1 %  nur G  am Ende der Reihe: nein  SOLARLIKE nein  P_rot nan d
+   149767987810042624  G  9.13  BP-RP 1.43  dM -0.77  sigma_G 13.1 %  tiefster Besuch 18.8 %  Folgen 1 (laengste 3 Besuche ueber mindestens 105 Tage)  Median der tiefen Besuche G 17.1 BP  0.1 RP  0.2 %  nur G  am Ende der Reihe: nein  SOLARLIKE ja  P_rot 3.4 d
+   5570338906629079936  G  9.93  BP-RP 1.03  dM -0.79  sigma_G  4.5 %  tiefster Besuch 17.7 %  Folgen 1 (laengste 6 Besuche ueber mindestens 157 Tage)  Median der tiefen Besuche G 15.7 BP 18.3 RP 13.2 %  alle drei Farben  am Ende der Reihe: ja  SOLARLIKE ja  P_rot 31.2 d
+   3827985985921614080  G 10.28  BP-RP 1.45  dM -0.49  sigma_G 13.5 %  tiefster Besuch 17.2 %  Folgen 1 (laengste 2 Besuche ueber mindestens 167 Tage)  Median der tiefen Besuche G 14.6 BP  5.8 RP  2.8 %  nur G  am Ende der Reihe: nein  SOLARLIKE nein  P_rot nan d
+   470677945489267712  G  8.15  BP-RP 0.72  dM -0.84  sigma_G  2.1 %  tiefster Besuch 15.8 %  Folgen 2 (laengste 3 Besuche ueber mindestens 140 Tage)  Median der tiefen Besuche G 15.4 BP  0.1 RP -0.1 %  nur G  am Ende der Reihe: nein  SOLARLIKE ja  P_rot nan d
+   3136449826963638784  G 10.57  BP-RP 1.21  dM -0.18  sigma_G  5.8 %  tiefster Besuch 15.0 %  Folgen 2 (laengste 2 Besuche ueber mindestens 175 Tage)  Median der tiefen Besuche G 14.6 BP  0.1 RP -1.2 %  nur G  am Ende der Reihe: nein  SOLARLIKE nein  P_rot nan d
+   2927175213305526400  G  8.52  BP-RP 0.83  dM -0.85  sigma_G  3.4 %  tiefster Besuch 14.5 %  Folgen 5 (laengste 2 Besuche ueber mindestens 62 Tage)  Median der tiefen Besuche G 14.4 BP  3.3 RP -0.6 %  nur G  am Ende der Reihe: nein  SOLARLIKE nein  P_rot nan d
+   3183414542727824896  G 10.03  BP-RP 0.96  dM -0.19  sigma_G  8.1 %  tiefster Besuch 14.4 %  Folgen 1 (laengste 11 Besuche ueber mindestens 489 Tage)  Median der tiefen Besuche G 11.6 BP 14.4 RP 10.9 %  alle drei Farben  am Ende der Reihe: ja  SOLARLIKE ja  P_rot nan d
+   3402663135604113920  G 10.71  BP-RP 1.18  dM -0.13  sigma_G  7.9 %  tiefster Besuch 13.8 %  Folgen 1 (laengste 2 Besuche ueber mindestens 28 Tage)  Median der tiefen Besuche G 13.7 BP 16.1 RP 11.6 %  alle drei Farben  am Ende der Reihe: nein  SOLARLIKE ja  P_rot 0.4 d
+   2580008196400260224  G 11.39  BP-RP 1.26  dM +0.08  sigma_G  3.2 %  tiefster Besuch 12.7 %  Folgen 1 (laengste 2 Besuche ueber mindestens 26 Tage)  Median der tiefen Besuche G 12.5 BP 14.5 RP  9.8 %  alle drei Farben  am Ende der Reihe: ja  SOLARLIKE ja  P_rot 0.0 d
+   65119748682966912  G 10.26  BP-RP 1.20  dM +0.03  sigma_G  3.0 %  tiefster Besuch 12.1 %  Folgen 1 (laengste 2 Besuche ueber mindestens 25 Tage)  Median der tiefen Besuche G 11.9 BP 13.7 RP  9.6 %  alle drei Farben  am Ende der Reihe: nein  SOLARLIKE ja  P_rot 6.2 d
+   4896343707641120384  G  9.29  BP-RP 0.82  dM -0.03  sigma_G  4.7 %  tiefster Besuch 12.0 %  Folgen 2 (laengste 2 Besuche ueber mindestens 35 Tage)  Median der tiefen Besuche G 11.7 BP 13.3 RP 10.1 %  alle drei Farben  am Ende der Reihe: ja  SOLARLIKE ja  P_rot 2.3 d
+   3224016964521247616  G 10.78  BP-RP 1.45  dM -0.39  sigma_G  5.3 %  tiefster Besuch 11.5 %  Folgen 1 (laengste 3 Besuche ueber mindestens 52 Tage)  Median der tiefen Besuche G 10.6 BP 13.0 RP  9.1 %  alle drei Farben  am Ende der Reihe: nein  SOLARLIKE ja  P_rot 2.9 d
+   1972437209282328448  G 11.57  BP-RP 1.36  dM -0.02  sigma_G  4.8 %  tiefster Besuch 11.0 %  Folgen 1 (laengste 2 Besuche ueber mindestens 43 Tage)  Median der tiefen Besuche G 10.7 BP 12.1 RP  9.1 %  alle drei Farben  am Ende der Reihe: nein  SOLARLIKE ja  P_rot nan d
+   864798399559046144  G 11.03  BP-RP 1.13  dM -0.03  sigma_G  7.8 %  tiefster Besuch 11.0 %  Folgen 1 (laengste 2 Besuche ueber mindestens 40 Tage)  Median der tiefen Besuche G 10.8 BP 11.3 RP  9.1 %  alle drei Farben  am Ende der Reihe: nein  SOLARLIKE ja  P_rot 2.0 d
+   260856423570080384  G 10.47  BP-RP 1.12  dM -0.08  sigma_G  6.1 %  tiefster Besuch 10.8 %  Folgen 1 (laengste 2 Besuche ueber mindestens 40 Tage)  Median der tiefen Besuche G 10.8 BP 12.1 RP  9.9 %  alle drei Farben  am Ende der Reihe: nein  SOLARLIKE ja  P_rot 0.4 d
+   1246567017319487104  G  9.55  BP-RP 1.18  dM -0.76  sigma_G  7.3 %  tiefster Besuch 10.4 %  Folgen 1 (laengste 2 Besuche ueber mindestens 13 Tage)  Median der tiefen Besuche G 10.3 BP 10.1 RP 10.0 %  alle drei Farben  am Ende der Reihe: nein  SOLARLIKE ja  P_rot 1.8 d
+  Sterne 'alle drei Farben': tiefster Besuch 10.4 bis 17.7 %; Spannweite (5. bis 95. Perzentil der Besuche) 14 bis 28 %; laengste Folge 11 Besuche, 489 Tage; Folge am Ende der Reihe bei 4 Sternen; SOLARLIKE 11; heller als die Hauptreihe des Nenners um mehr als 0,3 mag: 3; BP/RP der tiefen Besuche (Median der Sterne) 1.33
+  Sterne 'nur in G': Tiefe der tiefen Besuche in G 14.4 bis 22.6 %, in BP 0.0 bis 5.8 %, in RP -1.2 bis 2.8 %; Anteil der Besuche in tiefen Folgen oder tiefer als 10 %: siehe Messreihen
+
+Stetiger Trend von mindestens 1 %/Jahr (5-facher Fehler, beide Haelften gleichgerichtet, Farben nicht widersprechend): 113 der 783; unter den 260, die die Filter bestehen: 57 (27 dunkler, 30 heller); Betrag 1.1 bis 4.6 %/Jahr
+  Sterne mit tiefer Folge in allen drei Farben UND stetigem Trend: 4
+  Aktivitaetsrang, alle, die die Filter bestehen: 215 von 260 mit Index; Median 1.00; in der aktiveren Haelfte 212, im aktivsten Viertel 211
+  Aktivitaetsrang, mit tiefen Folgen in allen drei Farben: 9 von 11 mit Index; Median 1.00; in der aktiveren Haelfte 9, im aktivsten Viertel 9
+  Aktivitaetsrang, mit stetigem Trend: 51 von 57 mit Index; Median 1.00; in der aktiveren Haelfte 51, im aktivsten Viertel 51
+  Rotationsperiode (Gaia) bekannt fuer 196 von 260: Median 2.8 Tage, unter 5 Tagen: 138; zum Vergleich Nenner: Median 4.7 Tage
+
+Fuer das Paper: durchsuchte Sterne des Nenners 21187; nicht durchsuchte, die dieselben Filter bestehen, 260 (1.2 % der Summe); mit tiefen Folgen ueber 10 % in allen drei Farben: 11 = 4.2 % dieser Gruppe und 0.051 % der Summe

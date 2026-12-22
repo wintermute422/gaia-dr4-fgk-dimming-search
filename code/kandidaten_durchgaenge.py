@@ -33,6 +33,17 @@ Rechenweg wie in begleiter_kandidat13.py: Einzelmessungen nach der Regel fuer
 Einzelmessungen bereinigt, Besuche wie in der Suche (12 Stunden), Abweichung
 vom Median der gueltigen Einzelmessungen des Sterns.
 
+Ergaenzt am 21. Dezember 2026 (Gutachten, Befund G-036): Die Gegenprobe
+(Punkt 3) waehlt die Durchgaenge eines Ereignisses mit demselben Zeitfenster
+wie der festgeschriebene Lauf (zusatz2_lauf.py: ein halber Tag vor der
+mittleren Zeit des ersten bis ein halber Tag nach der mittleren Zeit des
+letzten Ereignisbesuchs). Das bleibt so, weil die Gegenprobe den
+festgeschriebenen Lauf nachstellt und gegen ihn abgeglichen wird. Ein Besuch
+kann aber laenger als einen Tag dauern; beim ersten Besuch von Kandidat 13
+laesst das Fenster einen Durchgang aus. Wo die Auswahl nach der Zugehoerigkeit
+zu den Besuchen (ereignisbesuche.py) andere Durchgaenge ergibt, wird das
+Ergebnis mit dieser Auswahl zusaetzlich ausgegeben.
+
 Aufruf im Ordner code:  python kandidaten_durchgaenge.py
 Ausgabe: ../ergebnisse/kandidaten_durchgaenge.log und kandidaten_durchgaenge.csv
 (eine Zeile je Ereignisbesuch), kandidaten_nachbarn.csv (Mittel der Nachbarn
@@ -44,6 +55,7 @@ import nachbarn
 import suche
 import trefferquote as tq
 from begleiter_kandidat13 import einzeln
+import ereignisbesuche as eb
 
 ERG = "../ergebnisse"
 
@@ -97,6 +109,7 @@ def gegenprobe(haupt, kand, sag, zuege=100_000):
         ich = messungen(D, nummer_von[int(e.source_id)])
         im_ereignis = ich.zeit[(ich.zeit >= e.beginn - 0.5) & (ich.zeit <= e.ende + 0.5)].values
         ausserhalb = ich.zeit[(ich.zeit < e.beginn - 0.5) | (ich.zeit > e.ende + 0.5)].values
+        nach_besuch = ich.zeit[eb.dazu(ich.zeit.values, eb.spannen(D, e.source_id, e.beginn, e.ende))].values
         teile = []
         for y in partner.y[partner.x == e.source_id]:
             k = nummer_von.get(int(y))
@@ -119,6 +132,10 @@ def gegenprobe(haupt, kand, sag, zuege=100_000):
         assert abs(-a.rel.mean() - r.nachbar_rel) < 1e-6 and abs(-a.z.sum() / np.sqrt(len(a)) - r.nachbar_sigma) < 1e-4
         sag(f"   {nr:>2}  {len(teile):>8}  {len(a):>14}  {-100 * a.rel.mean():+6.2f}   {-a.z.sum() / np.sqrt(len(a)):+8.1f}"
             f"   {len(b):>14}   {-100 * b.rel.mean():+6.3f}   {b.z.std():6.2f}")
+        if len(nach_besuch) != len(im_ereignis):
+            a2 = m[nah(np.sort(nach_besuch))]
+            sag(f"       mit den Durchgaengen nach Besuchszugehoerigkeit ({len(nach_besuch)} statt {len(im_ereignis)} des Kandidaten): "
+                f"{len(a2)} Vergleichsmessungen, Mittel {-100 * a2.rel.mean():+.2f} %, Auffaelligkeit {-a2.z.sum() / np.sqrt(len(a2)):+.1f}")
         drin_z.append(-a.z.values); drin_rel.append(-a.rel.values)
         sonst_z.append(-b.z.values); sonst_rel.append(-b.rel.values)
     n = sum(len(x) for x in drin_z)

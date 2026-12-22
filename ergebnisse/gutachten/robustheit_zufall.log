@@ -1,0 +1,22 @@
+NACHTRAEGLICH (post hoc), Anlass: Gutachten vom 21.12.2026. Aendert nichts an der festgeschriebenen Suche.
+Sterne 40805, brauchbar 34124, wirksamer Nenner 21187, Kandidaten im Nenner 13
+
+=== G-009: Zufallserwartung der Hauptsuche (2000 Mischungen der Besuchsfolge je Stern; nachtraeglich) ===
+  alle brauchbaren Sterne: Verdunkelungen erwartet 13.93 (Sterne mit p > 0: 157), Aufhellungen erwartet 22.54
+  wirksamer Nenner: Verdunkelungen erwartet 2.56 (Sterne mit p > 0: 32), Aufhellungen erwartet 0.65
+  wirksamer Nenner, Verdunkelungen: aus den 13 Kandidaten selbst 0.93, aus dem Bedeckungsveraenderlichen 0.06, aus allen uebrigen Sternen 1.56
+  alle brauchbaren: aus den 31 Sternen, die die Regel erfuellen, 3.75; aus den uebrigen 10.18
+  Beobachtet: 31 brauchbare Sterne erfuellen die Regel, im wirksamen Nenner 14 (13 Kandidaten und der Bedeckungsveraenderliche); Aufhellungen: 14 brauchbare, im Nenner 0.
+    Kandidat  1: p = 0.034
+    Kandidat  2: p = 0.113
+    Kandidat  3: p = 0.045
+    Kandidat  4: p = 0.069
+    Kandidat  5: p = 0.058
+    Kandidat  6: p = 0.035
+    Kandidat  7: p = 0.069
+    Kandidat  8: p = 0.066
+    Kandidat  9: p = 0.074
+    Kandidat 10: p = 0.050
+    Kandidat 11: p = 0.071
+    Kandidat 12: p = 0.037
+    Kandidat 13: p = 0.212

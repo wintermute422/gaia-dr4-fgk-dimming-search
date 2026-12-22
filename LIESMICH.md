@@ -1,6 +1,6 @@
 # Astropaper: Suche nach Sternen mit unerklärten Verdunkelungen
 
-Stand: 19. Dezember 2026. Alle Messreihen sind geladen, die Läufe mit den festgeschriebenen Regeln sind gelaufen, und der erste vollständige Entwurf des Papers liegt in `paper/` (nicht eingereicht).
+Stand: 22. Dezember 2026. Alle Messreihen sind geladen, die Läufe mit den festgeschriebenen Regeln sind gelaufen, und das Paper liegt nach einer internen Begutachtung in überarbeiteter Fassung in `paper/` (nicht eingereicht, nicht extern begutachtet). Die Ergebnisse stehen auf der [Startseite](README.md) (englisch).
 
 ## Ordner
 
@@ -9,10 +9,12 @@ Stand: 19. Dezember 2026. Alle Messreihen sind geladen, die Läufe mit den festg
 - `ergebnisse/` Protokolle und Tabellen aller Läufe, die Einzelblätter der 13 Kandidaten.
 - `daten/` Geladene Daten mit Herkunft: Stichprobe, Kataloge für die Filter, TESS-Dateien der Kandidaten (`tess/`), ASAS-SN (`asassn/`). In `daten/messreihen/` liegen alle Gaia-Messreihen: `stapel_alle.tar` (die 2.041 Stapel, wie sie vom Gaia-Archiv kamen) und `alle_messreihen.pkl` (dieselben Daten als eine Tabelle, gebaut von `code/messreihen_speicher.py` mit pandas 3.0). Messreihen und TESS-Dateien kommen nicht ins GitHub-Archiv.
 - `literatur/` Gelesene Arbeiten: `uebersicht.md` (Zusammenschau, hier zuerst lesen), `leseliste.md` (wann und wie gelesen), `boegen/` (ein Bewertungsbogen je Arbeit).
-- `paper/` Das Manuskript für Astronomy & Astrophysics (Entwurf vom 19. Dezember 2026) samt den Programmen, die jede Zahl und jede Abbildung darin aus `ergebnisse/` erzeugen. Anleitung in `paper/README.md`. Die Vorlagendateien `aa.cls`, `aa.bst` und `linenoaa.sty` liegen zum Bauen hier, kommen aber wegen des Urheberrechts nicht ins GitHub-Archiv.
+- `paper/` Das Manuskript für Astronomy & Astrophysics (überarbeiteter Entwurf vom 22. Dezember 2026) samt den Programmen, die jede Zahl und jede Abbildung darin aus `ergebnisse/` erzeugen. Anleitung in `paper/README.md`. Die Vorlagendateien `aa.cls`, `aa.bst` und `linenoaa.sty` liegen zum Bauen hier, kommen aber wegen des Urheberrechts nicht ins GitHub-Archiv.
 - `abbildungen/` Die Bilder für die englische `README.md` (Startseite des GitHub-Archivs).
 
 ## Programme
+
+Englische, nach Zweck geordnete Übersicht: [`code/README.md`](code/README.md). Tabellen in `daten/` und `ergebnisse/` sind dort jeweils in einer eigenen `README.md` beschrieben.
 
 | Datei | Zweck |
 | --- | --- |
@@ -45,14 +47,15 @@ Stand: 19. Dezember 2026. Alle Messreihen sind geladen, die Läufe mit den festg
 | `code/neowise_kandidaten.py`, `kandidaten_hinweise.py`, `kandidaten_durchgaenge.py` | Prüfungen je Kandidat: Infrarot im Zeitverlauf, Ausreißer-Hinweise der Gaia-Auswertung, Ereignisbesuche nach Teleskop und Vergleichssterne |
 | `code/zeit_farben.py`, `zeit_teleskope.py`, `nachbar_zeit.py`, `nachbar_abstand.py`, `doppelte_durchgaenge.py` | Nachträglich: Farbe und Teleskop-Übereinstimmung der zu dunklen frühen Besuche, Nachbar-Kontrolle nach Zeitraum und Abstand, doppelt geführte Einträge |
 | `code/sammel_nachtrag.py`, `lauf_raender.py`, `lauf_trend.py` | Nachträglich: Sammeltest nach der Zeit, Läufe an den Rändern der Messzeit, Sammeltest mit Gerade oder Parabel als Bezugslinie |
+| `code/gutachten_*.py`, `ereignisbesuche.py` | Nachträglich: Nachrechnungen zur internen Begutachtung des ersten Entwurfs (andere Schwellen, Zufallserwartung, Vergleich mit Gaia DR3, ausgeschlossene unruhige Sterne); Ergebnisse in `ergebnisse/gutachten/` |
 | `code/tabbys_stern.py` | Nachträglich: Tabbys Stern mit der festgeschriebenen Kette |
 | `paper/zahlen.py`, `abbildungen.py`, `quellen/baue_bib.py`, `baue.sh` | Zahlen, Abbildungen, Literaturverzeichnis und PDF des Papers |
 | `code/einrichten.bat`, `status.bat`, `stoppen.bat` | Ladeprogramm auf dem Windows-Rechner einrichten, Stand ansehen, anhalten |
 
 ## Ausführen
 
-Einmalig: `pip install numpy scipy pandas matplotlib astropy astroquery requests`
+Einmalig: `pip install -r requirements.txt`
 
 Dann im Ordner `code`: `python stichprobe.py` und `python test_kuenstlich.py`.
 
-Für Läufe über alle Sterne die Stapel aus `daten/messreihen/stapel_alle.tar` in einen Ordner `daten/messreihen/` neben `code/` entpacken. Das Paper bauen: siehe `paper/README.md`.
+Für Läufe über alle Sterne braucht es die Messreihen. Sie liegen nicht im GitHub-Archiv und lassen sich mit `code/lade_messreihen.py` neu laden. Im Projektordner: die Stapel aus `daten/messreihen/stapel_alle.tar` in einen Ordner `daten/messreihen/` neben `code/` entpacken. Das Paper bauen: siehe `paper/README.md`.

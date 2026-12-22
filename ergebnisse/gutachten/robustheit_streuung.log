@@ -1,0 +1,24 @@
+NACHTRAEGLICH (post hoc), Anlass: Gutachten vom 21.12.2026. Aendert nichts an der festgeschriebenen Suche.
+Sterne 40805, brauchbar 34124, wirksamer Nenner 21187, Kandidaten im Nenner 13
+
+=== G-001: Schwankung der 13 Kandidaten im wirksamen Nenner (nachtraeglich) ===
+  Kandidat  1: sigma_G 0.444 %  Rang 0.799  Schwelle der Regel 2.22 %
+  Kandidat  2: sigma_G 0.352 %  Rang 0.749  Schwelle der Regel 2.00 %
+  Kandidat  3: sigma_G 0.365 %  Rang 0.756  Schwelle der Regel 2.00 %
+  Kandidat  4: sigma_G 0.317 %  Rang 0.729  Schwelle der Regel 2.00 %
+  Kandidat  5: sigma_G 0.457 %  Rang 0.806  Schwelle der Regel 2.28 %
+  Kandidat  6: sigma_G 0.516 %  Rang 0.835  Schwelle der Regel 2.58 %
+  Kandidat  7: sigma_G 0.476 %  Rang 0.816  Schwelle der Regel 2.38 %
+  Kandidat  8: sigma_G 0.283 %  Rang 0.708  Schwelle der Regel 2.00 %
+  Kandidat  9: sigma_G 0.418 %  Rang 0.786  Schwelle der Regel 2.09 %
+  Kandidat 10: sigma_G 0.414 %  Rang 0.784  Schwelle der Regel 2.07 %
+  Kandidat 11: sigma_G 0.642 %  Rang 0.888  Schwelle der Regel 3.21 %
+  Kandidat 12: sigma_G 0.641 %  Rang 0.887  Schwelle der Regel 3.20 %
+  Kandidat 13: sigma_G 0.836 %  Rang 0.943  Schwelle der Regel 4.18 %
+  Raenge 0.71 bis 0.94; sigma_G 0.283 bis 0.836 %; Median im Nenner 0.143 %
+  unter dem Median     (sigma_G < 0.143 %): 0 von 10593 (95 %: unter 0.028 %); darueber 13 von 10594 = 0.123 % (0.065 bis 0.210 %)
+  unteres Drittel      (sigma_G < 0.107 %): 0 von 7062 (95 %: unter 0.042 %); darueber 13 von 14125 = 0.092 % (0.049 bis 0.157 %)
+  untere zwei Drittel  (sigma_G < 0.232 %): 0 von 14124 (95 %: unter 0.021 %); darueber 13 von 7063 = 0.184 % (0.098 bis 0.315 %)
+  unter 0,28 %         (sigma_G < 0.280 %): 0 von 14951 (95 %: unter 0.020 %); darueber 13 von 6236 = 0.208 % (0.111 bis 0.356 %)
+  unter 0,40 %         (sigma_G < 0.400 %): 4 von 16466 (95 %: unter 0.056 %); darueber 9 von 4721 = 0.191 % (0.087 bis 0.362 %)
+  Schwelle genau 2 % (sigma_G <= 0,4 %): 16466 Sterne des Nenners (77.7 %), darunter 4 Kandidaten; Schwelle ueber 2 %: 4721 Sterne, 9 Kandidaten

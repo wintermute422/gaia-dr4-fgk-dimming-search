@@ -119,8 +119,21 @@ Q = {
  "Huang2020b": (None, 2020, "Research Notes of the AAS", "4", "206", "10.3847/2515-5172/abca2d", "crossref", "", ["Huang, C. X.", "Vanderburg, A.", "P{\\'a}l, A.", "others"]),
  "Caldwell2020": (None, 2020, "Research Notes of the AAS", "4", "201", "10.3847/2515-5172/abc9b3", "crossref", "", ["Caldwell, D. A.", "Tenenbaum, P.", "Twicken, J. D.", "others"]),
  "Hunter2007": (None, 2007, "Computing in Science \\& Engineering", "9", "90", "10.1109/MCSE.2007.55", "bib", "", ["Hunter, J. D."]),
+ # --- nach dem Gutachten vom 21.12.2026 ergaenzt (Befunde G-019, G-042 und Frage F7); jede bei Crossref ueber die DOI geprueft ---
+ "Lockwood2007": ("astro-ph/0703408", 2007, r"\apjs", "171", "260", "10.1086/516752", "crossref", "Volltext (arXiv) am 21.12.2026 gelesen", None),
+ "Radick2018": (None, 2018, r"\apj", "855", "75", "10.3847/1538-4357/aaaae3", "crossref", "nur die Zusammenfassung gelesen (Crossref-Eintrag, 21.12.2026); traegt nur die Aussage, dass junge aktive Sterne dunkler werden, wenn ihre Kalzium-Emission steigt", ["Radick, R. R.", "Lockwood, G. W.", "Henry, G. W.", "Hall, J. C.", "Pevtsov, A. A."]),
+ "McQuillan2014": ("1402.5694", 2014, r"\apjs", "211", "24", "10.1088/0067-0049/211/2/24", "crossref", "Zusammenfassung gelesen", None),
+ "Evans2023": ("2206.05591", 2023, r"\aap", "674", "A4", "10.1051/0004-6361/202244204", "crossref", "Zusammenfassung gelesen", None),
+ "Rappaport2018": ("1708.06069", 2018, r"\mnras", "474", "1453", "10.1093/mnras/stx2735", "crossref", "Zusammenfassung gelesen", None),
+ "Ansdell2019": ("1811.12414", 2019, r"\mnras", "483", "3579", "10.1093/mnras/sty3289", "crossref", "Zusammenfassung gelesen", None),
+ "Stassun2019": ("1905.10694", 2019, r"\aj", "158", "138", "10.3847/1538-3881/ab3467", "crossref", "Zusammenfassung gelesen", None),
+ "Berdyugina2005": (None, 2005, "Living Reviews in Solar Physics", "2", "8", "10.12942/lrsp-2005-8", "crossref", "Volltext beim Verlag am 21.12.2026 gelesen; Crossref nennt keine Seite, die Artikelnummer 8 steht in der DOI", ["Berdyugina, S. V."]),
+ "BurdgeHouseholder2026": ("2612.20959", 2026, "arXiv", "", "", "", "arxiv", "laut arXiv bei The Open Journal of Astrophysics eingereicht; Zusammenfassung gelesen", None),
+ "Liu2026": ("2612.10405", 2026, "arXiv", "", "", "", "arxiv", "Vorabdruck vom 7.12.2026, noch nicht begutachtet; am 21.12.2026 bei der Literatursuche gefunden; Kurzfassung und Abschnitte 1, 2, 4.1, 4.4, 4.9, 5.1, 5.5, 6.3 gelesen (21. und 22.12.2026)", None),
 }
-TITEL_ERSATZ = {"Boyajian2016": "Planet Hunters IX. KIC 8462852 -- where's the flux?"}
+TITEL_ERSATZ = {"Boyajian2016": "Planet Hunters IX. KIC 8462852 -- where's the flux?",
+                "Radick2018": "Patterns of Variation for the Sun and Sun-like Stars",
+                "Berdyugina2005": "Starspots: A Key to the Stellar Dynamo"}
 
 eintraege, pruefliste = [], []
 for key, (aid, jahr, zeitschrift, band, seite, doi, wie, bem, aut) in Q.items():
@@ -143,7 +156,8 @@ for key, (aid, jahr, zeitschrift, band, seite, doi, wie, bem, aut) in Q.items():
         felder.append(f"  arxivid = {{{aid}}}")        # wird nicht gedruckt (erschienene Arbeiten brauchen die Nummer nicht)
     eintraege.append(f"@ARTICLE{{{key},\n" + ",\n".join(felder) + "\n}\n")
     ort = "arXiv e-print" if zeitschrift == "arXiv" else f"{zeitschrift.replace(chr(92), '')} {band}, {seite}".replace("  ", " ")
-    pruefliste.append(f"| {key} | {a.split(' and ')[0].replace('{', '').replace('}', '')} u. a. {jahr} | {ort} | "
+    ua = " u. a." if " and " in a else ""             # "u. a." nur bei mehr als einem Autor
+    pruefliste.append(f"| {key} | {a.split(' and ')[0].replace('{', '').replace('}', '')}{ua} {jahr} | {ort} | "
                       f"{('arXiv:' + aid) if aid else '-'} | {doi or '-'} | {wie} | {bem} |")
 
 # Quellen ohne Zeitschriftenartikel
@@ -189,10 +203,25 @@ pruefliste.append("| GaiaDR4doc | ESA & DPAC 2026 | Gaia Data Release 4 Document
                   "Abschnitte 1.3.1, 1.3.2 und 1.3.4 am 19.12.2026 abgerufen und gelesen. Die Seite 'Credit and citation instructions' nennt "
                   "keine eigene Zitierweise fuer die Dokumentation |")
 
+eintraege.append("""@INPROCEEDINGS{Watson2006,
+  author = {Watson, C. L. and Henden, A. A. and Price, A.},
+  year = 2006,
+  title = {{The International Variable Star Index (VSX)}},
+  booktitle = {Society for Astronomical Sciences Annual Symposium},
+  volume = {25},
+  pages = {47}
+}
+""")
+pruefliste.append("| Watson2006 | Watson u. a. 2006 | Society for Astronomical Sciences Annual Symposium 25, 47 | - | - | seite | "
+                  "Zitierweise fuer das VSX, wie sie die AAVSO selbst verlangt (Dokument 'Data Usage' vom 1.10.2025, Abschnitt "
+                  "'Recommended Acknowledgements', am 21.12.2026 gelesen); der Katalogeintrag des HEASARC zum VSX nennt dieselbe Arbeit "
+                  "(Kennung 2006SASS...25...47W). Die Arbeit selbst wurde nicht gelesen; sie wird nur als Nachweis des Verzeichnisses "
+                  "zitiert, kein Satz des Papers ruht auf ihrem Inhalt |")
+
 open("../refs.bib", "w").write("% Erzeugt von quellen/baue_bib.py. Nicht von Hand aendern.\n\n" + "\n".join(eintraege))
 kopf = """# Pruefliste der Quellen des Papers
 
-Erzeugt von `quellen/baue_bib.py` (Stand 19. Dezember 2026). Jede Zeile ist eine Quelle
+Erzeugt von `quellen/baue_bib.py` (Stand 22. Dezember 2026, nach dem Gutachten um elf Quellen ergaenzt). Jede Zeile ist eine Quelle
 aus `refs.bib`. Spalte "geprueft":
 
 - **crossref**: Eintrag des Verlags bei Crossref ueber die DOI einzeln abgerufen und Zeitschrift, Band, Seite und Jahr verglichen.
@@ -201,8 +230,9 @@ aus `refs.bib`. Spalte "geprueft":
 - **arxiv**: es gibt nur den arXiv-Eintrag; die Arbeit wird als Vorabdruck zitiert.
 - **seite**: auf der Internetseite der Quelle selbst gelesen.
 
-Nicht zitiert, weil nicht am Original pruefbar: De u. a. 2023, Radick u. a. 2018, Schaefer 2016, Hippke u. a. 2016,
-Lund u. a. 2016 sowie Projektseiten ohne Begutachtung.
+Nicht zitiert, weil nicht am Original pruefbar: De u. a. 2023, Schaefer 2016, Hippke u. a. 2016, Lund u. a. 2016,
+Radick u. a. 1998, Hall u. a. 2009 und Strassmeier 2009 (bei den letzten drei ist der Crossref-Eintrag bestaetigt, der Text
+war aber nicht zugaenglich) sowie Projektseiten ohne Begutachtung.
 
 Vor der Einreichung noch einmal pruefen: alle Vorabdrucke (inzwischen erschienen?), Band und Seite von Distefano u. a. 2026
 (Gaia-DR4-Aktivitaet), der Vorabdruck der Gaia-DR4-Uebersicht.
@@ -210,5 +240,24 @@ Vor der Einreichung noch einmal pruefen: alle Vorabdrucke (inzwischen erschienen
 | Schluessel | Arbeit | Fundstelle | arXiv | DOI | geprueft | Bemerkung |
 |---|---|---|---|---|---|---|
 """
+# Welche Eintraege das Paper zurzeit zitiert, steht in main.tex. Fehlt die Datei (erster Bau), entfaellt der Absatz;
+# nach dem Zusammenbau von main.tex dieses Programm deshalb noch einmal laufen lassen.
+import os
+alle = [re.match(r"@\w+\{([^,]+),", e).group(1) for e in eintraege]
+zitiert_absatz = ""
+if os.path.exists("../main.tex"):
+    tex = re.sub(r"(?<!\\)%.*", "", open("../main.tex", encoding="utf-8").read())
+    zitiert = set()
+    # Vorausschau, damit auch ein Zitat im optionalen Argument eines anderen Zitats gefunden wird
+    for m in re.finditer(r"(?=\\(?:citep|citet|citealt|citealp|cite|citeauthor|citeyear)\*?(?:\[[^\]]*\])*\{([^}]*)\})", tex):
+        zitiert.update(k.strip() for k in m.group(1).split(","))
+    fehlt = sorted(zitiert - set(alle))
+    assert not fehlt, f"im Paper zitiert, aber nicht in refs.bib: {fehlt}"
+    offen = [k for k in alle if k not in zitiert]
+    vorab = [k for k in alle if k in zitiert and Q.get(k, (None,) * 3)[2] == "arXiv"]
+    zitiert_absatz = (f"\nVon den {len(alle)} Eintraegen in `refs.bib` zitiert das Paper zurzeit {len(alle) - len(offen)} "
+                      f"(aus `main.tex` gelesen), darunter {len(vorab)} Vorabdrucke: {', '.join(vorab)}.\n"
+                      f"In `refs.bib`, aber zurzeit nicht zitiert: {', '.join(offen) if offen else 'keiner'}.\n")
+kopf = kopf.replace("\n| Schluessel |", zitiert_absatz + "\n| Schluessel |")
 open("../quellenpruefung.md", "w").write(kopf + "\n".join(pruefliste) + "\n")
 print(len(eintraege), "Eintraege geschrieben")

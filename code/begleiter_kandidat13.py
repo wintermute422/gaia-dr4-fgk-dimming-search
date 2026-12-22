@@ -156,6 +156,8 @@ def main():
     # Ereignis der Hauptsuche
     erg = pd.read_csv(f"{ERG}/kandidaten_verdunkelungen.csv")
     e = erg[erg.source_id == KANDIDAT].sort_values("ausschlag").iloc[-1]
+    # bk enthaelt Besuche (mittlere Zeit), keine Durchgaenge: das Fenster von einem halben Tag waehlt hier genau die
+    # Besuche vom ersten bis zum letzten des Ereignisses (geprueft am 21.12.2026 zum Gutachten, Befund G-036)
     im = (bk.zeit >= e.beginn - 0.5) & (bk.zeit <= e.ende + 0.5) & (bk.g < -100 * max(suche.TIEFE_MIN, 0))
     sag()
     sag(f"Ereignis der Hauptsuche (Tage {e.beginn:.1f} bis {e.ende:.1f}, {int(e.punkte)} Besuche in Folge unter der Schwelle):")

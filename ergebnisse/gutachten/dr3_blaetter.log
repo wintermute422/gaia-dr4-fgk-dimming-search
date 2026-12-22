@@ -1,0 +1,9 @@
+NACHTRAEGLICH (post hoc), Anlass: Gutachten vom 21.12.2026 (G-006). Zeichnet nur; aendert nichts an der festgeschriebenen Suche.
+Kandidaten mit DR3-Einzelphotometrie: [2, 3, 4, 6, 12, 13]
+Kandidat  2: DR3 28 Besuche bis Tag 2655, DR4 im selben Zeitraum 27; gemeinsame 27; DR4 minus DR3: Median +0.06, Streuung 0.19, groesster Betrag 0.89 Prozentpunkte; Ereignisbesuche im DR3-Zeitraum: 2 von 2
+Kandidat  3: DR3 17 Besuche bis Tag 2620, DR4 im selben Zeitraum 17; gemeinsame 17; DR4 minus DR3: Median +0.25, Streuung 0.09, groesster Betrag 0.54 Prozentpunkte; Ereignisbesuche im DR3-Zeitraum: 2 von 2
+Kandidat  4: DR3 16 Besuche bis Tag 2681, DR4 im selben Zeitraum 16; gemeinsame 16; DR4 minus DR3: Median +0.03, Streuung 0.09, groesster Betrag 0.46 Prozentpunkte; Ereignisbesuche im DR3-Zeitraum: 2 von 2
+Kandidat  6: DR3 28 Besuche bis Tag 2680, DR4 im selben Zeitraum 25; gemeinsame 24; DR4 minus DR3: Median -0.02, Streuung 0.13, groesster Betrag 1.16 Prozentpunkte; Ereignisbesuche im DR3-Zeitraum: 2 von 2
+Kandidat 12: DR3 29 Besuche bis Tag 2682, DR4 im selben Zeitraum 28; gemeinsame 26; DR4 minus DR3: Median -0.05, Streuung 0.18, groesster Betrag 0.44 Prozentpunkte; Ereignisbesuche im DR3-Zeitraum: 0 von 2
+Kandidat 13: DR3 30 Besuche bis Tag 2683, DR4 im selben Zeitraum 28; gemeinsame 28; DR4 minus DR3: Median -0.14, Streuung 0.16, groesster Betrag 2.08 Prozentpunkte; Ereignisbesuche im DR3-Zeitraum: 4 von 4
+geschrieben: ../ergebnisse/einzelansicht/dr3_vergleich.png und .pdf
