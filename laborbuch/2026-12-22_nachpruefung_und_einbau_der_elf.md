@@ -237,3 +237,21 @@ Farbklasse.
   `weite_begleiter.log`; `daten/unruhige/weite_begleiter_dr3.csv`.
 - Antwort auf das Gutachten: `gutachten/antwort_auf_gutachten.md`,
   Abschnitt 10 (nicht im Archiv).
+
+## Nachtrag vom 22.12.2026, 19:14 Uhr MEZ
+
+Die zweite Nachprüfung des Gutachters hat vier Aussagen dieses Eintrags
+überholt. Der Eintrag `2026-12-22_zweite_nachpruefung_einordnung_der_elf.md`
+geht diesem vor:
+
+1. "Keiner der elf Sterne braucht eine andere Erklärung als Sternflecken"
+   gilt für zehn. Die tiefen Besuche von 3224016964521247616 sind von ASAS-SN
+   und NEOWISE nicht bestätigt und vermutlich ein Messfehler der frühen
+   Gaia-Photometrie.
+2. Nur vier der elf Sterne waren über Monate dunkler. Fünf erreichen 10 % nur
+   in den Minima ihrer Rotation, einer ist offen.
+3. Die Periode dieses Sterns ist nach ASAS-SN 3,2 Tage, nicht 2,88 Tage.
+4. Dass die Begleiter nicht mitverdunkeln, schließt nur einen Fehler aus, den
+   alle Sterne eines Durchgangs teilen.
+
+Das Paper hat seither 24 Seiten.

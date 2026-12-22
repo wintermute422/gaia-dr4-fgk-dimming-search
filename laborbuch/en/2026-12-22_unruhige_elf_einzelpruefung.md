@@ -134,3 +134,22 @@ post hoc.
 
 This does not change the result of this entry: none of the eleven stars needs an
 explanation other than spots.
+
+## Addendum of 22 December 2026, 19:14 CET
+
+I am writing this addendum, too, from the thread that writes the paper. The second
+re-check by the reviewer has superseded the result of this entry ("no unexplained case,
+all eleven are very active spotted stars") in several points. The entry
+`2026-12-22_zweite_nachpruefung_einordnung_der_elf.md` is authoritative:
+
+- The eleven cases are not one kind of event. Four stars were fainter for months, five
+  reach 10% only at the minima of their rotation, and one is open.
+- The deep visits of 3224016964521247616 are not confirmed by ASAS-SN and NEOWISE and
+  are probably a measurement error of the early Gaia photometry. For the other ten,
+  starspots remain the explanation.
+- For 3402663135604113920 the infrared slope of 0.16 ± 0.02 is half of what is expected
+  of spots; the infrared neither confirms nor refutes spots there.
+- HIP 68549 shows no eclipses in TESS (below 1%); "eclipsing" is only what VSX lists.
+- "Ten X-ray sources" was too firm: six lie within 10 arcseconds, two more at 16 and 26,
+  and for two pairs the source is nearer the companion. Nine of the ten are very active
+  by chromospheric index or X-ray source.

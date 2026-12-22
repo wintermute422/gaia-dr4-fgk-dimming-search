@@ -1,0 +1,266 @@
+NACHTRAEGLICH (post hoc), 22.12.2026: Einordnung der tiefen Besuche der elf ausgeschlossenen Sterne
+Festlegungen: tief = mehr als 10 % unter dem Normalwert in G; Nachbarbesuche +-90 Tage; ASAS-SN-Saisons durch Luecken ueber 60 Tage getrennt, mindestens 12 Messungen; Periodensuche +-5 %; 300 Vertauschungen
+TEIL 1 (N-1): tiefe Besuche, Nachbarbesuche, Einzelmessungen, ASAS-SN je Saison
+
+5570338906629079936  Periode 4.160 d, 58 Besuche, 7 tiefer als 10 % (Tage 3375 3500 3531 3562 3598 3619 3658)
+   Median der uebrigen Besuche innerhalb von +-90 Tagen, je tiefem Besuch: -9.5, -9.6, -14.8, -14.8, -16.2, -15.7, -15.7  ->  Median -14.8 %
+   Besuche innerhalb von +-90 Tagen um die tiefen (diese eingeschlossen): 11, davon nicht tief: 4 mit Median -9.6 % (-9.6 bis -8.3)
+   laengste Folge aufeinanderfolgender Besuche unter -5 %, die einen tiefen enthaelt: 11 Besuche, Tag 3344 bis 3658 (314 Tage), bis zum letzten Besuch der Reihe
+   Besuche in den 500 Tagen davor (ausserhalb des Fensters): 13, Median -4.0 % (-7.5 bis +0.7)
+   NEOWISE +1.8 Tage vom Besuch von Tag 3562 (G -15.8 %): W2 -3.9 +- 0.2 %; mit der Steigung des Sterns (0.34) erwartet -5.4 %
+   Einzelmessungen im Besuch von Tag 3531: [-15.7, -15.8] % innerhalb von 1.8 Stunden
+   Einzelmessungen im Besuch von Tag 3598: [-14.9, -14.9] % innerhalb von 1.8 Stunden
+   ASAS-SN Saison Tag 1687 bis 2333 (152 Messungen, bf+bh): Mittel +6.2 %, Welle 5.8 % bei 4.123 d (124 von 300 Vertauschungen groesser), Rest 8.8 %
+   ASAS-SN Saison Tag 2405 bis 2705 (85 Messungen, bh): Mittel -1.3 %, Welle 3.8 % bei 4.156 d (287 von 300 Vertauschungen groesser), Rest 7.3 %
+   ASAS-SN Saison Tag 2767 bis 3046 (72 Messungen, bh): Mittel -2.3 %, Welle 4.9 % bei 4.368 d (203 von 300 Vertauschungen groesser), Rest 6.5 %
+   ASAS-SN Saison Tag 3132 bis 3187 (15 Messungen, bh): Mittel -1.4 %, Welle 10.2 % bei 4.173 d (0 von 300 Vertauschungen groesser), Rest 2.1 %
+   -> Saison zu den tiefen Besuchen: Tag 3132 bis 3187 (enthaelt 0 von 7; Abstand 188 Tage): Welle 10.2 %, Mittel -1.4 %
+
+3183414542727824896  Periode 2.923 d, 40 Besuche, 11 tiefer als 10 % (Tage 3177 3203 3323 3352 3476 3482 3509 3539 3563 3659 3665)
+   Median der uebrigen Besuche innerhalb von +-90 Tagen, je tiefem Besuch: -10.9, -10.2, -13.2, -14.4, -12.0, -12.1, -11.5, -12.1, -11.5, -10.9, -11.6  ->  Median -11.6 %
+   Besuche innerhalb von +-90 Tagen um die tiefen (diese eingeschlossen): 12, davon nicht tief: 1 mit Median -9.2 % (-9.2 bis -9.2)
+   laengste Folge aufeinanderfolgender Besuche unter -5 %, die einen tiefen enthaelt: 13 Besuche, Tag 3000 bis 3665 (665 Tage), bis zum letzten Besuch der Reihe
+   Besuche in den 500 Tagen davor (ausserhalb des Fensters): 5, Median -2.3 % (-6.5 bis -1.6)
+   NEOWISE +2.9 Tage vom Besuch von Tag 3323 (G -14.4 %): W2 -4.2 +- 0.4 %; mit der Steigung des Sterns (0.39) erwartet -5.6 %
+   Einzelmessungen im Besuch von Tag 3352: [-13.5, -13.9] % innerhalb von 1.8 Stunden
+   Einzelmessungen im Besuch von Tag 3476: [-12.0, -12.1, -12.1, -11.9] % innerhalb von 10.2 Stunden
+   Einzelmessungen im Besuch von Tag 3482: [-11.9, -11.9, -11.7, -11.8, -11.8, -11.8] % innerhalb von 13.8 Stunden
+   Einzelmessungen im Besuch von Tag 3509: [-13.4, -13.2] % innerhalb von 1.8 Stunden
+   Einzelmessungen im Besuch von Tag 3563: [-13.1, -13.0] % innerhalb von 1.8 Stunden
+   Einzelmessungen im Besuch von Tag 3659: [-12.1, -12.1, -12.1, -11.7] % innerhalb von 7.8 Stunden
+   Einzelmessungen im Besuch von Tag 3665: [-11.5, -11.3, -11.1] % innerhalb von 6.0 Stunden
+   ASAS-SN Saison Tag 1692 bis 1881 (52 Messungen, bd): Mittel +nan %, Welle 1.5 % bei 3.069 d (210 von 300 Vertauschungen groesser), Rest 1.7 %
+   ASAS-SN Saison Tag 2049 bis 2288 (87 Messungen, bd+bh): Mittel +4.9 %, Welle 5.5 % bei 3.031 d (241 von 300 Vertauschungen groesser), Rest 7.9 %
+   ASAS-SN Saison Tag 2384 bis 2656 (65 Messungen, bd+bh): Mittel -0.9 %, Welle 10.4 % bei 2.917 d (12 von 300 Vertauschungen groesser), Rest 10.0 %
+   ASAS-SN Saison Tag 2746 bis 3002 (51 Messungen, bd+bh): Mittel -2.3 %, Welle 2.8 % bei 2.841 d (285 von 300 Vertauschungen groesser), Rest 3.9 %
+   ASAS-SN Saison Tag 3115 bis 3254 (23 Messungen, bd+bh): Mittel -7.8 %, Welle 5.4 % bei 2.914 d (102 von 300 Vertauschungen groesser), Rest 3.1 %
+   -> Saison zu den tiefen Besuchen: Tag 3115 bis 3254 (enthaelt 2 von 11; Abstand 0 Tage): Welle 5.4 %, Mittel -7.8 %
+
+3402663135604113920  Periode 0.418 d, 32 Besuche, 2 tiefer als 10 % (Tage 1881 1908)
+   Median der uebrigen Besuche innerhalb von +-90 Tagen, je tiefem Besuch: -2.6, -2.4  ->  Median -2.5 %
+   Besuche innerhalb von +-90 Tagen um die tiefen (diese eingeschlossen): 3, davon nicht tief: 1 mit Median +8.7 % (+8.7 bis +8.7)
+   laengste Folge aufeinanderfolgender Besuche unter -5 %, die einen tiefen enthaelt: 3 Besuche, Tag 1749 bis 1908 (160 Tage)
+   die beiden tiefen Besuche liegen 28.0 Tage = 66.88 Umlaeufe auseinander
+   Besuche in den 500 Tagen davor (ausserhalb des Fensters): 2, Median -5.2 % (-8.0 bis -2.5)
+   tiefe Besuche vor Tag 1979 (je 1, 1 Durchgaenge): NEOWISE W2 gegen G mit allen 11 Epochen 0.16 +- 0.02, mit den 9 Epochen danach 0.16 +- 0.02
+      Epoche Tag 1725: Gaia G dort -4.2 %, W2 erwartet -1.4 %, gemessen -2.5 +- 0.5 % (-1.6 Standardabweichungen)
+      Epoche Tag 1893: Gaia G dort -13.6 %, W2 erwartet -2.9 %, gemessen -2.2 +- 1.3 % (+0.5 Standardabweichungen)
+   ASAS-SN Saison Tag 1811 bis 1913 (20 Messungen, bd): Mittel -7.3 %, Welle 21.9 % bei 0.418 d (70 von 300 Vertauschungen groesser), Rest 5.5 %
+   ASAS-SN Saison Tag 2044 bis 2280 (57 Messungen, bd): Mittel -0.7 %, Welle 9.4 % bei 0.418 d (32 von 300 Vertauschungen groesser), Rest 6.3 %
+   ASAS-SN Saison Tag 2410 bis 2645 (52 Messungen, bd): Mittel +3.2 %, Welle 16.3 % bei 0.418 d (0 von 300 Vertauschungen groesser), Rest 2.6 %
+   ASAS-SN Saison Tag 2772 bis 3009 (36 Messungen, bd): Mittel -0.7 %, Welle 7.8 % bei 0.418 d (143 von 300 Vertauschungen groesser), Rest 4.7 %
+   -> Saison zu den tiefen Besuchen: Tag 1811 bis 1913 (enthaelt 2 von 2; Abstand 0 Tage): Welle 21.9 %, Mittel -7.3 %
+   ASAS-SN-Nacht gleicher Phase: -1.24 Tage = -2.97 Umlaeufe (Periode 0.4180 d) vom Besuch von Tag 1908 (G -13.8 %): -19.9 % gegen den Median der Kamera, -13.6 % gegen den der Saison
+
+2580008196400260224  Periode 6.568 d, 30 Besuche, 2 tiefer als 10 % (Tage 3641 3667)
+   Median der uebrigen Besuche innerhalb von +-90 Tagen, je tiefem Besuch: -12.3, -12.7  ->  Median -12.5 %
+   Besuche innerhalb von +-90 Tagen um die tiefen (diese eingeschlossen): 2, davon nicht tief: 0
+   laengste Folge aufeinanderfolgender Besuche unter -5 %, die einen tiefen enthaelt: 4 Besuche, Tag 3457 bis 3667 (210 Tage), bis zum letzten Besuch der Reihe
+   die beiden tiefen Besuche liegen 26.1 Tage = 3.97 Umlaeufe auseinander
+   Besuche in den 500 Tagen davor (ausserhalb des Fensters): 5, Median -4.8 % (-5.8 bis +3.5)
+   NEOWISE +0.8 Tage vom Besuch von Tag 3641 (G -12.7 %): W2 -1.7 +- 0.4 %; mit der Steigung des Sterns (0.38) erwartet -4.9 %
+   Einzelmessungen im Besuch von Tag 3641: [-12.6, -12.7] % innerhalb von 1.8 Stunden
+   ASAS-SN Saison Tag 1620 bis 1854 (47 Messungen, ba): Mittel +3.0 %, Welle 3.9 % bei 6.679 d (84 von 300 Vertauschungen groesser), Rest 3.4 %
+   ASAS-SN Saison Tag 1980 bis 2211 (53 Messungen, ba): Mittel +0.8 %, Welle 3.0 % bei 6.627 d (0 von 300 Vertauschungen groesser), Rest 1.3 %
+   ASAS-SN Saison Tag 2353 bis 2582 (54 Messungen, ba+be): Mittel -0.9 %, Welle 3.5 % bei 6.548 d (8 von 300 Vertauschungen groesser), Rest 2.3 %
+   ASAS-SN Saison Tag 2709 bis 2942 (64 Messungen, ba+be): Mittel -2.2 %, Welle 8.4 % bei 6.633 d (0 von 300 Vertauschungen groesser), Rest 2.6 %
+   ASAS-SN Saison Tag 3102 bis 3253 (33 Messungen, ba+be): Mittel -4.1 %, Welle 10.0 % bei 6.601 d (0 von 300 Vertauschungen groesser), Rest 1.8 %
+   -> Saison zu den tiefen Besuchen: Tag 3102 bis 3253 (enthaelt 0 von 2; Abstand 388 Tage): Welle 10.0 %, Mittel -4.1 %
+
+65119748682966912  Periode 6.110 d, 30 Besuche, 3 tiefer als 10 % (Tage 2601 2793 2818)
+   Median der uebrigen Besuche innerhalb von +-90 Tagen, je tiefem Besuch: -6.0, -3.1, -3.0  ->  Median -3.1 %
+   Besuche innerhalb von +-90 Tagen um die tiefen (diese eingeschlossen): 6, davon nicht tief: 3 mit Median -3.0 % (-9.0 bis +5.8)
+   laengste Folge aufeinanderfolgender Besuche unter -5 %, die einen tiefen enthaelt: 3 Besuche, Tag 2442 bis 2601 (159 Tage)
+   Besuche in den 500 Tagen davor (ausserhalb des Fensters): 6, Median +0.1 % (-6.5 bis +2.9)
+   NEOWISE -2.4 Tage vom Besuch von Tag 2793 (G -11.7 %): W2 +2.0 +- 0.2 %; mit der Steigung des Sterns (0.04) erwartet -0.5 %
+   Einzelmessungen im Besuch von Tag 2601: [-10.8, -11.3] % innerhalb von 1.8 Stunden
+   Einzelmessungen im Besuch von Tag 2793: [-11.5, -11.7] % innerhalb von 1.8 Stunden
+   Einzelmessungen im Besuch von Tag 2818: [-12.1, -11.8] % innerhalb von 4.2 Stunden
+   ASAS-SN-Nacht +0.04 Tage vom Besuch von Tag 2601 (G -11.2 %): -10.3 % (Kamera bc)
+   ASAS-SN Saison Tag 1658 bis 1874 (66 Messungen, bc): Mittel +5.9 %, Welle 4.6 % bei 6.226 d (0 von 300 Vertauschungen groesser), Rest 2.4 %
+   ASAS-SN Saison Tag 2025 bis 2250 (70 Messungen, bc): Mittel -0.5 %, Welle 12.1 % bei 6.171 d (0 von 300 Vertauschungen groesser), Rest 7.9 %
+   ASAS-SN Saison Tag 2395 bis 2610 (42 Messungen, bc): Mittel -3.2 %, Welle 16.4 % bei 6.165 d (0 von 300 Vertauschungen groesser), Rest 3.5 %
+   ASAS-SN Saison Tag 2748 bis 2965 (43 Messungen, bc): Mittel -3.6 %, Welle 15.2 % bei 6.196 d (0 von 300 Vertauschungen groesser), Rest 3.9 %
+   ASAS-SN Saison Tag 3119 bis 3254 (22 Messungen, bc): Mittel -1.8 %, Welle 13.5 % bei 6.220 d (0 von 300 Vertauschungen groesser), Rest 4.7 %
+   -> Saison zu den tiefen Besuchen: Tag 2748 bis 2965 (enthaelt 2 von 3; Abstand 0 Tage): Welle 15.2 %, Mittel -3.6 %
+
+4896343707641120384  Periode 1.365 d, 56 Besuche, 4 tiefer als 10 % (Tage 3504 3539 3654 3671)
+   Median der uebrigen Besuche innerhalb von +-90 Tagen, je tiefem Besuch: -9.5, -9.3, -10.1, -10.3  ->  Median -9.8 %
+   Besuche innerhalb von +-90 Tagen um die tiefen (diese eingeschlossen): 8, davon nicht tief: 4 mit Median -9.3 % (-9.6 bis -8.7)
+   laengste Folge aufeinanderfolgender Besuche unter -5 %, die einen tiefen enthaelt: 12 Besuche, Tag 3278 bis 3671 (393 Tage), bis zum letzten Besuch der Reihe
+   Besuche in den 500 Tagen davor (ausserhalb des Fensters): 12, Median -3.1 % (-7.9 bis +0.7)
+   ASAS-SN: keine Daten
+
+3224016964521247616  Periode 3.208 d, 32 Besuche, 3 tiefer als 10 % (Tage 1877 1906 1928)
+   Median der uebrigen Besuche innerhalb von +-90 Tagen, je tiefem Besuch: -11.0, -10.3, -10.7  ->  Median -10.7 %
+   Besuche innerhalb von +-90 Tagen um die tiefen (diese eingeschlossen): 3, davon nicht tief: 0
+   laengste Folge aufeinanderfolgender Besuche unter -5 %, die einen tiefen enthaelt: 6 Besuche, Tag 1877 bis 2127 (250 Tage)
+   Besuche in den 500 Tagen davor (ausserhalb des Fensters): 2, Median -4.1 % (-5.0 bis -3.2)
+   tiefe Besuche vor Tag 1979 (je 1, 1, 1 Durchgaenge): NEOWISE W2 gegen G mit allen 9 Epochen 0.20 +- 0.06, mit den 7 Epochen danach 0.37 +- 0.04
+      Epoche Tag 1724: Gaia G dort -4.7 %, W2 erwartet -1.8 %, gemessen +0.0 +- 0.2 % (+3.4 Standardabweichungen)
+      Epoche Tag 1892: Gaia G dort -10.8 %, W2 erwartet -4.1 %, gemessen -0.6 +- 0.5 % (+4.2 Standardabweichungen)
+   ASAS-SN Saison Tag 1679 bis 1904 (55 Messungen, ba): Mittel +2.1 %, Welle 5.5 % bei 3.182 d (0 von 300 Vertauschungen groesser), Rest 2.3 %
+   ASAS-SN Saison Tag 2041 bis 2275 (64 Messungen, ba): Mittel -2.7 %, Welle 5.3 % bei 3.051 d (189 von 300 Vertauschungen groesser), Rest 6.2 %
+   ASAS-SN Saison Tag 2407 bis 2656 (48 Messungen, ba+be): Mittel +0.7 %, Welle 3.9 % bei 3.137 d (2 von 300 Vertauschungen groesser), Rest 2.1 %
+   ASAS-SN Saison Tag 2762 bis 2991 (27 Messungen, ba+be): Mittel +2.6 %, Welle 5.5 % bei 3.214 d (0 von 300 Vertauschungen groesser), Rest 1.5 %
+   ASAS-SN Saison Tag 3128 bis 3254 (14 Messungen, ba+be): Mittel -2.2 %, Welle 5.4 % bei 3.140 d (17 von 300 Vertauschungen groesser), Rest 1.6 %
+   -> Saison zu den tiefen Besuchen: Tag 1679 bis 1904 (enthaelt 2 von 3; Abstand 0 Tage): Welle 5.5 %, Mittel +2.1 %
+
+1972437209282328448  Periode 0.629 d, 57 Besuche, 3 tiefer als 10 % (Tage 2578 2622 2787)
+   Median der uebrigen Besuche innerhalb von +-90 Tagen, je tiefem Besuch: -7.0, -7.0, -5.7  ->  Median -7.0 %
+   Besuche innerhalb von +-90 Tagen um die tiefen (diese eingeschlossen): 12, davon nicht tief: 9 mit Median -4.5 % (-9.5 bis -1.9)
+   laengste Folge aufeinanderfolgender Besuche unter -5 %, die einen tiefen enthaelt: 3 Besuche, Tag 2578 bis 2645 (67 Tage)
+   Besuche in den 500 Tagen davor (ausserhalb des Fensters): 12, Median +0.4 % (-6.7 bis +2.4)
+   Einzelmessungen im Besuch von Tag 2578: [-11.5, -10.6] % innerhalb von 1.8 Stunden
+   Einzelmessungen im Besuch von Tag 2622: [-11.0, -9.6] % innerhalb von 4.2 Stunden
+   Einzelmessungen im Besuch von Tag 2787: [-11.9, -8.3] % innerhalb von 1.8 Stunden
+   ASAS-SN-Nacht -0.45 Tage vom Besuch von Tag 2787 (G -10.1 %): +1.6 % (Kamera bc)
+   ASAS-SN Saison Tag 1905 bis 2164 (94 Messungen, bc+bd): Mittel +2.5 %, Welle 4.5 % bei 0.629 d (0 von 300 Vertauschungen groesser), Rest 1.6 %
+   ASAS-SN Saison Tag 2266 bis 2525 (94 Messungen, bc+bd): Mittel -1.2 %, Welle 6.9 % bei 0.628 d (0 von 300 Vertauschungen groesser), Rest 2.3 %
+   ASAS-SN Saison Tag 2634 bis 2902 (86 Messungen, bc+bd): Mittel -5.2 %, Welle 9.0 % bei 0.629 d (0 von 300 Vertauschungen groesser), Rest 2.4 %
+   ASAS-SN Saison Tag 3011 bis 3253 (62 Messungen, bc+bd): Mittel +0.9 %, Welle 2.1 % bei 0.644 d (230 von 300 Vertauschungen groesser), Rest 2.0 %
+   -> Saison zu den tiefen Besuchen: Tag 2634 bis 2902 (enthaelt 2 von 3; Abstand 0 Tage): Welle 9.0 %, Mittel -5.2 %
+   ASAS-SN-Nacht gleicher Phase: -1.27 Tage = -2.02 Umlaeufe (Periode 0.6288 d) vom Besuch von Tag 2787 (G -10.1 %): -5.9 % gegen den Median der Kamera, -2.5 % gegen den der Saison
+
+864798399559046144  Periode 3.219 d, 34 Besuche, 2 tiefer als 10 % (Tage 3575 3614)
+   Median der uebrigen Besuche innerhalb von +-90 Tagen, je tiefem Besuch: -8.9, -8.9  ->  Median -8.9 %
+   Besuche innerhalb von +-90 Tagen um die tiefen (diese eingeschlossen): 5, davon nicht tief: 3 mit Median -8.0 % (-9.8 bis -6.3)
+   laengste Folge aufeinanderfolgender Besuche unter -5 %, die einen tiefen enthaelt: 11 Besuche, Tag 3252 bis 3619 (367 Tage), bis zum letzten Besuch der Reihe
+   die beiden tiefen Besuche liegen 39.7 Tage = 12.33 Umlaeufe auseinander
+   Besuche in den 500 Tagen davor (ausserhalb des Fensters): 7, Median -6.8 % (-8.1 bis -4.8)
+   NEOWISE -1.4 Tage vom Besuch von Tag 3575 (G -11.0 %): W2 -0.4 +- 0.6 %; mit der Steigung des Sterns (0.29) erwartet -3.2 %
+   Einzelmessungen im Besuch von Tag 3614: [-8.8, -8.2, -6.5, -5.8, -4.3, -3.9, -2.8] % innerhalb von 19.8 Stunden
+   ASAS-SN Saison Tag 1704 bis 1937 (68 Messungen, bc): Mittel +1.7 %, Welle 3.5 % bei 3.248 d (0 von 300 Vertauschungen groesser), Rest 1.8 %
+   ASAS-SN Saison Tag 2068 bis 2306 (84 Messungen, bc): Mittel -1.2 %, Welle 2.6 % bei 3.238 d (0 von 300 Vertauschungen groesser), Rest 1.7 %
+   ASAS-SN Saison Tag 2440 bis 2666 (47 Messungen, bc): Mittel +0.8 %, Welle 3.4 % bei 3.219 d (11 von 300 Vertauschungen groesser), Rest 2.1 %
+   ASAS-SN Saison Tag 2795 bis 2836 (12 Messungen, bc): Mittel +1.2 %, Welle 4.8 % bei 3.380 d (38 von 300 Vertauschungen groesser), Rest 1.4 %
+   ASAS-SN Saison Tag 2916 bis 2988 (17 Messungen, bc): Mittel +1.0 %, Welle 5.1 % bei 3.064 d (36 von 300 Vertauschungen groesser), Rest 2.3 %
+   ASAS-SN Saison Tag 3164 bis 3255 (13 Messungen, bc): Mittel -6.5 %, Welle 8.9 % bei 3.093 d (38 von 300 Vertauschungen groesser), Rest 2.0 %
+   -> Saison zu den tiefen Besuchen: Tag 3164 bis 3255 (enthaelt 0 von 2; Abstand 320 Tage): Welle 8.9 %, Mittel -6.5 %
+
+260856423570080384  Periode 0.472 d, 36 Besuche, 3 tiefer als 10 % (Tage 2818 2858 2960)
+   Median der uebrigen Besuche innerhalb von +-90 Tagen, je tiefem Besuch: -4.2, -2.0, -4.6  ->  Median -4.2 %
+   Besuche innerhalb von +-90 Tagen um die tiefen (diese eingeschlossen): 7, davon nicht tief: 4 mit Median -3.3 % (-6.4 bis +2.2)
+   laengste Folge aufeinanderfolgender Besuche unter -5 %, die einen tiefen enthaelt: 2 Besuche, Tag 2818 bis 2858 (40 Tage)
+   Besuche in den 500 Tagen davor (ausserhalb des Fensters): 7, Median -0.3 % (-4.2 bis +6.8)
+   Einzelmessungen im Besuch von Tag 2858: [-11.7, -11.8, -1.0] % innerhalb von 6.0 Stunden
+   ASAS-SN-Nacht -0.35 Tage vom Besuch von Tag 2858 (G -10.8 %): -0.6 % (Kamera bd)
+   ASAS-SN-Nacht +0.65 Tage vom Besuch von Tag 2858 (G -10.8 %): +2.2 % (Kamera bd)
+   ASAS-SN-Nacht +0.10 Tage vom Besuch von Tag 2960 (G -10.0 %): -18.2 % (Kamera bd)
+   ASAS-SN Saison Tag 1810 bis 1903 (16 Messungen, bd): Mittel +1.8 %, Welle 18.6 % bei 0.486 d (94 von 300 Vertauschungen groesser), Rest 5.4 %
+   ASAS-SN Saison Tag 2033 bis 2271 (49 Messungen, bd): Mittel +4.7 %, Welle 6.8 % bei 0.467 d (283 von 300 Vertauschungen groesser), Rest 6.1 %
+   ASAS-SN Saison Tag 2405 bis 2628 (45 Messungen, bd): Mittel +0.9 %, Welle 12.1 % bei 0.472 d (0 von 300 Vertauschungen groesser), Rest 2.4 %
+   ASAS-SN Saison Tag 2764 bis 2998 (52 Messungen, bd): Mittel -8.9 %, Welle 14.2 % bei 0.472 d (0 von 300 Vertauschungen groesser), Rest 5.0 %
+   -> Saison zu den tiefen Besuchen: Tag 2764 bis 2998 (enthaelt 3 von 3; Abstand 0 Tage): Welle 14.2 %, Mittel -8.9 %
+   ASAS-SN-Nacht gleicher Phase: -1.88 Tage = -3.98 Umlaeufe (Periode 0.4725 d) vom Besuch von Tag 2818 (G -10.8 %): -11.2 % gegen den Median der Kamera, -2.5 % gegen den der Saison
+
+1246567017319487104  Periode 1.833 d, 36 Besuche, 2 tiefer als 10 % (Tage 2601 2614)
+   Median der uebrigen Besuche innerhalb von +-90 Tagen, je tiefem Besuch: +1.6, +6.0  ->  Median +3.8 %
+   Besuche innerhalb von +-90 Tagen um die tiefen (diese eingeschlossen): 5, davon nicht tief: 3 mit Median +6.0 % (-2.7 bis +7.7)
+   laengste Folge aufeinanderfolgender Besuche unter -5 %, die einen tiefen enthaelt: 2 Besuche, Tag 2601 bis 2614 (13 Tage)
+   die beiden tiefen Besuche liegen 12.7 Tage = 6.92 Umlaeufe auseinander
+   Besuche in den 500 Tagen davor (ausserhalb des Fensters): 6, Median -1.0 % (-9.2 bis +6.8)
+   Einzelmessungen im Besuch von Tag 2601: [-8.8, -9.0] % innerhalb von 1.8 Stunden
+   Einzelmessungen im Besuch von Tag 2614: [-2.2, -9.1, -9.7] % innerhalb von 6.0 Stunden
+   ASAS-SN: keine Daten
+
+
+TEIL 2 (N-2): 3224016964521247616 in Gaia, ASAS-SN und NEOWISE
+ASAS-SN: 216 Messungen, Kameras {'ba': np.int64(162), 'be': np.int64(54)}; Bezugskamera ba (Tag 1396 bis 3254), Abweichungen gegen den Median dieser Kamera; Gaia gegen den Median aller Besuche
+Gaia-Besuche mit mindestens zwei ASAS-SN-Naechten innerhalb von +-20 Tagen: 17 (4 vor Tag 1979, 13 danach)
+   Tag   1718: Gaia G   -5.0 % (BP -6.2, RP -4.2), ASAS-SN  +1.3 % (13 Naechte), Unterschied   -6.2
+   Tag   1752: Gaia G   -3.2 % (BP -3.8, RP -2.5), ASAS-SN  +6.8 % (3 Naechte), Unterschied  -10.0
+   Tag   1877: Gaia G  -10.0 % (BP -12.0, RP -8.5), ASAS-SN  +0.1 % (4 Naechte), Unterschied  -10.2
+   Tag   1906: Gaia G  -11.5 % (BP -14.2, RP -9.9), ASAS-SN  +4.5 % (3 Naechte), Unterschied  -16.0
+   danach: Unterschied im Median +0.2, Spanne -3.5 bis +1.8, Betrag im Median 1.4, hoechstens 3.5
+   fruehe Besuche ohne ASAS-SN-Naechte in der Naehe: Tag 1928 (-10.6 %)
+   naechste Naechte um Tag 1877: -4.5 d: +6.7 %, -2.5 d: -3.2 %, +2.5 d: +1.3 %
+   naechste Naechte um Tag 1906: -7.3 d: +1.2 %, -4.3 d: +4.5 %, -1.3 d: +5.5 %
+   naechste Naechte um Tag 1928: -30.2 d: +1.2 %, -27.2 d: +4.5 %, -24.2 d: +5.5 %
+Je ASAS-SN-Saison (Bezugskamera):
+   Tag 1396 bis 1543: ASAS-SN +13.9 +- 1.7 % (8 Naechte), tiefste Nacht +6.6 %; kein Gaia-Besuch
+   Tag 1679 bis 1904: ASAS-SN  +2.1 +- 0.5 % (55 Naechte), tiefste Nacht -6.5 %; Gaia  -7.5 % (4 Besuche), Unterschied -9.6
+   Tag 2041 bis 2275: ASAS-SN  -2.7 +- 0.8 % (64 Naechte), tiefste Nacht -23.7 %; Gaia  -6.3 % (5 Besuche), Unterschied -3.6
+   Tag 2407 bis 2610: ASAS-SN  +0.7 +- 0.8 % (23 Naechte), tiefste Nacht -3.2 %; Gaia  -0.3 % (6 Besuche), Unterschied -1.0
+   Tag 2783 bis 2951: ASAS-SN  +2.6 +- 1.5 % (6 Naechte), tiefste Nacht -0.6 %; Gaia  +4.0 % (4 Besuche), Unterschied +1.4
+   Tag 3181 bis 3254: ASAS-SN  -2.2 +- 1.5 % (6 Naechte), tiefste Nacht -4.8 %; Gaia  +2.5 % (1 Besuche), Unterschied +4.7
+Naechte der Saison vor Tag 1979, die fuenf dunkelsten: Tag 1678.6: -6.5 %, Tag 1874.3: -3.2 %, Tag 1841.4: -3.1 %, Tag 1851.4: -2.9 %, Tag 1721.6: -2.7 %
+   Naechte dieser Saison mehr als 5 % unter dem Median der Kamera: 1 von 55; mehr als 7 %: 0
+Saison vor Tag 1979: 55 Naechte, Median +2.1 %, tiefste -6.5 %
+Perioden an der Lage des Sterns (ASAS-SN, alle Kameras, Suche 1,1 bis 10 Tage, 200 Vertauschungen):
+   Tag 1679 bis 1904 (55 Messungen): staerkste Welle 8.6 % bei 1.997 d (53 von 200 groesser), Rest 2.8 %; bei 2,884 d: 1.3 %
+      Suche nur +-5 % um 3.21 d: Welle 5.5 % bei 3.182 d (0 von 300 groesser), Rest 2.3 %
+      diese Welle sagt fuer den Gaia-Besuch von Tag 1877 voraus: -2.7 % (Gaia: -10.0 %)
+      diese Welle sagt fuer den Gaia-Besuch von Tag 1906 voraus: -2.7 % (Gaia: -11.5 %)
+      diese Welle sagt fuer den Gaia-Besuch von Tag 1928 voraus: -0.3 % (Gaia: -10.6 %)
+   Tag 2041 bis 2275 (64 Messungen): staerkste Welle 6.6 % bei 2.483 d (198 von 200 groesser), Rest 6.1 %; bei 2,884 d: 2.1 %
+      Suche nur +-5 % um 3.21 d: Welle 5.3 % bei 3.051 d (206 von 300 groesser), Rest 6.2 %
+   Tag 2407 bis 2656 (48 Messungen): staerkste Welle 3.9 % bei 3.139 d (55 von 200 groesser), Rest 2.1 %; bei 2,884 d: 1.7 %
+      Suche nur +-5 % um 3.21 d: Welle 3.9 % bei 3.137 d (6 von 300 groesser), Rest 2.1 %
+   Tag 2762 bis 2991 (27 Messungen): staerkste Welle 5.5 % bei 3.212 d (33 von 200 groesser), Rest 1.5 %; bei 2,884 d: 0.3 %
+      Suche nur +-5 % um 3.21 d: Welle 5.5 % bei 3.214 d (0 von 300 groesser), Rest 1.5 %
+NEOWISE W2 gegen Gaia G (zeitlich interpoliert): alle 9 Epochen Steigung 0.20 +- 0.06; die 7 Epochen nach Tag 1979: 0.37 +- 0.04, Korrelation 0.97, Reststreuung 0.42 %
+   Epoche Tag 1724 (11 Aufnahmen): Gaia G dort -4.7 %, W2 erwartet -1.8 %, gemessen +0.0 +- 0.2 %, Abstand +1.8 Prozentpunkte = 3.4 Standardabweichungen
+   Epoche Tag 1892 (13 Aufnahmen): Gaia G dort -10.8 %, W2 erwartet -4.1 %, gemessen -0.6 +- 0.5 %, Abstand +3.5 Prozentpunkte = 4.2 Standardabweichungen
+ASAS-SN mittlere Helligkeit V = 11.22; aus Gaia: Stern allein V = 11.19, Begleiter 11.10, beide zusammen 10.39
+Durchgaenge je Besuch vor Tag 1979: Tag 1718: 1, Tag 1752: 3, Tag 1877: 1, Tag 1906: 1, Tag 1928: 1
+
+Gegenprobe mit dem Begleiter 3224017823514705920 (ASAS-SN-Messreihe an seinem Ort, 216 Messungen)
+Aufnahmen der Kamera ba mit beiden Sternen: 162 von 162; Flussverhaeltnis Stern/Begleiter im Median 0.863
+   Kamera be: 54 gemeinsame Aufnahmen, Flussverhaeltnis im Median 0.954 (nicht verwendet: anderes Verhaeltnis als Kamera ba)
+Gaia minus ASAS-SN je gemeinsamem Besuch (Nullpunkt: Median der 13 Besuche nach Tag 1979); Stern, Begleiter, Verhaeltnis Stern/Begleiter:
+   Tag   1718: Gaia Stern   -5.0 %, Begleiter  +0.5 %; ASAS-SN Stern  +1.3 %, Begleiter  +5.2 % (13 Aufnahmen); Unterschied Stern   -6.4, Begleiter  -6.4, Verhaeltnis   -0.1
+   Tag   1752: Gaia Stern   -3.2 %, Begleiter  +0.7 %; ASAS-SN Stern  +6.8 %, Begleiter  +3.4 % (3 Aufnahmen); Unterschied Stern  -10.2, Begleiter  -4.3, Verhaeltnis   -1.4
+   Tag   1877: Gaia Stern  -10.0 %, Begleiter  +1.4 %; ASAS-SN Stern  +0.1 %, Begleiter  -2.0 % (4 Aufnahmen); Unterschied Stern  -10.4, Begleiter  +1.8, Verhaeltnis  -11.6
+   Tag   1906: Gaia Stern  -11.5 %, Begleiter  +5.5 %; ASAS-SN Stern  +4.5 %, Begleiter  -2.3 % (3 Aufnahmen); Unterschied Stern  -16.2, Begleiter  +6.1, Verhaeltnis  -21.1
+   danach, stern: Spanne -3.7 bis +1.6, Streuung 1.8, groesster Betrag 3.7
+   danach, begleiter: Spanne -6.5 bis +4.0, Streuung 3.5, groesster Betrag 6.5
+   danach, verhaeltnis: Spanne -5.6 bis +4.6, Streuung 2.9, groesster Betrag 5.6
+   tiefe Besuche mit ASAS-SN-Aufnahmen: 2 von 3
+ASAS-SN zwischen Tag 1847 und 1958 (30 Tage um die tiefen Besuche): 10 Aufnahmen, Stern +1.3 %, Begleiter -1.8 %, Verhaeltnis im Mittel +2.5 +- 1.7 %; Gaia-Verhaeltnis in den tiefen Besuchen -11.3, -16.0, -9.5 % (gegen den Median aller Besuche)
+Rotationswelle je Saison am Ort des Begleiters (Suche +-5 % um 3.21 d wie beim Stern):
+   Tag 1679 bis 1904 (55 Messungen): Welle 7.3 % bei 3.153 d (0 von 300 groesser), Rest 2.8 %
+   Tag 2041 bis 2275 (64 Messungen): Welle 6.7 % bei 3.144 d (0 von 300 groesser), Rest 2.5 %
+   Tag 2407 bis 2656 (48 Messungen): Welle 6.5 % bei 3.137 d (0 von 300 groesser), Rest 2.3 %
+   Tag 2762 bis 2991 (27 Messungen): Welle 3.9 % bei 3.099 d (3 von 300 groesser), Rest 1.3 %
+ASAS-SN mittlere Helligkeit am Ort des Begleiters V = 11.06
+
+
+TEIL 3 (N-3): Schwarzkoerper-Vorhersage W2/G fuer Flecken
+   5150 K (Kandidat 13), Fleck 200 K kuehler: 0.309
+   5150 K (Kandidat 13), Fleck 500 K kuehler: 0.335
+   5150 K (Kandidat 13), Fleck 1000 K kuehler: 0.387
+   5150 K (Kandidat 13), Fleck 1500 K kuehler: 0.455
+   5570338906629079936  Teff 5647 K: W2/G fuer Flecken 200 bis 1000 K kuehler (wie im Paper fuer Kandidat 13) 0.33 bis 0.39; gemessen 0.34 +- 0.05 (Abstand zur unteren Vorhersage -0.3 Standardfehler)
+   3183414542727824896  Teff 5575 K: W2/G fuer Flecken 200 bis 1000 K kuehler (wie im Paper fuer Kandidat 13) 0.32 bis 0.39; gemessen 0.39 +- 0.03 (Abstand zur unteren Vorhersage -2.5 Standardfehler)
+   3402663135604113920  Teff 5301 K: W2/G fuer Flecken 200 bis 1000 K kuehler (wie im Paper fuer Kandidat 13) 0.31 bis 0.39; gemessen 0.16 +- 0.02 (Abstand zur unteren Vorhersage +6.9 Standardfehler)
+   2580008196400260224  Teff 4845 K: W2/G fuer Flecken 200 bis 1000 K kuehler (wie im Paper fuer Kandidat 13) 0.30 bis 0.39; gemessen 0.38 +- 0.09 (Abstand zur unteren Vorhersage -0.9 Standardfehler)
+   65119748682966912  Teff 4919 K: W2/G fuer Flecken 200 bis 1000 K kuehler (wie im Paper fuer Kandidat 13) 0.30 bis 0.39; gemessen 0.04 +- 0.09 (Abstand zur unteren Vorhersage +2.8 Standardfehler)
+   4896343707641120384  Teff 5912 K: W2/G fuer Flecken 200 bis 1000 K kuehler (wie im Paper fuer Kandidat 13) 0.33 bis 0.39; gemessen 0.36 +- 0.05 (Abstand zur unteren Vorhersage -0.5 Standardfehler)
+   3224016964521247616  Teff 4971 K: W2/G fuer Flecken 200 bis 1000 K kuehler (wie im Paper fuer Kandidat 13) 0.30 bis 0.39; gemessen 0.20 +- 0.06 (Abstand zur unteren Vorhersage +1.7 Standardfehler)
+   1972437209282328448  Teff 5058 K: W2/G fuer Flecken 200 bis 1000 K kuehler (wie im Paper fuer Kandidat 13) 0.31 bis 0.39; gemessen 0.33 +- 0.16 (Abstand zur unteren Vorhersage -0.2 Standardfehler)
+   864798399559046144  Teff 4863 K: W2/G fuer Flecken 200 bis 1000 K kuehler (wie im Paper fuer Kandidat 13) 0.30 bis 0.39; gemessen 0.29 +- 0.05 (Abstand zur unteren Vorhersage +0.2 Standardfehler)
+   260856423570080384  Teff 5323 K: W2/G fuer Flecken 200 bis 1000 K kuehler (wie im Paper fuer Kandidat 13) 0.31 bis 0.39; gemessen 0.25 +- 0.07 (Abstand zur unteren Vorhersage +0.9 Standardfehler)
+   1246567017319487104  Teff 5369 K: W2/G fuer Flecken 200 bis 1000 K kuehler (wie im Paper fuer Kandidat 13) 0.32 bis 0.39; gemessen -0.02 +- 0.11 (Abstand zur unteren Vorhersage +3.1 Standardfehler)
+   Spanne ueber die elf Sterne: 0.30 bis 0.39 (Teff 4845 bis 5912 K)
+
+
+TEIL 4 (N-4): HIP 68549 in TESS (Dateien aus ../daten/unruhige/tess)
+   Sektor 23: 936 Halbstundenmittel ueber 24.8 Tage, CROWDSAP 0.62499648; Periode 1.833 d; Hub je Umlauf 9.5 bis 12.6 % (10 Umlaeufe)
+      nach Abzug der Welle: Streuung der Halbstundenmittel 0.35 %, tiefstes Stundenmittel gefaltet mit 3,6655 d: -0.65 +- 0.64 %, mit 1.833 d: -0.27 +- 0.29 %; tiefster einzelner Wert -4.5 %
+   Sektor 50: 716 Halbstundenmittel ueber 26.2 Tage, CROWDSAP 0.59645885; Periode 1.828 d; Hub je Umlauf 8.1 bis 11.7 % (7 Umlaeufe)
+      nach Abzug der Welle: Streuung der Halbstundenmittel 0.32 %, tiefstes Stundenmittel gefaltet mit 3,6655 d: -0.46 +- 0.30 %, mit 1.828 d: -0.20 +- 0.13 %; tiefster einzelner Wert -1.9 %
+
+
+ZUSAMMENFASSUNG TEIL 1
+   5570338906629079936: Nachbarn -14.8 %, Spanne im Besuch  0.1 %, TESS 2 bis 6 %; ASAS-SN Welle 10.2 % (0.0 von 300), Mittel -1.4 %, Abstand 188 d
+   2580008196400260224: Nachbarn -12.5 %, Spanne im Besuch  0.1 %, TESS 1 bis 2 %; ASAS-SN Welle 10.0 % (0.0 von 300), Mittel -4.1 %, Abstand 388 d
+   3183414542727824896: Nachbarn -11.6 %, Spanne im Besuch  0.4 %, TESS 1 bis 3 %; ASAS-SN Welle 5.4 % (102.0 von 300), Mittel -7.8 %, Abstand 0 d
+   3224016964521247616: Nachbarn -10.7 %, Spanne im Besuch  nan %, TESS 0 bis 8 %; ASAS-SN Welle 5.5 % (0.0 von 300), Mittel +2.1 %, Abstand 0 d
+   4896343707641120384: Nachbarn  -9.8 %, Spanne im Besuch  nan %, TESS 1 bis 3 %; keine ASAS-SN-Saison
+   864798399559046144: Nachbarn  -8.9 %, Spanne im Besuch  6.0 %, TESS 3 bis 9 %; ASAS-SN Welle 8.9 % (38.0 von 300), Mittel -6.5 %, Abstand 320 d
+   1972437209282328448: Nachbarn  -7.0 %, Spanne im Besuch  3.6 %, TESS 2 bis 9 %; ASAS-SN Welle 9.0 % (0.0 von 300), Mittel -5.2 %, Abstand 0 d
+   260856423570080384: Nachbarn  -4.2 %, Spanne im Besuch 10.8 %, TESS 3 bis 6 %; ASAS-SN Welle 14.2 % (0.0 von 300), Mittel -8.9 %, Abstand 0 d
+   65119748682966912: Nachbarn  -3.1 %, Spanne im Besuch  0.5 %, TESS 5 bis 7 %; ASAS-SN Welle 15.2 % (0.0 von 300), Mittel -3.6 %, Abstand 0 d
+   3402663135604113920: Nachbarn  -2.5 %, Spanne im Besuch  nan %, TESS 5 bis 7 %; ASAS-SN Welle 21.9 % (70.0 von 300), Mittel -7.3 %, Abstand 0 d
+   1246567017319487104: Nachbarn  +3.8 %, Spanne im Besuch  7.5 %, TESS 12 bis 18 %; keine ASAS-SN-Saison

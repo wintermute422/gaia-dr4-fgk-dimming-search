@@ -48,7 +48,8 @@ Englische, nach Zweck geordnete Übersicht: [`code/README.md`](code/README.md). 
 | `code/zeit_farben.py`, `zeit_teleskope.py`, `nachbar_zeit.py`, `nachbar_abstand.py`, `doppelte_durchgaenge.py` | Nachträglich: Farbe und Teleskop-Übereinstimmung der zu dunklen frühen Besuche, Nachbar-Kontrolle nach Zeitraum und Abstand, doppelt geführte Einträge |
 | `code/sammel_nachtrag.py`, `lauf_raender.py`, `lauf_trend.py` | Nachträglich: Sammeltest nach der Zeit, Läufe an den Rändern der Messzeit, Sammeltest mit Gerade oder Parabel als Bezugslinie |
 | `code/gutachten_*.py`, `ereignisbesuche.py` | Nachträglich: Nachrechnungen zur internen Begutachtung des ersten Entwurfs (andere Schwellen, Zufallserwartung, Vergleich mit Gaia DR3, ausgeschlossene unruhige Sterne); Ergebnisse in `ergebnisse/gutachten/` |
-| `code/unruhige_*.py` | Nachträglich: Einzelprüfung der elf tiefen Verdunkelungen unter den ausgeschlossenen unruhigen Sternen (Abruf, Kennzahlen, Bewegungsgruppen, weite Begleiter); Ergebnisse in `ergebnisse/unruhige/` |
+| `code/unruhige_*.py` | Nachträglich: Einzelprüfung der elf tiefen Verdunkelungen unter den ausgeschlossenen unruhigen Sternen (Abruf, Kennzahlen, Bewegungsgruppen, weite Begleiter, Einordnung der tiefen Besuche); Ergebnisse in `ergebnisse/unruhige/` |
+| `code/kandidaten_asassn_genauigkeit.py` | Nachträglich: Wie genau sich ein Gaia-Besuch der Kandidaten mit ASAS-SN vergleichen lässt |
 | `code/tabbys_stern.py` | Nachträglich: Tabbys Stern mit der festgeschriebenen Kette |
 | `paper/zahlen.py`, `abbildungen.py`, `quellen/baue_bib.py`, `baue.sh` | Zahlen, Abbildungen, Literaturverzeichnis und PDF des Papers |
 | `code/einrichten.bat`, `status.bat`, `stoppen.bat` | Ladeprogramm auf dem Windows-Rechner einrichten, Stand ansehen, anhalten |

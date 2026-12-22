@@ -12,18 +12,27 @@ finding by finding; the six corrections that followed on 22 December 2026 are de
 [English](../laborbuch/en/2026-12-22_nachpruefung_und_einbau_der_elf.md)). The most important one: the upper limit for the half of the stars with the smaller scatter is
 0.13%, not 0.049%, because an injected event itself raises the scatter of a star.
 
-Also on 22 December 2026, the eleven stars that had been excluded as too variable and that dimmed by more than 10%
-were vetted one by one ([German](../laborbuch/2026-12-22_unruhige_elf_einzelpruefung.md),
+Also on 22 December 2026, the eleven stars that had been excluded as too variable and that lie more than 10% below
+their baseline in consecutive visits were vetted one by one
+([German](../laborbuch/2026-12-22_unruhige_elf_einzelpruefung.md),
 [English](../laborbuch/en/2026-12-22_unruhige_elf_einzelpruefung.md)), and the result was checked and added to the paper
-(Sect. 4.7, Appendix E with Fig. E.2 and Table E.3). All eleven are very active stars that vary with the colour of
-starspots; none requires another explanation. While this was written into the paper, three of the eleven turned out
-to have a wide companion of the same parallax and proper motion; two of these companions are sample stars and did
-not dim in the same visits (`../code/unruhige_weite_begleiter.py`).
+(Sect. 4.7, Appendix E with Fig. E.2 and Table E.3). While this was written into the paper, three of the eleven turned
+out to have a wide companion of the same parallax and proper motion (`../code/unruhige_weite_begleiter.py`).
+
+A second re-check by the reviewer on the same evening corrected the picture of these eleven stars
+([German](../laborbuch/2026-12-22_zweite_nachpruefung_einordnung_der_elf.md),
+[English](../laborbuch/en/2026-12-22_zweite_nachpruefung_einordnung_der_elf.md); `../code/unruhige_einordnung.py`,
+`../code/kandidaten_asassn_genauigkeit.py`).
+They are not one kind of event. Four were fainter for months. Five reach 10% only at the minima of their rotational
+modulation. One cannot be assigned. And for one, ASAS-SN and NEOWISE, which cover the first two of its three deep visits, show the
+star at its usual brightness. These visits are therefore probably an error of the early *Gaia* photometry, although they
+have the colour of starspots, are the same in DR3, and are not shared by a companion measured in the same transits. For
+the other ten, nothing calls for an explanation other than starspots.
 
 | File | Content |
 |---|---|
 | `main.tex` | The complete source of the text. It contains no hand-typed result: every number is a macro from `numbers.tex`, and the larger tables are read from `tab/`. |
-| `main.pdf` | The built draft (23 pages: 13 of main text with references, 10 of appendices). This exceeds the limit of A&A (12 + 8); the text has not been shortened to fit, because the choice of journal is open. |
+| `main.pdf` | The built draft (24 pages: 13 of main text with references, 11 of appendices). This exceeds the limit of A&A (12 + 8); the text has not been shortened to fit, because the choice of journal is open. |
 | `numbers.tex`, `tab/` | Written by `zahlen.py` from the files in `../ergebnisse/` (including `../ergebnisse/gutachten/`, the calculations made for the revision) and `../daten/`. Do not edit by hand. |
 | `zahlen.log` | The same numbers as a plain list, one macro per line. |
 | `abb/` | Figures, drawn by `abbildungen.py` (`fleckenfarbe.py` is the black-body estimate for starspots used by `zahlen.py` and in one of the figures). |
@@ -31,7 +40,7 @@ not dim in the same visits (`../code/unruhige_weite_begleiter.py`).
 | `quellenpruefung.md` | For each reference: how it was checked against the original, and which entries are cited (in German). |
 | `quellen/` | How the references were checked. `hole_arxiv.py` fetched the arXiv record of each paper (`ids.txt`, `ids_gutachten.txt` for those added in the revision, and `ids_unruhige.txt` for the seven added with the vetting of the eleven excluded stars; `arxiv_angaben.json`); `bib_abgleich.py` looked the same papers up in the reference lists of other papers; `bib_belege.py` wrote `bib_belege.csv`, which names every such entry for the 36 references checked in that way. Rows marked "nein" there cite the preprint or, for Ricker et al., the 2014 conference version of the same paper. |
 | `baue.sh` | Builds the PDF (pdflatex, bibtex, pdflatex twice). |
-| `abstract_woerter.py` | Counts the words of the abstract: 298. The journal class counts two more and allows 300. |
+| `abstract_woerter.py` | Counts the words of the abstract: 297. The journal class counts about two more and allows 300. |
 
 ## How to rebuild
 
@@ -44,7 +53,7 @@ python abbildungen.py ../ergebnisse ../daten # abb/*.pdf and abb/*.png (optional
 bash baue.sh main                            # main.pdf
 ```
 
-`zahlen.py` contains about 210 consistency checks and stops with an error if one of them fails, for example if a
+`zahlen.py` contains about 260 consistency checks and stops with an error if one of them fails, for example if a
 number quoted in a sentence no longer agrees with the table it comes from.
 
 `zahlen.py` and `abbildungen.py` need the light curves of the stars that satisfy the search rule
@@ -53,7 +62,12 @@ this archive; they can be retrieved from the *Gaia* archive with `../code/lade_m
 numbers for the eleven excluded stars need the files that `../code/unruhige_abruf.py` and
 `../code/unruhige_pruefung.py` write to `../daten/unruhige/` and `../ergebnisse/unruhige/`; the two files with the
 visits of these stars (`besuche_gaia_elf.csv`, `besuche_neowise_elf.csv`) are light curves and not in the archive
-either.
+either. The numbers on what the deep visits of these stars are come from `../ergebnisse/unruhige/einordnung*.csv`,
+which `../code/unruhige_einordnung.py` writes from the ASAS-SN, NEOWISE and TESS light curves in `../daten/unruhige/`
+(not in the archive; `unruhige_abruf.py` and the option `--abruf` of that program fetch them again). How precisely a
+*Gaia* visit of a candidate can be compared with ASAS-SN is in
+`../ergebnisse/gutachten/kandidaten_asassn_genauigkeit.csv`, written by `../code/kandidaten_asassn_genauigkeit.py` from
+the ASAS-SN light curves in `../daten/asassn/`.
 
 The A&A class files (`aa.cls`, `aa.bst`, `linenoaa.sty`; version 9.4 of 27 November 2025) are copyrighted by
 EDP Sciences and therefore not included here. They are part of the LaTeX macro package on the A&A author pages

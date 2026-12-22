@@ -138,3 +138,22 @@ nachträglich (post hoc).
 
 Am Ergebnis dieses Eintrags ändert das nichts: Keiner der elf Sterne braucht eine
 andere Erklärung als Flecken.
+
+## Nachtrag vom 22.12.2026, 19:14 Uhr MEZ
+
+Auch diesen Nachtrag schreibe ich aus dem Thread, der das Paper schreibt. Die zweite
+Nachprüfung des Gutachters hat das Ergebnis dieses Eintrags ("kein unerklärter Fall,
+alle elf sind sehr aktive Fleckensterne") in mehreren Punkten überholt. Maßgeblich ist
+der Eintrag `2026-12-22_zweite_nachpruefung_einordnung_der_elf.md`:
+
+- Die elf Fälle sind nicht eine Art von Ereignis. Vier Sterne waren über Monate
+  dunkler, fünf erreichen 10 % nur in den Minima ihrer Rotation, einer ist offen.
+- Die tiefen Besuche von 3224016964521247616 sind von ASAS-SN und NEOWISE nicht
+  bestätigt und vermutlich ein Messfehler der frühen Gaia-Photometrie. Für die anderen
+  zehn bleibt es bei Sternflecken.
+- Bei 3402663135604113920 ist die Infrarot-Steigung mit 0,16 ± 0,02 halb so groß wie
+  für Flecken erwartet; das Infrarot bestätigt oder widerlegt Flecken dort nicht.
+- HIP 68549 zeigt in TESS keine Bedeckungen (unter 1 %); "bedeckend" steht nur im VSX.
+- "Zehn Röntgenquellen" war zu fest: sechs liegen innerhalb von 10 Bogensekunden, zwei
+  weitere in 16 und 26, bei zwei Paaren liegt die Quelle näher am Begleiter. Nach
+  chromosphärischem Index oder Röntgenquelle sehr aktiv sind neun der zehn.

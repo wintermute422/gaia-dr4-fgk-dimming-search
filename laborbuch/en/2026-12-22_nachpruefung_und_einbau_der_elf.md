@@ -234,3 +234,21 @@ their colour class.
   `weite_begleiter.log`; `daten/unruhige/weite_begleiter_dr3.csv`.
 - Reply to the review: `gutachten/antwort_auf_gutachten.md`, Section 10 (not
   in the archive).
+
+## Addendum of 22 December 2026, 19:14 CET
+
+The second re-check by the reviewer has superseded four statements of this
+entry. The entry `2026-12-22_zweite_nachpruefung_einordnung_der_elf.md` takes
+precedence over this one:
+
+1. "None of the eleven stars requires an explanation other than starspots"
+   holds for ten. The deep visits of 3224016964521247616 are not confirmed by
+   ASAS-SN and NEOWISE and are probably a measurement error of the early Gaia
+   photometry.
+2. Only four of the eleven stars were fainter for months. Five reach 10% only
+   at the minima of their rotation, and one is open.
+3. According to ASAS-SN the period of this star is 3.2 days, not 2.88 days.
+4. That the companions do not dim with their neighbours excludes only an
+   error shared by all stars of a transit.
+
+The paper has had 24 pages since.
