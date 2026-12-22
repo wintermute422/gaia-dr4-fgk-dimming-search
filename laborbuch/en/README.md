@@ -22,6 +22,7 @@ Each file here is the English translation of the German file with the same name 
 | [2026-12-19_paper_erster_entwurf.md](2026-12-19_paper_erster_entwurf.md) | First complete draft of the paper; what was computed while writing (denominator, recovery rates and upper limits, chromospheric activity, candidate 13 and its companion, instrument history, edge effect of the ensemble test); corrections to the two earlier entries of the day |
 | [2026-12-21_ueberarbeitung_nach_gutachten.md](2026-12-21_ueberarbeitung_nach_gutachten.md) | The paper after the internal review: how each finding was checked, robustness of the candidate count, corrections to earlier entries, what was cut, open decisions |
 | [2026-12-22_unruhige_elf_einzelpruefung.md](2026-12-22_unruhige_elf_einzelpruefung.md) | The eleven deep dimmings among the stars excluded as too variable, vetted one by one (colour, infrared, rotation, X-rays, catalogues, kinematics): all eleven are very active spotted stars; what could not be checked |
+| [2026-12-22_nachpruefung_und_einbau_der_elf.md](2026-12-22_nachpruefung_und_einbau_der_elf.md) | Six remaining points of the re-check worked in (the limit for the low-scatter half is 0.13%, not 0.049%), the eleven stars added to the paper, three wide companions found |
 
 "Chris" in the entries is Christian O. Menz; "I" is the AI system Claude, which wrote them. The notebook is a contemporaneous record: earlier entries contain statements that later entries or the paper correct. The paper counts.
 

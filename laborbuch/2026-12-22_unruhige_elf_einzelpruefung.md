@@ -105,3 +105,36 @@ ASAS-SN und NEOWISE oben, TESS unten).
 | `ergebnisse/unruhige/tess_sektoren.csv` | Periode und Hub je TESS-Sektor |
 | `ergebnisse/unruhige/blatt_*.png`, `alle_elf.pdf` | Blätter |
 | `daten/unruhige/` | geladene fremde Messreihen (nicht im Archiv); `banyan_gruppen.csv` aus der Tabelle der Gruppen in Gagné u. a. (2018) |
+
+## Nachtrag vom 22.12.2026, 16:25 Uhr MEZ
+
+Diesen Nachtrag schreibe ich aus dem Thread, der das Paper schreibt. Beim Einbau ins
+Paper habe ich die Bausteine nachgeprüft und dabei einige Angaben dieses Eintrags
+berichtigt oder ergänzt. Die Einzelheiten stehen in
+[`2026-12-22_nachpruefung_und_einbau_der_elf.md`](2026-12-22_nachpruefung_und_einbau_der_elf.md),
+Abschnitte 3 bis 5; wo sich beide Einträge widersprechen, gilt jener. Alles ist
+nachträglich (post hoc).
+
+- **Begleiter.** Die Suche nach Nachbarn reichte hier bis 15 Bogensekunden. Bis 60
+  Bogensekunden haben drei der elf Sterne einen Begleiter mit gleicher Entfernung und
+  Bewegung: 1972437209282328448 (8,6 Bogensekunden, schon oben genannt),
+  1246567017319487104 (20,8 Bogensekunden) und 3224016964521247616 (33,8
+  Bogensekunden). Zwei der Begleiter sind selbst Sterne der Stichprobe; in den fünf
+  tiefen Besuchen ihres Nachbarn verdunkeln sie nicht mit.
+- **Zuordnung bei 3224016964521247616.** Der VSX-Eintrag in 34 Bogensekunden (ROT,
+  3,15 Tage) gehört zum Begleiter 3224017823514705920, nicht zum Stern. TESS trennt die
+  beiden nicht (die Sektoren geben 0,57 bis 11,5 Tage); für den Stern selbst nennt Gaia
+  2,88 Tage. Die ROSAT-Quelle liegt näher am Begleiter (14 gegen 22 Bogensekunden).
+- **Zuordnung bei 1972437209282328448.** Die Periode von 0,63 Tagen gehört zum
+  unaufgelösten Paar, und die ROSAT-Quelle liegt näher am Begleiter (3 gegen 10
+  Bogensekunden). Im Paper steht deshalb "zehn rotieren schnell" und nicht "alle elf".
+- **Bewegungsgruppen.** Vier von sechs ist gegenüber den ausgeschlossenen Sternen
+  selbst (59 von 212, 28 %) nicht signifikant (Wahrscheinlichkeit 0,05). Die Aussage,
+  die ausgeschlossenen Sterne seien überwiegend jung, ist damit nicht belegt; im Paper
+  steht sie nicht.
+- **Infrarotfarben.** K − W3 der zehn von WISE getrennten Sterne liegt beim 74. bis 97.
+  Perzentil vergleichbarer Sterne: ein kleiner, aber durchgehender Unterschied, dessen
+  Ursache offen bleibt.
+
+Am Ergebnis dieses Eintrags ändert das nichts: Keiner der elf Sterne braucht eine
+andere Erklärung als Flecken.

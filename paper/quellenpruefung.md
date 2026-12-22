@@ -1,13 +1,15 @@
 # Pruefliste der Quellen des Papers
 
-Erzeugt von `quellen/baue_bib.py` (Stand 22. Dezember 2026, nach dem Gutachten um elf Quellen ergaenzt). Jede Zeile ist eine Quelle
+Erzeugt von `quellen/baue_bib.py` (Stand 22. Dezember 2026, nach dem Gutachten um elf Quellen und fuer die Einzelpruefung der
+elf ausgeschlossenen Sterne um sieben weitere ergaenzt). Jede Zeile ist eine Quelle
 aus `refs.bib`. Spalte "geprueft":
 
 - **crossref**: Eintrag des Verlags bei Crossref ueber die DOI einzeln abgerufen und Zeitschrift, Band, Seite und Jahr verglichen.
 - **bib**: dieselbe Arbeit (gleiche DOI oder gleiche arXiv-Nummer) steht mit diesen Angaben im Literaturverzeichnis mindestens
   einer anderen Arbeit, deren Quelltext von arXiv geladen wurde.
 - **arxiv**: es gibt nur den arXiv-Eintrag; die Arbeit wird als Vorabdruck zitiert.
-- **seite**: auf der Internetseite der Quelle selbst gelesen.
+- **seite**: auf der Internetseite der Quelle selbst gelesen; bei drei Katalogarbeiten (Boller u. a. 2016, Freund u. a. 2022,
+  Schmitt & Liefke 2004) am Eintrag des zugehoerigen Katalogs bei VizieR, der Zeitschrift, Band und Seite nennt.
 
 Nicht zitiert, weil nicht am Original pruefbar: De u. a. 2023, Schaefer 2016, Hippke u. a. 2016, Lund u. a. 2016,
 Radick u. a. 1998, Hall u. a. 2009 und Strassmeier 2009 (bei den letzten drei ist der Crossref-Eintrag bestaetigt, der Text
@@ -16,7 +18,7 @@ war aber nicht zugaenglich) sowie Projektseiten ohne Begutachtung.
 Vor der Einreichung noch einmal pruefen: alle Vorabdrucke (inzwischen erschienen?), Band und Seite von Distefano u. a. 2026
 (Gaia-DR4-Aktivitaet), der Vorabdruck der Gaia-DR4-Uebersicht.
 
-Von den 80 Eintraegen in `refs.bib` zitiert das Paper zurzeit 74 (aus `main.tex` gelesen), darunter 10 Vorabdrucke: Bodman2018, GaiaDR4, Gavras2026, Chornay2026, Fabricius2026, Bell2026, WolkGuillochon2026, Mahlke2026, BurdgeHouseholder2026, Liu2026.
+Von den 87 Eintraegen in `refs.bib` zitiert das Paper zurzeit 81 (aus `main.tex` gelesen), darunter 10 Vorabdrucke: Bodman2018, GaiaDR4, Gavras2026, Chornay2026, Fabricius2026, Bell2026, WolkGuillochon2026, Mahlke2026, BurdgeHouseholder2026, Liu2026.
 In `refs.bib`, aber zurzeit nicht zitiert: Tzanidakis2023, Shapiro2014, Evans2018, Madurga2026, SocasNavarro2026, ZhuLiu2026.
 
 | Schluessel | Arbeit | Fundstelle | arXiv | DOI | geprueft | Bemerkung |
@@ -96,6 +98,13 @@ In `refs.bib`, aber zurzeit nicht zitiert: Tzanidakis2023, Shapiro2014, Evans201
 | Berdyugina2005 | Berdyugina, S. V. 2005 | Living Reviews in Solar Physics 2, 8 | - | 10.12942/lrsp-2005-8 | crossref | Volltext beim Verlag am 21.12.2026 gelesen; Crossref nennt keine Seite, die Artikelnummer 8 steht in der DOI |
 | BurdgeHouseholder2026 | Burdge, K. B. u. a. 2026 | arXiv e-print | arXiv:2612.20959 | - | arxiv | laut arXiv bei The Open Journal of Astrophysics eingereicht; Zusammenfassung gelesen |
 | Liu2026 | Liu, B. 2026 | arXiv e-print | arXiv:2612.10405 | - | arxiv | Vorabdruck vom 7.12.2026, noch nicht begutachtet; am 21.12.2026 bei der Literatursuche gefunden; Kurzfassung und Abschnitte 1, 2, 4.1, 4.4, 4.9, 5.1, 5.5, 6.3 gelesen (21. und 22.12.2026) |
+| Gagne2018 | Gagn\'e, J. u. a. 2018 | apj 856, 23 | arXiv:1801.09051 | 10.3847/1538-4357/aaae09 | bib | DOI aus dem arXiv-Eintrag; die Tabelle der Gruppenparameter im arXiv-Quelltext gelesen (22.12.2026) |
+| Boller2016 | Boller, T. u. a. 2016 | aap 588, A103 | arXiv:1609.09244 | 10.1051/0004-6361/201525648 | seite | Katalogeintrag J/A+A/588/A103 bei VizieR (Spiegel am CfA, 22.12.2026) nennt die Arbeit als 2016A&A...588A.103B; der arXiv-Eintrag nennt 'A&A 588, 103, 2016' und die DOI |
+| Freund2022 | Freund, S. u. a. 2022 | aap 664, A105 | arXiv:2205.12874 | 10.1051/0004-6361/202142573 | seite | Katalogeintrag J/A+A/664/A105 bei VizieR (Spiegel am CfA, 22.12.2026) nennt die Arbeit als 2022A&A...664A.105F; der arXiv-Eintrag nennt 'A&A 664, A105 (2022)' und die DOI; Kurzfassung und die Stelle zur Saettigung im arXiv-Quelltext gelesen |
+| SchmittLiefke2004 | Schmitt, J. H. M. M. u. a. 2004 | aap 417, 651 | arXiv:astro-ph/0308510 | 10.1051/0004-6361:20030495 | seite | Katalogeintrag J/A+A/417/651 bei VizieR (Spiegel am CfA, 22.12.2026) nennt die Arbeit als 2004A&A...417..651S; der arXiv-Eintrag nennt 'Astron.Astrophys.417:651-665,2004' und die DOI; der Umrechnungsfaktor steht im arXiv-Quelltext |
+| Andrae2018 | Andrae, R. u. a. 2018 | aap 616, A8 | arXiv:1804.09374 | 10.1051/0004-6361/201732516 | bib | DOI aus dem arXiv-Eintrag; Gleichung und Koeffizienten der bolometrischen Korrektur im arXiv-Quelltext gelesen (22.12.2026) |
+| Lehtinen2016 | Lehtinen, J. u. a. 2016 | aap 588, A38 | arXiv:1509.06606 | 10.1051/0004-6361/201527420 | bib | DOI aus dem arXiv-Eintrag; Kurzfassung gelesen (22.12.2026) |
+| Distefano2017 | Distefano, E. u. a. 2017 | aap 606, A58 | arXiv:1706.07938 | 10.1051/0004-6361/201730967 | bib | DOI aus dem arXiv-Eintrag; Kurzfassung gelesen (22.12.2026) |
 | McKinney2010 | McKinney 2010 | Proc. 9th Python in Science Conf., 56 | - | 10.25080/Majora-92bf1922-00a | crossref | |
 | Cutri2013 | Cutri u. a. 2013 | Explanatory Supplement to the AllWISE Data Release Products | - | - | seite | Autoren und Stand ('Last update: 6 January 2014') auf der IRSA-Seite des Supplements gelesen; Jahr 2013 = Jahr der Datenfreigabe, nicht gesondert nachgeprueft |
 | LaCourse2016 | LaCourse 2016 | Journal of Brief Ideas, Zenodo-Eintrag 59494 | - | - | seite | nicht begutachtet; Volltext am 10.12.2026 ganz gelesen (von Chris aus dem Original kopiert) |

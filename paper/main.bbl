@@ -1,5 +1,9 @@
-\begin{thebibliography}{74}
+\begin{thebibliography}{81}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+
+\bibitem[{Andrae {et~al.}(2018)Andrae, Fouesneau, Creevey,
+  {et~al.}}]{Andrae2018}
+Andrae, R., Fouesneau, M., Creevey, O., {et~al.} 2018, \aap, 616, A8
 
 \bibitem[{Ansdell {et~al.}(2019)Ansdell, Gaidos, Jacobs,
   {et~al.}}]{Ansdell2019}
@@ -27,6 +31,10 @@ Berdyugina, S.~V. 2005, Living Reviews in Solar Physics, 2, 8
 \bibitem[{Bodman {et~al.}(2018)Bodman, Wright, Boyajian, \& Ellis}]{Bodman2018}
 Bodman, E., Wright, J., Boyajian, T., \& Ellis, T. 2018, arXiv e-prints,
   arXiv:1806.08842
+
+\bibitem[{Boller {et~al.}(2016)Boller, Freyberg, Tr{\"u}mper,
+  {et~al.}}]{Boller2016}
+Boller, T., Freyberg, M.~J., Tr{\"u}mper, J., {et~al.} 2016, \aap, 588, A103
 
 \bibitem[{Boyajian {et~al.}(2018)Boyajian, Alonso, Ammerman,
   {et~al.}}]{Boyajian2018}
@@ -64,6 +72,11 @@ Deeg, H.~J., Alonso, R., Nespral, D., \& Boyajian, T. 2018, \aap, 610, L12
   {et~al.}}]{Distefano2023}
 Distefano, E., Lanzafame, A.~C., Brugaletta, E., {et~al.} 2023, \aap, 674, A20
 
+\bibitem[{Distefano {et~al.}(2017)Distefano, Lanzafame, Lanza, Messina, \&
+  Spada}]{Distefano2017}
+Distefano, E., Lanzafame, A.~C., Lanza, A., Messina, S., \& Spada, F. 2017,
+  \aap, 606, A58
+
 \bibitem[{Distefano {et~al.}(2026)Distefano, Lanzafame, Lanza,
   {et~al.}}]{Distefano2026}
 Distefano, E., Lanzafame, A.~C., Lanza, A.~F., {et~al.} 2026, \aap, in press
@@ -83,6 +96,15 @@ Eyer, L., Audard, M., Holl, B., {et~al.} 2023, \aap, 674, A13
   {et~al.}}]{Fabricius2026}
 Fabricius, C., Babusiaux, C., Luri, X., {et~al.} 2026, arXiv e-prints,
   arXiv:2612.02792
+
+\bibitem[{Freund {et~al.}(2022)Freund, Czesla, Robrade, Schneider, \&
+  Schmitt}]{Freund2022}
+Freund, S., Czesla, S., Robrade, J., Schneider, P.~C., \& Schmitt, J. H. M.~M.
+  2022, \aap, 664, A105
+
+\bibitem[{Gagn{\'e} {et~al.}(2018)Gagn{\'e}, Mamajek, Malo,
+  {et~al.}}]{Gagne2018}
+Gagn{\'e}, J., Mamajek, E.~E., Malo, L., {et~al.} 2018, \apj, 856, 23
 
 \bibitem[{{Gaia Collaboration} {et~al.}(2026){Gaia Collaboration}, Brown,
   Vallenari, {et~al.}}]{GaiaDR4}
@@ -158,6 +180,11 @@ LaCourse, D.~M. 2016, {The NASA K2 Mission has yet to observe an analog of
 \bibitem[{Lanzafame {et~al.}(2023)Lanzafame, Brugaletta, Fr{\'e}mat,
   {et~al.}}]{Lanzafame2023}
 Lanzafame, A.~C., Brugaletta, E., Fr{\'e}mat, Y., {et~al.} 2023, \aap, 674, A30
+
+\bibitem[{Lehtinen {et~al.}(2016)Lehtinen, Jetsu, Hackman, Kajatkari, \&
+  Henry}]{Lehtinen2016}
+Lehtinen, J., Jetsu, L., Hackman, T., Kajatkari, P., \& Henry, G.~W. 2016,
+  \aap, 588, A38
 
 \bibitem[{Liu(2026)}]{Liu2026}
 Liu, B. 2026, arXiv e-prints, arXiv:2612.10405
@@ -249,6 +276,9 @@ Schmidt, E.~G. 2019, \apjl, 880, L7
 
 \bibitem[{Schmidt(2022)}]{Schmidt2022}
 Schmidt, E.~G. 2022, \aj, 163, 10
+
+\bibitem[{Schmitt \& Liefke(2004)}]{SchmittLiefke2004}
+Schmitt, J. H. M.~M. \& Liefke, C. 2004, \aap, 417, 651
 
 \bibitem[{Shappee {et~al.}(2014)Shappee, Prieto, Grupe, {et~al.}}]{Shappee2014}
 Shappee, B.~J., Prieto, J.~L., Grupe, D., {et~al.} 2014, \apj, 788, 48

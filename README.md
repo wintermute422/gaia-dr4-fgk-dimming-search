@@ -25,10 +25,10 @@ Stars like the Sun are supposed to be boring: their brightness barely changes by
 | No infrared excess | 14 |
 | No eclipses in TESS data: **candidates** | **13** |
 
-- **Thirteen stars dimmed by 2.5 to 7 percent for weeks to months.** That is 0.061 percent of the 21,187 stars in which a candidate could have been found. It is *not* a robust occurrence rate: with other reasonable thresholds the count runs from 1 to 27, chance alone would give about 2.6, and only four of the thirteen survive all three alternative ways of processing the data.
+- **Thirteen stars dimmed by 2.5 to 7 percent in at least two visits in a row.** How long each event lasted is only loosely known. That is 0.061 percent of the 21,187 stars in which a candidate could have been found. It is *not* a robust occurrence rate: with other reasonable thresholds the count runs from 1 to 27, chance alone would give about 2.6, and at most four of the thirteen survive all three alternative ways of processing the data.
 - **All thirteen are active, variable stars.** Among the 10,593 stars with below-median scatter, none satisfies the rule. The evidence favours starspots.
 - **The deepest event is real.** HD 78964 faded by 7 percent while its companion star, 11 arcseconds away and measured in the same passes, did not. In the infrared the dimming was much weaker, as expected of cool spots.
-- **Deep, months-long dimmings are rare in stars of low variability.** Dimmings of 10 to 40 percent lasting 100 to 300 days occurred in fewer than 0.018 percent of the searched stars. They do occur in more variable stars, which the rule excludes: eleven of 260 such stars dimmed by more than 10 percent.
+- **Deep, months-long dimmings are rare in stars of low variability.** Dimmings of 10 to 40 percent lasting 100 to 300 days occurred in fewer than 0.018 percent of the 21,187 stars. They do occur in more variable stars, which the search excludes: eleven of 260 such stars dimmed by more than 10 percent. [Checked one by one](laborbuch/en/2026-12-22_unruhige_elf_einzelpruefung.md), all eleven are very active stars, and none needs an explanation other than starspots.
 - **No brightening was found** once close pairs are removed.
 - **Two of the early events may be instrumental**, because they fall on the first visits of the mission.
 

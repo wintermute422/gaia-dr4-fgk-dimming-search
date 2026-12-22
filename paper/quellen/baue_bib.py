@@ -22,7 +22,8 @@ ERSATZ = {"é": "{\\'e}", "í": "{\\'\\i}", "á": "{\\'a}", "ø": "{\\o}", "ö":
           "č": "{\\v{c}}", "ó": "{\\'o}", "ñ": "{\\~n}", "è": "{\\`e}", "ä": '{\\"a}', "ł": "{\\l}", "ń": "{\\'n}"}
 NAMEN = {"Apellániz, J. Maíz": "Ma{\\'\\i}z Apell{\\'a}niz, J.", "The Astropy Collaboration": "{Astropy Collaboration}",
          "Gaia Collaboration": "{Gaia Collaboration}", "González, M. Pantaleoni": "Pantaleoni Gonz{\\'a}lez, M.",
-         "Davenport, James. R. A.": "Davenport, J. R. A."}
+         "Davenport, James. R. A.": "Davenport, J. R. A.",
+         "Truemper, J.": 'Tr{\\"u}mper, J.'}        # arXiv schreibt den Umlaut als "ue"
 
 
 def name(a):
@@ -130,6 +131,15 @@ Q = {
  "Berdyugina2005": (None, 2005, "Living Reviews in Solar Physics", "2", "8", "10.12942/lrsp-2005-8", "crossref", "Volltext beim Verlag am 21.12.2026 gelesen; Crossref nennt keine Seite, die Artikelnummer 8 steht in der DOI", ["Berdyugina, S. V."]),
  "BurdgeHouseholder2026": ("2612.20959", 2026, "arXiv", "", "", "", "arxiv", "laut arXiv bei The Open Journal of Astrophysics eingereicht; Zusammenfassung gelesen", None),
  "Liu2026": ("2612.10405", 2026, "arXiv", "", "", "", "arxiv", "Vorabdruck vom 7.12.2026, noch nicht begutachtet; am 21.12.2026 bei der Literatursuche gefunden; Kurzfassung und Abschnitte 1, 2, 4.1, 4.4, 4.9, 5.1, 5.5, 6.3 gelesen (21. und 22.12.2026)", None),
+ # --- fuer die Einzelpruefung der elf "zu unruhigen" Sterne ergaenzt (22.12.2026). Crossref war an diesem Tag aus der Arbeitsumgebung
+ #     nicht erreichbar; DOI und Autoren stammen aus dem arXiv-Eintrag der Arbeit selbst, Band und Seite sind wie angegeben belegt ---
+ "Gagne2018": ("1801.09051", 2018, r"\apj", "856", "23", "10.3847/1538-4357/aaae09", "bib", "DOI aus dem arXiv-Eintrag; die Tabelle der Gruppenparameter im arXiv-Quelltext gelesen (22.12.2026)", None),
+ "Boller2016": ("1609.09244", 2016, r"\aap", "588", "A103", "10.1051/0004-6361/201525648", "seite", "Katalogeintrag J/A+A/588/A103 bei VizieR (Spiegel am CfA, 22.12.2026) nennt die Arbeit als 2016A&A...588A.103B; der arXiv-Eintrag nennt 'A&A 588, 103, 2016' und die DOI", None),
+ "Freund2022": ("2205.12874", 2022, r"\aap", "664", "A105", "10.1051/0004-6361/202142573", "seite", "Katalogeintrag J/A+A/664/A105 bei VizieR (Spiegel am CfA, 22.12.2026) nennt die Arbeit als 2022A&A...664A.105F; der arXiv-Eintrag nennt 'A&A 664, A105 (2022)' und die DOI; Kurzfassung und die Stelle zur Saettigung im arXiv-Quelltext gelesen", None),
+ "SchmittLiefke2004": ("astro-ph/0308510", 2004, r"\aap", "417", "651", "10.1051/0004-6361:20030495", "seite", "Katalogeintrag J/A+A/417/651 bei VizieR (Spiegel am CfA, 22.12.2026) nennt die Arbeit als 2004A&A...417..651S; der arXiv-Eintrag nennt 'Astron.Astrophys.417:651-665,2004' und die DOI; der Umrechnungsfaktor steht im arXiv-Quelltext", None),
+ "Andrae2018": ("1804.09374", 2018, r"\aap", "616", "A8", "10.1051/0004-6361/201732516", "bib", "DOI aus dem arXiv-Eintrag; Gleichung und Koeffizienten der bolometrischen Korrektur im arXiv-Quelltext gelesen (22.12.2026)", None),
+ "Lehtinen2016": ("1509.06606", 2016, r"\aap", "588", "A38", "10.1051/0004-6361/201527420", "bib", "DOI aus dem arXiv-Eintrag; Kurzfassung gelesen (22.12.2026)", None),
+ "Distefano2017": ("1706.07938", 2017, r"\aap", "606", "A58", "10.1051/0004-6361/201730967", "bib", "DOI aus dem arXiv-Eintrag; Kurzfassung gelesen (22.12.2026)", None),
 }
 TITEL_ERSATZ = {"Boyajian2016": "Planet Hunters IX. KIC 8462852 -- where's the flux?",
                 "Radick2018": "Patterns of Variation for the Sun and Sun-like Stars",
@@ -221,14 +231,16 @@ pruefliste.append("| Watson2006 | Watson u. a. 2006 | Society for Astronomical S
 open("../refs.bib", "w").write("% Erzeugt von quellen/baue_bib.py. Nicht von Hand aendern.\n\n" + "\n".join(eintraege))
 kopf = """# Pruefliste der Quellen des Papers
 
-Erzeugt von `quellen/baue_bib.py` (Stand 22. Dezember 2026, nach dem Gutachten um elf Quellen ergaenzt). Jede Zeile ist eine Quelle
+Erzeugt von `quellen/baue_bib.py` (Stand 22. Dezember 2026, nach dem Gutachten um elf Quellen und fuer die Einzelpruefung der
+elf ausgeschlossenen Sterne um sieben weitere ergaenzt). Jede Zeile ist eine Quelle
 aus `refs.bib`. Spalte "geprueft":
 
 - **crossref**: Eintrag des Verlags bei Crossref ueber die DOI einzeln abgerufen und Zeitschrift, Band, Seite und Jahr verglichen.
 - **bib**: dieselbe Arbeit (gleiche DOI oder gleiche arXiv-Nummer) steht mit diesen Angaben im Literaturverzeichnis mindestens
   einer anderen Arbeit, deren Quelltext von arXiv geladen wurde.
 - **arxiv**: es gibt nur den arXiv-Eintrag; die Arbeit wird als Vorabdruck zitiert.
-- **seite**: auf der Internetseite der Quelle selbst gelesen.
+- **seite**: auf der Internetseite der Quelle selbst gelesen; bei drei Katalogarbeiten (Boller u. a. 2016, Freund u. a. 2022,
+  Schmitt & Liefke 2004) am Eintrag des zugehoerigen Katalogs bei VizieR, der Zeitschrift, Band und Seite nennt.
 
 Nicht zitiert, weil nicht am Original pruefbar: De u. a. 2023, Schaefer 2016, Hippke u. a. 2016, Lund u. a. 2016,
 Radick u. a. 1998, Hall u. a. 2009 und Strassmeier 2009 (bei den letzten drei ist der Crossref-Eintrag bestaetigt, der Text

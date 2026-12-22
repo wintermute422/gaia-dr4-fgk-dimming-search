@@ -1,0 +1,28 @@
+NACHTRAEGLICH (post hoc), 22.12.2026: weite Begleiter der elf 'zu unruhigen' Sterne
+Gaia DR3 (I/355/gaiadr3, VizieR-Spiegel CfA), Quellen heller als G = 17 bis 60 Bogensekunden: 36 Zeilen fuer 11 Sterne
+Begleiter mit gleicher Parallaxe (innerhalb 1 mas) und Eigenbewegung (innerhalb 5 mas/Jahr): 3 bei 3 Sternen
+
+Stern 1972437209282328448 (G 11.56) und Begleiter 1972437204974745472 (G 12.59, BP-RP 1.74): Abstand 8.6 Bogensekunden = 815 au; Parallaxen 10.55 und 10.54 mas; Eigenbewegung unterscheidet sich um 2.7 mas/Jahr; Radialgeschwindigkeit -29.8 und -31.1 km/s; Gaia-Kennzeichen des Begleiters: NOT_AVAILABLE
+   ROSAT-Quelle 2RXS J212444.1+463951: 10 Bogensekunden vom Stern, 3 vom Begleiter
+   Begleiter nicht in der Stichprobe: kein Vergleich moeglich.
+
+Stern 1246567017319487104 (G 9.55) und Begleiter 1246567223477917568 (G 9.31, BP-RP 0.94): Abstand 20.8 Bogensekunden = 1336 au; Parallaxen 15.56 und 15.57 mas; Eigenbewegung unterscheidet sich um 1.7 mas/Jahr; Radialgeschwindigkeit -9.5 und -3.7 km/s; Gaia-Kennzeichen des Begleiters: NOT_AVAILABLE
+   ROSAT-Quelle 2RXS J140158.3+192535: 5 Bogensekunden vom Stern, 16 vom Begleiter
+   Begleiter in der Stichprobe: 34 Besuche, Streuung 0.38 %, brauchbar: True
+   gemeinsame Besuche (innerhalb von 6 Stunden): 34 von 36; Einzeldurchgaenge beider Sterne innerhalb von 86 s: 76, davon gleiches Teleskop und gleiche Detektorreihe: 99 %
+   Korrelation der Abweichungen in G ueber alle gemeinsamen Besuche: -0.33
+   Besuche, in denen der Stern mehr als 10 % unter seinem Normalwert liegt: 2
+      Tag  2601.1: Stern G  -10.2 %, BP   -9.9 %, RP  -10.1 %;  Begleiter G  +0.06 %, BP  +0.53 %, RP  +0.36 %
+      Tag  2613.8: Stern G  -10.4 %, BP  -10.3 %, RP   -9.9 %;  Begleiter G  -0.51 %, BP  -0.30 %, RP  -0.51 %
+   Begleiter in diesen Besuchen: Mittel -0.23 %, groesste Abweichung 0.51 %; seine eigene Streuung von Besuch zu Besuch (robust): 0.38 %
+
+Stern 3224016964521247616 (G 10.78) und Begleiter 3224017823514705920 (G 10.69, BP-RP 1.44): Abstand 33.8 Bogensekunden = 2288 au; Parallaxen 14.75 und 14.74 mas; Eigenbewegung unterscheidet sich um 1.4 mas/Jahr; Radialgeschwindigkeit 20.0 und 21.8 km/s; Gaia-Kennzeichen des Begleiters: VARIABLE
+   ROSAT-Quelle 2RXS J053746.4+023112: 22 Bogensekunden vom Stern, 14 vom Begleiter
+   Begleiter in der Stichprobe: 33 Besuche, Streuung 2.34 %, brauchbar: False
+   gemeinsame Besuche (innerhalb von 6 Stunden): 32 von 32; Einzeldurchgaenge beider Sterne innerhalb von 86 s: 61, davon gleiches Teleskop und gleiche Detektorreihe: 97 %
+   Korrelation der Abweichungen in G ueber alle gemeinsamen Besuche: -0.39
+   Besuche, in denen der Stern mehr als 10 % unter seinem Normalwert liegt: 3
+      Tag  1876.8: Stern G  -10.0 %, BP  -12.0 %, RP   -8.5 %;  Begleiter G  +1.45 %, BP  +2.00 %, RP  +1.24 %
+      Tag  1905.6: Stern G  -11.5 %, BP  -14.2 %, RP   -9.9 %;  Begleiter G  +5.45 %, BP  +7.27 %, RP  +4.19 %
+      Tag  1928.5: Stern G  -10.6 %, BP  -13.0 %, RP   -9.1 %;  Begleiter G  -1.17 %, BP  -1.32 %, RP  -0.69 %
+   Begleiter in diesen Besuchen: Mittel +1.91 %, groesste Abweichung 5.45 %; seine eigene Streuung von Besuch zu Besuch (robust): 2.34 %

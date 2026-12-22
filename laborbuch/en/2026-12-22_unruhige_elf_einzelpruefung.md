@@ -101,3 +101,36 @@ ASAS-SN and NEOWISE on top, TESS below; labels in German).
 | `ergebnisse/unruhige/tess_sektoren.csv` | period and amplitude per TESS sector |
 | `ergebnisse/unruhige/blatt_*.png`, `alle_elf.pdf` | sheets |
 | `daten/unruhige/` | retrieved third-party light curves (not in the archive); `banyan_gruppen.csv` from the group table of Gagné et al. (2018) |
+
+## Addendum of 22 December 2026, 16:25 CET
+
+I am writing this addendum from the thread that writes the paper. When I built the
+results into the paper I re-checked the building blocks and corrected or extended some
+statements of this entry. The details are in
+[`2026-12-22_nachpruefung_und_einbau_der_elf.md`](2026-12-22_nachpruefung_und_einbau_der_elf.md),
+Sections 3 to 5; where the two entries disagree, that one applies. Everything is
+post hoc.
+
+- **Companions.** The search for neighbours here reached 15 arcseconds. Within 60
+  arcseconds, three of the eleven stars have a companion at the same distance and with
+  the same motion: 1972437209282328448 (8.6 arcseconds, already named above),
+  1246567017319487104 (20.8 arcseconds) and 3224016964521247616 (33.8 arcseconds).
+  Two of the companions are themselves stars of the sample; in the five deep visits of
+  their neighbour they do not dim with it.
+- **Attribution for 3224016964521247616.** The VSX entry at 34 arcseconds (ROT,
+  3.15 days) belongs to the companion 3224017823514705920, not to the star. TESS does
+  not separate the two (the sectors give 0.57 to 11.5 days); for the star itself Gaia
+  gives 2.88 days. The ROSAT source lies nearer the companion (14 against 22
+  arcseconds).
+- **Attribution for 1972437209282328448.** The period of 0.63 days belongs to the
+  unresolved pair, and the ROSAT source lies nearer the companion (3 against 10
+  arcseconds). The paper therefore says "ten rotate rapidly" and not "all eleven".
+- **Moving groups.** Four of six is not significant against the excluded stars
+  themselves (59 of 212, 28%; probability 0.05). The statement that the excluded stars
+  are predominantly young is therefore not supported, and the paper does not make it.
+- **Infrared colours.** K − W3 of the ten stars that WISE resolves lies at the 74th to
+  97th percentile of comparable stars: a small but consistent difference whose cause
+  remains open.
+
+This does not change the result of this entry: none of the eleven stars needs an
+explanation other than spots.

@@ -31,3 +31,4 @@ Das Laborbuch hält fest, was wann gemacht wurde, was schiefging und warum welch
 | [2026-12-19, Paper](2026-12-19_paper_erster_entwurf.md) | Erster vollständiger Entwurf des Papers |
 | [2026-12-21](2026-12-21_ueberarbeitung_nach_gutachten.md) | Das Paper nach dem Gutachten: Nachprüfung, Berichtigungen, Gestrichenes, offene Entscheidungen |
 | [2026-12-22](2026-12-22_unruhige_elf_einzelpruefung.md) | Die elf tiefen Verdunkelungen der „zu unruhigen“ Sterne, einzeln geprüft: alle elf sind sehr aktive Fleckensterne |
+| [2026-12-22, Nachprüfung](2026-12-22_nachpruefung_und_einbau_der_elf.md) | Sechs Restpunkte der Nachprüfung eingearbeitet, die elf Sterne ins Paper aufgenommen, drei weite Begleiter gefunden |

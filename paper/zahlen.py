@@ -1557,6 +1557,7 @@ m("rvftvofsum", 0, f"{100 * len(us) / (len(us) + NEFF):.1f}")
 tl = pd.read_csv(f"{GZ}/unruhige_tiefe_laeufe.csv")
 tl3 = tl[tl.source_id.isin(drei_.source_id)]      # Einordnung je Stern nach dem Verhaeltnis der Tiefen (Spalte alle_farben)
 laengster = tl3.sort_values(["besuche", "dauer_mindestens"]).iloc[-1]
+assert laengster.drei_farben == "ja"                 # Nachpruefung R-5: die laengste Folge ist in drei Farben bestaetigt
 m("rvtvlongestvisits", 0, wort(laengster.besuche)); m("rvtvlongestdays", 0, f"{laengster.dauer_mindestens:.0f}")
 m("rvNtvdeepend", 0, wort(tl3[tl3.am_ende.astype(bool)].source_id.nunique()))
 m("rvNtvdeepsolar", 0, wort(drei_.solarlike.sum()))
@@ -1574,16 +1575,220 @@ m("rvNtvdeeptrendword", 0, wort(len(_beides)))
 m("rvtvprot", 0, aus_log(ul_, r"Rotationsperiode \(Gaia\) bekannt fuer \d+ von \d+: Median ([0-9.]+) Tage"))
 m("rvtvproteff", 0, aus_log(ul_, r"zum Vergleich Nenner: Median ([0-9.]+) Tage"))
 m("rvtvminthreshold", 0, aus_log(ul_, r"kleinste Schwelle in der Gruppe ([0-9.]+) %", wie=lambda x: f"{float(x):.0f}"))
+# ---- Einzelpruefung der elf "zu unruhigen" Sterne (Auftrag vom 22.12.2026, post hoc)
+# Baustein aus paper/umbau/unruhige/zahlen_unruhige.py (Thread "Tiefe Verdunkelungen unruhiger Sterne pruefen"), beim Einbau
+# nachgeprueft: Farbverhaeltnisse, W2-Steigungen und Raumgeschwindigkeiten aus den Besuchsdateien nachgerechnet, 2RXS und VSX
+# am VizieR-Spiegel (CfA) neu abgefragt.
+# Liest ergebnisse/unruhige/pruefung.csv (unruhige_pruefung.py) und gruppen.log (unruhige_gruppen.py).
+UN = f"{ERG}/unruhige"
+
+
+def kat_vsx_periode(sid):
+    k = pd.read_csv(f"{UN}/kataloge_roentgen_vsx.csv").set_index("source_id")
+    return float(k.vsx_periode_tage[sid])
+
+
+un = pd.read_csv(f"{UN}/pruefung.csv")
+assert len(un) == 11 and wort(len(un)) == makros["rvNtvdeepthree"]          # dieselben elf Sterne wie Tabelle E.3
+assert set(un.source_id) == set(drei_.source_id)
+m("unNrosat", 0, wort(int(un.rosat.sum()))); m("unNrosatcap", 0, wort(int(un.rosat.sum()), True))   # Quelle im 2RXS
+m("unrosatsepmax", 0, f"{un.rosat_abstand_bogensekunden.max():.0f}")
+m("unlxlo", 0, f"{un.log_lx_lbol.min():.1f}".replace("-", "$-$")); m("unlxhi", 0, f"{un.log_lx_lbol.max():.1f}".replace("-", "$-$"))
+assert -4.0 < un.log_lx_lbol.min() and un.log_lx_lbol.max() < -2.5           # Text: "at or near the saturation level"
+kat = pd.read_csv(f"{UN}/kataloge_roentgen_vsx.csv")
+nah_vsx = kat[kat.vsx_typ.notna() & kat.vsx_abstand_hinweis.isna()]           # Eintrag innerhalb von 18 Bogensekunden
+m("unNvsx", 0, wort(len(nah_vsx))); m("unNvsxcap", 0, wort(len(nah_vsx), True)); m("unNvsxvar", 0, wort(int((nah_vsx.vsx_typ == "VAR").sum()))); m("unNvsxfar", 0, wort(int((kat.vsx_typ.notna() & kat.vsx_abstand_hinweis.notna()).sum())))
+assert int((nah_vsx.vsx_typ == "E/RS").sum()) == 1 and int(nah_vsx.vsx_typ.str.contains("TTS").sum()) == 1
+assert all(any(k in t for k in ("ROT", "RS", "VAR")) for t in un.vsx_typ.dropna())   # Text: rotational or RS CVn type, one unspecified
+m("unprotlo", 0, f"{un.tess_periode_median.min():.2f}"); m("unprothi", 0, f"{un.tess_periode_median.max():.1f}")
+falsch = un[(un.gaia_periode > 3 * un.tess_periode_median)]                   # Gaia-Periode, der TESS widerspricht
+assert len(falsch) == 1
+m("unprotgaiawrong", 0, f"{falsch.gaia_periode.iloc[0]:.0f}"); m("unprottesswrong", 0, f"{falsch.tess_periode_median.iloc[0]:.1f}")
+m("unprotvsxwrong", 0, f"{kat_vsx_periode(falsch.source_id.iloc[0]):.1f}")
+assert (un.tess_sektoren > 0).all()                                          # Text: "all eleven"
+m("unbprplo", 0, f"{un.bp_zu_rp.min():.2f}"); m("unbprphi", 0, f"{un.bp_zu_rp.max():.2f}"); m("unbprpmed", 0, f"{un.bp_zu_rp.median():.2f}")
+assert un.bp_zu_rp.max() + 3 * un.bp_zu_rp_fehler.max() < 1.66               # Text: below the interstellar value in every star
+neo = un[un.neowise_mit_gaia >= 6]
+sig = neo[neo.w2_steigung > 3 * neo.w2_steigung_fehler]
+m("unNneo", 0, wort(len(neo))); m("unNneosig", 0, wort(len(sig)))
+m("unwtwolo", 0, f"{sig.w2_steigung.min():.2f}"); m("unwtwohi", 0, f"{sig.w2_steigung.max():.2f}"); m("unwtwomed", 0, f"{sig.w2_steigung.median():.2f}")
+m("unNneonone", 0, wort(len(neo) - len(sig)))
+assert sig.w2_steigung.max() < 0.6 and sig.w2_steigung.min() > 0.1           # Text: far from 1 (opaque) and from 0.03 (dust)
+drei_dr = un[un.dr3_durchgaenge >= 8]
+m("unNdrthree", 0, wort(len(drei_dr))); m("undrthreecorr", 0, f"{drei_dr.dr3_korrelation.min():.2f}")
+m("unNvariall", 0, wort(int((un.tief_von_gaia_benutzt >= 0.999).sum()))); m("unvarimin", 0, f"{100 * un.tief_von_gaia_benutzt.min():.0f}")
+asas = un[un.asassn_paare >= 6]
+m("unNasas", 0, wort(len(asas))); m("unasascorr", 0, f"{asas.asassn_korrelation.median():.2f}")
+ruhig = un[un.rv_streu_zu_fehler < 2]
+laut = un[un.rv_streu_zu_fehler >= 2]
+m("unNrvquiet", 0, wort(len(ruhig))); m("unNrvvar", 0, wort(len(laut)))
+m("unrvvarlo", 0, f"{laut.rv_spanne.min():.0f}"); m("unrvvarhi", 0, f"{laut.rv_spanne.max():.0f}")
+umg_ = pd.read_csv(f"{DAT}/unruhige/umgebung_dr4.csv")
+paar = umg_[(umg_.stern != umg_.source_id) & (umg_.parallax > 8) & (umg_.phot_g_mean_mag < 14)]      # heller Nachbar in aehnlicher Entfernung
+assert len(paar) == 1 and abs(paar.parallax.iloc[0] - 1000 / un.entfernung_pc[un.source_id == paar.stern.iloc[0]].iloc[0]) < 1.0
+m("unpairsep", 0, f"{paar.abstand.iloc[0]:.1f}")
+m("unNrotdom", 0, wort(int((un.tess_hub_zu_spanne > 0.6).sum())))            # Rotation oder Bedeckung erklaert den Hub in G
+m("unhubratiomax", 0, f"{un.tess_hub_zu_spanne[un.tess_hub_zu_spanne <= 0.6].max():.1f}")
+gl = f"{UN}/gruppen.log"
+n_eff_rv, n_eff_gr, f_eff_gr = aus_log(gl, r"Radialgeschwindigkeit: (\d+) Sterne; davon mit einer Gruppe innerhalb von 3 km/s und 4 Streuungen im Ort: (\d+) \(([0-9.]+) %\)", gruppe=None)
+n_q, n_qg = aus_log(gl, r"Die elf Sterne: (\d+) mit Radialgeschwindigkeit und ohne auffaellige Streuung .*davon mit einer Gruppe: (\d+)", gruppe=None, wie=int)
+assert n_q == len(ruhig)
+m("unNgroup", 0, wort(n_qg)); m("unfgroupeff", 0, f_eff_gr); m("unNgroupeff", 0, n_eff_gr)
+n_tv_rv, n_tv_gr, f_tv_gr = aus_log(gl, r"die Filter bestehen, mit Radialgeschwindigkeit: (\d+); davon mit einer Gruppe: (\d+) \(([0-9.]+) %\)", gruppe=None)
+m("unNtvrv", 0, n_tv_rv); m("unNtvgroup", 0, n_tv_gr); m("unftvgroup", 0, f"{float(f_tv_gr):.0f}")
+col = un[un.gruppen_nah.fillna("").str.contains(r"COL \(dv [0-9.]+ km/s, Ort [0-3]\.")]
+abd = un[un.gruppen_nah.fillna("").str.contains(r"ABDMG \(dv [0-9.]+ km/s, Ort [0-3]\.")]
+col, abd = col[col.source_id.isin(ruhig.source_id)], abd[abd.source_id.isin(ruhig.source_id)]
+m("unNcol", 0, wort(len(col))); m("unNabd", 0, wort(len(abd)))
+assert len(col) + len(abd) == n_qg
+# Verlauf nach dem Ende der Gaia-Reihe bei den vier Sternen, die am letzten Besuch noch tief waren
+ende_ids = tl3[tl3.am_ende.astype(bool)].source_id.unique()
+e = un[un.source_id.isin(ende_ids)]
+auf = e[e.w2_2023_gegen_2019_prozent > 2]
+m("unNendrecover", 0, wort(len(auf))); m("unNendnot", 0, wort(len(e) - len(auf)))
+m("unendrecoverlo", 0, f"{auf.w2_2023_gegen_2019_prozent.min():.1f}"); m("unendrecoverhi", 0, f"{auf.w2_2023_gegen_2019_prozent.max():.1f}")
+# Tabelle E.3, neue Spalten: TESS-Periode, W2/G, log Lx/Lbol, Anmerkung
+# ---- Weite Begleiter gleicher Bewegung (code/unruhige_weite_begleiter.py; post hoc, beim Einbau am 22.12.2026 gefunden):
+# Die Einzelpruefung sah nach Nachbarn nur bis 15 Bogensekunden. Bis 60 Bogensekunden haben drei der elf Sterne einen Begleiter;
+# zwei Begleiter gehoeren selbst zur Stichprobe und lassen sich Besuch fuer Besuch mit dem Stern vergleichen.
+wb = pd.read_csv(f"{UN}/weite_begleiter.csv")
+wl_ = f"{UN}/weite_begleiter.log"
+assert aus_log(wl_, r"Eigenbewegung \(innerhalb 5 mas/Jahr\): (\d+) bei (\d+) Sternen", gruppe=None, wie=int) == (len(wb), wb.stern.nunique())
+assert len(wb) == wb.stern.nunique() and set(wb.stern) <= set(un.source_id)
+assert int(paar.stern.iloc[0]) in set(wb.stern) and abs(float(wb.abstand_bogensekunden[wb.stern == int(paar.stern.iloc[0])].iloc[0]) - float(paar.abstand.iloc[0])) < 0.1
+m("unNwide", 0, wort(len(wb))); m("unNwidecap", 0, wort(len(wb), True))
+m("unwidesepmin", 0, f"{wb.abstand_bogensekunden.min():.1f}"); m("unwidesepmax", 0, f"{wb.abstand_bogensekunden.max():.0f}")
+m("unwideaumin", 0, f"{100 * round(wb.abstand_au.min() / 100):d}"); m("unwideaumax", 0, f"{100 * round(wb.abstand_au.max() / 100):d}")
+wbs = wb[wb.begleiter_in_stichprobe.astype(bool)]
+wbv = pd.read_csv(f"{UN}/weite_begleiter_besuche.csv")
+wbt = wbv[wbv.tief.astype(bool)]
+assert set(wbt.stern) == set(wbs.stern) and len(wbt) == int(wbs.tiefe_besuche.sum())
+m("unNwidecomp", 0, wort(len(wbs))); m("unNwidecompcap", 0, wort(len(wbs), True)); m("unNwidedeepvisits", 0, wort(len(wbt)))
+m("unwidecompmin", 0, f"{wbt.begleiter_g.min():.1f}".replace("-", "$-$")); m("unwidecompmax", 0, f"{wbt.begleiter_g.max():.1f}")
+assert wbt.begleiter_g.min() > -2.0 and wbt.stern_g.max() < -10.0             # Text: kein Begleiter verdunkelt mit
+assert float(wbs.gleiche_reihe_anteil.min()) > 0.95                             # Text: same field of view and CCD row
+# Paare, die TESS und ROSAT nicht trennen: Stern mit Gaia-Periode bekommt diese, der andere die des Paares; Roentgenquelle naeher am Begleiter
+wb_x = wb[wb.rosat_abstand_begleiter_bogensekunden < wb.rosat_abstand_stern_bogensekunden]
+m("unNwidexray", 0, wort(len(wb_x)))
+_weit = wb.sort_values("abstand_bogensekunden").iloc[-1]                        # das Paar mit 34 Bogensekunden
+_eng = wb.sort_values("abstand_bogensekunden").iloc[0]                          # das Paar mit 8,6 Bogensekunden
+assert set(wb_x.stern) == {int(_weit.stern), int(_eng.stern)}
+_w = un[un.source_id == int(_weit.stern)].iloc[0]
+assert _w.tess_periode_max / _w.tess_periode_min > 3 and ((un.tess_periode_max / un.tess_periode_min) > 3).sum() == 1   # nur hier streiten die Sektoren
+assert kat.vsx_abstand_hinweis[kat.source_id == int(_weit.stern)].notna().all()  # der VSX-Eintrag in 34 Bogensekunden ist der Begleiter
+m("unpairsepwide", 0, f"{_weit.abstand_bogensekunden:.0f}"); m("unpairgaiaperiod", 0, f"{_w.gaia_periode:.1f}")
+m("unpairvsxperiod", 0, f"{kat_vsx_periode(int(_weit.stern)):.1f}")
+m("unpairtesslo", 0, f"{_w.tess_periode_min:.1f}"); m("unpairtesshi", 0, f"{_w.tess_periode_max:.0f}")
+_e = un[un.source_id == int(_eng.stern)].iloc[0]
+assert not (np.isfinite(_e.gaia_periode) and _e.gaia_periode > 0.05)            # fuer den Stern des engen Paares gibt Gaia keine Periode
+m("unpairblendperiod", 0, f"{_e.tess_periode_median:.2f}")
+# die Spannweite der Perioden im Text haengt nicht an den beiden Paaren, deren Periode sich nicht zuordnen laesst
+_zuordenbar = un[~un.source_id.isin([int(_weit.stern), int(_eng.stern)])]
+assert _zuordenbar.tess_periode_median.min() == un.tess_periode_median.min() and _zuordenbar.tess_periode_median.max() == un.tess_periode_median.max()
+assert _zuordenbar.tess_periode_median.min() < _w.gaia_periode < _zuordenbar.tess_periode_median.max()
+m("unNprotown", 0, wort(len(_zuordenbar) + 1))                                  # Periode fuer den Stern selbst (TESS oder Gaia)
+# Nachbarlicht bis 60 Bogensekunden bei den Sternen ohne Begleiter: zu wenig, um die TESS-Periode zu faelschen
+_roh = pd.read_csv(f"{DAT}/unruhige/weite_begleiter_dr3.csv", dtype={"Source": str})
+_roh["Source"] = _roh.Source.str.strip()
+_licht = {}
+for _sid, _d in _roh.groupby("stern"):
+    _ich = _d[_d.Source == str(_sid)].Gmag.iloc[0]
+    _licht[int(_sid)] = float((10 ** (-0.4 * (_d[_d.Source != str(_sid)].Gmag - _ich))).sum())
+assert max(v for k, v in _licht.items() if k not in set(wb.stern)) < 0.05 and min(v for k, v in _licht.items() if k in set(wb.stern)) > 0.3
+m("unneighbourlightmax", 0, f"{100 * max(v for k, v in _licht.items() if k not in set(wb.stern)):.0f}")
+# Vertraeglichkeit der VSX-Perioden (Eintrag innerhalb von 18 Bogensekunden) mit TESS: gleich, doppelt (Bedeckungsstern) oder Tagesalias
+_vp = nah_vsx[nah_vsx.vsx_periode_tage.notna()].merge(un[["source_id", "tess_periode_median"]], on="source_id")
+_v = _vp.vsx_periode_tage / _vp.tess_periode_median
+_gleich = (np.abs(_v - 1) < 0.05); _doppelt = (np.abs(_v - 2) < 0.05); _alias = (np.abs(1 / _vp.tess_periode_median - 1 / _vp.vsx_periode_tage - 1) < 0.02)
+assert (_gleich | _doppelt | _alias).all() and int(_doppelt.sum()) == 1 and int(_alias.sum()) == 1
+m("unNvsxperiod", 0, wort(len(_vp))); m("unNvsxperiodsame", 0, wort(int(_gleich.sum())))
+
+m("unwidesepmid", 0, f"{wb.abstand_bogensekunden.sort_values().iloc[1]:.0f}")
+m("unNprotowncap", 0, wort(len(_zuordenbar) + 1, True)); m("unNrvvarcap", 0, wort(len(laut), True))
+m("unNrvnone", 0, wort(int(un.rv_spanne.isna().sum())))
+assert len(ruhig) + len(laut) + int(un.rv_spanne.isna().sum()) == len(un)
+# Ueberschuss der vier von sechs gegenueber den ausgeschlossenen Sternen selbst (59 von 212): hypergeometrisch, einseitig
+from scipy.stats import hypergeom as _hg
+_pg = float(_hg.sf(n_qg - 1, int(n_tv_rv), int(n_tv_gr), len(ruhig)))
+assert 0.03 < _pg < 0.08                                                        # Text: "not significant"
+m("unpgroupexcl", 0, f"{_pg:.2f}")
+# Infrarot: Schritt 4 bei den elf Sternen, dazu die Farbe K - W3 (AllWISE, 2MASS) im Vergleich zum wirksamen Nenner gleicher Farbe
+_sf = pd.read_csv(f"{ERG}/sterne_filter.csv")
+_ef = _sf[_sf.brauchbar.astype(bool) & ~_sf.s1.astype(bool) & ~_sf.s2.astype(bool) & ~_sf.s4.astype(bool)]
+assert len(_ef) == NEFF
+_se = _sf[_sf.source_id.isin(un.source_id)]
+assert len(_se) == len(un) and set(_se.infrarot) == {"kein", "nicht_pruefbar"}
+m("unNirtested", 0, wort(int((_se.infrarot == "kein").sum()))); m("unNirnottested", 0, wort(int((_se.infrarot == "nicht_pruefbar").sum())))
+_ir0 = pd.read_csv(f"{DAT}/infrarot_allwise.csv").merge(_sf[["source_id", "bp_rp"]], on="source_id")
+_ir0 = _ir0[_ir0.k_m_2mass.notna()]
+
+
+def _rang_infrarot(kanal, snr_min):
+    """Je Stern der elf: Farbe K - W3 oder K - W4, ihr Abstand vom Median und ihr Rang unter den Sternen des
+    wirksamen Nenners mit gleicher Farbe BP - RP (innerhalb 0,1 mag) und gleichem Mindestsignal."""
+    t = _ir0[_ir0[f"{kanal}snr"] > snr_min].assign(farbe=lambda d: d.k_m_2mass - d[f"{kanal}mpro"])
+    vergleich, zeilen = t[t.source_id.isin(_ef.source_id)], []
+    for r in t[t.source_id.isin(un.source_id)].itertuples():
+        v = vergleich[(vergleich.bp_rp - r.bp_rp).abs() < 0.1].farbe
+        assert len(v) > 1000
+        zeilen.append(dict(source_id=int(r.source_id), farbe=r.farbe, ueber_median=r.farbe - v.median(), rang=float((v < r.farbe).mean())))
+    return pd.DataFrame(zeilen)
+
+
+_k3 = _rang_infrarot("w3", 10)
+assert len(_k3) == len(un)                                                      # alle elf haben W3 mit Signal ueber 10
+_k3e = _k3[_k3.source_id != int(_eng.stern)]                                    # ohne den Stern, den WISE nicht vom Begleiter trennt
+m("unNkwthree", 0, wort(len(_k3e)))
+# chromosphaerischer Rang der elf (unabhaengig von den Lichtkurven): alle mit Index liegen ganz oben
+_rg = drei_.aktivitaetsrang.dropna()
+assert len(_rg) == int(mit_rang.sum()) and _rg.min() > 0.99
+m("unacttoppct", 0, f"{int(np.ceil(100 * (1 - _rg.min()))):d}")
+m("unkwthreelo", 0, f"{_k3e.farbe.min():.2f}"); m("unkwthreehi", 0, f"{_k3e.farbe.max():.2f}")
+m("unkwthreeexclo", 0, f"{_k3e.ueber_median.min():.2f}"); m("unkwthreeexchi", 0, f"{_k3e.ueber_median.max():.2f}")
+m("unkwthreeranklo", 0, f"{100 * _k3e.rang.min():.0f}"); m("unkwthreerankhi", 0, f"{100 * _k3e.rang.max():.0f}")
+assert _k3e.rang.min() > 0.5 and _k3e.rang.max() < 0.99 and _k3e.ueber_median.max() < 0.12   # Text: obere Haelfte, kleine Verschiebung
+_k4 = _rang_infrarot("w4", 5)
+_k4 = _k4[_k4.source_id != int(_eng.stern)]
+m("unNkwfour", 0, wort(len(_k4))); m("unkwfourranklo", 0, f"{100 * _k4.rang.min():.0f}"); m("unkwfourrankhi", 0, f"{100 * _k4.rang.max():.0f}")
+assert len(_k4) >= 3 and _k4.rang.min() > 0.5 and _k4.rang.max() < 0.99
+
+# Tabelle E.3, neue Spalten: Periode, R, W2/G, log Lx/Lbol, Anmerkung
+anm = {int(x): ["RV var."] for x in laut.source_id}
+_ers = int(nah_vsx.source_id[nah_vsx.vsx_typ == "E/RS"].iloc[0])
+assert _ers in anm
+anm[_ers] = ["E/RS"]                                                            # der Bedeckungsstern: seine Radialgeschwindigkeit schwankt ohnehin
+grp = {**{int(s): "Col" for s in col.source_id}, **{int(s): "AB Dor" for s in abd.source_id}}
+neu_tv = {}
+for r in un.itertuples():
+    sid = int(r.source_id)
+    w2 = f"${r.w2_steigung:.2f}\\pm{r.w2_steigung_fehler:.2f}$".replace("$-", "$-") if np.isfinite(r.w2_steigung) else "--"
+    lx = f"${r.log_lx_lbol:.1f}$" if np.isfinite(r.log_lx_lbol) else "--"
+    per = f"{r.tess_periode_median:.2f}"
+    if sid == int(_weit.stern):
+        per = f"{r.gaia_periode:.2f}\\rlap{{\\tablefootmark{{b}}}}"                  # Gaia-Periode des Sterns selbst
+    if sid == int(_eng.stern):
+        per += "\\rlap{\\tablefootmark{c}}"                                          # Periode des nicht getrennten Paares
+    if sid in set(wb_x.stern):
+        lx += "\\rlap{\\tablefootmark{d}}"                                           # Roentgenquelle naeher am Begleiter
+    noten = ([grp[sid]] if sid in grp else []) + anm.get(sid, []) + (["pair"] if sid in set(wb.stern) else [])
+    neu_tv[sid] = f"{per} & {r.bp_zu_rp:.2f} & {w2} & {lx} & {', '.join(noten) if noten else '--'}"
+
 # Tabelle der Sterne mit tiefen Folgen in allen drei Farben
 zeilen_tv = []
 for r in drei_.sort_values("tiefster_besuch_prozent", ascending=False).itertuples():
-    l = tl3[tl3.source_id == r.source_id].sort_values(["besuche", "dauer_mindestens"]).iloc[-1]
+    # Nachpruefung R-5: die laengste Folge, fuer die Farben gemessen sind (eine Folge ohne G_BP und G_RP traegt die Einordnung "drei Farben" nicht)
+    l_ = tl3[(tl3.source_id == r.source_id) & (tl3.drei_farben != "nicht_pruefbar")]
+    assert len(l_) >= 1, r.source_id
+    l = l_.sort_values(["besuche", "dauer_mindestens"]).iloc[-1]
     # Kennzeichen am Stern, wenn eine seiner Folgen bis zum letzten Besuch reicht (nicht nur die laengste, die in der Tabelle steht)
     ende_ = "\\rlap{\\tablefootmark{a}}" if bool(tl3[tl3.source_id == r.source_id].am_ende.astype(bool).any()) else ""
     prot_ = "--" if not (np.isfinite(r.rotationsperiode) and r.rotationsperiode > 0.05) else f"{r.rotationsperiode:.1f}"
+    # seit der Einzelpruefung vom 22.12.2026: TESS-Periode statt der Gaia-Periode (die bei einem Stern falsch ist), dazu
+    # Farbverhaeltnis, Steigung bei 4,6 Mikrometer, Roentgenleuchtkraft und Anmerkung (neu_tv aus dem Block oben)
     zeilen_tv.append(f"{int(r.source_id)}{ende_} & {r.g_mag:.2f} & {r.bp_rp:.2f} & {r.streu_prozent:.1f} & {r.tiefster_besuch_prozent:.1f} & "
-                     f"{int(l.besuche)} & {l.dauer_mindestens:.0f} & {prot_}\\\\")
-assert sum("tablefootmark" in z for z in zeilen_tv) == tl3[tl3.am_ende.astype(bool)].source_id.nunique()    # Text: "... were still in progress"
+                     f"{int(l.besuche)} & {l.dauer_mindestens:.0f} & {neu_tv[int(r.source_id)]}\\\\")
+assert sum("tablefootmark{a}" in z for z in zeilen_tv) == tl3[tl3.am_ende.astype(bool)].source_id.nunique()    # Text: "... were still in progress"
+assert all(sum(k in z for z in zeilen_tv) == n_ for k, n_ in (("tablefootmark{b}", 1), ("tablefootmark{c}", 1), ("tablefootmark{d}", 2)))
 open("tab/toovariable.tex", "w").write("\n".join(zeilen_tv) + "\n")
 
 # ---- G-013, G-020, G-028: Zeitabhaengigkeit mit den Besuchen und Sternen des Papers
@@ -1713,8 +1918,14 @@ m("rvratiomeannoten", 0, f"{o10.R.mean():.2f}"); m("rvratiomeannotenerr", 0, f"{
 m("rvratioscatter", 0, f"{o10.R.std(ddof=1):.2f}"); m("rvNrationoten", 0, wort(len(o10)))
 m("rvratioformallo", 0, f"{o10.R_fehler_formal.min():.2f}"); m("rvratioformalhi", 0, f"{o10.R_fehler_formal.max():.2f}")
 m("rvratioten", 0, f"{fv.R[fv.kandidat == 10].iloc[0]:.2f}")
-m("rvratiodustsig", 0, aus_log(kl, r"Abstand des Mittels vom Wert fuer interstellaren Staub \(1,66\): ([0-9.]+) Standardfehler", wie=lambda x: f"{float(x):.0f}"))
+m("rvratiodustsig", 0, aus_log(kl, r"Abstand des Mittels vom Wert fuer interstellaren Staub \(1,66\): ([0-9.]+) Standardfehler", wie=lambda x: f"{int(float(x))}"))   # abgerundet: Text "more than"
 m("rvratiotensig", 0, aus_log(kl, r"Kandidat 10: R = 0.97, ([0-9.]+) Streuungen unter den uebrigen", wie=lambda x: f"{float(x):.0f}"))
+# Nachpruefung R-3: die Standardfehler aus dem Protokoll gehoeren zum Mittel der Sterne OHNE Kandidat 10; fuer alle zwoelf sind es weniger
+_d11 = (1.66 - o10.R.mean()) / (o10.R.std(ddof=1) / np.sqrt(len(o10)))
+_d12 = (1.66 - fv.R.mean()) / (fv.R.std(ddof=1) / np.sqrt(len(fv)))
+assert abs(_d11 - float(aus_log(kl, r"Abstand des Mittels vom Wert fuer interstellaren Staub \(1,66\): ([0-9.]+) Standardfehler"))) < 0.06
+assert int(np.floor(_d11)) == int(makros["rvratiodustsig"]) and _d11 - np.floor(_d11) > 0.2 and _d12 < _d11      # Text: "more than 10 standard errors"
+m("rvratiodustsigall", 0, f"{_d12:.1f}")
 m("rvNcandbluerword", 0, wort(makros["Ncandbluer"])); m("rvNcandratioword", 0, wort(makros["Ncandratio"]))
 
 # ---- G-033: Infrarot (NEOWISE) bei den uebrigen zwoelf Kandidaten
@@ -1788,6 +1999,13 @@ assert makros["rvthresholdmax"] == makros["candthresholdmax"]
 fest_ = [nr for nr in range(1, NK + 1) if nr not in lin_weg and nr not in dd_weg and bool(vari_ja[vf.kandidat == nr].iloc[0])]
 m("rvNrobust", 0, wort(len(fest_))); m("rvrobustlist", 0, liste(fest_))
 m("rvNrobustlost", 0, wort(NK - len(fest_)))
+# Nachpruefung R-2: dieselbe Zaehlung mit der robusten Geraden (Zeile c der Tabelle 3) und mit der Geraden bei neu bestimmter Schwankung
+rob_weg = set(var("robuste Gerade durch alle Besuche")[3])
+fest_rob = [nr for nr in range(1, NK + 1) if nr not in rob_weg and nr not in dd_weg and bool(vari_ja[vf.kandidat == nr].iloc[0])]
+m("rvNrobustrob", 0, wort(len(fest_rob))); m("rvrobustroblist", 0, liste(fest_rob))
+assert set(fest_rob) < set(fest_) and 13 in rob_weg            # Text: "... which also rejects candidate 13"
+neu_weg = set(var("Gerade, Schwankung neu bestimmt")[3])
+assert [nr for nr in range(1, NK + 1) if nr not in neu_weg and nr not in dd_weg and bool(vari_ja[vf.kandidat == nr].iloc[0])] == fest_
 
 # ---- G-041: Angaben, die in Kurzfassung und Schluss bisher von Hand standen
 m("thirteenrecovermonths", 0, f"{float(makros['thirteenrecoverdays']) / 30.44:.0f}")
@@ -1898,6 +2116,58 @@ m("rvulmedworst", 0, f"{100 * ul(0) / (n_med * min(effm[(t_, d_)] for t_ in (0.0
 m("rvulmedbest", 0, f"{100 * ul(0) / (n_med * max(effm[(t_, d_)] for t_ in (0.03, 0.05) for d_ in (100, 300))):.3f}")
 m("rveffmedlo", 0, f"{100 * min(effm[(t_, d_)] for t_ in (0.03, 0.05) for d_ in (100, 300)):.0f}")
 m("rveffmedhi", 0, f"{100 * max(effm[(t_, d_)] for t_ in (0.03, 0.05) for d_ in (100, 300)):.0f}")
+
+# ---- Nachpruefung vom 22.12.2026, R-1: Ein Ereignis vergroessert die Streuung des Sterns selbst. Die Grenze fuer die
+# ruhigere Haelfte zaehlt deshalb nur Ereignisse, die gefunden werden UND den Stern unter dem Median lassen
+# (gutachten_streuung_nach_einsetzen.py: derselbe Einsetz-Test mit denselben Zufallszahlen, dazu die Streuung danach).
+snach = pd.read_csv(f"{GZ}/streuung_nach_einsetzen.csv")
+snach = {(round(float(r_.staerke), 4), int(r_.dauer)): r_ for r_ in snach.itertuples()}        # je Gitterpunkt (Tiefe, Dauer)
+vier_ = [(t_, d_) for t_ in (0.03, 0.05) for d_ in (100, 300)]
+for key in vier_ + [(0.03, 30), (0.05, 30)]:
+    r_ = snach[key]
+    assert int(r_.sterne_unter_median) == int(unter_med_q.sum()), key
+    assert abs(r_.trefferquote - effm[key]) < 1e-12, key          # dieselben Einzelergebnisse wie in trefferquote_dunkel.npz
+    assert int(r_.gefunden_und_darunter) + int(r_.gefunden_und_gehoben) == int(r_.gefunden), key
+effs = {key: float(snach[key].trefferquote_streng) for key in vier_}
+m("rveffmedstrictlo", 0, f"{100 * min(effs.values()):.0f}"); m("rveffmedstricthi", 0, f"{100 * max(effs.values()):.0f}")
+m("rvulmedstrict", 0, f"{100 * ul(0) / (n_med * min(effs.values())):.2f}")
+assert abs(100 * ul(0) / (n_med * min(effs.values())) - max(float(snach[key].grenze_streng_prozent) for key in vier_)) < 1e-9
+assert abs(float(makros["rvulmedworst"]) - max(float(snach[key].grenze_prozent) for key in vier_)) < 5e-4
+assert float(makros["rvulmedstrict"]) > 2 * float(makros["rvulmedworst"])     # die strenge Grenze ist deutlich schwaecher
+for name_, da_ in (("hundred", 100), ("threehundred", 300)):
+    w_ = [float(snach[(t_, da_)].anteil_gehoben) for t_ in (0.03, 0.05)]
+    m(f"rvlifted{name_}lo", 0, f"{100 * min(w_):.0f}"); m(f"rvlifted{name_}hi", 0, f"{100 * max(w_):.0f}")
+    f_ = [float(snach[(t_, da_)].faktor_median) for t_ in (0.03, 0.05)]
+    m(f"rvscatterfactor{name_}lo", 0, f"{min(f_):.1f}"); m(f"rvscatterfactor{name_}hi", 0, f"{max(f_):.1f}")
+assert float(makros["rvliftedthreehundredlo"]) > 3 * float(makros["rvliftedhundredhi"])   # Text: lange Ereignisse heben weit mehr Sterne
+# Folgerung: Waeren die Kandidaten solche Ereignisse und gleichmaessig ueber die Sterne des Nenners verteilt, mit welcher
+# Wahrscheinlichkeit laegen dann alle ueber dem Median? (Anteil der GEFUNDENEN Ereignisse, die den Stern darunter lassen)
+for key in vier_:
+    r_ = snach[key]
+    assert abs(float(r_.nenner_trefferquote) - eff[("grau",) + key]) < 1e-12, key      # die Trefferquote des Textes (Abschnitt 4.5)
+    p_ = int(r_.nenner_gefunden_unter_median_nachher) / int(r_.nenner_gefunden)
+    assert abs(float(r_.anteil_gefundener_unter_median) - p_) < 1e-12 and abs(float(r_.wahrscheinlichkeit_alle_kandidaten_darueber) - (1 - p_) ** NK) < 1e-12, key
+pe_ = {da_: [float(snach[(t_, da_)].wahrscheinlichkeit_alle_kandidaten_darueber) for t_ in (0.03, 0.05)] for da_ in (100, 300)}
+assert max(pe_[100]) < 0.0005 and min(pe_[300]) > 0.05                       # Text: "below 0.1%" gegen "8-17%"
+m("rvevenprobhundred", 0, "0.1")
+m("rvevenprobthreehundredlo", 0, f"{100 * min(pe_[300]):.0f}"); m("rvevenprobthreehundredhi", 0, f"{100 * max(pe_[300]):.0f}")
+
+# ---- Nachpruefung R-1: Streuung der 13 Kandidaten ohne die Besuche ihrer Episode (gutachten_streuung_ohne_episode.py)
+so = pd.read_csv(f"{GZ}/streuung_ohne_episode.csv").sort_values("kandidat")
+assert len(so) == NK and (so.kandidat.values == np.arange(1, NK + 1)).all()
+grenze_med = float(med_.grenze_prozent)
+for sp_ in ("ohne_ereignis", "ohne_episode", "ohne_episode_nachbarn", "ohne_tiefe_besuche"):
+    assert (so[sp_] > 1.3 * grenze_med).all(), sp_            # Text: ohne die Episode bleiben alle 13 ueber dem Median
+m("rvcandsigoutmin", 0, f"{so.ohne_episode.min():.2f}"); m("rvcandsigoutmax", 0, f"{so.ohne_episode.max():.2f}")
+assert makros["rvscatmedianeff"] == f"{grenze_med:.2f}"      # derselbe Median wie in Abschnitt 4.2
+halb_ = sorted(set(so.kandidat[so.halbe_reihe < grenze_med]) | set(so.kandidat[so.halbe_zeit < grenze_med]))
+assert 0 < len(halb_) < 5
+m("rvcandhalfquietlist", 0, liste(halb_)); m("rvNcandhalfquietword", 0, wort(len(halb_)))
+w_ = so[so.kandidat.isin(halb_)][["halbe_reihe", "halbe_zeit"]].values
+m("rvcandhalfquietlo", 0, f"{w_.min():.2f}"); m("rvcandhalfquiethi", 0, f"{w_.max():.2f}")
+assert w_.max() < 1.3 * grenze_med                             # Text: "... like the median star"
+# die uebrigen bleiben auch in der halben Reihe deutlich ueber dem Median
+assert (so[~so.kandidat.isin(halb_)][["halbe_reihe", "halbe_zeit"]].values > 1.5 * grenze_med).all()
 
 
 # ---- G-021: Obergrenze, falls Kandidat 13 (schon beim ersten Besuch in der Erholung) als ein tiefes Ereignis zaehlt

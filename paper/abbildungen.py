@@ -372,7 +372,43 @@ def fig_thirteen():
     speichere(fig, "fig_thirteen")
 
 
+# ------------------------------------------- vier der elf "zu unruhigen" Sterne: Gaia und NEOWISE
+# Baustein aus paper/umbau/unruhige/abbildung_unruhige.py (Thread "Tiefe Verdunkelungen unruhiger Sterne pruefen"), post hoc.
+# Daten: daten/unruhige/besuche_gaia_elf.csv und besuche_neowise_elf.csv (unruhige_pruefung.py; Messreihen, nicht im Archiv).
+def fig_restless():
+    """Gaia G, BP, RP je Besuch und NEOWISE W2 fuer die vier Sterne mit der laengsten tiefen Verdunkelung
+    (post hoc, Auftrag vom 22.12.2026). W2 ist nicht skaliert: Flecken lassen im Infraroten etwa ein Drittel
+    der Tiefe in G erwarten."""
+    g = pd.read_csv(f"{DAT}/unruhige/besuche_gaia_elf.csv")
+    n = pd.read_csv(f"{DAT}/unruhige/besuche_neowise_elf.csv")
+    sterne = [5570338906629079936, 3183414542727824896, 4896343707641120384, 864798399559046144]
+    fig, achsen = plt.subplots(2, 2, figsize=(SEITE, 3.6), sharex=True, gridspec_kw={"hspace": 0.07, "wspace": 0.16})
+    for ax, sid, buchstabe in zip(achsen.ravel(), sterne, "abcd"):
+        a, b = g[g.source_id == sid], n[n.source_id == sid]
+        ax.axhline(0, color=GRAU, lw=0.4, zorder=1)
+        ax.plot(jahr(a.zeit), 100 * (a.bp - 1), ls="none", marker="^", ms=2.4, color=BLAU, mew=0, zorder=3)
+        ax.plot(jahr(a.zeit), 100 * (a.rp - 1), ls="none", marker="s", ms=2.2, color=ROT, mew=0, zorder=3)
+        ax.plot(jahr(a.zeit), 100 * (a.g - 1), ls="none", marker="o", ms=2.8, color=TINTE, mew=0, zorder=4)
+        fehler = 100 * (10 ** (0.4 * b.w2_fehler) - 1)
+        ax.errorbar(jahr(b.zeit), 100 * (b.w2_rel - 1), yerr=fehler, ls="none", marker="D", ms=2.8, mfc="white", mec=TINTE,
+                    mew=0.7, ecolor=TINTE, elinewidth=0.5, zorder=5)
+        ax.text(0.97, 0.90, f"{buchstabe}   Gaia DR4 {sid}", transform=ax.transAxes, fontsize=7, ha="right")
+        ax.set_xlim(2013.8, 2024.75); ax.set_xticks(range(2014, 2025, 2)); ax.minorticks_on()
+    for ax in achsen[:, 0]:
+        ax.set_ylabel("Flux, deviation (%)")
+    for ax in achsen[1]:
+        ax.set_xlabel("Year")
+    a0 = achsen[1, 1]
+    for x, marke, farbe, name, voll in ((0.04, "o", TINTE, "$G$", True), (0.13, "^", BLAU, r"$G_\mathrm{BP}$", True),
+                                        (0.25, "s", ROT, r"$G_\mathrm{RP}$", True), (0.37, "D", TINTE, "$W2$", False)):
+        a0.plot([x], [0.10], transform=a0.transAxes, ls="none", marker=marke, ms=2.8, color=farbe, mew=0 if voll else 0.7,
+                mfc=farbe if voll else "white", mec=farbe, clip_on=False)
+        a0.text(x + 0.025, 0.10, name, transform=a0.transAxes, fontsize=7, va="center")
+    fig.subplots_adjust(left=0.062, right=0.993, top=0.985, bottom=0.105)
+    speichere(fig, "fig_restless")
+
+
 if __name__ == "__main__":
-    welche = sys.argv[3:] or ["sample", "efficiency", "candidates", "ensemble", "time", "thirteen"]
+    welche = sys.argv[3:] or ["sample", "efficiency", "candidates", "ensemble", "time", "thirteen", "restless"]
     for name in welche:
         globals()["fig_" + name]()
