@@ -1,0 +1,34 @@
+Vergleich der Zahlenangaben: erster Entwurf gegen überarbeitete Fassung
+  alter Text:  ../paper/main_vor_gutachten.tex
+  neuer Text:  ../paper/main.tex
+
+Zahlen (Makros) definiert: alt 1050, neu 1559; neu hinzugekommen 509, nicht mehr definiert 0
+Im Text benutzt: alt 674, neu 659; in beiden 399; nur neu 260
+
+1. Angaben des ersten Entwurfs, die im neuen Text fehlen: 275
+      2  (Kopf und Kurzfassung)
+      1  Cleaning of single transits
+      4  Visits and usable stars
+      1  Vetting
+      2  Injection and recovery
+      3  Dimmings
+     10  The 13 candidates
+      4  Instrument history
+     12  Occurrence rate
+      3  Upper limits for deep dimmings
+      4  Brightenings
+      8  Trends
+     40  Ensemble test
+      6  Controls
+      5  What are the candidates?
+      2  Sample, cleaning rule, and the search without cleaning
+     56  Stars that satisfy the dimming rule
+    112  Post hoc diagnostics
+
+2. Zahlen mit geändertem Wert: 6
+   Nflagevent: 54 -> 55 (im alten Text: ja, im neuen Text: ja)
+   Nflageventsix: 24 -> 25 (im alten Text: nein, im neuen Text: nein)
+   Nflagother: 1146 -> 1145 (im alten Text: ja, im neuen Text: nein)
+   Nflagothersix: 455 -> 454 (im alten Text: nein, im neuen Text: nein)
+   fflageventseven: 63 -> 62 (im alten Text: ja, im neuen Text: ja)
+   fflageventsix: 44 -> 45 (im alten Text: ja, im neuen Text: nein)

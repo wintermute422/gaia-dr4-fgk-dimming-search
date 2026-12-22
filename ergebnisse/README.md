@@ -26,4 +26,4 @@ Tables and logs written by the programs in [`../code/`](../code/README.md). Logs
 | `aktivitaet*`, `zusammenhaenge.log` | Relation to stellar activity and other properties |
 | `zeit*`, `nachbar_*`, `doppelte_durchgaenge.log` | Traces of the instrument in the data |
 | `sammel_nachtrag.*`, `lauf_*` | Follow-up analyses of the ensemble test |
-| [`gutachten/`](gutachten/) | Robustness checks prompted by the internal review: other thresholds, chance level, comparison with DR3, the stars excluded as too variable |
+| [`gutachten/`](gutachten/) | Robustness checks prompted by the internal review: other thresholds, chance level, comparison with DR3, the stars excluded as too variable; also the numbers dropped or changed since the first draft (`gestrichene_zahlen.csv`, `geaenderte_zahlen.csv`) |

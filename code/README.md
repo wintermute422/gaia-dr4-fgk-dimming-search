@@ -64,5 +64,5 @@ These programs implement the plans in [`../laborbuch/en/`](../laborbuch/en/READM
 | `sammel_nachtrag.py`, `lauf_raender.py`, `lauf_trend.py` | Ensemble test over time, at the edges of the time series, and with a trend removed |
 | `roh_suche.py`, `flag_statistik.py`, `tabbys_stern.py` | Search without cleaning, statistics of the quality flags, Tabby's Star |
 | `paper_daten.py`, `paper_nachtrag.py` | Counts for the paper |
-| `gutachten_*.py` | Robustness checks prompted by the internal review of the first draft (labels G-001 to G-049 in the comments refer to its findings) |
+| `gutachten_*.py` | Robustness checks prompted by the internal review of the first draft (labels G-001 to G-049 in the comments refer to its findings); `gutachten_gestrichene_zahlen.py` lists the numbers dropped or changed since the first draft |
 | `readme_grafiken.py` | The figures of the main page |

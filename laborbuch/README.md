@@ -29,3 +29,4 @@ Das Laborbuch hält fest, was wann gemacht wurde, was schiefging und warum welch
 | [2026-12-19, Läufe](2026-12-19_eigentliche_laeufe.md) | Die eigentlichen Läufe über alle 40.805 Sterne |
 | [2026-12-19, Kandidaten](2026-12-19_einzelansicht_13_kandidaten.md) | Einzelansicht der 13 Kandidaten |
 | [2026-12-19, Paper](2026-12-19_paper_erster_entwurf.md) | Erster vollständiger Entwurf des Papers |
+| [2026-12-21](2026-12-21_ueberarbeitung_nach_gutachten.md) | Das Paper nach dem Gutachten: Nachprüfung, Berichtigungen, Gestrichenes, offene Entscheidungen |
