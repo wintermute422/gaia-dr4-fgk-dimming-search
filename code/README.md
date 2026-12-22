@@ -65,4 +65,5 @@ These programs implement the plans in [`../laborbuch/en/`](../laborbuch/en/READM
 | `roh_suche.py`, `flag_statistik.py`, `tabbys_stern.py` | Search without cleaning, statistics of the quality flags, Tabby's Star |
 | `paper_daten.py`, `paper_nachtrag.py` | Counts for the paper |
 | `gutachten_*.py` | Robustness checks prompted by the internal review of the first draft (labels G-001 to G-049 in the comments refer to its findings); `gutachten_gestrichene_zahlen.py` lists the numbers dropped or changed since the first draft |
+| `unruhige_abruf.py`, `unruhige_pruefung.py`, `unruhige_gruppen.py` | Vetting of the eleven deep dimmings among the stars excluded as too variable: retrieval of ASAS-SN, TESS, NEOWISE and DR3 data, the quantities per star, and the comparison of space motions with young moving groups |
 | `readme_grafiken.py` | The figures of the main page |

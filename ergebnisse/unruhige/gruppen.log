@@ -1,0 +1,12 @@
+NACHTRAEGLICH (post hoc), Auftrag vom 22.12.2026.
+Wirksamer Nenner mit Radialgeschwindigkeit: 21098 Sterne; davon mit einer Gruppe innerhalb von 3 km/s und 4 Streuungen im Ort: 141 (0.67 %)
+  je Gruppe: {'HYA': 38, 'ABDMG': 36, 'CBER': 20, 'COL': 19, 'CARN': 7, 'CAR': 6, 'THA': 4, 'betaPMG': 4, 'LCC': 4, 'OCT': 3, 'UCL': 2, 'XFOR': 2, 'UMA': 1, 'TAU': 1}
+Die elf Sterne: 6 mit Radialgeschwindigkeit und ohne auffaellige Streuung (Streuung unter dem Doppelten des Fehlers); davon mit einer Gruppe: 4
+   5570338906629079936 ['COL']
+   3183414542727824896 keine
+   2580008196400260224 keine
+   65119748682966912 ['ABDMG']
+   4896343707641120384 ['COL']
+   3224016964521247616 ['COL']
+Wahrscheinlichkeit, bei 6 Sternen des Nenners zufaellig mindestens 4 solche zu ziehen: 3e-08
+'Zu unruhige' Sterne, die die Filter bestehen, mit Radialgeschwindigkeit: 212; davon mit einer Gruppe: 59 (27.8 %)

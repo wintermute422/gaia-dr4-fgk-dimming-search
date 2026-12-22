@@ -27,3 +27,4 @@ Tables and logs written by the programs in [`../code/`](../code/README.md). Logs
 | `zeit*`, `nachbar_*`, `doppelte_durchgaenge.log` | Traces of the instrument in the data |
 | `sammel_nachtrag.*`, `lauf_*` | Follow-up analyses of the ensemble test |
 | [`gutachten/`](gutachten/) | Robustness checks prompted by the internal review: other thresholds, chance level, comparison with DR3, the stars excluded as too variable; also the numbers dropped or changed since the first draft (`gestrichene_zahlen.csv`, `geaenderte_zahlen.csv`) |
+| [`unruhige/`](unruhige/) | Vetting of the eleven deep dimmings among the stars excluded as too variable: quantities per star (`pruefung.csv`), moving groups (`gruppen.log`), VSX and ROSAT matches, one sheet per star (`alle_elf.pdf`) |

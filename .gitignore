@@ -54,3 +54,11 @@ paper/quellen/bib_index.json
 /gutachten/
 paper/umbau/
 *_vor_gutachten*
+
+# Einzelpruefung der elf "zu unruhigen" Sterne: geladene Messreihen fremder
+# Dienste (neu ladbar mit code/unruhige_abruf.py)
+daten/unruhige/asassn/
+daten/unruhige/tess/
+daten/unruhige/neowise/
+daten/unruhige/gaia/
+daten/unruhige/besuche_*.csv
