@@ -84,8 +84,8 @@ The working language is German, so file names, program comments and logs are too
 ## Reproduce it
 
 ```bash
-git clone https://github.com/wintermute422/gaia-dr4-quiet-star-anomalies.git
-cd gaia-dr4-quiet-star-anomalies
+git clone https://github.com/wintermute422/gaia-dr4-fgk-dimming-search.git
+cd gaia-dr4-fgk-dimming-search
 pip install -r requirements.txt
 cd code
 python test_kuenstlich.py     # test of the search on invented light curves, no download needed
@@ -99,7 +99,7 @@ This is an independent research project by **Christian O. Menz** ([ORCID 0009-00
 
 The plans, programs, literature survey, data analysis and paper drafts were produced with the AI system Claude (Anthropic) under his direction. He defined the question, approved the plans, made the decisions recorded in the lab notebook and is responsible for the content.
 
-Corrections and questions are welcome as [issues](https://github.com/wintermute422/gaia-dr4-quiet-star-anomalies/issues).
+Corrections and questions are welcome as [issues](https://github.com/wintermute422/gaia-dr4-fgk-dimming-search/issues).
 
 ## Citing, reuse and acknowledgements
 
