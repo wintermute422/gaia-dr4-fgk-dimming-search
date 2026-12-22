@@ -14,8 +14,18 @@ Teil 1 (N-1), je Stern:
   c) ASAS-SN (V-Band): je Beobachtungssaison (Luecken ueber 60 Tage trennen)
      das Mittel und die Rotationswelle (Sinus, Periode innerhalb von +-5 % um
      die Periode des Sterns gesucht), mit Vertauschungstest (300 Vertauschungen
-     der Messwerte, dieselbe Periodensuche).
-Teil 2 (N-2): 3224016964521247616 in Gaia, ASAS-SN und NEOWISE. Dazu eine
+     der Messwerte, dieselbe Periodensuche). Pruefgroesse ist seit der dritten
+     Nachpruefung (D-2) der Anteil der Streuung, den die beste Welle erklaert;
+     die fruehere Pruefgroesse (groesster Hub im Suchbereich) steht zum
+     Vergleich in einordnung_saisons.csv (Spalten hub_groesster_*,
+     vertauschungen_groesser_hub).
+Teil 2 (N-2): 3224016964521247616 in Gaia, ASAS-SN und NEOWISE. ACHTUNG:
+     Dieser Teil vergleicht einzelne Gaia-Durchgaenge mit dem Median der
+     ASAS-SN-Messungen in +-20 Tagen und mit einer zwischen Gaia-Besuchen
+     interpolierten Helligkeit, also OHNE die Rotationsphase. Der daraus
+     gezogene Schluss ("von ASAS-SN und NEOWISE nicht bestaetigt") ist
+     zurueckgenommen (dritte Nachpruefung, D-1); die Rechnung mit Phase steht
+     in unruhige_rotationsphase.py. Teil 2 bleibt als Beleg stehen. Dazu eine
      Gegenprobe mit dem Begleiter 3224017823514705920 (34 Bogensekunden): das
      Verhaeltnis Stern/Begleiter in denselben Gaia-Durchgaengen und in
      denselben ASAS-SN-Aufnahmen. Die ASAS-SN-Messreihe des Begleiters holt
@@ -70,6 +80,7 @@ HIP = 1246567017319487104
 RNG = np.random.default_rng(20261222)
 LOG = []
 ZAHLEN = {}
+WELLE_ALT = {}
 
 
 def sag(text=""):
@@ -92,28 +103,44 @@ def asassn(sid):
 
 
 def welle(t, y, kam, p0, suche=SUCHE, n_perm=N_PERM, gitter=None):
-    """Sinus mit Kamera-Nullpunkten; groesste Welle im Periodengitter und Vertauschungstest.
+    """Sinus mit Kamera-Nullpunkten; beste Welle im Periodengitter und Vertauschungstest.
 
     y: Fluss geteilt durch den Median der Kamera in der Saison. Rueckgabe: Spitze-Spitze (Bruchteil),
-    Periode, Anzahl Vertauschungen mit mindestens so grosser Welle, Reststreuung, Anpassung (A, B, Nullpunkte).
+    Periode, Anzahl Vertauschungen mit mindestens so grossem Wert der Pruefgroesse, Reststreuung, Anpassung
+    (A, B, Nullpunkte), Kameras.
+
+    Pruefgroesse seit der dritten Nachpruefung (D-2, 22.12.2026): der Anteil der Quadratsumme um die
+    Kamera-Nullpunkte, den der Sinus erklaert; die beste Periode ist die mit dem groessten Anteil. Bis dahin
+    galt der groesste Hub im Gitter. Der Hub kann dort gross werden, wo die Messungen die Phasen ungleich
+    abdecken, ohne dass die Welle viel erklaert. Die alte Pruefgroesse wird mit denselben Vertauschungen
+    weiter mitgerechnet und steht in WELLE_ALT (Hub, Periode, Anzahl).
     """
     kameras = sorted(set(kam))
     null = np.stack([(kam == k).astype(float) for k in kameras], axis=1)
     if gitter is None:
         gitter = p0 * (1.0 + np.linspace(-suche, suche, 101))
     perm = np.stack([y[RNG.permutation(len(y))] for _ in range(n_perm)], axis=1) if n_perm else None
-    best, best_perm = (-1.0, None, None, None), np.zeros(n_perm)
+    q0 = np.linalg.qr(null)[0]
+    rss0 = float(np.sum(y ** 2) - np.sum((q0.T @ y) ** 2))
+    rss0_perm = np.sum(perm ** 2, axis=0) - np.sum((q0.T @ perm) ** 2, axis=0) if n_perm else None
+    best, best_perm = (-1.0, None, None, None, None), np.zeros(n_perm)
+    alt, alt_perm = (-1.0, None), np.zeros(n_perm)
     for p in gitter:
         x = np.column_stack([np.sin(2 * np.pi * t / p), np.cos(2 * np.pi * t / p), null])
         pinv = np.linalg.pinv(x)
         b = pinv @ y
         amp = 2 * float(np.hypot(b[0], b[1]))
-        if amp > best[0]:
-            best = (amp, float(p), b, float(np.std(y - x @ b, ddof=x.shape[1])))
+        erkl = 1.0 - float(np.sum((y - x @ b) ** 2)) / rss0
+        if erkl > best[0]:
+            best = (erkl, float(p), b, float(np.std(y - x @ b, ddof=x.shape[1])), amp)
+        if amp > alt[0]:
+            alt = (amp, float(p))
         if n_perm:
             bp = pinv @ perm
-            best_perm = np.maximum(best_perm, 2 * np.hypot(bp[0], bp[1]))
-    return best[0], best[1], int((best_perm >= best[0]).sum()) if n_perm else -1, best[3], best[2], kameras
+            best_perm = np.maximum(best_perm, 1.0 - np.sum((perm - x @ bp) ** 2, axis=0) / rss0_perm)
+            alt_perm = np.maximum(alt_perm, 2 * np.hypot(bp[0], bp[1]))
+    WELLE_ALT.update(hub=alt[0], periode=alt[1], anzahl=int((alt_perm >= alt[0]).sum()) if n_perm else -1, erklaert=best[0])
+    return best[4], best[1], int((best_perm >= best[0]).sum()) if n_perm else -1, best[3], best[2], kameras
 
 
 def saisons(sid, d, p0):
@@ -130,7 +157,9 @@ def saisons(sid, d, p0):
         zeilen.append({"source_id": sid, "saison": int(s), "von": float(x.t.min()), "bis": float(x.t.max()), "messungen": len(x),
                        "kameras": "+".join(sorted(set(kam))), "bezugskamera": haupt,
                        "mittel_prozent": 100 * (float(h.flux.median()) / bezug - 1) if len(h) >= 6 else np.nan,
-                       "welle_prozent": 100 * amp, "periode": p, "vertauschungen_groesser": k, "reststreuung_prozent": 100 * rest})
+                       "welle_prozent": 100 * amp, "periode": p, "vertauschungen_groesser": k, "reststreuung_prozent": 100 * rest,
+                       "erklaert_prozent": 100 * WELLE_ALT["erklaert"], "hub_groesster_prozent": 100 * WELLE_ALT["hub"],
+                       "hub_groesster_periode": WELLE_ALT["periode"], "vertauschungen_groesser_hub": WELLE_ALT["anzahl"]})
     return pd.DataFrame(zeilen)
 
 
@@ -145,11 +174,16 @@ def teil1(a, un):
         nb, innen = [], []
         gr = np.concatenate([[0], np.cumsum(np.diff(e[np.isfinite(e.g)].zeit.values) > bk.suche.PAAR_STUNDEN / 24.0)])
         eg = e[np.isfinite(e.g)].assign(gruppe=gr)
+        # D-4 (f): Die Einzelmessungen stehen in bk.einzeln gegen den Median aller Durchgaenge, die Besuche gegen den Median
+        # der Besuche. Hier werden die Einzelmessungen auf den Normalwert der Besuche umgerechnet, damit beide vergleichbar sind.
+        norm = float(np.nanmedian(1 + eg.groupby("gruppe").g.median().values / 100.0))
         for i in tief:
             andere = b[(np.abs(b.zeit - b.zeit[i]) <= FENSTER) & (b.index != i)]
             nb.append(float(andere.g.median()) if len(andere) else np.nan)
             m = eg[np.abs(eg.zeit - b.zeit[i]) < 0.6]
-            innen.append((float(b.zeit[i]), [round(float(v), 1) for v in m.g.values], 24 * float(m.zeit.max() - m.zeit.min())))
+            mg = 100.0 * ((1 + m.g.values / 100.0) / norm - 1.0)
+            assert abs(float(np.median(mg)) - float(b.g[i])) < 0.01, (sid, float(np.median(mg)), float(b.g[i]))
+            innen.append((float(b.zeit[i]), [round(float(v), 1) for v in mg], 24 * float(m.zeit.max() - m.zeit.min())))
         spanne = max((max(v) - min(v) for _, v, _ in innen if len(v) > 1), default=np.nan)
         im_fenster = b[[bool((np.abs(b.zeit[tief] - z) <= FENSTER).any()) for z in b.zeit]]
         flach = im_fenster[im_fenster.g >= TIEF]
@@ -223,7 +257,7 @@ def teil1(a, un):
             zeile["frueh_w2_abstand_max_sigma"] = sig_max
         for tag, werte, stunden in innen:
             if len(werte) > 1:
-                sag(f"   Einzelmessungen im Besuch von Tag {tag:.0f}: {werte} % innerhalb von {stunden:.1f} Stunden")
+                sag(f"   Einzelmessungen im Besuch von Tag {tag:.0f} (gegen den Normalwert der Besuche): {werte} % innerhalb von {stunden:.1f} Stunden")
         d = asassn(sid)
         if d is None or not np.isfinite(p0):
             sag("   ASAS-SN: keine Daten")
@@ -599,7 +633,8 @@ def main():
     a = pd.read_pickle(tq.SPEICHER)
     sag("NACHTRAEGLICH (post hoc), 22.12.2026: Einordnung der tiefen Besuche der elf ausgeschlossenen Sterne")
     sag(f"Festlegungen: tief = mehr als {abs(TIEF):.0f} % unter dem Normalwert in G; Nachbarbesuche +-{FENSTER:.0f} Tage; ASAS-SN-Saisons durch Luecken ueber "
-        f"{LUECKE:.0f} Tage getrennt, mindestens {MIN_SAISON} Messungen; Periodensuche +-{100 * SUCHE:.0f} %; {N_PERM} Vertauschungen")
+        f"{LUECKE:.0f} Tage getrennt, mindestens {MIN_SAISON} Messungen; Periodensuche +-{100 * SUCHE:.0f} %; {N_PERM} Vertauschungen; "
+        f"Pruefgroesse: erklaerter Anteil der Streuung (bis zur dritten Nachpruefung: groesster Hub)")
     if "--abruf" in sys.argv:
         hole_begleiter()
     t = teil1(a, un)

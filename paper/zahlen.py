@@ -1763,10 +1763,11 @@ _PERM = 3                                                                       
 
 def _klasse(r):
     """M: auch die uebrigen Besuche innerhalb von 90 Tagen liegen mehr als 6 % zu tief (monatelang); R: sie tun es nicht
-    (Rotationsminima); O: es gibt keine uebrigen Besuche (offen); U: von ASAS-SN und NEOWISE nicht bestaetigt.
-    Die Schwelle von 6 % ist nachtraeglich und in Kenntnis der Werte gewaehlt; sie liegt in der Luecke zwischen -8,0 und -4,5 %."""
-    if int(r.source_id) == _N2:
-        return "U"
+    (Rotationsminima); O: es gibt keine uebrigen Besuche (offen).
+    Die Schwelle von 6 % ist nachtraeglich und in Kenntnis der Werte gewaehlt; sie liegt in der Luecke zwischen -8,0 und -4,5 %.
+    Bis zur dritten Nachpruefung (D-1, 22.12.2026) gab es eine vierte Klasse U ("von ASAS-SN und NEOWISE nicht bestaetigt") fuer
+    den Stern _N2. Sie beruhte auf einem Vergleich ohne Rotationsphase und ist zurueckgenommen: Der Stern faellt nach der Regel
+    unter O (code/unruhige_rotationsphase.py)."""
     if r.fenster_nicht_tief == 0:
         return "O"
     return "M" if r.fenster_nicht_tief_median_prozent < -6.0 else "R"
@@ -1774,7 +1775,7 @@ def _klasse(r):
 
 _eo["klasse"] = [_klasse(r) for r in _eo.itertuples()]
 _M, _R, _O = (_eo[_eo.klasse == k] for k in "MRO")
-assert (len(_M), len(_R), len(_O)) == (4, 5, 1)
+assert (len(_M), len(_R), len(_O)) == (4, 5, 2) and set(_O.source_id) == {2580008196400260224, _N2}
 assert _M.fenster_nicht_tief_median_prozent.max() < -7.9 and _R.fenster_nicht_tief_median_prozent.min() > -4.6          # die Luecke
 assert set(_M.source_id) == {5570338906629079936, 3183414542727824896, 4896343707641120384, 864798399559046144}           # die vier der Abb. E.2
 assert _M.folge_bis_zum_letzten_besuch.all()
@@ -1786,14 +1787,19 @@ m("einrotdlo", 0, f"{-_R.fenster_nicht_tief_median_prozent.min():.0f}"); m("einr
 assert _R.fenster_nicht_tief_median_prozent.max() > 0
 _Ra = _R[_R.asassn_tiefe_besuche_darin > 0]                                    # ASAS-SN-Saison enthaelt die tiefen Besuche
 _Rs, _Rn = _Ra[_Ra.asassn_vertauschungen <= _PERM], _Ra[_Ra.asassn_vertauschungen > _PERM]
-assert (len(_Ra), len(_Rs), len(_Rn)) == (4, 3, 1)
+assert (len(_Ra), len(_Rs), len(_Rn)) == (4, 4, 0)
 m("einNrotasassn", 0, wort(len(_Rs)))
 m("einrotwavelo", 0, f"{_Rs.asassn_welle_prozent.min():.0f}"); m("einrotwavehi", 0, f"{_Rs.asassn_welle_prozent.max():.0f}")
-m("einrotwavens", 0, f"{_Rn.asassn_welle_prozent.iloc[0]:.0f}")
 _es = pd.read_csv(f"{ERG}/unruhige/einordnung_saisons.csv")
-_spaeter = _es[(_es.source_id == int(_Rn.source_id.iloc[0])) & (_es.vertauschungen_groesser <= _PERM)]
-assert len(_spaeter) == 1
-m("einrotwavenslater", 0, f"{_spaeter.welle_prozent.iloc[0]:.0f}"); m("einrotwavensnights", 0, f"{int(_es[(_es.source_id == int(_Rn.source_id.iloc[0])) & (_es.von == _Rn.asassn_von.iloc[0])].messungen.iloc[0])}")
+# D-2: Pruefgroesse ist der Anteil der Streuung, den die beste Welle erklaert. Mit der frueheren Pruefgroesse (groesster Hub im
+# Suchbereich) war die Welle eines der vier Sterne in der Saison der tiefen Besuche nicht belegt; beide stehen in der Tabelle.
+_FRUEH_R = 3402663135604113920
+_d2 = _es[(_es.source_id == _FRUEH_R) & (_es.von == float(_Rs[_Rs.source_id == _FRUEH_R].asassn_von.iloc[0]))].iloc[0]
+assert int(_d2.vertauschungen_groesser) == 0 and int(_d2.vertauschungen_groesser_hub) > _PERM and int(_d2.messungen) == 20
+assert f"{_d2.welle_prozent:.0f}" == makros["einrotwavehi"]
+_alt_anders = _es[((_es.vertauschungen_groesser <= _PERM) != (_es.vertauschungen_groesser_hub <= _PERM)) & _es.source_id.isin(_eo.source_id)]
+m("einNpermchanged", 0, wort(len(_alt_anders))); m("einNpermseasons", 0, f"{int(_es.source_id.isin(_eo.source_id).sum())}")
+m("einpermoldcount", 0, f"{int(_d2.vertauschungen_groesser_hub)}"); m("einpermnights", 0, f"{int(_d2.messungen)}"); m("einpermexpl", 0, f"{_d2.erklaert_prozent:.0f}")
 _hip = _R[_R.source_id == 1246567017319487104]
 assert len(_hip) == 1 and not np.isfinite(_hip.asassn_welle_prozent.iloc[0])
 _hub = [_ez[f"n4_s{s_}_hub_{k}"] for s_ in (23, 50) for k in ("min", "max")]
@@ -1811,11 +1817,11 @@ m("einsimhours", 0, f"{24 * abs(_si.asassn_gleichzeitig_tage.iloc[0]):.0f}")
 # Der zweite der elf Sterne mit tiefen Besuchen vor der zweiten Enteisung, in denselben Wochen wie beim unbestaetigten Stern:
 # hier stimmen ASAS-SN (eine Nacht gleicher Rotationsphase) und NEOWISE (Steigung mit und ohne fruehe Epochen) mit Gaia ueberein.
 _fr = _eo[_eo.frueh_w2_alle.notna()]
-assert len(_fr) == 2 and set(_fr.klasse) == {"U", "R"}
+assert len(_fr) == 2 and set(_fr.klasse) == {"O", "R"}
 _tage_frueh = [float(x_) for r_ in _fr.itertuples() for x_ in str(r_.tage).split()]
 assert len(_tage_frueh) == 5 and min(_tage_frueh) > 1870 and max(_tage_frueh) < 1935                                       # Februar bis April 2015
 _fr = _fr[_fr.klasse == "R"].iloc[0]
-assert int(_fr.source_id) == int(_Rn.source_id.iloc[0]) and _fr.frueh_tiefe_durchgaenge_max == 1 and _fr.tiefe_besuche == 2
+assert int(_fr.source_id) == _FRUEH_R and _fr.frueh_tiefe_durchgaenge_max == 1 and _fr.tiefe_besuche == 2
 assert abs(_fr.asassn_phasengleich_umlaeufe - round(_fr.asassn_phasengleich_umlaeufe)) <= 0.1 and abs(_fr.asassn_phasengleich_tage) <= 3
 assert abs(_fr.gaia_phasengleich_tag - max(float(x_) for x_ in str(_fr.tage).split())) < 1 and _fr.asassn_phasengleich_tage < 0   # vor dem zweiten tiefen Besuch
 assert f"{_fr.frueh_w2_alle:.2f}" == f"{_fr.frueh_w2_spaet:.2f}" and _fr.frueh_w2_abstand_max_sigma < 2                    # Text: "the same"
@@ -1841,7 +1847,7 @@ assert len(_kh) == 3 and _kh_as.min() > 5.0 and _kh_ga.max() < 1.65
 assert ((_kh.herbst_asassn_min > 0) == (_kh.herbst_asassn_max > 0)).all() and (_kh.herbst_asassn_min > 0).sum() == 2      # zwei darueber, einer darunter
 m("einNautumncand", 0, wort(len(_kh))); m("einautumnaslo", 0, f"{_kh_as.min():.0f}"); m("einautumnashi", 0, f"{_kh_as.max():.0f}")
 m("einautumngaia", 0, f"{_kh_ga.max():.1f}"); m("einautumnvlo", 0, f"{_kh.v_median.min():.1f}"); m("einautumnvhi", 0, f"{_kh.v_median.max():.1f}")
-_o = _O.iloc[0]
+_o = _O[_O.source_id == 2580008196400260224].iloc[0]                           # der erste der zwei offenen Sterne
 assert abs(_o.umlaeufe_zwischen_den_beiden - round(_o.umlaeufe_zwischen_den_beiden)) < 0.05 and _o.asassn_vertauschungen <= _PERM and 300 < _o.asassn_abstand_tage < 450
 m("einopencycles", 0, f"{_o.umlaeufe_zwischen_den_beiden:.2f}"); m("einopenwave", 0, f"{_o.asassn_welle_prozent:.0f}")
 m("einopenprevious", 0, f"{-_o.vorher_500_median_prozent:.0f}"); m("einopenneo", 0, f"{-_o.neowise_nah_prozent:.1f}"); m("einopenneoerr", 0, f"{_o.neowise_nah_fehler:.1f}")
@@ -1849,60 +1855,128 @@ m("einopenneoexp", 0, f"{-_o.neowise_nah_erwartet:.1f}"); m("einopenneohours", 0
 assert (_o.neowise_nah_prozent - _o.neowise_nah_erwartet) / _o.neowise_nah_fehler > 3
 assert int(_o.fenster_besuche) == 2 and abs(max(float(x) for x in str(_o.tage).split()) - _o.letzter_besuch) < 1   # Text: "the last two of its series"
 m("einopendays", 0, f"{float(str(_o.tage).split()[1]) - float(str(_o.tage).split()[0]):.0f}")
-# N-2: der nicht bestaetigte Stern
-assert int(_ez.n2_fruehe_besuche) == 5 and int(_ez.n2_unterschied_frueh_n) == 4
-m("einNearly", 0, wort(int(_ez.n2_fruehe_besuche))); m("einearlylo", 0, f"{-_ez.n2_fruehe_max:.0f}"); m("einearlyhi", 0, f"{-_ez.n2_fruehe_min:.0f}")
-m("einNearlyasassn", 0, wort(int(_ez.n2_unterschied_frueh_n)))
-m("einNlate", 0, f"{int(_ez.n2_unterschied_spaet_n)}")
-assert _ez.n2_unterschied_frueh_min > 1.5 * _ez.n2_unterschied_spaet_max
-# Gegenprobe mit dem Begleiter: Gaia minus ASAS-SN fuer den Stern, den Begleiter und ihr Verhaeltnis, Nullpunkt aus den spaeteren Besuchen
-assert int(_ez.n2_verh_tief_n) == 2 and int(_ez.n2_tief_besuche) == 3 and int(_ez.n2_verh_flach_n) == 2 and int(_ez.n2_verh_spaet_n) == int(_ez.n2_unterschied_spaet_n)
-assert int(_ez.n2_tief_durchgaenge_max) == 1                                    # Text: "of one transit each"
-m("einNdeep", 0, wort(int(_ez.n2_tief_besuche))); m("einNdeepasassn", 0, wort(int(_ez.n2_verh_tief_n)))
-m("eindiffdeeplo", 0, f"{_ez.n2_stern_tief_min:.0f}"); m("eindiffdeephi", 0, f"{_ez.n2_stern_tief_max:.0f}")
-m("einratiodeeplo", 0, f"{_ez.n2_verh_tief_min:.0f}"); m("einratiodeephi", 0, f"{_ez.n2_verh_tief_max:.0f}")
-m("eindifflate", 0, f"{_ez.n2_stern_spaet_max:.1f}"); m("einratiolate", 0, f"{_ez.n2_verh_spaet_max:.1f}")
-assert _ez.n2_stern_tief_min > 2 * _ez.n2_stern_spaet_max and _ez.n2_verh_tief_min > 2 * _ez.n2_verh_spaet_max
-assert abs(_ez.n2_stern_tief_min - _ez.n2_unterschied_frueh_max) < 6 and abs(_ez.n2_stern_spaet_max - _ez.n2_unterschied_spaet_max) < 0.5    # beide Rechnungen stimmen ueberein
-m("eindiffshallowlo", 0, f"{_ez.n2_stern_flach_min:.0f}"); m("eindiffshallowhi", 0, f"{_ez.n2_stern_flach_max:.0f}")
-m("eincompshallowlo", 0, f"{_ez.n2_begl_flach_min:.0f}"); m("eincompshallowhi", 0, f"{_ez.n2_begl_flach_max:.0f}")
-m("einratioshallow", 0, f"{_ez.n2_verh_flach_max:.1f}"); m("eincomplate", 0, f"{_ez.n2_begl_spaet_max:.1f}")
-assert _ez.n2_begl_flach_vorzeichen < 0 and _ez.n2_begl_flach_max <= _ez.n2_begl_spaet_max and _ez.n2_stern_flach_min > 1.5 * _ez.n2_stern_spaet_max
-assert _ez.n2_verh_flach_max < _ez.n2_verh_spaet_streuung                       # Text: "the ratio agrees"
-m("einNpairimages", 0, f"{int(_ez.n2_paar_bilder)}")
+# N-2 / D-1: der zweite offene Stern (3224016964521247616) mit Rotationsphase (code/unruhige_rotationsphase.py, NACHTRAEGLICH).
+# Die zweite Nachpruefung hatte seine tiefen Durchgaenge mit dem Median der ASAS-SN-Naechte in +-20 Tagen und mit einer zwischen
+# Gaia-Besuchen interpolierten Helligkeit verglichen und daraus "nicht bestaetigt, vermutlich Messfehler" geschlossen. Das ist
+# zurueckgenommen (dritte Nachpruefung, D-1): Die Durchgaenge liegen im Minimum der Rotationswelle, die Naechte nicht.
+_rz = pd.read_csv(f"{ERG}/unruhige/rotationsphase_zahlen.csv").set_index("groesse").wert
+_o2 = _O[_O.source_id == _N2].iloc[0]
+assert int(_o2.fenster_nicht_tief) == 0                                         # Regel: kein anderer Besuch innerhalb von 90 Tagen -> offen
+m("einNopen", 0, wort(len(_O))); m("einNopencap", 0, wort(len(_O), True))
+assert int(_ez.n2_fruehe_besuche) == 5 and int(_ez.n2_tief_besuche) == 3 and int(_ez.n2_tief_durchgaenge_max) == 1   # Text: "of one transit each"
+m("einNdeep", 0, wort(int(_ez.n2_tief_besuche)))
 m("eindeepglo", 0, f"{-_ez.n2_gaia_tief_max:.0f}"); m("eindeepghi", 0, f"{-_ez.n2_gaia_tief_min:.0f}")
 m("eindeepbplo", 0, f"{-_ez.n2_bp_tief_max:.0f}"); m("eindeepbphi", 0, f"{-_ez.n2_bp_tief_min:.0f}")
 m("eindeeprplo", 0, f"{-_ez.n2_rp_tief_max:.0f}"); m("eindeeprphi", 0, f"{-_ez.n2_rp_tief_min:.0f}")
+# Kalendertage der drei tiefen Durchgaenge (Tag 1826,0 = 1.1.2015, 0 Uhr): 20. Februar, 21. Maerz, 13. April 2015
+_tt = [float(_rz[f"tief{i}_tag"]) for i in (1, 2, 3)]                             # genaue Zeiten; einordnung.csv hat sie nur auf ganze Tage
+assert [round(t_) for t_ in _tt] == sorted(int(x) for x in str(_eo[_eo.source_id == _N2].tage.iloc[0]).split())
+_kal = [(pd.Timestamp("2015-01-01") + pd.Timedelta(days=t_ - 1826.0)) for t_ in _tt]
+assert len(_tt) == 3 and [(k_.month, k_.day) for k_ in _kal] == [(2, 20), (3, 21), (4, 13)] and _tt[2] < 1979
 _vsxb = float(kat[kat.source_id == _N2].vsx_periode_tage.iloc[0])                # VSX-Eintrag am Ort des Begleiters
 assert 3.10 <= _vsxb <= 3.16 and isinstance(kat[kat.source_id == _N2].vsx_abstand_hinweis.iloc[0], str)
 m("einvsxcompperiod", 0, f"{_vsxb:.2f}")
-# Text: "the third visit, three weeks after the second": Abstand 2. zum 3. tiefen Besuch
-_tt = sorted(float(x) for x in str(_eo[_eo.source_id == _N2].tage.iloc[0]).split())
-assert len(_tt) == 3 and 18 < _tt[2] - _tt[1] < 25 and 1860 < _tt[0] < 1890 and _tt[2] < 1979
 m("einvcompasassn", 0, f"{_ez.n2_v_asassn_begl:.2f}"); m("einvcomp", 0, f"{_ez.n2_v_begl:.2f}")
 assert abs(_ez.n2_v_asassn_begl - _ez.n2_v_begl) < 0.1 and _ez.n2_v_asassn - _ez.n2_v_asassn_begl > 0.1
-_bper = [(_ez[f"n2_begl_saison{i}_periode"], _ez[f"n2_begl_saison{i}_perm"]) for i in range(1, 5)]
-assert all(k_ <= _PERM for _, k_ in _bper)                                      # Text: "in all four seasons"
-m("eincompperiodlo", 0, f"{min(p_ for p_, _ in _bper):.2f}"); m("eincompperiodhi", 0, f"{max(p_ for p_, _ in _bper):.2f}")
-m("einneoexpone", 0, f"{-_ez.n2_w2_frueh1_erwartet:.1f}"); m("einneomeasone", 0, f"{abs(_ez.n2_w2_frueh1_gemessen):.1f}"); m("einneoerrone", 0, f"{_ez.n2_w2_frueh1_fehler:.1f}")
-assert abs(_ez.n2_w2_frueh1_gemessen) < 0.05                                    # gedruckt als 0.0
-m("einslopeall", 0, f"{_ez.n2_w2_alle:.2f}"); m("einslopeallerr", 0, f"{_ez.n2_w2_alle_f:.2f}")
-m("einNnights", 0, f"{int(_ez.n2_asassn_naechte_frueh)}"); m("einnightlow", 0, f"{-_ez.n2_asassn_tiefste_nacht_frueh:.1f}"); m("einnightsecond", 0, f"{-_ez.n2_asassn_zweittiefste_frueh:.1f}")
-assert int(_ez.n2_asassn_naechte_ueber_5) == 1
-m("einneosigone", 0, f"{_ez.n2_w2_frueh1_sigma:.1f}"); m("einneosigtwo", 0, f"{_ez.n2_w2_frueh2_sigma:.1f}")
-m("einneoexptwo", 0, f"{-_ez.n2_w2_frueh2_erwartet:.1f}"); m("einneomeastwo", 0, f"{-_ez.n2_w2_frueh2_gemessen:.1f}"); m("einneoerrtwo", 0, f"{_ez.n2_w2_frueh2_fehler:.1f}")
-assert min(_ez.n2_w2_frueh1_sigma, _ez.n2_w2_frueh2_sigma) > 3
-m("einslopelate", 0, f"{_ez.n2_w2_spaet:.2f}"); m("einslopelateerr", 0, f"{_ez.n2_w2_spaet_f:.2f}"); m("einNslopelate", 0, wort(int(_ez.n2_w2_spaet_n)))
-m("einvasassn", 0, f"{_ez.n2_v_asassn:.2f}"); m("einvstar", 0, f"{_ez.n2_v_stern:.2f}"); m("einvpair", 0, f"{_ez.n2_v_paar:.2f}")
-assert abs(_ez.n2_v_asassn - _ez.n2_v_stern) < 0.1 and _ez.n2_v_asassn - _ez.n2_v_paar > 0.6
+m("einvasassn", 0, f"{_ez.n2_v_asassn:.2f}"); m("einvstar", 0, f"{_ez.n2_v_stern:.2f}")
+assert abs(_ez.n2_v_asassn - _ez.n2_v_stern) < 0.1 and _ez.n2_v_asassn - _ez.n2_v_paar > 0.6          # ASAS-SN misst den Stern, nicht das Paar
+# Perioden je Saison (Teil 2 des Programms: Saisons mit mindestens 20 Naechten; D-4 d)
 _sp = [(int(k[len("n2_saison"):-len("_perm")]), _ez[k]) for k in _ez.index if k.startswith("n2_saison") and k.endswith("_perm")]
 _gut = [i for i, k in _sp if k <= _PERM]
-assert len(_gut) == 2 and len(_sp) == 4
-m("einNstarseasons", 0, wort(len(_gut))); m("einNseasons", 0, wort(len(_sp)))
+_knapp = [int(k) for i, k in _sp if _PERM < k <= 15]
+assert len(_gut) == 2 and len(_sp) == 4 and len(_knapp) == 1
+m("einNstarseasons", 0, wort(len(_gut))); m("einNseasons", 0, wort(len(_sp))); m("einstarmarginal", 0, f"{_knapp[0]}")
 _pg = [_ez[f"n2_saison{i}_periode"] for i in _gut]
 m("einperiodone", 0, f"{min(_pg):.2f}"); m("einperiodtwo", 0, f"{max(_pg):.2f}")
-m("einampgaiaperiod", 0, f"{max(_ez[f'n2_saison{i}_welle_288'] for i, _ in _sp):.0f}")
-m("einbprplo", 0, f"{min(_ez.n2_bp_tief_min / _ez.n2_rp_tief_min, _ez.n2_bp_tief_max / _ez.n2_rp_tief_max):.1f}")
+_bper = [(_ez[f"n2_begl_saison{i}_periode"], _ez[f"n2_begl_saison{i}_perm"]) for i in range(1, 5)]
+assert all(k_ <= _PERM for _, k_ in _bper)                                      # Text: "in all four"
+m("eincompperiodlo", 0, f"{min(p_ for p_, _ in _bper):.2f}"); m("eincompperiodhi", 0, f"{max(p_ for p_, _ in _bper):.2f}")
+_a288 = max(_ez[f"n2_saison{i}_welle_288"] for i, _ in _sp)                     # D-4 c: "at most", mit einer Nachkommastelle
+m("einampgaiaperiod", 0, f"{_a288:.1f}")
+assert 2.0 < _a288 < 2.15
+# -- Rotationswelle in ASAS-SN um die tiefen Durchgaenge
+_PS, _PB = 3.182, 3.153                                                         # feste Perioden des Programms (Stern, Begleiter)
+assert abs(_rz.saison_periode_frei - _PS) < 0.005 and min(_pg) - 0.005 <= _PS <= max(_pg) + 0.005
+assert min(p_ for p_, _ in _bper) - 0.06 <= _PB <= max(p_ for p_, _ in _bper) + 0.005
+m("einphperiod", 0, f"{_PS:.2f}"); m("einphperiodcomp", 0, f"{_PB:.2f}")
+assert int(_rz["45d_um_1_perm"]) == 0 and int(_rz.saison_perm) == 0             # Text: "none of 2000 permutations does as well"
+m("einphNwin", 0, f"{int(_rz['45d_um_1_naechte'])}"); m("einphwave", 0, f"{_rz['45d_um_1_hub']:.1f}"); m("einphexpl", 0, f"{_rz['45d_um_1_erkl']:.0f}")
+m("einphNsix", 0, wort(int(_rz["45d_um_2_naechte"]))); m("einphwavesix", 0, f"{_rz['45d_um_2_hub']:.0f}")
+m("einphwaveseason", 0, f"{_rz.saison_hub:.0f}")
+_fen = ("saison", "45d_um_1", "45d_um_2", "20d_um_beide")
+_hub_oertlich = [_rz[f"{f_}_hub"] for f_ in _fen[1:]]
+m("einphwavelo", 0, f"{min(_hub_oertlich):.0f}"); m("einphwavehi", 0, f"{max(_hub_oertlich):.0f}")
+assert abs(_rz.tief1_hub - _rz["45d_um_1_hub"]) < 1e-6 and abs(_rz.tief2_hub - _rz["45d_um_2_hub"]) < 1e-6    # dieselben Wellen wie im Vergleich
+assert abs(_rz.umlaeufe_12 - (_tt[1] - _tt[0]) / _PS) < 0.005 and abs(_rz.umlaeufe_23 - (_tt[2] - _tt[1]) / _PS) < 0.005
+m("einphcycles", 0, f"{_rz.umlaeufe_12:.2f}"); m("einphcyclesthree", 0, f"{_rz.umlaeufe_23:.1f}")
+assert abs(_rz.umlaeufe_12_lo - round(_rz.umlaeufe_12_lo)) < 0.13 and abs(_rz.umlaeufe_12_hi - round(_rz.umlaeufe_12_hi)) < 0.13
+_ph12 = [abs(_rz[f"{f_}_phase{i}"]) for f_ in _fen for i in (1, 2)]
+m("einphnear", 0, f"{max(abs(_rz['45d_um_1_phase1']), abs(_rz['45d_um_1_phase2'])):.2f}"); m("einphnearall", 0, f"{max(_ph12):.2f}")
+assert max(_ph12) < 0.065
+_boot = [_rz[f"{f_}_nah{i}"] for f_ in _fen for i in (1, 2)]
+m("einphboot", 0, f"{np.floor(min(_boot)):.0f}")
+assert min(_boot) > 85
+_ph3 = [_rz[f"{f_}_phase3"] for f_ in _fen]
+assert 0.17 < min(_ph3) and max(_ph3) < 0.24                                    # Text: "about 0.2 rotations past the extrapolated minimum"
+m("einphthree", 0, "0.2")
+m("einphNnights", 0, wort(int(_rz.naechte_20d))); m("einphNbright", 0, wort(int(_rz.naechte_20d_hell))); m("einphnearest", 0, f"{np.floor(100 * _rz.naechte_20d_naechste) / 100:.2f}")
+assert int(_rz.naechte_20d) == 7 and int(_rz.naechte_20d_hell) == 4
+m("einphcompone", 0, f"{abs(_rz.tief1_phase_b):.2f}"); m("einphcomptwo", 0, f"{abs(_rz.tief2_phase_b):.2f}")
+assert abs(_rz.tief1_phase_b) > 0.2 and abs(_rz.tief2_phase_b) > 0.4            # Begleiter: Gaia nahe dem Maximum
+# letzte ASAS-SN-Nacht der Saison vor dem zweiten Durchgang
+_es1 = _es[(_es.source_id == _N2) & (_es.saison == 1)].iloc[0]
+assert _tt[0] < _es1.bis < _tt[1] and abs(_es1.bis - _rz.saison_letzte_nacht) < 1e-4
+m("einphlastnight", 0, f"{_tt[1] - _rz.saison_letzte_nacht:.1f}")
+# -- Gaia minus ASAS-SN ohne und mit Phase (Nullpunkt: Besuche nach Tag 1979 mit oertlicher Welle)
+m("einNlate", 0, wort(int(_rz.spaet_n)))
+m("eindiffdeeplo", 0, f"{-_rz.tief1_ohne:.0f}"); m("eindiffdeephi", 0, f"{-_rz.tief2_ohne:.0f}")
+m("einratiodeeplo", 0, f"{-_rz.tief1_v_ohne:.0f}"); m("einratiodeephi", 0, f"{-_rz.tief2_v_ohne:.0f}")
+# dieselbe Groesse aus dem Programm der zweiten Nachpruefung (Median der Bilder in +-20 Tagen): stimmt auf 2 Prozentpunkte ueberein
+assert abs(-_rz.tief1_ohne - _ez.n2_stern_tief_min) < 2 and abs(-_rz.tief2_ohne - _ez.n2_stern_tief_max) < 2
+assert abs(-_rz.tief1_v_ohne - _ez.n2_verh_tief_min) < 2 and abs(-_rz.tief2_v_ohne - _ez.n2_verh_tief_max) < 2
+m("einphdiffone", 0, f"{-_rz.tief1_mit:.1f}"); m("einphdifftwo", 0, f"{-_rz.tief2_mit:.1f}")
+_dlo, _dhi = sorted((-_rz.tief1_mit, -_rz.tief2_mit))
+m("einphdifflo", 0, f"{_dlo:.0f}"); m("einphdiffhi", 0, f"{_dhi:.0f}")
+m("einphdiffmin", 0, f"{min(_rz.tief1_mit_min, _rz.tief2_mit_min):.1f}"); m("einphdiffmax", 0, f"{max(_rz.tief1_mit_max, _rz.tief2_mit_max):.1f}")
+assert _rz.tief1_mit_min <= -_rz.tief1_mit <= _rz.tief1_mit_max and _rz.tief2_mit_min <= -_rz.tief2_mit <= _rz.tief2_mit_max
+m("einphlatescatter", 0, f"{_rz.spaet_streuung:.1f}"); m("einphlatemax", 0, f"{_rz.spaet_max:.1f}")
+assert min(_rz.tief1_mit_min, _rz.tief2_mit_min) > _rz.spaet_max                # auch die kleinste Schaetzung liegt ueber dem groessten spaeteren Unterschied
+assert -_rz.tief1_mit < 0.65 * -_rz.tief1_ohne and -_rz.tief2_mit < 0.35 * -_rz.tief2_ohne   # Text: "mistakes phase for a discrepancy"
+m("einphautumnone", 0, f"{-_rz.herbst1_mit:.1f}"); m("einphautumntwo", 0, f"{-_rz.herbst2_mit:.1f}")
+_frueh4 = [-_rz.herbst1_mit, -_rz.herbst2_mit, -_rz.tief1_mit, -_rz.tief2_mit]
+m("einphearlylo", 0, f"{min(_frueh4):.0f}"); m("einphearlyhi", 0, f"{max(_frueh4):.0f}")
+assert min(_frueh4) > 1.8 * _rz.spaet_streuung
+_begl4 = [abs(_rz[k_]) for k_ in ("herbst1_b_mit", "herbst2_b_mit", "tief1_b_mit", "tief2_b_mit")]
+m("einphcompmax", 0, f"{max(_begl4):.1f}")
+assert max(_begl4) < 2 * _rz.spaet_b_streuung + 0.1 and max(_begl4) < 2.0
+# -- NEOWISE mit Phase; Abstaende nach Student mit n - 2 Freiheitsgraden (D-3)
+assert int(_rz.w2_fg) == 5 and int(_ez.n2_w2_spaet_n) == 7
+m("einphdof", 0, wort(int(_rz.w2_fg)))
+m("einslopelate", 0, f"{_ez.n2_w2_spaet:.2f}"); m("einslopelateerr", 0, f"{_ez.n2_w2_spaet_f:.2f}"); m("einNslopelate", 0, wort(int(_ez.n2_w2_spaet_n)))
+assert abs(_rz.w2_steigung - _ez.n2_w2_spaet) < 1e-6 and abs(_rz.w2_steigung_f - _ez.n2_w2_spaet_f) < 1e-6
+m("einslopeall", 0, f"{_ez.n2_w2_alle:.2f}"); m("einslopeallerr", 0, f"{_ez.n2_w2_alle_f:.2f}")
+m("einslopewo", 0, f"{_rz.w2_steigung_ohne:.2f}"); m("einslopewoerr", 0, f"{_rz.w2_steigung_ohne_f:.2f}")
+assert 1877 < _ez.n2_w2_frueh2_tag < 1906 and abs(_ez.n2_w2_frueh2_tag - 1891.65) < 0.01 and abs(_ez.n2_w2_frueh1_tag - 1723.91) < 0.01
+assert (pd.Timestamp("2015-01-01") + pd.Timedelta(days=_ez.n2_w2_frueh2_tag - 1826.0)).strftime("%d.%m.%Y") == "07.03.2015"
+assert (pd.Timestamp("2015-01-01") + pd.Timedelta(days=_ez.n2_w2_frueh1_tag - 1826.0)).strftime("%d.%m.%Y") == "20.09.2014"
+m("einphNexp", 0, f"{int(_rz.w2_1892_aufnahmen)}")
+m("einphneophaselo", 0, f"{_rz.w2_1892_phase_min:.2f}"); m("einphneophasehi", 0, f"{_rz.w2_1892_phase_max:.2f}")
+m("einphneomeas", 0, f"{-_rz.w2_1892_gemessen:.1f}"); m("einphneomeaserr", 0, f"{_rz.w2_1892_gemessen_f:.1f}")
+m("einphneogaia", 0, f"{-_rz.w2_1892_gaia_erwartet:.1f}"); m("einphneogaiaerr", 0, f"{_rz.w2_1892_gaia_fehler:.1f}"); m("einphneogaiap", 0, f"{_rz.w2_1892_gaia_p:.2f}")
+m("einphneoas", 0, f"{_rz.w2_1892_asassn_erwartet:.1f}"); m("einphneoaserr", 0, f"{_rz.w2_1892_asassn_fehler:.1f}"); m("einphneoasp", 0, f"{_rz.w2_1892_asassn_p:.2f}")
+assert _rz.w2_1892_gemessen < 0 and _rz.w2_1892_gaia_erwartet < 0 and _rz.w2_1892_asassn_erwartet > 0
+m("einphsepmeas", 0, f"{abs(_rz.w2_1724_gemessen):.1f}"); m("einphsepmeaserr", 0, f"{_rz.w2_1724_gemessen_f:.1f}")
+m("einphsepgaia", 0, f"{-_rz.w2_1724_gaia_erwartet:.1f}"); m("einphsepgaiaerr", 0, f"{_rz.w2_1724_gaia_fehler:.1f}"); m("einphsepgaiap", 0, f"{_rz.w2_1724_gaia_p:.2f}")
+m("einphsepas", 0, f"{-_rz.w2_1724_asassn_erwartet:.1f}"); m("einphsepaserr", 0, f"{_rz.w2_1724_asassn_fehler:.1f}"); m("einphsepasp", 0, f"{_rz.w2_1724_asassn_p:.2f}")
+assert abs(_rz.w2_1724_gemessen) < 0.05 and _rz.w2_1724_gaia_erwartet < 0 and _rz.w2_1724_asassn_erwartet < 0     # gedruckt als 0.0, Vorhersagen negativ
+assert _rz.w2_1892_gaia_p > 0.3 and _rz.w2_1892_asassn_p < 0.1 and _rz.w2_1724_gaia_p < 0.05 and _rz.w2_1724_asassn_p > 0.2   # Text: "the reverse"
+# -- Gegenprobe Herbst 2015 (nach der zweiten Enteisung): alle drei stimmen ueberein
+m("einphNfifteen", 0, wort(int(_rz.herbst15_n)))
+_g15 = sorted((-_rz.herbst15_gaia_min, -_rz.herbst15_gaia_max)); _a15 = sorted((-_rz.herbst15_asassn_min, -_rz.herbst15_asassn_max))
+m("einphfifteengaialo", 0, f"{_g15[0]:.0f}"); m("einphfifteengaiahi", 0, f"{_g15[1]:.0f}")
+m("einphfifteenaslo", 0, f"{_a15[0]:.1f}"); m("einphfifteenashi", 0, f"{_a15[1]:.1f}")
+m("einphfifteenw", 0, f"{_rz.herbst15_w2:.1f}"); m("einphfifteenwerr", 0, f"{_rz.herbst15_w2_f:.1f}")
+assert _rz.herbst15_w2 < -2 * _rz.herbst15_w2_f
 # N-3: die Steigungen bei 4,6 Mikrometer einzeln
 _sig = un[(un.w2_steigung / un.w2_steigung_fehler) > 3].copy()
 assert len(_sig) == 8 and _N2 in set(_sig.source_id)
@@ -1913,10 +1987,8 @@ assert int(_tief.source_id) in set(laut.source_id)                              
 m("einNwtwoseven", 0, wort(len(_rest))); m("einwtwosevenlo", 0, f"{_rest.w2_steigung.min():.2f}"); m("einwtwosevenhi", 0, f"{_rest.w2_steigung.max():.2f}")
 m("einwtwolow", 0, f"{_tief.w2_steigung:.2f}"); m("einwtwolowerr", 0, f"{_tief.w2_steigung_fehler:.2f}")
 assert int(_tief.source_id) == int(_fr.source_id) and makros["einwtwolow"] == f"{_fr.frueh_w2_alle:.2f}" == f"{_fr.frueh_w2_spaet:.2f}"   # derselbe Stern, dieselbe Steigung
-_sechs = _rest[_rest.source_id != _N2]                                          # die bestaetigten Sterne mit Steigung im Bereich der Flecken
-assert len(_sechs) == len(_rest) - 1 == 6 and int(_tief.source_id) != _N2
-m("einNwtwosix", 0, wort(len(_sechs))); m("einwtwosixlo", 0, f"{_sechs.w2_steigung.min():.2f}"); m("einwtwosixhi", 0, f"{_sechs.w2_steigung.max():.2f}")
-assert len(un) - 1 - len(_sechs) - 1 == 3 and int((un.w2_steigung / un.w2_steigung_fehler <= 3).sum()) == 3   # Text: "in three it is not significant" (unNneonone)
+assert len(_rest) == 7 and int(_tief.source_id) != _N2 and _N2 in set(_rest.source_id)
+assert len(un) - len(_rest) - 1 == 3 and int((un.w2_steigung / un.w2_steigung_fehler <= 3).sum()) == 3   # Text: "in three it is not significant" (unNneonone)
 m("einwtwopredlo", 0, f"{_ez.n3_vorhersage_min:.2f}"); m("einwtwopredhi", 0, f"{_ez.n3_vorhersage_max:.2f}")
 m("einwtwolowsig", 0, f"{(_ez.n3_vorhersage_min - _tief.w2_steigung) / _tief.w2_steigung_fehler:.0f}")
 m("einteffmin", 0, f"{round(_ez.n3_teff_min, -2):.0f}"); m("einteffmax", 0, f"{round(_ez.n3_teff_max, -2):.0f}")
@@ -1946,10 +2018,10 @@ assert len(_m5) == 1 and int(_m5.source_id.iloc[0]) == 3183414542727824896
 m("einmtesshub", 0, f"{float(un[un.source_id == int(_m5.source_id.iloc[0])].tess_hub_max.iloc[0]):.1f}")
 m("Ncandearlyword", 0, wort(int(makros["Ncandearly"])))                          # Kurzfassung: "the only one of five early events"
 assert int(makros["Ncandearly"]) == 5
-# sehr aktiv unter den zehn bestaetigten: chromosphaerischer Index im obersten Prozent oder Roentgenquelle innerhalb von 11 Bogensekunden
+# sehr aktiv unter den elf: chromosphaerischer Index im obersten Prozent oder Roentgenquelle innerhalb von 11 Bogensekunden
 _akt = set(int(x) for x in drei_.source_id[drei_.aktivitaetsrang > 0.99]) | set(int(x) for x in un.source_id[_ra < 11])
-m("einNactiveten", 0, wort(len(_akt - {_N2})))
-assert len(_akt - {_N2}) == 9 and (set(int(x) for x in un.source_id) - _akt - {_N2}) == {int(_eng.stern)}
+m("einNactive", 0, wort(len(_akt)))
+assert len(_akt) == 10 and _N2 in _akt and (set(int(x) for x in un.source_id) - _akt) == {int(_eng.stern)}
 m("einNothers", 0, wort(len(_eo) - len(_M))); m("einNtessown", 0, wort(len(_zuordenbar))); m("einNrosatnearcap", 0, wort(int((_ra < 11).sum()), True))
 assert 1704 < _ez.n2_w2_frueh1_tag < 1734 and 1877 < _ez.n2_w2_frueh2_tag < 1906   # Text: "in September 2014", "between the first and the second of the three visits"
 m("einNasassn", 0, wort(int(_eo.asassn_welle_prozent.notna().sum()))); m("einNasassncover", 0, wort(int((_eo.asassn_tiefe_besuche_darin > 0).sum())))
@@ -1960,7 +2032,6 @@ m("einhipvsxperiod", 0, f"{_hv:.2f}"); m("einhipperiod", 0, f"{(_ez.n4_s23_perio
 assert abs(_hv / ((_ez.n4_s23_periode + _ez.n4_s50_periode) / 2) - 2) < 0.01     # Text: "half the VSX period"
 assert abs(float(un[un.source_id == 1246567017319487104].gaia_periode.iloc[0]) - _ez.n4_s23_periode) < 0.02   # Text: Gaia lists the same period
 m("einNrosatfar", 0, wort(int((_ra >= 11).sum())))
-m("einNrosatfarten", 0, wort(int(((_ra >= 11) & (un.source_id != _N2)).sum())))
 _lxnah = un[_ra < 11].log_lx_lbol
 m("einlxnearlo", 0, f"{_lxnah.min():.1f}".replace("-", "$-$")); m("einlxnearhi", 0, f"{_lxnah.max():.1f}".replace("-", "$-$"))
 assert _N2 not in set(un[_ra < 11].source_id) and len(_lxnah) == 6
@@ -1968,11 +2039,11 @@ assert int((_ra >= 11).sum()) == 4 and int(un.rosat_abstand_bogensekunden.isna()
 _xfern = un[(_ra >= 11) & ~un.source_id.isin(wb_x.stern)].rosat_abstand_bogensekunden
 assert len(_xfern) == 2
 m("einrosatfarone", 0, f"{_xfern.min():.0f}"); m("einrosatfartwo", 0, f"{_xfern.max():.0f}")
-# Hinweise auf Jugend oder einen engen Begleiter unter den zehn bestaetigten: Gruppe, schwankende Radialgeschwindigkeit, T-Tauri-Eintrag
+# Hinweise auf Jugend oder einen engen Begleiter unter den elf: Gruppe, schwankende Radialgeschwindigkeit, T-Tauri-Eintrag
 _jung = (set(int(x) for x in col.source_id) | set(int(x) for x in abd.source_id) | set(int(x) for x in laut.source_id)
-         | set(int(x) for x in nah_vsx.source_id[nah_vsx.vsx_typ.astype(str).str.contains("TTS")])) - {_N2}
-m("einNyoung", 0, wort(len(_jung))); m("einNnotyoung", 0, wort(len(un) - 1 - len(_jung)))
-assert len(_jung) == 6
+         | set(int(x) for x in nah_vsx.source_id[nah_vsx.vsx_typ.astype(str).str.contains("TTS")]))
+m("einNyoung", 0, wort(len(_jung))); m("einNnotyoung", 0, wort(len(un) - len(_jung)))
+assert len(_jung - {_N2}) == 6 and _N2 in _jung                                 # der Stern hat die Raumgeschwindigkeit der Columba-Gruppe
 # ein fuenfter Stern knapp ausserhalb des Ortskriteriums (AB Doradus)
 _fast = un[un.gruppen_nah.astype(str).str.contains(r"ABDMG \(dv 1\.8 km/s, Ort 4\.0 Streuungen\)")]
 assert len(_fast) == 1 and int(_fast.source_id.iloc[0]) not in (set(col.source_id) | set(abd.source_id))
@@ -2006,11 +2077,14 @@ for r in un.itertuples():
     e_ = _eo[_eo.source_id == sid].iloc[0]
     noten = [e_.klasse] + ([grp[sid]] if sid in grp else []) + anm.get(sid, []) + (["pair"] if sid in set(wb.stern) else [])
     d90 = f"${e_.fenster_nicht_tief_median_prozent:+.1f}$" if e_.fenster_nicht_tief > 0 else "--"
-    if e_.klasse == "R" and np.isfinite(e_.asassn_welle_prozent) and e_.asassn_tiefe_besuche_darin > 0:
+    if sid == _N2:
+        welle_ = f"{makros['einphwavelo']}--{makros['einphwavehi']}\\rlap{{\\tablefootmark{{h}}}}"      # Welle in den Wochen der tiefen Durchgaenge (D-1)
+    elif np.isfinite(e_.asassn_welle_prozent) and e_.asassn_tiefe_besuche_darin > 0:
         welle_ = f"{e_.asassn_welle_prozent:.0f}" if e_.asassn_vertauschungen <= _PERM else f"({e_.asassn_welle_prozent:.0f})"
     elif sid == 1246567017319487104:
         welle_ = f"{min(_hub):.0f}--{max(_hub):.0f}\\rlap{{\\tablefootmark{{e}}}}"
     elif e_.klasse == "O":
+        assert sid == 2580008196400260224 and e_.asassn_tiefe_besuche_darin == 0
         welle_ = f"{e_.asassn_welle_prozent:.0f}\\rlap{{\\tablefootmark{{f}}}}"
     else:
         welle_ = "--"
@@ -2031,7 +2105,7 @@ for r in drei_.sort_values("tiefster_besuch_prozent", ascending=False).itertuple
     zeilen_tv.append(f"{int(r.source_id)}{ende_} & {r.g_mag:.2f} & {r.bp_rp:.2f} & {r.streu_prozent:.1f} & {r.tiefster_besuch_prozent:.1f} & "
                      f"{int(l.besuche)} & {l.dauer_mindestens:.0f} & {neu_tv[int(r.source_id)]}\\\\")
 assert sum("tablefootmark{a}" in z for z in zeilen_tv) == tl3[tl3.am_ende.astype(bool)].source_id.nunique()    # Text: "... were still in progress"
-assert all(sum(k in z for z in zeilen_tv) == n_ for k, n_ in (("tablefootmark{b}", 1), ("tablefootmark{c}", 1), ("tablefootmark{d}", 2), ("tablefootmark{e}", 1), ("tablefootmark{f}", 1), ("tablefootmark{g}", 1)))
+assert all(sum(k in z for z in zeilen_tv) == n_ for k, n_ in (("tablefootmark{b}", 1), ("tablefootmark{c}", 1), ("tablefootmark{d}", 2), ("tablefootmark{e}", 1), ("tablefootmark{f}", 1), ("tablefootmark{g}", 1), ("tablefootmark{h}", 1)))
 open("tab/toovariable.tex", "w").write("\n".join(zeilen_tv) + "\n")
 
 # ---- G-013, G-020, G-028: Zeitabhaengigkeit mit den Besuchen und Sternen des Papers

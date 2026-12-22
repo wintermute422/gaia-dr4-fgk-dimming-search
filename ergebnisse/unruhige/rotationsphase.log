@@ -1,0 +1,68 @@
+NACHTRAEGLICH (post hoc), 22.12.2026: Rotationsphase der tiefen Durchgaenge von Gaia DR4 3224016964521247616
+Festlegungen: Perioden fest 3.182 d (Stern) und 3.153 d (Begleiter), Gegenprobe +-0.03 d; oertliche Welle aus den Naechten in +-45 Tagen, mindestens 6; Nullpunkt aus den Besuchen nach Tag 1979; 1000 Wiederholungsstichproben, 2000 Vertauschungen
+ASAS-SN Kamera ba: 162 Naechte (Stern), 162 (Begleiter); Gaia: 32 Besuche (Stern), 33 (Begleiter)
+
+TEIL 1: Rotationswelle in ASAS-SN um die tiefen Durchgaenge und Phase der Durchgaenge
+Tiefe Durchgaenge (je ein Durchgang): Tag 1876.826 (-10.0 %), Tag 1905.561 (-11.5 %), Tag 1928.482 (-10.6 %)
+   Abstaende 28.735 und 22.921 Tage = 9.12 und 7.27 Umlaeufe von 3.152 d
+   Abstaende 28.735 und 22.921 Tage = 9.03 und 7.20 Umlaeufe von 3.182 d
+   Abstaende 28.735 und 22.921 Tage = 8.95 und 7.14 Umlaeufe von 3.212 d
+Fenster saison: 55 Naechte (Tag 1679 bis 1904), Median +2.1 %; Periode fest 3.182 d: Hub 5.6 %, erklaert 39 %, Rest 2.3 %; Minimum der Welle -1.0 +- 0.6 % gegen den Median der Kamera
+      Periode frei (+-5 %): 3.182 d, erklaert 39 %, 0 von 2000 Vertauschungen erreichen das
+      Phase der drei Durchgaenge gegen das Minimum: +0.00, +0.03, +0.23 Umlaeufe; in den Wiederholungsstichproben innerhalb von 0,1 am Minimum: 100 %, 99 %, 0 %
+Fenster 45d_um_1: 16 Naechte (Tag 1833 bis 1904), Median +1.3 %; Periode fest 3.182 d: Hub 9.1 %, erklaert 86 %, Rest 1.3 %; Minimum der Welle -3.6 +- 0.8 % gegen den Median der Kamera
+      Periode frei (+-5 %): 3.195 d, erklaert 89 %, 0 von 2000 Vertauschungen erreichen das
+      Phase der drei Durchgaenge gegen das Minimum: -0.03, +0.00, +0.21 Umlaeufe; in den Wiederholungsstichproben innerhalb von 0,1 am Minimum: 100 %, 100 %, 0 %
+      mit der freien Periode: Hub 8.7 %, Phasen -0.05, -0.06, +0.12
+Fenster 45d_um_2: 6 Naechte (Tag 1872 bis 1904), Median +2.9 %; Periode fest 3.182 d: Hub 12.8 %, erklaert 97 %, Rest 0.8 %; Minimum der Welle -6.3 +- 3.9 % gegen den Median der Kamera
+      Periode frei (+-5 %): 3.169 d, erklaert 99 %
+      Phase der drei Durchgaenge gegen das Minimum: -0.04, -0.01, +0.19 Umlaeufe; in den Wiederholungsstichproben innerhalb von 0,1 am Minimum: 93 %, 89 %, 0 %
+Fenster 20d_um_beide: 7 Naechte (Tag 1857 bis 1904), Median +1.3 %; Periode fest 3.182 d: Hub 11.3 %, erklaert 96 %, Rest 0.9 %; Minimum der Welle -5.3 +- 2.8 % gegen den Median der Kamera
+      Periode frei (+-5 %): 3.166 d, erklaert 99 %
+      Phase der drei Durchgaenge gegen das Minimum: -0.06, -0.03, +0.18 Umlaeufe; in den Wiederholungsstichproben innerhalb von 0,1 am Minimum: 96 %, 90 %, 0 %
+ASAS-SN-Naechte innerhalb von 20 Tagen um die zwei gedeckten tiefen Durchgaenge (Abstand, Phase gegen das Minimum der Welle 45d_um_1, Helligkeit):
+   Tag 1876.826 (Gaia -10.0 %, Phase -0.03): -19.5 d, -0.15, -1.1 %; -4.5 d, -0.45, +6.7 %; -2.5 d, +0.18, -3.2 %; +2.5 d, -0.25, +1.3 %; Median +0.1 %
+   Tag 1905.561 (Gaia -11.5 %, Phase +0.00): -7.3 d, -0.29, +1.2 %; -4.3 d, -0.35, +4.5 %; -1.3 d, -0.41, +5.5 %; Median +4.5 %
+   von diesen 7 Naechten liegen 4 in der hellen Haelfte der Drehung (mehr als 0,25 vom Minimum); die naechste am Minimum: 0.15 Umlaeufe
+   groesster Unterschied zweier aufeinander folgender Naechte im Fenster 45d_um_1: 9.9 % (Tag 1872.3 auf 1874.3); Spanne aller Naechte 9.9 %
+Begleiter, Besuch Tag 1876.789 (Gaia +1.4 %): oertliche Welle 16 Naechte, Hub 6.6 %, erklaert 93 %; Phase von Gaia +0.24; ASAS-SN-Naechte in 20 Tagen bei +0.07, -0.18, +0.46, +0.04
+Begleiter, Besuch Tag 1905.561 (Gaia +5.5 %): oertliche Welle 6 Naechte, Hub 8.1 %, erklaert 100 %; Phase von Gaia +0.45; ASAS-SN-Naechte in 20 Tagen bei +0.14, +0.09, +0.03
+
+TEIL 2: Gaia minus ASAS-SN je Besuch, ohne und mit Rotationsphase
+Stern: 10 Besuche nach Tag 1979 mit oertlicher Welle; Unterschied mit Phase: Streuung 1.5 %, groesster Betrag 3.1 %; ohne Phase (dieselben Besuche): Streuung 2.1 %, groesster Betrag 3.7 %
+Begleiter: 11 Besuche nach Tag 1979 mit oertlicher Welle; Unterschied mit Phase: Streuung 0.9 %, groesster Betrag 1.9 %; ohne Phase (dieselben Besuche): Streuung 3.7 %, groesster Betrag 6.9 %
+Verhaeltnis Stern zu Begleiter: 10 Besuche nach Tag 1979; mit Phase Streuung 1.5 %, groesster Betrag 3.6 %; ohne Phase Streuung 3.4 %, groesster Betrag 5.5 %
+Besuche vor Tag 1979 (Unterschiede gegen den Nullpunkt der spaeteren Besuche, Prozent):
+   Tag 1717.606: Gaia Stern   -5.0, Begleiter  +0.5; Naechte 20; Phase Stern -0.08, Begleiter -0.11; Stern ohne Phase   -6.4, mit   -2.8; Begleiter ohne  -6.8, mit  -0.6; Verhaeltnis ohne   +1.2, mit   -3.2
+   Tag 1752.186: Gaia Stern   -3.2, Begleiter  +0.7; Naechte 20; Phase Stern -0.23, Begleiter -0.08; Stern ohne Phase  -10.2, mit   -5.2; Begleiter ohne  -4.8, mit  -1.7; Verhaeltnis ohne   -4.6, mit   -4.5
+   Tag 1876.826: Gaia Stern  -10.0, Begleiter  +1.4; Naechte 16; Phase Stern -0.03, Begleiter +0.24; Stern ohne Phase  -10.4, mit   -6.2; Begleiter ohne  +1.4, mit  -1.1; Verhaeltnis ohne  -10.9, mit   -6.0
+   Tag 1905.561: Gaia Stern  -11.5, Begleiter  +5.5; Naechte 6; Phase Stern -0.01, Begleiter +0.45; Stern ohne Phase  -16.2, mit   -4.9; Begleiter ohne  +5.7, mit  -1.5; Verhaeltnis ohne  -21.0, mit   -4.4
+Gegenproben fuer die zwei tiefen Besuche (Stern allein; Unterschied Gaia minus Welle, gegen denselben Nullpunkt):
+   Welle saison (Periode 3.182 d, Hub 5.6 %): -8.7 und -10.2
+   Welle 45d_um_1 (Periode 3.182 d, Hub 9.1 %): -6.2 und -7.5
+   Welle 45d_um_1_frei (Periode 3.195 d, Hub 8.7 %): -6.3 und -7.8
+   Welle 45d_um_2 (Periode 3.182 d, Hub 12.8 %): -3.7 und -4.9
+   Welle 20d_um_beide (Periode 3.182 d, Hub 11.3 %): -4.8 und -5.9
+   oertliche Welle mit Periode 3.152 d: -7.6 und -6.0
+   oertliche Welle mit Periode 3.212 d: -6.4 und -5.5
+   Besuch 1: mit Phase bleiben je nach Welle 3.7 bis 8.7 % (ohne Phase 10.4 %)
+   Besuch 2: mit Phase bleiben je nach Welle 4.9 bis 10.2 % (ohne Phase 16.2 %)
+
+TEIL 3: NEOWISE mit Rotationsphase
+Gerade W2 gegen G aus den 7 Epochen nach Tag 1979: Steigung 0.37 +- 0.04, Reststreuung 0.42 %, 5 Freiheitsgrade
+   ohne die Epoche mit dem tiefsten G (Tag 2086): 0.35 +- 0.08
+Einzelaufnahmen: 272 in 21 Besuchen, stimmen mit der gespeicherten Tabelle der Besuche ueberein
+   Epoche Tag 1723.91: 11 Aufnahmen ueber 0.99 Tage, Abstand vom Minimum 0.02 bis 0.29 Umlaeufe, im Mittel 0.14 (0,5 = Maximum; oertliche Welle: 19 Naechte, Hub 6.4 %); gemessen W2 +0.0 +- 0.2 %
+      G interpoliert (bisher): G -4.7 +- 0.0 %, W2 erwartet -1.8 +- 0.5 %, Abstand +1.8 = +3.4 Standardfehler, P = 0.019 (Student, 5 Freiheitsgrade; normal gerechnet 0.00063)
+      Gaia mit Phase: G -4.7 +- 0.1 %, W2 erwartet -1.9 +- 0.5 %, Abstand +1.9 = +3.4 Standardfehler, P = 0.019 (Student, 5 Freiheitsgrade; normal gerechnet 0.00059)
+      ASAS-SN mit Phase: G -1.1 +- 0.4 %, W2 erwartet -0.5 +- 0.5 %, Abstand +0.5 = +1.0 Standardfehler, P = 0.350 (Student, 5 Freiheitsgrade; normal gerechnet 0.30324)
+   Epoche Tag 1891.65: 13 Aufnahmen ueber 0.99 Tage, Abstand vom Minimum 0.24 bis 0.49 Umlaeufe, im Mittel 0.38 (0,5 = Maximum; oertliche Welle: 10 Naechte, Hub 10.0 %); gemessen W2 -0.6 +- 0.5 %
+      G interpoliert (bisher): G -10.8 +- 0.0 %, W2 erwartet -4.1 +- 0.6 %, Abstand +3.5 = +4.2 Standardfehler, P = 0.009 (Student, 5 Freiheitsgrade; normal gerechnet 0.00003)
+      Gaia mit Phase: G -2.6 +- 1.5 %, W2 erwartet -1.1 +- 0.7 %, Abstand +0.5 = +0.5 Standardfehler, P = 0.631 (Student, 5 Freiheitsgrade; normal gerechnet 0.60943)
+      ASAS-SN mit Phase: G +3.6 +- 0.5 %, W2 erwartet +1.2 +- 0.5 %, Abstand -1.8 = -2.6 Standardfehler, P = 0.051 (Student, 5 Freiheitsgrade; normal gerechnet 0.01071)
+
+Gegenprobe: die Besuche nach der zweiten Enteisung im Herbst 2015 (Tag 1979 bis 2200)
+   Tag 2075.1: Gaia -7.5 % (1 Durchgaenge); ASAS-SN in +-20 Tagen -7.7 % (8 Naechte)
+   Tag 2106.9: Gaia -6.3 % (1 Durchgaenge); ASAS-SN in +-20 Tagen -7.7 % (13 Naechte)
+   Tag 2127.0: Gaia -9.8 % (2 Durchgaenge); ASAS-SN in +-20 Tagen -7.4 % (12 Naechte)
+   NEOWISE Tag 2086: W2 -2.8 +- 0.9 % (12 Aufnahmen)

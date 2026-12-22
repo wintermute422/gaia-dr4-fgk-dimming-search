@@ -153,3 +153,14 @@ all eleven are very active spotted stars") in several points. The entry
 - "Ten X-ray sources" was too firm: six lie within 10 arcseconds, two more at 16 and 26,
   and for two pairs the source is nearer the companion. Nine of the ten are very active
   by chromospheric index or X-ray source.
+
+## Addendum of 22 December 2026, 21:51 CET
+
+The addendum of 19:14 calls one of the eleven stars (3224016964521247616)
+"not confirmed" and its deep visits probably a measurement error of the early
+Gaia photometry. This is withdrawn: the comparison with ASAS-SN and NEOWISE
+had not allowed for the rotational phase of the star. The star now counts as
+open; the count is four stars fainter for months, five rotational minima and
+two open cases. Very active by chromospheric index or X-ray source are ten of
+the eleven. The entry `2026-12-22_dritte_nachpruefung_rotationsphase.md`
+takes precedence.

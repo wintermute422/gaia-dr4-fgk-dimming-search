@@ -3,6 +3,11 @@
 22. Dezember 2026, abends. Alles in diesem Eintrag ist nachträglich (post hoc).
 Die festgeschriebenen Pläne, Schwellen und Programme sind unverändert.
 
+> Berichtigt am 22.12.2026, 21:51 Uhr MEZ: Das Urteil über den Stern
+> 3224016964521247616 ("nicht bestätigt, vermutlich Messfehler", Punkt N-2)
+> ist zurückgenommen. Siehe den Nachtrag am Ende und den Eintrag
+> `2026-12-22_dritte_nachpruefung_rotationsphase.md`.
+
 ## Kurzfassung
 
 - Der Gutachter hat den Bau von 16:25 Uhr nachgeprüft. Die sechs Restpunkte
@@ -122,8 +127,10 @@ in 34 Bogensekunden: 3224017823514705920.
 
 ### 3.1 Was Gaia zeigt
 
-Drei Besuche aus je einem Durchgang am 21. Februar, 22. März und 13. April
-2015 (Tage 1877, 1906, 1928): G −10,0, −11,5 und −10,6 %. Blau 12 bis 14 %,
+Drei Besuche aus je einem Durchgang am 20. Februar, 21. März und 13. April
+2015 (Tage 1876,826, 1905,561 und 1928,482; berichtigt am 22.12.2026, 21:51
+Uhr: zuvor standen hier der 21. Februar und der 22. März, aus gerundeten
+Tageszahlen gerechnet): G −10,0, −11,5 und −10,6 %. Blau 12 bis 14 %,
 Rot 8 bis 10 %, das ist die Farbe von Flecken. In DR3 sind die drei
 Durchgänge gleich tief, und Gaias eigene Veränderlichen-Auswertung hat alle
 drei verwendet. Der Begleiter liegt in denselben Durchgängen bei +1,4, +5,5
@@ -407,3 +414,30 @@ Prüfbedingungen durch.
 - Bericht des Gutachters: `gutachten/2026-12-22_nachpruefung.md`, Abschnitt
   10; meine Antwort: `gutachten/antwort_auf_gutachten.md`, Abschnitt 11
   (beide nicht im Archiv).
+
+## Nachtrag vom 22.12.2026, 21:51 Uhr MEZ
+
+Die dritte Nachprüfung hat das Urteil dieses Eintrags über den Stern
+3224016964521247616 überholt. Der Eintrag
+`2026-12-22_dritte_nachpruefung_rotationsphase.md` geht diesem vor:
+
+1. "Nicht bestätigt, vermutlich ein Messfehler der frühen Gaia-Photometrie"
+   (Kurzfassung, Abschnitt 3) nehme ich zurück. Der Vergleich in Abschnitt 3
+   rechnet die Rotationsphase nicht ein. Die zwei tiefen Durchgänge, die
+   ASAS-SN abdeckt, liegen im Minimum einer Rotationswelle von 9 bis 13 %,
+   die ASAS-SN-Nächte in ihrer Nähe in anderen Phasen. Mit Phase bleiben 3
+   bis 6 % Unterschied zwischen Gaia und ASAS-SN, und NEOWISE entscheidet
+   nicht. Der Stern ist offen (Klasse O); die Zählung ist vier monatelang,
+   fünf Rotationsminima, zwei offen.
+2. Mein Zusatz, das Verhältnis Stern zu Begleiter weiche um 12 und 21 % ab
+   und hänge nicht an Nullpunkten, verschärfte den Fehler: Der Begleiter
+   wurde von Gaia nahe seinem Maximum und von ASAS-SN nahe seinem Minimum
+   gemessen.
+3. Die Folgerung, ein frühes Ereignis könne nachweislich falsch sein, obwohl
+   es alle inneren Prüfungen besteht, hat kein Beispiel mehr. Dass vier der
+   fünf frühen Kandidaten keine unabhängige Bestätigung haben, bleibt.
+4. Die Welle von 3402663135604113920 in der Saison der tiefen Besuche ist mit
+   der geänderten Prüfgröße belegt (0 von 300 statt 70 von 300).
+5. Die Kalendertage in Abschnitt 3.1 sind oben berichtigt.
+
+Das Paper (Bau 21:51 Uhr MEZ) ist entsprechend geändert.

@@ -255,3 +255,14 @@ geht diesem vor:
    alle Sterne eines Durchgangs teilen.
 
 Das Paper hat seither 24 Seiten.
+
+## Nachtrag vom 22.12.2026, 21:51 Uhr MEZ
+
+Der Nachtrag von 19:14 Uhr nennt einen der elf Sterne (3224016964521247616)
+"nicht bestätigt" und seine tiefen Besuche vermutlich einen Messfehler der
+frühen Gaia-Photometrie. Das ist zurückgenommen: Der Vergleich mit ASAS-SN
+und NEOWISE hatte die Rotationsphase des Sterns nicht eingerechnet. Der Stern
+gilt jetzt als offen; die Zählung ist vier monatelang dunklere Sterne, fünf
+Rotationsminima und zwei offene Fälle. Nach chromosphärischem Index oder
+Röntgenquelle sehr aktiv sind zehn der elf. Maßgeblich ist der Eintrag
+`2026-12-22_dritte_nachpruefung_rotationsphase.md`.

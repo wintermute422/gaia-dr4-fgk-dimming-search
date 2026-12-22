@@ -5,6 +5,11 @@
 22 December 2026, evening. Everything in this entry is post hoc. The frozen
 plans, thresholds and programs are unchanged.
 
+> Corrected on 22 December 2026, 21:51 CET: the verdict on the star
+> 3224016964521247616 ("not confirmed, probably a measurement error", point
+> N-2) is withdrawn. See the addendum at the end and the entry
+> `2026-12-22_dritte_nachpruefung_rotationsphase.md`.
+
 ## Summary
 
 - The reviewer re-checked the build of 16:25. The six remaining points R-1 to
@@ -123,8 +128,10 @@ at 34 arcseconds: 3224017823514705920.
 
 ### 3.1 What Gaia shows
 
-Three visits of one transit each on 21 February, 22 March and 13 April 2015
-(days 1877, 1906, 1928): G −10.0, −11.5 and −10.6%. Blue 12 to 14%, red 8 to
+Three visits of one transit each on 20 February, 21 March and 13 April 2015
+(days 1876.826, 1905.561 and 1928.482; corrected on 22 December 2026, 21:51:
+this previously read 21 February and 22 March, computed from rounded day
+numbers): G −10.0, −11.5 and −10.6%. Blue 12 to 14%, red 8 to
 10%, which is the colour of spots. In DR3 the three transits are as deep, and
 Gaia's own variability processing used all three. The companion lies at
 +1.4, +5.5 and −1.2% in the same transits.
@@ -404,3 +411,30 @@ checks.
 - The reviewer's report: `gutachten/2026-12-22_nachpruefung.md`, Section 10;
   my answer: `gutachten/antwort_auf_gutachten.md`, Section 11 (neither is in
   the archive).
+
+## Addendum of 22 December 2026, 21:51 CET
+
+The third re-check has superseded the verdict of this entry on the star
+3224016964521247616. The entry
+`2026-12-22_dritte_nachpruefung_rotationsphase.md` takes precedence over this
+one:
+
+1. "Not confirmed, probably a measurement error of the early Gaia photometry"
+   (summary, Section 3) is withdrawn. The comparison in Section 3 does not
+   allow for the rotational phase. The two deep transits that ASAS-SN covers
+   fall at the minimum of a rotational wave of 9 to 13%, the ASAS-SN nights
+   near them at other phases. With phase, a difference of 3 to 6% between
+   Gaia and ASAS-SN remains, and NEOWISE does not decide. The star is open
+   (class O); the count is four for months, five rotational minima, two open.
+2. My addition, that the ratio of star to companion deviates by 12 and 21%
+   and does not depend on zero points, made the error worse: the companion
+   was measured by Gaia near its maximum and by ASAS-SN near its minimum.
+3. The inference that an early event can be demonstrably false although it
+   passes every internal test no longer has an example. That four of the five
+   early candidates have no independent confirmation remains.
+4. The wave of 3402663135604113920 in the season of the deep visits is
+   significant with the changed test statistic (0 of 300 instead of 70 of
+   300).
+5. The calendar days in Section 3.1 are corrected above.
+
+The paper (build of 21:51 CET) has been changed accordingly.

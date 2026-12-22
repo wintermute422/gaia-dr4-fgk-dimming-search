@@ -24,10 +24,17 @@ A second re-check by the reviewer on the same evening corrected the picture of t
 [English](../laborbuch/en/2026-12-22_zweite_nachpruefung_einordnung_der_elf.md); `../code/unruhige_einordnung.py`,
 `../code/kandidaten_asassn_genauigkeit.py`).
 They are not one kind of event. Four were fainter for months. Five reach 10% only at the minima of their rotational
-modulation. One cannot be assigned. And for one, ASAS-SN and NEOWISE, which cover the first two of its three deep visits, show the
-star at its usual brightness. These visits are therefore probably an error of the early *Gaia* photometry, although they
-have the colour of starspots, are the same in DR3, and are not shared by a companion measured in the same transits. For
-the other ten, nothing calls for an explanation other than starspots.
+modulation. Two cannot be assigned. For none of the eleven does anything call for an explanation other than starspots.
+
+A third re-check on the same night corrected one statement of the second
+([German](../laborbuch/2026-12-22_dritte_nachpruefung_rotationsphase.md),
+[English](../laborbuch/en/2026-12-22_dritte_nachpruefung_rotationsphase.md); `../code/unruhige_rotationsphase.py`).
+Until then this paper said of one of the eleven stars that ASAS-SN and NEOWISE showed it at its usual brightness
+during its deep visits, and that these visits were therefore probably an error of the early *Gaia* photometry. That
+conclusion is withdrawn. The comparison had ignored the rotation of the star: its deep transits fall at the minimum of
+a rotational modulation of 9-13% that ASAS-SN recorded in the same weeks, while the ASAS-SN nights near them sample
+other phases. With the phase allowed for, *Gaia* is still 5-6% fainter than ASAS-SN at these transits (3-6% at all
+four visits of that season), and the data do not say which survey is right. The star is now counted as undecided.
 
 | File | Content |
 |---|---|
@@ -40,7 +47,7 @@ the other ten, nothing calls for an explanation other than starspots.
 | `quellenpruefung.md` | For each reference: how it was checked against the original, and which entries are cited (in German). |
 | `quellen/` | How the references were checked. `hole_arxiv.py` fetched the arXiv record of each paper (`ids.txt`, `ids_gutachten.txt` for those added in the revision, and `ids_unruhige.txt` for the seven added with the vetting of the eleven excluded stars; `arxiv_angaben.json`); `bib_abgleich.py` looked the same papers up in the reference lists of other papers; `bib_belege.py` wrote `bib_belege.csv`, which names every such entry for the 36 references checked in that way. Rows marked "nein" there cite the preprint or, for Ricker et al., the 2014 conference version of the same paper. |
 | `baue.sh` | Builds the PDF (pdflatex, bibtex, pdflatex twice). |
-| `abstract_woerter.py` | Counts the words of the abstract: 297. The journal class counts about two more and allows 300. |
+| `abstract_woerter.py` | Counts the words of the abstract: 286. The journal class counts about two more and allows 300. |
 
 ## How to rebuild
 
@@ -64,7 +71,10 @@ numbers for the eleven excluded stars need the files that `../code/unruhige_abru
 visits of these stars (`besuche_gaia_elf.csv`, `besuche_neowise_elf.csv`) are light curves and not in the archive
 either. The numbers on what the deep visits of these stars are come from `../ergebnisse/unruhige/einordnung*.csv`,
 which `../code/unruhige_einordnung.py` writes from the ASAS-SN, NEOWISE and TESS light curves in `../daten/unruhige/`
-(not in the archive; `unruhige_abruf.py` and the option `--abruf` of that program fetch them again). How precisely a
+(not in the archive; `unruhige_abruf.py` and the option `--abruf` of that program fetch them again), and, for the
+star whose deep transits are compared with ASAS-SN and NEOWISE at their rotational phase, from
+`../ergebnisse/unruhige/rotationsphase_zahlen.csv`, which `../code/unruhige_rotationsphase.py` writes (its option
+`--abruf` fetches the single NEOWISE exposures of that star). How precisely a
 *Gaia* visit of a candidate can be compared with ASAS-SN is in
 `../ergebnisse/gutachten/kandidaten_asassn_genauigkeit.csv`, written by `../code/kandidaten_asassn_genauigkeit.py` from
 the ASAS-SN light curves in `../daten/asassn/`.

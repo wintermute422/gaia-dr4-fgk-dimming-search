@@ -66,3 +66,6 @@ daten/unruhige/besuche_*.csv
 # Werte je Besuch mit Zeiten (Auszuege aus Messreihen), nicht fuers Archiv
 ergebnisse/unruhige/einordnung_3224.csv
 ergebnisse/gutachten/kandidaten_asassn_genauigkeit_besuche.csv
+
+# Planung einer moeglichen Erweiterung, noch nicht entschieden
+/erweiterung/
