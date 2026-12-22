@@ -59,3 +59,7 @@ Einmalig: `pip install -r requirements.txt`
 Dann im Ordner `code`: `python stichprobe.py` und `python test_kuenstlich.py`.
 
 Für Läufe über alle Sterne braucht es die Messreihen. Sie liegen nicht im GitHub-Archiv und lassen sich mit `code/lade_messreihen.py` neu laden. Im Projektordner: die Stapel aus `daten/messreihen/stapel_alle.tar` in einen Ordner `daten/messreihen/` neben `code/` entpacken. Das Paper bauen: siehe `paper/README.md`.
+
+## Lizenz
+
+Programme: [MIT](LICENSE). Texte, Abbildungen und eigene Ergebnistabellen: [CC BY 4.0](LICENSE-CC-BY-4.0.txt), Namensnennung Christian O. Menz. Für die Daten von Gaia, WISE, TESS, ASAS-SN, VSX und anderen gelten die Bedingungen der jeweiligen Anbieter.
