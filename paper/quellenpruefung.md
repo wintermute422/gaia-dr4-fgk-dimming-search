@@ -18,7 +18,7 @@ war aber nicht zugaenglich) sowie Projektseiten ohne Begutachtung.
 Vor der Einreichung noch einmal pruefen: alle Vorabdrucke (inzwischen erschienen?), Band und Seite von Distefano u. a. 2026
 (Gaia-DR4-Aktivitaet), der Vorabdruck der Gaia-DR4-Uebersicht.
 
-Von den 87 Eintraegen in `refs.bib` zitiert das Paper zurzeit 81 (aus `main.tex` gelesen), darunter 10 Vorabdrucke: Bodman2018, GaiaDR4, Gavras2026, Chornay2026, Fabricius2026, Bell2026, WolkGuillochon2026, Mahlke2026, BurdgeHouseholder2026, Liu2026.
+Von den 89 Eintraegen in `refs.bib` zitiert das Paper zurzeit 83 (aus `main.tex` gelesen), darunter 10 Vorabdrucke: Bodman2018, GaiaDR4, Gavras2026, Chornay2026, Fabricius2026, Bell2026, WolkGuillochon2026, Mahlke2026, BurdgeHouseholder2026, Liu2026.
 In `refs.bib`, aber zurzeit nicht zitiert: Tzanidakis2023, Shapiro2014, Evans2018, Madurga2026, SocasNavarro2026, ZhuLiu2026.
 
 | Schluessel | Arbeit | Fundstelle | arXiv | DOI | geprueft | Bemerkung |
@@ -83,6 +83,7 @@ In `refs.bib`, aber zurzeit nicht zitiert: Tzanidakis2023, Shapiro2014, Evans201
 | SocasNavarro2026 | Socas-Navarro, H. 2026 | arXiv e-print | arXiv:2609.02726 | - | arxiv |  |
 | ZhuLiu2026 | Zhu, W. u. a. 2026 | arXiv e-print | arXiv:2610.34806 | - | arxiv |  |
 | Gehrels1986 | Gehrels, N. 1986 | apj 303, 336 | - | 10.1086/164079 | crossref |  |
+| Brady2004 | Brady, P. R. u. a. 2004 | Classical and Quantum Gravity 21, S1775 | - | 10.1088/0264-9381/21/20/020 | seite | arXiv-Eintrag gr-qc/0405044 (abgerufen 22.12.2026) nennt Zeitschrift, Band, Seite und DOI; beim Verlag nicht gesondert geprueft |
 | Jenkins2016 | Jenkins, J. M. u. a. 2016 | Proc. SPIE 9913, 99133E | - | 10.1117/12.2233418 | crossref |  |
 | Huang2020a | Huang, C. X. u. a. 2020 | Research Notes of the AAS 4, 204 | - | 10.3847/2515-5172/abca2e | crossref |  |
 | Huang2020b | Huang, C. X. u. a. 2020 | Research Notes of the AAS 4, 206 | - | 10.3847/2515-5172/abca2d | crossref |  |
@@ -107,6 +108,7 @@ In `refs.bib`, aber zurzeit nicht zitiert: Tzanidakis2023, Shapiro2014, Evans201
 | Distefano2017 | Distefano, E. u. a. 2017 | aap 606, A58 | arXiv:1706.07938 | 10.1051/0004-6361/201730967 | bib | DOI aus dem arXiv-Eintrag; Kurzfassung gelesen (22.12.2026) |
 | McKinney2010 | McKinney 2010 | Proc. 9th Python in Science Conf., 56 | - | 10.25080/Majora-92bf1922-00a | crossref | |
 | Cutri2013 | Cutri u. a. 2013 | Explanatory Supplement to the AllWISE Data Release Products | - | - | seite | Autoren und Stand ('Last update: 6 January 2014') auf der IRSA-Seite des Supplements gelesen; Jahr 2013 = Jahr der Datenfreigabe, nicht gesondert nachgeprueft |
+| Cutri2015 | Cutri u. a. 2015 | Explanatory Supplement to the NEOWISE Data Release Products | - | - | seite | Autoren und Stand ('Last update: 12 November 2024') auf der IRSA-Seite gelesen; Abschnitt IV.2.d.ii und Tabelle 2 am 22.12.2026 abgerufen; Jahr 2015 = Jahr der ersten Datenfreigabe, nicht gesondert nachgeprueft |
 | LaCourse2016 | LaCourse 2016 | Journal of Brief Ideas, Zenodo-Eintrag 59494 | - | - | seite | nicht begutachtet; Volltext am 10.12.2026 ganz gelesen (von Chris aus dem Original kopiert) |
 | GaiaDR4doc | ESA & DPAC 2026 | Gaia Data Release 4 Documentation, release 1.0 | - | - | seite | Titelseite gelesen (Herausgeber 'European Space Agency (ESA) and Gaia Data Processing and Analysis Consortium (DPAC)', Stand 30.11.2026); Abschnitte 1.3.1, 1.3.2 und 1.3.4 am 19.12.2026 abgerufen und gelesen. Die Seite 'Credit and citation instructions' nennt keine eigene Zitierweise fuer die Dokumentation |
 | Watson2006 | Watson u. a. 2006 | Society for Astronomical Sciences Annual Symposium 25, 47 | - | - | seite | Zitierweise fuer das VSX, wie sie die AAVSO selbst verlangt (Dokument 'Data Usage' vom 1.10.2025, Abschnitt 'Recommended Acknowledgements', am 21.12.2026 gelesen); der Katalogeintrag des HEASARC zum VSX nennt dieselbe Arbeit (Kennung 2006SASS...25...47W). Die Arbeit selbst wurde nicht gelesen; sie wird nur als Nachweis des Verzeichnisses zitiert, kein Satz des Papers ruht auf ihrem Inhalt |

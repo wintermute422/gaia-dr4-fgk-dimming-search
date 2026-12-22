@@ -441,3 +441,13 @@ Die dritte Nachprüfung hat das Urteil dieses Eintrags über den Stern
 5. Die Kalendertage in Abschnitt 3.1 sind oben berichtigt.
 
 Das Paper (Bau 21:51 Uhr MEZ) ist entsprechend geändert.
+
+## Nachtrag vom 22.12.2026, 23:10 Uhr MEZ
+
+"Drei Besuche aus je einem Durchgang" (Abschnitt 3) stimmt nicht: Der Besuch
+vom 20. Februar 2015 besteht aus zwei Durchgängen durch die beiden
+Gesichtsfelder im Abstand von 1,78 Stunden, beide rund 10 % tief in G. Die
+Reinigung hatte den ersten verworfen, weil RP nicht zu G passt.
+
+Maßgeblich ist der Eintrag
+`2026-12-22_fremdes_gutachten_und_vierte_nachpruefung.md`.

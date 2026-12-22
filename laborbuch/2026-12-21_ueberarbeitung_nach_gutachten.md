@@ -692,3 +692,21 @@ Dazu bleibt: Chris sollte das Paper selbst ganz lesen.
 - Vor einer Einreichung: Vorabdrucke neu prüfen, Literatursuche wiederholen,
   Angaben zum Archiv am endgültigen Stand prüfen, Durchsicht durch einen
   Fachleser.
+
+## Nachtrag vom 22.12.2026, 23:10 Uhr MEZ
+
+Drei Angaben dieses Eintrags sind seit der Prüfung eines fremden Gutachtens
+berichtigt:
+
+1. Die Obergrenzen waren nach innen gerundet. Die Hauptgrenze ist nach außen
+   gerundet 0,019 %, nicht 0,018 %; die Spanne für 500 Tage 0,018 bis 0,037 %,
+   für 700 Tage 0,047 bis 0,093 %.
+2. "Ein undurchsichtiger Körper ist bei 4,6 Mikrometern mit 4,9
+   Standardfehlern ausgeschlossen" ist zu stark: 78 % des Gewichts liegen auf
+   einem Besuch, ohne ihn bleiben 2,1 bis 3,3 Standardfehler.
+3. Die Aussage "alle 13 in der aktiveren Hälfte" bleibt richtig, sagt aber
+   nichts über die Streuung hinaus: Sterne gleicher Streuung sind genauso
+   aktiv.
+
+Maßgeblich ist der Eintrag
+`2026-12-22_fremdes_gutachten_und_vierte_nachpruefung.md`.

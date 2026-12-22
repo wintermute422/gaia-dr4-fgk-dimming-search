@@ -438,3 +438,13 @@ one:
 5. The calendar days in Section 3.1 are corrected above.
 
 The paper (build of 21:51 CET) has been changed accordingly.
+
+## Addendum of 22 December 2026, 23:10 CET
+
+"Three visits of one transit each" (Section 3) is not correct: the visit of
+20 February 2015 consists of two transits through the two fields of view, 1.78
+hours apart, both about 10% deep in G. The cleaning had rejected the first one
+because RP does not match G.
+
+The entry `2026-12-22_fremdes_gutachten_und_vierte_nachpruefung.md`
+takes precedence.

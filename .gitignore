@@ -69,3 +69,6 @@ ergebnisse/gutachten/kandidaten_asassn_genauigkeit_besuche.csv
 
 # Planung einer moeglichen Erweiterung, noch nicht entschieden
 /erweiterung/
+
+# NEOWISE-Einzelaufnahmen (fremde Messreihen)
+daten/neowise13/

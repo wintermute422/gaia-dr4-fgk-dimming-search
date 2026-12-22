@@ -22,9 +22,10 @@ Tables and logs written by the programs in [`../code/`](../code/README.md). Logs
 | `trefferquote_*` | Recovery rates of inserted dimmings (`dunkel`), brightenings (`hell`) and trends (`trend`); the `.npz` files hold the outcome per star |
 | `kandidaten_*`, `gaia_eintraege/`, `neowise/` | Checks of single candidates: single measurements, neighbours, catalogue entries, infrared |
 | `tess_*` | TESS light curves of the candidates: sectors, periods, blending; the eclipsing binary V1177 Cen |
-| `begleiter_kandidat13.*`, `kandidat13_farben.*`, `neowise_begleiter13.*` | Candidate 13 (HD 78964) and its companion |
+| `begleiter_kandidat13.*`, `kandidat13_farben.*`, `neowise_begleiter13.*`, `kandidat13_w2_kalibrierung*` | Candidate 13 (HD 78964) and its companion, with the check of the NEOWISE calibration |
 | `aktivitaet*`, `zusammenhaenge.log` | Relation to stellar activity and other properties |
 | `zeit*`, `nachbar_*`, `doppelte_durchgaenge.log` | Traces of the instrument in the data |
 | `sammel_nachtrag.*`, `lauf_*` | Follow-up analyses of the ensemble test |
 | [`gutachten/`](gutachten/) | Robustness checks prompted by the internal review: other thresholds, chance level, comparison with DR3, the stars excluded as too variable; also the scatter of a star with and without its event (`streuung_nach_einsetzen.*`, `streuung_ohne_episode.*`), the precision of the comparison with ASAS-SN (`kandidaten_asassn_genauigkeit.*`) and the numbers dropped or changed since the first draft (`gestrichene_zahlen.csv`, `geaenderte_zahlen.csv`) |
-| [`unruhige/`](unruhige/) | Vetting of the eleven deep dimmings among the stars excluded as too variable: quantities per star (`pruefung.csv`), moving groups (`gruppen.log`), VSX and ROSAT matches, wide companions (`weite_begleiter.csv`, `weite_begleiter_besuche.csv`), what the deep visits are (`einordnung*.csv`, `einordnung.log`; for one star with its rotational phase, `rotationsphase*`), one sheet per star (`alle_elf.pdf`) |
+| [`fremdgutachten/`](fremdgutachten/) | Checks prompted by a review of the draft by another AI system |
+| [`unruhige/`](unruhige/) | Vetting of the eleven deep dimmings among the stars excluded as too variable: quantities per star (`pruefung.csv`), moving groups (`gruppen.log`), VSX and ROSAT matches, wide companions (`weite_begleiter.csv`, `weite_begleiter_besuche.csv`), what the deep visits are (`einordnung*.csv`, `einordnung.log`; for one star with its rotational phase, `rotationsphase*`, and its single passes, `durchgaenge*`), one sheet per star (`alle_elf.pdf`) |

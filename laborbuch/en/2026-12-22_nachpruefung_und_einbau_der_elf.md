@@ -263,3 +263,13 @@ open; the count is four stars fainter for months, five rotational minima and
 two open cases. Very active by chromospheric index or X-ray source are ten of
 the eleven. The entry `2026-12-22_dritte_nachpruefung_rotationsphase.md`
 takes precedence.
+
+## Addendum of 22 December 2026, 23:10 CET
+
+The limit for the half of the stars with the smaller scatter was rounded
+inwards. Rounded outwards it is 0.14%, not 0.13%, and the main limit is 0.019%,
+not 0.018%. The eleven excluded stars are more than 10% deep in G, not in all
+three bands.
+
+The entry `2026-12-22_fremdes_gutachten_und_vierte_nachpruefung.md`
+takes precedence.

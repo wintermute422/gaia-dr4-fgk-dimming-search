@@ -387,3 +387,28 @@ Bau von 21:51 Uhr MEZ: 24 Seiten, keine Warnungen, Kurzfassung 286 Wörter.
 - Bericht des Gutachters: `gutachten/2026-12-22_nachpruefung.md`,
   Abschnitt 11. Meine Antwort: `gutachten/antwort_auf_gutachten.md`,
   Abschnitt 12.
+
+## Nachtrag vom 22.12.2026, 23:10 Uhr MEZ
+
+Vier Ergänzungen aus der vierten Nachprüfung des Gutachters:
+
+1. Abschnitt 2.1, "drei tiefe Besuche aus je einem Durchgang": Der erste
+   Besuch besteht aus zwei Durchgängen. Tag 1876,7516 (Gesichtsfeld 1): G
+   −9,70 %, BP −11,80 %, RP −4,31 %, von der Reinigung verworfen. Tag
+   1876,8256 (Gesichtsfeld 2): −10,04 %, −11,96 %, −8,49 %, gültig. Zusammen
+   −9,87 %. Zwei Gesichtsfelder mit gleicher Tiefe sprechen gegen einen
+   Ausreißer eines einzelnen Durchgangs.
+2. Abschnitt 2.4: Die vier Unterschiede "mit Phase" haben Unsicherheiten von
+   2,0, 1,9, 1,7 und 4,2 %. Das gewichtete Mittel ist −4,9 ± 1,2 % für den
+   Stern und −1,2 ± 0,7 % für den Begleiter.
+3. Der Vergleich setzt G gleich V. V schwankt bei diesem Stern 1,18-mal so
+   stark. Mit Umrechnung wird der Unterschied größer: −5,6 ± 1,2 %.
+4. "In mindestens 88 % der Stichproben" gilt für die feste Periode. Mit
+   freier Periode liegen beide Durchgänge in 80 % der Stichproben innerhalb
+   von 0,1 Umläufen am Minimum, in 97 % innerhalb von 0,2. Im Herbst 2014
+   erklärt die Welle nur 37 und 29 % der Streuung der Nächte.
+
+Der Stern bleibt offen.
+
+Maßgeblich ist der Eintrag
+`2026-12-22_fremdes_gutachten_und_vierte_nachpruefung.md`.

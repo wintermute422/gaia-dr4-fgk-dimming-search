@@ -168,3 +168,16 @@ gilt jetzt als offen; die Zählung ist vier monatelang dunklere Sterne, fünf
 Rotationsminima und zwei offene Fälle. Nach chromosphärischem Index oder
 Röntgenquelle sehr aktiv sind zehn der elf. Maßgeblich ist der Eintrag
 `2026-12-22_dritte_nachpruefung_rotationsphase.md`.
+
+## Nachtrag vom 22.12.2026, 23:10 Uhr MEZ
+
+Auch diesen Nachtrag schreibe ich aus dem Thread, der das Paper schreibt. Die
+elf Sterne liegen in G um mehr als 10 % unter ihrer Grundlinie, nicht "in allen
+drei Farben": Das Auswahlkriterium verlangte in BP und RP nur mindestens 0,30
+der Tiefe in G. Im Median sind sie in G 10 bis 16 % tief, in BP 10 bis 18 %, in
+RP 9 bis 13 %, und bei sieben liegt RP unter 10 %. Die Steigungen im Infraroten
+sind nicht um die dokumentierten Nullpunktfehler von NEOWISE berichtigt (bis
+1,4 %).
+
+Maßgeblich ist der Eintrag
+`2026-12-22_fremdes_gutachten_und_vierte_nachpruefung.md`.

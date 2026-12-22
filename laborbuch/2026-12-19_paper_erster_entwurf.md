@@ -663,3 +663,22 @@ jeden Satz vertreten können.
 - Nicht untersucht: die Gaia-Einzelspektren und Einzelpositionen der
   Kandidaten, unabhängige Helligkeitsmessungen von 2014 und 2015 für die
   Kandidaten 9 und 10, die Abhängigkeit der Läufe vom Besuchsabstand.
+
+## Nachtrag vom 22.12.2026, 23:10 Uhr MEZ
+
+Drei Angaben dieses Eintrags sind seit der Prüfung eines fremden Gutachtens
+berichtigt:
+
+1. "Weniger als 0,018 Prozent" und "einer von 5.500" waren nach innen
+   gerundet. Nach außen gerundet: weniger als 0,019 Prozent, einer von 5.400.
+2. "Das schließt einen undurchsichtigen Körper aus" (Kandidat 13) ist zu
+   stark. 78 % des Gewichts der Anpassung liegen auf einem einzigen
+   NEOWISE-Besuch, ohne ihn bleiben 2,1 bis 3,3 Standardfehler. Ein
+   undurchsichtiger Körper ist unwahrscheinlich, nicht ausgeschlossen. Die
+   Infrarot-Senkung selbst hält stand (1,9 ± 0,4 %).
+3. "Alle 13 in der aktiveren Hälfte, Zufall wäre 1 zu 8.000" gilt gegen
+   beliebige Sterne. Verglichen mit Sternen gleicher Streuung sind die
+   Kandidaten nicht aktiver (mittlerer Rang 0,725 gegen 0,74 bis 0,75).
+
+Maßgeblich ist der Eintrag
+`2026-12-22_fremdes_gutachten_und_vierte_nachpruefung.md`.

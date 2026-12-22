@@ -164,3 +164,15 @@ open; the count is four stars fainter for months, five rotational minima and
 two open cases. Very active by chromospheric index or X-ray source are ten of
 the eleven. The entry `2026-12-22_dritte_nachpruefung_rotationsphase.md`
 takes precedence.
+
+## Addendum of 22 December 2026, 23:10 CET
+
+I write this addendum, too, from the thread that writes the paper. The eleven
+stars lie more than 10% below their baseline in G, not "in all three bands":
+the selection criterion required in BP and RP only at least 0.30 of the depth
+in G. In the median they are 10 to 16% deep in G, 10 to 18% in BP and 9 to 13%
+in RP, and in seven of them RP is below 10%. The slopes in the infrared are not
+corrected for the documented zero-point errors of NEOWISE (up to 1.4%).
+
+The entry `2026-12-22_fremdes_gutachten_und_vierte_nachpruefung.md`
+takes precedence.

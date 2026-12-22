@@ -45,6 +45,13 @@ def ul(n, cl=0.95):
     return 0.5 * chi2.ppf(cl, 2 * n + 2)
 
 
+def og(x, stellen=3):
+    """Eine Obergrenze nach aussen runden (aufrunden), damit "weniger als" auch nach dem Runden stimmt
+    (Gutachten des fremden Sprachmodells vom 22.12.2026, R03: 0,01829 % war zu 0,018 % gerundet)."""
+    q = 10 ** stellen
+    return f"{np.ceil(float(x) * q - 1e-9) / q:.{stellen}f}"
+
+
 def bereich(n, cl=0.95):
     """Zweiseitiger Poisson-Bereich (Garwood)."""
     a = (1 - cl) / 2
@@ -190,22 +197,22 @@ for ti in (0.10, 0.15, 0.20, 0.30, 0.40):
         for da in (30, 100, 300):
             e = efftief[(farbe, ti, da)]
             OG[(farbe, ti, da)] = ul(0) / (NEFF * e)
-            teile.append(f"{zelle(e)} & {100 * OG[(farbe, ti, da)]:.3f}")
+            teile.append(f"{zelle(e)} & {og(100 * OG[(farbe, ti, da)], 3)}")
     zeilen.append(f"{100 * ti:.0f} & " + " & ".join(teile) + "\\\\")
 open("tab/limits.tex", "w").write("\n".join(zeilen) + "\n")
 m("ulzero", 0, f"{ul(0):.2f}")
-m("ultenhundred", 0, f"{100 * OG[('grau', 0.10, 100)]:.3f}")
-m("ultenthreehundred", 0, f"{100 * OG[('grau', 0.10, 300)]:.3f}")
-m("ultenthirty", 0, f"{100 * OG[('grau', 0.10, 30)]:.3f}")
-m("ulfortythirty", 0, f"{100 * OG[('grau', 0.40, 30)]:.3f}")
+m("ultenhundred", 0, og(100 * OG[('grau', 0.10, 100)], 3))
+m("ultenthreehundred", 0, og(100 * OG[('grau', 0.10, 300)], 3))
+m("ultenthirty", 0, og(100 * OG[('grau', 0.10, 30)], 3))
+m("ulfortythirty", 0, og(100 * OG[('grau', 0.40, 30)], 3))
 schlecht = max(OG[(f, ti, da)] for f in ("grau", "staub") for ti in (0.10, 0.15, 0.20, 0.30, 0.40) for da in (100, 300))
 best = min(OG[(f, ti, da)] for f in ("grau", "staub") for ti in (0.10, 0.15, 0.20, 0.30, 0.40) for da in (100, 300))
-m("ulworst", 0, f"{100 * schlecht:.3f}"); m("ulbest", 0, f"{100 * best:.3f}")
-m("ulworstinverse", 0, tz(round(1 / schlecht, -2)))
-m("ulworstperyr", 0, f"{1e5 * schlecht / spanne_eff:.1f}")       # je 100.000 Sterne und Jahr
+m("ulworst", 0, og(100 * schlecht, 3)); m("ulbest", 0, og(100 * best, 3))
+m("ulworstinverse", 0, tz(int(1 / schlecht // 100 * 100)))      # abrunden: "weniger als einer von ..."
+m("ulworstperyr", 0, og(1e5 * schlecht / spanne_eff, 1))       # je 100.000 Sterne und Jahr
 schlecht30 = max(OG[(f, ti, 30)] for f in ("grau", "staub") for ti in (0.10, 0.15, 0.20, 0.30, 0.40))
 best30 = min(OG[(f, ti, 30)] for f in ("grau", "staub") for ti in (0.10, 0.15, 0.20, 0.30, 0.40))
-m("ulworstthirty", 0, f"{100 * schlecht30:.3f}"); m("ulbestthirty", 0, f"{100 * best30:.3f}")
+m("ulworstthirty", 0, og(100 * schlecht30, 3)); m("ulbestthirty", 0, og(100 * best30, 3))
 for name, key in (("effthreehundred", ("grau", 0.03, 100)), ("effthreethreehundred", ("grau", 0.03, 300)),
                   ("efffivehundred", ("grau", 0.05, 100)), ("efffivethreehundred", ("grau", 0.05, 300)),
                   ("efftenhundred", ("grau", 0.10, 100)), ("efftenthreehundred", ("grau", 0.10, 300)),
@@ -231,11 +238,11 @@ for ti in TIEFEN:
     zeilen.append(f"{100 * ti:.0f} & " + " & ".join(zelle(effh[(ti, da)]) for da in DAUERN) + "\\\\")
 open("tab/eff_bright.tex", "w").write("\n".join(zeilen) + "\n")
 m("effbrtenhundred", 0, zelle(effh[(0.10, 100)])); m("effbrtenthreehundred", 0, zelle(effh[(0.10, 300)]))
-m("ulbrtenhundred", 0, f"{100 * ul(0) / (NEFF * effh[(0.10, 100)]):.3f}")
-m("ulbrtenthreehundred", 0, f"{100 * ul(0) / (NEFF * effh[(0.10, 300)]):.3f}")
-m("ulbrfivehundred", 0, f"{100 * ul(0) / (NEFF * effh[(0.05, 100)]):.3f}")
-m("ulbrfivethreehundred", 0, f"{100 * ul(0) / (NEFF * effh[(0.05, 300)]):.3f}")
-m("ulbrthreethreehundred", 0, f"{100 * ul(0) / (NEFF * effh[(0.03, 300)]):.3f}")
+m("ulbrtenhundred", 0, og(100 * ul(0) / (NEFF * effh[(0.10, 100)]), 3))
+m("ulbrtenthreehundred", 0, og(100 * ul(0) / (NEFF * effh[(0.10, 300)]), 3))
+m("ulbrfivehundred", 0, og(100 * ul(0) / (NEFF * effh[(0.05, 100)]), 3))
+m("ulbrfivethreehundred", 0, og(100 * ul(0) / (NEFF * effh[(0.05, 300)]), 3))
+m("ulbrthreethreehundred", 0, og(100 * ul(0) / (NEFF * effh[(0.03, 300)]), 3))
 m("effbrfivehundred", 0, zelle(effh[(0.05, 100)])); m("effbrfivethreehundred", 0, zelle(effh[(0.05, 300)])); m("effbrthreethreehundred", 0, zelle(effh[(0.03, 300)]))
 
 # Trends
@@ -640,12 +647,12 @@ m("candrateA", 0, f"{100 * NA / NEFF:.3f}"); m("candrateAlo", 0, f"{100 * lo / N
 NAB = sum(1 for v in EINORDNUNG.values() if v in "AB")
 lo, hi = bereich(NAB)
 m("NcandAB", NAB); m("candrateAB", 0, f"{100 * NAB / NEFF:.3f}")
-m("candulonesided", 0, f"{100 * ul(NK) / NEFF:.3f}")
+m("candulonesided", 0, og(100 * ul(NK) / NEFF, 3))
 
 # (d) Trends: Obergrenzen
-m("trendul", 0, f"{100 * ul(len(tb)) / NEFF:.2f}")
+m("trendul", 0, og(100 * ul(len(tb)) / NEFF, 2))
 e3, e5 = efft[("grau", -0.003)][0], efft[("grau", -0.005)][0]
-m("trendulcorrhi", 0, f"{100 * ul(len(tb)) / NEFF / e3:.2f}"); m("trendulcorrlo", 0, f"{100 * ul(len(tb)) / NEFF / e5:.2f}")
+m("trendulcorrhi", 0, og(100 * ul(len(tb)) / NEFF / e3, 2)); m("trendulcorrlo", 0, og(100 * ul(len(tb)) / NEFF / e5, 2))
 nf, nh = int((tb.g_steigung_korr < 0).sum()), int((tb.g_steigung_korr > 0).sum())
 ueber = max(nf - nh, 0) + 1.645 * np.sqrt(nf + nh)         # wie im Zusatzplan 2 (B): mindestens null, plus 1,645 Unsicherheiten
 m("trendexcessul", 0, f"{ueber:.1f}"); m("trendexcesserr", 0, f"{np.sqrt(nf + nh):.1f}")
@@ -1099,7 +1106,7 @@ f = aus_log(AK, r"Kandidaten je Viertel \(unter den N_eff-Sternen mit Rang\): ([
 assert int(f[0]) == 0 and int(f[2]) == 0
 m("Nneffactlower", 0, tz(int(f[1]) + int(f[3]))); m("Nneffactupper", 0, tz(int(f[5]) + int(f[7])))
 m("candrateactupper", 0, f"{100 * NK / (int(f[5]) + int(f[7])):.2f}")
-m("ulactlower", 0, f"{100 * ul(0) / (int(f[1]) + int(f[3])):.3f}")
+m("ulactlower", 0, og(100 * ul(0) / (int(f[1]) + int(f[3])), 3))
 pd.concat([pd.read_csv("tab/ensemble_groups.csv"), pd.DataFrame(gt2)], ignore_index=True).to_csv("tab/ensemble_groups.csv", index=False)
 r = av[(av.gruppe == "alle mit Rang") & (av.viertel == 5)].iloc[0]           # oberste 5 Prozent
 m("exacttop", 0, f"{r.je_100:.2f}"); m("exacttoperr", 0, f"{r.fehler:.2f}"); m("Nexacttop", 0, tz(int(r.sterne)))
@@ -2185,7 +2192,7 @@ q_s = aus_log(kl, r"Sterne des Nenners (\d+), (\d+), (\d+), (\d+); Kandidaten (\
 assert sum(q_s[:4]) == n_rang and sum(q_s[4:]) == NK
 m("rvNactqa", 0, tz(q_s[0])); m("rvNactqb", 0, tz(q_s[1])); m("rvNactqc", 0, tz(q_s[2])); m("rvNactqd", 0, tz(q_s[3]))
 m("rvNcandactqc", 0, wort(q_s[6])); m("rvNcandactqd", 0, wort(q_s[7])); assert q_s[4] == q_s[5] == 0
-m("rvNactlower", 0, tz(q_s[0] + q_s[1])); m("rvulactlower", 0, f"{100 * ul(0) / (q_s[0] + q_s[1]):.3f}")
+m("rvNactlower", 0, tz(q_s[0] + q_s[1])); m("rvulactlower", 0, og(100 * ul(0) / (q_s[0] + q_s[1]), 3))
 t_e, t_p = aus_log(kl, r"im aktivsten Viertel: 6 von 13, erwartet ([0-9.]+); P\(mindestens so viele\) = ([0-9.]+)", gruppe=None, wie=float)
 m("rvactqdexp", 0, f"{t_e:.1f}"); m("rvpactqd", 0, f"{t_p:.2f}")
 
@@ -2364,7 +2371,7 @@ for da_, name in ((500, "fivehundredd"), (700, "sevenhundredd")):
     haupt = [effz[("grau", t_, da_)] for t_ in (0.03, 0.05, 0.10)]
     m(f"rveff{name}lo", 0, f"{100 * min(haupt):.0f}"); m(f"rveff{name}hi", 0, f"{100 * max(haupt):.0f}")
     tief = [ul(0) / (NEFF * effztief[(f_, t_, da_)]) for f_ in ("grau", "staub") for t_ in (0.10, 0.15, 0.20, 0.30, 0.40)]
-    m(f"rvul{name}best", 0, f"{100 * min(tief):.3f}"); m(f"rvul{name}worst", 0, f"{100 * max(tief):.3f}")
+    m(f"rvul{name}best", 0, og(100 * min(tief), 3)); m(f"rvul{name}worst", 0, og(100 * max(tief), 3))
     m(f"rvunusable{name}ten", 0, f"{100 * unbrz[('grau', 0.10, da_)]:.0f}")
     m(f"rvunusable{name}forty", 0, f"{100 * unbrz[('grau', 0.40, da_)]:.0f}")
 # die Trefferquote faellt zwischen 300 und 1000 Tagen bei jeder Tiefe ab 3 Prozent monoton (so sagt es der Text)
@@ -2411,9 +2418,9 @@ for i, r in tabd.iterrows():
 for name, key in (("threehundred", (0.03, 100)), ("threethreehundred", (0.03, 300)), ("fivehundred", (0.05, 100)),
                   ("fivethreehundred", (0.05, 300)), ("threethirty", (0.03, 30)), ("fivethirty", (0.05, 30))):
     m(f"rveffquiet{name}", 0, f"{100 * effq[key]:.0f}")
-    m(f"rvulquiet{name}", 0, f"{100 * ul(0) / (n_ruhig * effq[key]):.3f}")
-m("rvulquietworst", 0, f"{100 * ul(0) / (n_ruhig * min(effq[(t_, d_)] for t_ in (0.03, 0.05) for d_ in (100, 300))):.3f}")
-m("rvulquietbest", 0, f"{100 * ul(0) / (n_ruhig * max(effq[(t_, d_)] for t_ in (0.03, 0.05) for d_ in (100, 300))):.3f}")
+    m(f"rvulquiet{name}", 0, og(100 * ul(0) / (n_ruhig * effq[key]), 3))
+m("rvulquietworst", 0, og(100 * ul(0) / (n_ruhig * min(effq[(t_, d_)] for t_ in (0.03, 0.05) for d_ in (100, 300))), 3))
+m("rvulquietbest", 0, og(100 * ul(0) / (n_ruhig * max(effq[(t_, d_)] for t_ in (0.03, 0.05) for d_ in (100, 300))), 3))
 m("rveffquietlo", 0, f"{100 * min(effq[(t_, d_)] for t_ in (0.03, 0.05) for d_ in (100, 300)):.0f}")
 m("rveffquiethi", 0, f"{100 * max(effq[(t_, d_)] for t_ in (0.03, 0.05) for d_ in (100, 300)):.0f}")
 
@@ -2428,9 +2435,9 @@ for i, r in tabd.iterrows():
 for name, key in (("threehundred", (0.03, 100)), ("threethreehundred", (0.03, 300)), ("fivehundred", (0.05, 100)),
                   ("fivethreehundred", (0.05, 300)), ("threethirty", (0.03, 30)), ("fivethirty", (0.05, 30))):
     m(f"rveffmed{name}", 0, f"{100 * effm[key]:.0f}")
-    m(f"rvulmed{name}", 0, f"{100 * ul(0) / (n_med * effm[key]):.3f}")
-m("rvulmedworst", 0, f"{100 * ul(0) / (n_med * min(effm[(t_, d_)] for t_ in (0.03, 0.05) for d_ in (100, 300))):.3f}")
-m("rvulmedbest", 0, f"{100 * ul(0) / (n_med * max(effm[(t_, d_)] for t_ in (0.03, 0.05) for d_ in (100, 300))):.3f}")
+    m(f"rvulmed{name}", 0, og(100 * ul(0) / (n_med * effm[key]), 3))
+m("rvulmedworst", 0, og(100 * ul(0) / (n_med * min(effm[(t_, d_)] for t_ in (0.03, 0.05) for d_ in (100, 300))), 3))
+m("rvulmedbest", 0, og(100 * ul(0) / (n_med * max(effm[(t_, d_)] for t_ in (0.03, 0.05) for d_ in (100, 300))), 3))
 m("rveffmedlo", 0, f"{100 * min(effm[(t_, d_)] for t_ in (0.03, 0.05) for d_ in (100, 300)):.0f}")
 m("rveffmedhi", 0, f"{100 * max(effm[(t_, d_)] for t_ in (0.03, 0.05) for d_ in (100, 300)):.0f}")
 
@@ -2447,7 +2454,7 @@ for key in vier_ + [(0.03, 30), (0.05, 30)]:
     assert int(r_.gefunden_und_darunter) + int(r_.gefunden_und_gehoben) == int(r_.gefunden), key
 effs = {key: float(snach[key].trefferquote_streng) for key in vier_}
 m("rveffmedstrictlo", 0, f"{100 * min(effs.values()):.0f}"); m("rveffmedstricthi", 0, f"{100 * max(effs.values()):.0f}")
-m("rvulmedstrict", 0, f"{100 * ul(0) / (n_med * min(effs.values())):.2f}")
+m("rvulmedstrict", 0, og(100 * ul(0) / (n_med * min(effs.values())), 2))
 assert abs(100 * ul(0) / (n_med * min(effs.values())) - max(float(snach[key].grenze_streng_prozent) for key in vier_)) < 1e-9
 assert abs(float(makros["rvulmedworst"]) - max(float(snach[key].grenze_prozent) for key in vier_)) < 5e-4
 assert float(makros["rvulmedstrict"]) > 2 * float(makros["rvulmedworst"])     # die strenge Grenze ist deutlich schwaecher
@@ -2488,7 +2495,7 @@ assert (so[~so.kandidat.isin(halb_)][["halbe_reihe", "halbe_zeit"]].values > 1.5
 
 
 # ---- G-021: Obergrenze, falls Kandidat 13 (schon beim ersten Besuch in der Erholung) als ein tiefes Ereignis zaehlt
-m("rvultenhundredone", 0, f"{100 * ul(1) / (NEFF * efftief[('grau', 0.10, 100)]):.3f}")
+m("rvultenhundredone", 0, og(100 * ul(1) / (NEFF * efftief[('grau', 0.10, 100)]), 3))
 m("rvulone", 0, f"{ul(1):.2f}")
 # ---- G-016: Probelauf des Sammeltests, der im Zusatzplan 2 selbst steht (300 brauchbare Probesterne)
 PROBE_SAMMELTEST = {"sterne": 300, "dunkel": 5, "zufall": 2.3, "hell": 0}      # laborbuch/zusatzplan2.md, Tabelle "Probelauf"
@@ -2640,6 +2647,156 @@ _og_kurz = min(ul(0) / (NEFF * efftief[(f_, t_, 10)]) for f_ in ("grau", "staub"
 _og_lang = min(ul(0) / (NEFF * efftief[(f_, t_, 1000)]) for f_ in ("grau", "staub") for t_ in (0.10, 0.15, 0.20, 0.30, 0.40) if efftief[(f_, t_, 1000)] > 0)
 protokoll.append(f"{'(pruefung) beste Obergrenze 10 d':40s} {100 * _og_kurz:.2f} %   1000 d: {100 * _og_lang:.2f} %")
 assert _og_kurz > 10 * schlecht and _og_lang > 10 * schlecht, (_og_kurz, _og_lang, schlecht)   # 4.6: 'at least ten times weaker for events of ten or of 1000 days'
+
+# ----------------------------------------------------------------- Gutachten eines fremden Sprachmodells (22.12.2026)
+# Alles NACHTRAEGLICH (post hoc). Zahlen aus code/kandidat13_w2_kalibrierung.py und code/fremdgutachten_pruefungen.py.
+_kz = pd.read_csv(f"{ERG}/kandidat13_w2_kalibrierung_zahlen.csv").set_index("groesse").wert
+_pz = pd.read_csv(f"{ERG}/fremdgutachten/pruefungen_zahlen.csv").set_index("groesse").wert
+# ---- R08/R09: Kandidat 13 in NEOWISE, Aufnahme fuer Aufnahme gegen den Begleiter
+m("xrNpairexp", int(_kz.aufnahmen_paar)); m("xrNcandexp", int(_kz.aufnahmen_k))
+assert _kz.aufnahmen_paar >= 0.98 * _kz.aufnahmen_k
+m("xrpairdef", 0, f"{_kz.dp_w2_a_mittel:.1f}"); m("xrpairdeferr", 0, f"{_kz.dp_w2_a_fehler:.1f}"); m("xrpairdefsig", 0, f"{_kz.dp_w2_a_sigma:.1f}")
+_ohne = [(_kz[f"dp_w2_a_ohne{i}_mittel"], _kz[f"dp_w2_a_ohne{i}_fehler"]) for i in (0, 1, 2)]
+m("xrpairdefwolo", 0, f"{min(a for a, b in _ohne):.1f}"); m("xrpairdefwohi", 0, f"{max(a for a, b in _ohne):.1f}")
+m("xrpairdefwosig", 0, f"{min(a / b for a, b in _ohne):.1f}")
+assert min(a / b for a, b in _ohne) >= 2.9 and _kz.dp_w2_a_folgen_groesser == 0 and _kz.d_w2_a_folgen_groesser == 0 and _kz.k_w2_a_folgen_groesser == 0
+m("xrNtriples", int(_kz.dp_w2_a_folgen)); m("xrtriplemax", 0, f"{_kz.dp_w2_a_folgen_max:.1f}")
+# die bisherige Angabe (Mittel je Besuch) bleibt daneben stehen
+assert abs(_kz.d_w2_a_mittel - float(makros["neothirteenreltwo"])) < 0.06 and abs(_kz.d_w2_a_sigma - float(makros["neothirteenreltwosig"])) < 0.06
+assert _kz.dp_w2_a_sigma > _kz.d_w2_a_sigma          # 'more clearly' im Text
+# dokumentierte Abweichung des W2-Nullpunkts
+assert 57000 < _kz.mjd_fehlerabschnitt < 57071 and abs(_kz.tag_fehlerabschnitt - 1832.35) < 0.5
+m("xrzpjan", 0, f"{_kz.rest_w2_fehlerabschnitt:.0f}"); m("xrzpjanpct", 0, f"{_kz.rest_w2_fehlerabschnitt_prozent:.1f}")
+m("xrzprefmed", 0, f"{_kz.rest_w2_bezug_median:.0f}"); m("xrzpreflo", 0, f"{_kz.rest_w2_bezug_min:.0f}".replace("-", "$-$")); m("xrzprefhi", 0, f"{_kz.rest_w2_bezug_max:.0f}")
+assert _kz.rest_w2_fehlerabschnitt < _kz.rest_w2_bezug_median      # 'no larger than at the later visits'
+m("xrcorrdef", 0, f"{_kz.kk_w2_a_mittel:.1f}"); m("xrcorrdeferr", 0, f"{_kz.kk_w2_a_fehler:.1f}")
+assert _kz.kk_w2_a_n3 == 2 and _kz.kk_w2_a_mittel > _kz.k_w2_a_mittel      # berichtigt wird die Senkung groesser; nur zwei Besuche gedeckt
+m("xrfollowcand", 0, f"{_kz.folgt_k_w2:.1f}"); m("xrfollowcomp", 0, f"{_kz.folgt_b_w2:.1f}")
+# Verhaeltnis W2/G: Hebel des Besuchs vom Januar 2015
+m("xrleverage", 0, f"{100 * _kz.k_w2_a_wg_hebel_max:.0f}")
+assert abs(_kz.d_w2_a_wg - float(makros["thirteenwtwogrel"])) < 0.006 and abs(_kz.d_w2_a_wg_abstand - float(makros["rvthirteengreyrelsig"])) < 0.06
+m("xrwgrelwo", 0, f"{_kz.d_w2_a_wg_ohne2:.2f}"); m("xrwgrelwoerr", 0, f"{_kz.d_w2_a_wg_ohne2_fehler:.2f}"); m("xrwgrelwosig", 0, f"{_kz.d_w2_a_wg_ohne2_abstand:.1f}")
+m("xrwgpair", 0, f"{_kz.dp_w2_a_wg:.2f}"); m("xrwgpairerr", 0, f"{_kz.dp_w2_a_wg_fehler:.2f}"); m("xrwgpairsig", 0, f"{_kz.dp_w2_a_wg_abstand:.1f}")
+m("xrwgpairwo", 0, f"{_kz.dp_w2_a_wg_ohne2:.2f}"); m("xrwgpairwoerr", 0, f"{_kz.dp_w2_a_wg_ohne2_fehler:.2f}"); m("xrwgpairwosig", 0, f"{_kz.dp_w2_a_wg_ohne2_abstand:.1f}")
+m("xrwgabswo", 0, f"{_kz.k_w2_a_wg_ohne2:.2f}"); m("xrwgabswoerr", 0, f"{_kz.k_w2_a_wg_ohne2_fehler:.2f}"); m("xrwgabswosig", 0, f"{_kz.k_w2_a_wg_ohne2_abstand:.1f}")
+m("xrwgreldisj", 0, f"{_kz.d_w2_b_wg:.2f}"); m("xrwgreldisjerr", 0, f"{_kz.d_w2_b_wg_fehler:.2f}")
+m("xrwgpairdisj", 0, f"{_kz.dp_w2_b_wg:.2f}"); m("xrwgpairdisjerr", 0, f"{_kz.dp_w2_b_wg_fehler:.2f}")
+_wo = [_kz.d_w2_a_wg_ohne2_abstand, _kz.dp_w2_a_wg_ohne2_abstand, _kz.d_w2_b_wg_ohne2_abstand, _kz.dp_w2_b_wg_ohne2_abstand]
+m("xrwgwosiglo", 0, f"{min(_wo):.1f}"); m("xrwgwosighi", 0, f"{max(_wo):.1f}")
+assert max(_wo) < 3.5 and min(_wo) > 2.0          # ohne den einen Besuch: zwei bis gut drei Fehler von 1
+_wow = [_kz.d_w2_a_wg_ohne2, _kz.dp_w2_a_wg_ohne2, _kz.d_w2_b_wg_ohne2, _kz.dp_w2_b_wg_ohne2]
+_woe = [_kz.d_w2_a_wg_ohne2_fehler, _kz.dp_w2_a_wg_ohne2_fehler, _kz.d_w2_b_wg_ohne2_fehler, _kz.dp_w2_b_wg_ohne2_fehler]
+m("xrwgwolo", 0, f"{min(_wow):.1f}"); m("xrwgwohi", 0, f"{max(_wow):.1f}"); m("xrwgwoerrlo", 0, f"{min(_woe):.1f}"); m("xrwgwoerrhi", 0, f"{max(_woe):.1f}")
+# Vergleich nur mit Besuchen derselben Jahreszeit (Abtastrichtung); Abhaengigkeit des Unterschieds von der dokumentierten Abweichung
+m("xrseasdef", 0, f"{_kz.jz_dp_w2_mittel:.1f}"); m("xrseasdeferr", 0, f"{_kz.jz_dp_w2_fehler:.1f}"); m("xrseasdefsig", 0, f"{_kz.jz_dp_w2_sigma:.1f}")
+m("xrseasalone", 0, f"{_kz.jz_k_w2_mittel:.1f}"); m("xrseasaloneerr", 0, f"{_kz.jz_k_w2_fehler:.1f}"); m("xrseasalonesig", 0, f"{_kz.jz_k_w2_sigma:.1f}")
+m("xrseasalonelo", 0, f"{_kz.jz_k_w2_min:.1f}"); m("xrseasalonehi", 0, f"{_kz.jz_k_w2_max:.1f}")
+m("xrseaszpjan", 0, f"{_kz.jz_rest_w2_januar:.0f}"); m("xrseaszpjul", 0, f"{_kz.jz_rest_w2_juli:.0f}"); m("xrseaspair", 0, f"{_kz.jz_dp_w2_unterschied:.1f}")
+m("xrNseasjan", int(_kz.jz_n_januar)); m("xrNseasjul", int(_kz.jz_n_juli))
+m("xrfollowpair", 0, f"{_kz.folgt_dp_w2:.1f}"); m("xrfollowpairerr", 0, f"{_kz.folgt_dp_w2_fehler:.1f}"); m("xrfollowpairpct", 0, f"{_kz.folgt_dp_w2_beitrag:.1f}")
+assert _kz.jz_dp_w2_sigma > 4 and _kz.jz_k_w2_min > 1.5 and 0 < _kz.folgt_dp_w2_beitrag < 0.4
+m("xrdisjdef", 0, f"{_kz.d_w2_b_mittel:.1f}"); m("xrdisjdeferr", 0, f"{_kz.d_w2_b_fehler:.1f}")
+m("xrpairscatter", 0, f"{_kz.dp_w2_a_rausch:.1f}"); m("xrmjdjan", 0, f"{_kz.mjd_fehlerabschnitt:.0f}"); m("xrzpjul", 0, f"{_kz.rest_w2_juli2014:.0f}")
+m("xrNcompexp", int(_kz.aufnahmen_b))
+# Groesse der dokumentierten Abweichungen bis 2020 (fuer den Hinweis bei den elf ausgeschlossenen Sternen, deren Steigungen nicht berichtigt sind)
+_kl = open(f"{ERG}/kandidat13_w2_kalibrierung.log", encoding="utf-8").read()
+_p1 = re.search(r"W2 2014\.3 bis 2016\.0: 5\. bis 95\. Hundertstel ([-+0-9.]+) bis ([-+0-9.]+)", _kl)
+_p2 = re.search(r"W2 2016\.0 bis 2020\.0: 5\. bis 95\. Hundertstel ([-+0-9.]+) bis ([-+0-9.]+)", _kl)
+_zlo, _zhi = min(float(_p1.group(1)), float(_p2.group(1))), max(float(_p1.group(2)), float(_p2.group(2)))
+m("xrzptablo", 0, f"{_zlo:.0f}"); m("xrzptabhi", 0, f"{_zhi:.0f}"); m("xrzptabpct", 0, f"{100 * (1 - 10 ** (-0.4 * _zhi / 1000)):.1f}")
+assert -10 < _zlo < 0 < _zhi < 20
+# die Gaia-Farben allein gegen einen grauen Koerper (aus kandidat13_farben.log, schon im Paper)
+assert float(makros["thirteengreyratiosig"]) > 3
+# ---- R23: Aktivitaet gegen Vergleichssterne gleicher Schwankung
+assert abs(_pz.a_rang_mittel - float(makros["candactmean"])) < 0.006
+m("xractctrl", 0, f"{_pz.a_mit3_100_rang:.2f}"); m("xractp", 0, f"{max(_pz.a_mit3_25_anteil, _pz.a_mit3_100_anteil):.3f}")
+m("xractctrlscatlo", 0, f"{min(_pz.a_mit4_25_rang, _pz.a_mit4_100_rang):.2f}"); m("xractctrlscathi", 0, f"{max(_pz.a_mit4_25_rang, _pz.a_mit4_100_rang):.2f}")
+m("xractpscatlo", 0, f"{min(_pz.a_mit4_25_anteil, _pz.a_mit4_100_anteil):.2f}"); m("xractpscathi", 0, f"{max(_pz.a_mit4_25_anteil, _pz.a_mit4_100_anteil):.2f}")
+m("xractctrlown", 0, f"{0.5 * (_pz.a_ohne4_25_rang + _pz.a_ohne4_100_rang):.2f}"); m("xractpown", 0, f"{0.5 * (_pz.a_ohne4_25_anteil + _pz.a_ohne4_100_anteil):.2f}")
+assert abs(_pz.a_ohne4_25_anteil - _pz.a_ohne4_100_anteil) < 0.01 and min(_pz.a_mit4_25_anteil, _pz.a_ohne4_25_anteil) > 0.3
+m("xrNscatabove", int(_pz.a_oben_n), tz(_pz.a_oben_n)); m("xrfscatactive", 0, f"{_pz.a_oben_haelfte:.0f}"); m("xrscatmin", 0, f"{_pz.a_streu_min:.2f}")
+m("xrscatrank", 0, f"{_pz.a_oben_rang:.2f}"); m("xrrankdecone", 0, f"{_pz.a_rang_zehntel1:.2f}"); m("xrrankdecten", 0, f"{_pz.a_rang_zehntel10:.2f}")
+assert abs(_pz.a_streu_min - float(makros["candscattermin"])) < 0.006
+# ---- R04/R06: Einsetzversuche
+assert int(_pz.b_sterne) == len(np.load(f"{ERG}/trefferquote_dunkel.npz")["source_id"]) and int(_pz.b_innen) == nq and int(_pz.b_neff) == NEFF
+m("xrNgridmissing", NEFF - nq)
+m("xreffvislo", 0, f"{_pz.b_staub_10_100_30:.0f}"); m("xreffvismid", 0, f"{_pz.b_staub_10_100_35:.0f}"); m("xreffvishi", 0, f"{_pz.b_staub_10_100_45:.0f}")
+m("xrNvislo", int(_pz.b_n_30), tz(_pz.b_n_30)); m("xrNvismid", int(_pz.b_n_35), tz(_pz.b_n_35)); m("xrNvishi", int(_pz.b_n_45), tz(_pz.b_n_45))
+assert int(_pz.b_n_30 + _pz.b_n_35 + _pz.b_n_45) == nq
+assert abs(_pz.b_staub_10_100_alle / 100 - efftief[("staub", 0.10, 100)]) < 1e-9 and abs(ul(0) / (NEFF * efftief[("staub", 0.10, 100)]) - schlecht) < 1e-12   # die Zelle, die die Hauptgrenze setzt
+m("xrulvislo", 0, og(100 * ul(0) / (NEFF * _pz.b_staub_10_100_30 / 100), 3))      # Grenze, wenn alle Sterne nur so gut erfasst waeren wie die mit 30 bis 34 Besuchen
+m("xrefftenten", 0, f"{_pz.b_zehn_tage_10:.1f}"); m("xrefftenforty", 0, f"{_pz.b_zehn_tage_40:.1f}")
+m("xrdustbp", 0, f"{_pz.g_bp:.2f}"); m("xrdustrp", 0, f"{_pz.g_rp:.2f}"); m("xrdustratioforty", 0, f"{_pz.g_verh_40:.1f}"); m("xrdustratioten", 0, f"{_pz.g_verh_10:.1f}")
+assert abs(_pz.g_bp / _pz.g_rp - 1.66) < 1e-9
+# ---- R13/R14: Trends
+assert int(_pz.c_alle) == int(makros["Ntrendleft"]) and int(_pz.c_dunkler) == int(makros["Ntrendleftfade"]) and int(_pz.c_heller) == int(makros["Ntrendleftbright"])
+m("xrNtrendstrict", int(_pz.c_streng)); m("xrNtrendstrictfade", int(_pz.c_streng_dunkler)); m("xrNtrendstrictbright", int(_pz.c_streng_heller))
+m("xrtrendbp", int(_pz.c_ohne_bp)); m("xrtrendrp", int(_pz.c_ohne_rp)); m("xrtrendp", 0, f"{_pz.c_p:.1f}")
+assert _pz.c_ohne == 1 and _pz.c_ohne_steigung < 0 and _pz.c_p > 0.5
+m("xrefftrendone", 0, zelle(efft[("grau", -0.01)][0], 0)); m("xrunusabletrendone", 0, zelle(efft[("grau", -0.01)][1], 0))
+assert efft[("grau", -0.0075)][0] > 0.75 and float(makros["trendmax"]) < 0.75      # groesste gefundene Steigung liegt im gut erfassten Bereich
+# ---- R19: Nachbarkontrolle
+m("xrNcandnbtest", 0, wort(int(_pz.d_kand_allein))); m("xrNcandnbuntest", 0, wort(int(_pz.d_kand_nicht_pruefbar)))
+assert _pz.d_kand_allein + _pz.d_kand_nicht_pruefbar == 13 and _pz.d_kand_gemeinsam == 0
+# ---- R11: Farbverhaeltnis, alle zwoelf
+m("xrratioall", 0, f"{_pz.e_alle_mittel:.2f}"); m("xrratioallerr", 0, f"{_pz.e_alle_fehler:.2f}"); m("xrratioallsig", 0, f"{_pz.e_alle_abstand:.1f}")
+assert int(_pz.e_alle_n) == 12 and int(_pz.e_farb_n_9) == 1 and int(_pz.e_farb_n_3) == 0
+assert abs(_pz.e_alle_mittel - float(makros["candratiomean"])) < 0.006 and abs(_pz.e_alle_fehler - float(makros["candratiomeanerr"])) < 0.006
+assert abs(_pz.e_ohne10_mittel - float(makros["rvratiomeannoten"])) < 0.006
+# ---- R12: die ausgeschlossenen Sterne nach beiden Regeln
+assert int(_pz.f_pass) == int(makros["rvNtvpass"]) and int(_pz.f_tief) == int(makros["rvNtvdeep"]) and int(_pz.f_farbe) == 11 and int(_pz.f_rest) == 6
+m("xrNtvrule", 0, wort(int(_pz.f_regel))); m("xrNtvruleboth", 0, wort(int(_pz.f_regel_und_farbe))); m("xrNtvrplow", 0, wort(int(_pz.f_rp_unter10)))
+m("xrNtvallten", 0, wort(int(_pz.f_alle_ab10)))
+assert int(_pz.f_bp_unter10) == 0 and int(_pz.f_alle_ab10) + int(_pz.f_rp_unter10) == 11
+m("xrtvglo", 0, f"{_pz.f_g_lo:.0f}"); m("xrtvghi", 0, f"{_pz.f_g_hi:.0f}"); m("xrtvbplo", 0, f"{_pz.f_bp_lo:.0f}"); m("xrtvbphi", 0, f"{_pz.f_bp_hi:.0f}")
+m("xrtvrplo", 0, f"{_pz.f_rp_lo:.0f}"); m("xrtvrphi", 0, f"{_pz.f_rp_hi:.0f}"); m("xrtvfracmin", 0, f"{_pz.f_anteil_lo:.1f}")
+m("xrtvrestfracmax", 0, f"{_pz.f_rest_anteil_max:.1f}"); m("xrtvrestbpmax", 0, f"{_pz.f_rest_bp_max:.0f}"); m("xrtvrestrpmax", 0, f"{_pz.f_rest_rp_max:.0f}")
+m("xrtvrestglo", 0, f"{_pz.f_rest_g_lo:.0f}"); m("xrtvrestghi", 0, f"{_pz.f_rest_g_hi:.0f}")
+assert _pz.f_rest_anteil_max < 0.2 and _pz.f_anteil_lo > 0.75      # "less than a fifth" und "corresponding deficits" im Text
+assert _pz.f_eff_tief == 1 and _pz.f_eb_tief2 < 10 < _pz.f_eb_tief1      # im wirksamen Nenner: nur der Bedeckungsstern, zweiter Besuch knapp unter 10 %
+m("xrebsecond", 0, f"{_pz.f_eb_tief2:.1f}")
+# ---- R21: alle schwachen Laeufe und bestaetigte Laeufe getrennt (sammel_nachtrag.log)
+_sn = open(f"{ERG}/sammel_nachtrag.log", encoding="utf-8").read()
+_al = re.search(r"alle schwachen Laeufe: dunkel (\d+) \(Zufall ([0-9.]+)\), hell (\d+) \(Zufall ([0-9.]+)\)", _sn)
+_bl = re.search(r"in drei Farben bestaetigt: dunkel (\d+) \(Zufall ([0-9.]+)\), hell (\d+) \(Zufall ([0-9.]+)\)", _sn)
+_st = re.search(r"alle: dunkel ([0-9.]+), hell ([0-9.]+);\s+bestaetigt: dunkel ([0-9.]+), hell ([0-9.]+)", _sn)
+assert int(_al.group(3)) == int(makros["brightreal"]) and int(_bl.group(3)) == int(makros["ensplanconfbright"]) and int(_bl.group(1)) == int(makros["ensplanconfdark"])
+assert abs(float(_al.group(4)) - float(_st.group(2)) - float(makros["brightexpclean"])) < 0.6
+m("xrbrightallexp", 0, f"{float(_al.group(4)):.0f}"); m("xrbrightconfexpclean", 0, f"{float(_bl.group(4)) - float(_st.group(4)):.0f}")
+
+# ----------------------------------------------------------------- Vierte Nachpruefung (E-1 bis E-5), 22.12.2026, NACHTRAEGLICH
+# Zahlen aus code/unruhige_durchgaenge_3224.py (Einzeldurchgaenge, V statt G, Unsicherheiten fuer Gaia DR4 3224016964521247616)
+_dz = pd.read_csv(f"{ERG}/unruhige/durchgaenge_3224_zahlen.csv").set_index("groesse").wert
+assert _dz.besuch1_durchgaenge == 2 and _dz.besuch1_gueltig == 1 and _dz.besuch2_durchgaenge == 1 and _dz.besuch3_durchgaenge == 1
+assert _dz.andere_verworfen_pass == 0 and _dz.andere_verworfen_kenn == 0 and _dz.andere_ganz_verworfen == 0 and _dz.stern_verworfen_pass == 1
+assert _dz.besuch1_verworfen_feld != _dz.besuch1_gueltig_feld                      # die zwei Gesichtsfelder
+m("xerejg", 0, f"{-_dz.besuch1_verworfen_g:.1f}"); m("xerejbp", 0, f"{-_dz.besuch1_verworfen_bp:.1f}"); m("xerejrp", 0, f"{-_dz.besuch1_verworfen_rp:.1f}")
+m("xevalg", 0, f"{-_dz.besuch1_gueltig_g:.1f}"); m("xevalbp", 0, f"{-_dz.besuch1_gueltig_bp:.1f}"); m("xevalrp", 0, f"{-_dz.besuch1_gueltig_rp:.1f}")
+m("xepassdev", 0, f"{_dz.besuch1_verworfen_pass:.1f}"); m("xepassthr", 0, f"{_dz.pass_schwelle:.2f}"); m("xebothg", 0, f"{-_dz.besuch1_beide_g:.1f}")
+m("xetransitgap", 0, f"{_dz.besuch1_abstand_stunden:.1f}")
+assert abs(_dz.besuch1_verworfen_g - _dz.besuch1_gueltig_g) < 0.5 and _dz.besuch1_verworfen_pass > _dz.pass_schwelle
+# Unterschied Gaia minus ASAS-SN mit Phase: die vier Besuche der ersten ASAS-SN-Saison, mit Unsicherheiten
+assert _dz.g_n == 4 and abs(-_dz.g_d3 - float(makros["einphdiffone"])) < 0.06 and abs(-_dz.g_d4 - float(makros["einphdifftwo"])) < 0.06
+assert abs(-_dz.g_d1 - float(makros["einphautumnone"])) < 0.06 and abs(-_dz.g_d2 - float(makros["einphautumntwo"])) < 0.06
+for _i, _n in enumerate(("a", "b", "c", "d"), start=1):
+    m(f"xeerr{_n}", 0, f"{_dz[f'g_fg{_i}']:.1f}")          # Welle (Anpassung oder Wiederholungsstichproben) und Streuung der spaeteren Besuche
+    assert _dz[f"g_fg{_i}"] > _dz[f"g_fv{_i}"] and _dz[f"g_fg{_i}"] >= _dz.g_streu
+assert abs(_dz.g_streu - float(makros["einphlatescatter"])) < 0.06                       # dieselbe Streuung, die der Text schon nennt
+m("xenullerr", 0, f"{_dz.g_null_f:.1f}"); m("xeexplautone", 0, f"{_dz.g_erkl1:.0f}"); m("xeexplauttwo", 0, f"{_dz.g_erkl2:.0f}")
+assert _dz.g_naechte4 == 6 and _dz.g_erkl1 < 40 and _dz.g_erkl2 < 40
+# gewichtete Mittel mit diesen Unsicherheiten, der gemeinsame Nullpunkt dazu
+m("xemeang", 0, f"{-_dz.g_mittel_g:.1f}"); m("xemeangerr", 0, f"{_dz.g_mittel_fg:.1f}")
+m("xecompg", 0, f"{-_dz.bg_mittel_g:.1f}"); m("xecompgerr", 0, f"{_dz.bg_mittel_fg:.1f}")
+m("xevfactor", 0, f"{_dz.k_v:.2f}"); m("xemeanv", 0, f"{-_dz.v_mittel_g:.1f}"); m("xemeanverr", 0, f"{_dz.v_mittel_fg:.1f}")
+assert abs(_dz.g_mittel_g - _dz.g_einfach) < 0.3 and abs(_dz.v_mittel_g - _dz.v_einfach) < 0.3     # das einfache Mittel sagt dasselbe
+assert _dz.g_mittel_fg >= _dz.g_mittel_fg_ohne_null and -_dz.g_mittel_g / _dz.g_mittel_fg > 3      # "remains": mehr als drei Standardfehler
+m("xediffvlo", 0, f"{_dz.v_min:.0f}"); m("xediffvhi", 0, f"{_dz.v_max:.0f}")
+m("xecompv", 0, f"{abs(_dz.bv_mittel_g):.1f}"); m("xecompverr", 0, f"{_dz.bv_mittel_fg:.1f}")
+assert all(_dz[f"v_d{_i}"] < 0 for _i in (1, 2, 3, 4)) and -_dz.v_mittel_g > -_dz.g_mittel_g and abs(_dz.bv_mittel_g) < _dz.bv_mittel_fg
+assert -_dz.bg_mittel_g / _dz.bg_mittel_fg < 2                                                       # Begleiter: kein gesicherter Unterschied   # "larger and not smaller"; Begleiter stimmt
+# Wiederholungsstichproben mit freier Periode
+m("xebootfree", 0, f"{_dz.boot_frei_beide:.0f}"); m("xebootfreetwo", 0, f"{_dz.boot_frei_beide_02:.0f}")
+assert _dz.boot_fest_beide >= float(makros["einphboot"]) and _dz.boot_frei_beide < _dz.boot_fest_beide
 
 # ----------------------------------------------------------------- Ausgabe
 with open("numbers.tex", "w") as f:

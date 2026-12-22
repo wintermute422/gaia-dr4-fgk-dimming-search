@@ -115,6 +115,9 @@ Q = {
  "SocasNavarro2026": ("2609.02726", 2026, "arXiv", "", "", "", "arxiv", "", None),
  "ZhuLiu2026": ("2610.34806", 2026, "arXiv", "", "", "", "arxiv", "", None),
  "Gehrels1986": (None, 1986, r"\apj", "303", "336", "10.1086/164079", "crossref", "", ["Gehrels, N."]),
+ "Brady2004": (None, 2004, "Classical and Quantum Gravity", "21", "S1775", "10.1088/0264-9381/21/20/020", "seite",
+               "arXiv-Eintrag gr-qc/0405044 (abgerufen 22.12.2026) nennt Zeitschrift, Band, Seite und DOI; beim Verlag nicht gesondert geprueft",
+               ["Brady, P. R.", "Creighton, J. D. E.", "Wiseman, A. G."]),
  "Jenkins2016": (None, 2016, "Proc. SPIE", "9913", "99133E", "10.1117/12.2233418", "crossref", "", ["Jenkins, J. M.", "Twicken, J. D.", "McCauliff, S.", "others"]),
  "Huang2020a": (None, 2020, "Research Notes of the AAS", "4", "204", "10.3847/2515-5172/abca2e", "crossref", "", ["Huang, C. X.", "Vanderburg, A.", "P{\\'a}l, A.", "others"]),
  "Huang2020b": (None, 2020, "Research Notes of the AAS", "4", "206", "10.3847/2515-5172/abca2d", "crossref", "", ["Huang, C. X.", "Vanderburg, A.", "P{\\'a}l, A.", "others"]),
@@ -192,6 +195,16 @@ eintraege.append("""@MISC{Cutri2013,
 pruefliste.append("| Cutri2013 | Cutri u. a. 2013 | Explanatory Supplement to the AllWISE Data Release Products | - | - | seite | "
                   "Autoren und Stand ('Last update: 6 January 2014') auf der IRSA-Seite des Supplements gelesen; Jahr 2013 = Jahr der "
                   "Datenfreigabe, nicht gesondert nachgeprueft |")
+eintraege.append("""@MISC{Cutri2015,
+  author = {Cutri, R. M. and Mainzer, A. and Conrow, T. and others},
+  year = 2015,
+  title = {{Explanatory Supplement to the NEOWISE Data Release Products}},
+  howpublished = {IPAC/Caltech}
+}
+""")
+pruefliste.append("| Cutri2015 | Cutri u. a. 2015 | Explanatory Supplement to the NEOWISE Data Release Products | - | - | seite | "
+                  "Autoren und Stand ('Last update: 12 November 2024') auf der IRSA-Seite gelesen; Abschnitt IV.2.d.ii und Tabelle 2 am 22.12.2026 abgerufen; "
+                  "Jahr 2015 = Jahr der ersten Datenfreigabe, nicht gesondert nachgeprueft |")
 eintraege.append("""@MISC{LaCourse2016,
   author = {LaCourse, D. M.},
   year = 2016,

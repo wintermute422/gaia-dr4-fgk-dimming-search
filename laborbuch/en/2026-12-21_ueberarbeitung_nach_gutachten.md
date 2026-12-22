@@ -686,3 +686,20 @@ In addition: Chris should read the whole paper himself.
 - Before a submission: check the preprints again, repeat the literature
   search, check the statements about the archive against its final state,
   review by a specialist reader.
+
+## Addendum of 22 December 2026, 23:10 CET
+
+Three statements of this entry have been corrected since an external review
+was checked:
+
+1. The upper limits were rounded inwards. Rounded outwards, the main limit is
+   0.019%, not 0.018%; the range for 500 days is 0.018 to 0.037%, for 700 days
+   0.047 to 0.093%.
+2. "An opaque occulter is excluded at 4.6 micrometres with 4.9 standard
+   errors" is too strong: 78% of the weight lies on one visit; without it,
+   2.1 to 3.3 standard errors remain.
+3. The statement "all 13 in the more active half" remains correct, but says
+   nothing beyond the scatter: stars of the same scatter are just as active.
+
+The entry `2026-12-22_fremdes_gutachten_und_vierte_nachpruefung.md`
+takes precedence.

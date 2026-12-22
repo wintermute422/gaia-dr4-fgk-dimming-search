@@ -1,0 +1,50 @@
+TEIL 1 (E-1): die Durchgaenge der tiefen Besuche, auch die verworfenen
+Passprobe G7 fuer diesen Stern: verworfen wird, was in (BP+RP)/G um mehr als 1.35 % vom Median abweicht (Begleiter: 1.00 %)
+ Besuch 1 (gueltiger Durchgang Tag 1876.8256, Besuchswert G -10.04 %): 2 Durchgaenge, davon 1 gueltig
+   Tag 1876.7516, Gesichtsfeld 1, Reihe 4: G -9.70, BP -11.80, RP -4.31 %; (BP+RP)/G +3.47 %; Passprobe; Begleiter G +1.28 %
+   Tag 1876.8256, Gesichtsfeld 2, Reihe 3: G -10.04, BP -11.96, RP -8.49 %; (BP+RP)/G +0.57 %; gueltig; Begleiter G +1.61 %
+   beide Durchgaenge zusammen: G -9.87 %; Abstand 1.78 Stunden
+ Besuch 2 (gueltiger Durchgang Tag 1905.5608, Besuchswert G -11.45 %): 1 Durchgaenge, davon 1 gueltig
+   Tag 1905.5608, Gesichtsfeld 2, Reihe 3: G -11.45, BP -14.22, RP -9.88 %; (BP+RP)/G +0.31 %; gueltig; Begleiter G +5.45 %
+ Besuch 3 (gueltiger Durchgang Tag 1928.4818, Besuchswert G -10.57 %): 1 Durchgaenge, davon 1 gueltig
+   Tag 1928.4818, Gesichtsfeld 1, Reihe 2: G -10.57, BP -12.98, RP -9.05 %; (BP+RP)/G +0.38 %; gueltig; Begleiter G -0.91 %
+
+ Alle elf Sterne: Durchgaenge in tiefen Besuchen (G-Besuchswert unter -10 %), die die Reinigung verworfen hat
+   5570338906629079936: 7 tiefe Besuche mit 9 Durchgaengen; verworfen durch die Passprobe 0, durch Kennzeichen 0; ganz verworfene Besuche, die roh tiefer als 10 % laegen: 0
+   3183414542727824896: 11 tiefe Besuche mit 27 Durchgaengen; verworfen durch die Passprobe 0, durch Kennzeichen 0; ganz verworfene Besuche, die roh tiefer als 10 % laegen: 0
+   3402663135604113920: 2 tiefe Besuche mit 2 Durchgaengen; verworfen durch die Passprobe 0, durch Kennzeichen 0; ganz verworfene Besuche, die roh tiefer als 10 % laegen: 0
+   2580008196400260224: 2 tiefe Besuche mit 3 Durchgaengen; verworfen durch die Passprobe 0, durch Kennzeichen 0; ganz verworfene Besuche, die roh tiefer als 10 % laegen: 0
+   65119748682966912: 3 tiefe Besuche mit 6 Durchgaengen; verworfen durch die Passprobe 0, durch Kennzeichen 0; ganz verworfene Besuche, die roh tiefer als 10 % laegen: 0
+   4896343707641120384: 4 tiefe Besuche mit 4 Durchgaengen; verworfen durch die Passprobe 0, durch Kennzeichen 0; ganz verworfene Besuche, die roh tiefer als 10 % laegen: 0
+   3224016964521247616: 3 tiefe Besuche mit 4 Durchgaengen; verworfen durch die Passprobe 1, durch Kennzeichen 0; ganz verworfene Besuche, die roh tiefer als 10 % laegen: 0
+   1972437209282328448: 3 tiefe Besuche mit 6 Durchgaengen; verworfen durch die Passprobe 0, durch Kennzeichen 0; ganz verworfene Besuche, die roh tiefer als 10 % laegen: 0
+   864798399559046144: 2 tiefe Besuche mit 8 Durchgaengen; verworfen durch die Passprobe 0, durch Kennzeichen 0; ganz verworfene Besuche, die roh tiefer als 10 % laegen: 0
+   260856423570080384: 3 tiefe Besuche mit 5 Durchgaengen; verworfen durch die Passprobe 0, durch Kennzeichen 0; ganz verworfene Besuche, die roh tiefer als 10 % laegen: 0
+   1246567017319487104: 2 tiefe Besuche mit 5 Durchgaengen; verworfen durch die Passprobe 0, durch Kennzeichen 0; ganz verworfene Besuche, die roh tiefer als 10 % laegen: 0
+
+TEIL 2 (E-2, E-3, E-5): Gaia gegen die oertliche ASAS-SN-Welle, mit G und mit V, mit Unsicherheiten (Prozent, negativ = Gaia dunkler)
+ Stern: BP-RP 1.451, Steigungen BP 1.20, RP 0.85; V schwankt 1.183-mal so stark wie G
+ Begleiter: BP-RP 1.445, Steigungen BP 1.23, RP 0.82; V schwankt 1.218-mal so stark wie G
+ Stern, G wie bisher: Nullpunkt aus 10 spaeteren Besuchen, Unsicherheit 0.60 %; fruehe Besuche: Tag 1717.6: -2.8 +- 1.2 (20 Naechte, Welle erklaert 37 %); Tag 1752.2: -5.2 +- 1.1 (20 Naechte, Welle erklaert 29 %); Tag 1876.8: -6.2 +- 0.6 (16 Naechte, Welle erklaert 86 %); Tag 1905.6: -4.9 +- 0.9 (6 Naechte, Welle erklaert 97 %); gewichtetes Mittel -5.3 +- 0.8 (ohne Nullpunkt +- 0.4); einfaches Mittel -4.8 +- 0.8
+      Unsicherheit je Besuch aus Wiederholungsstichproben der Naechte (Standardabweichung; in Klammern robust): 0.9 (0.7), 1.0 (0.8), 0.7 (0.6), 3.9 (1.1); mit der jeweils groesseren Unsicherheit: einfaches Mittel -4.8 +- 1.2, gewichtetes Mittel -5.3 +- 0.8
+      spaetere Besuche: Streuung der Unterschiede 1.52 %, groesster 3.1 %; Unsicherheit je Unterschied mit dieser Streuung: 2.0, 1.9, 1.7, 4.2; gewichtetes Mittel -4.9 +- 1.2 (ohne Nullpunkt +- 1.0), einfaches Mittel -4.8 +- 1.5
+ Stern, G auf V umgerechnet: Nullpunkt aus 10 spaeteren Besuchen, Unsicherheit 0.59 %; fruehe Besuche: Tag 1717.6: -3.2 +- 1.2 (20 Naechte, Welle erklaert 37 %); Tag 1752.2: -5.3 +- 1.1 (20 Naechte, Welle erklaert 29 %); Tag 1876.8: -7.4 +- 0.6 (16 Naechte, Welle erklaert 86 %); Tag 1905.6: -6.3 +- 0.9 (6 Naechte, Welle erklaert 97 %); gewichtetes Mittel -6.3 +- 0.7 (ohne Nullpunkt +- 0.4); einfaches Mittel -5.5 +- 0.8
+      Unsicherheit je Besuch aus Wiederholungsstichproben der Naechte (Standardabweichung; in Klammern robust): 0.9 (0.7), 1.0 (0.8), 0.7 (0.6), 3.9 (1.1); mit der jeweils groesseren Unsicherheit: einfaches Mittel -5.5 +- 1.2, gewichtetes Mittel -6.1 +- 0.8
+      spaetere Besuche: Streuung der Unterschiede 1.49 %, groesster 2.9 %; Unsicherheit je Unterschied mit dieser Streuung: 1.9, 1.9, 1.7, 4.2; gewichtetes Mittel -5.6 +- 1.2 (ohne Nullpunkt +- 1.0), einfaches Mittel -5.5 +- 1.4
+ Begleiter, G wie bisher: Nullpunkt aus 11 spaeteren Besuchen, Unsicherheit 0.33 %; fruehe Besuche: Tag 1717.6: -0.6 +- 0.8 (20 Naechte, Welle erklaert 89 %); Tag 1752.2: -1.7 +- 1.3 (20 Naechte, Welle erklaert 39 %); Tag 1876.8: -1.1 +- 0.4 (16 Naechte, Welle erklaert 93 %); Tag 1905.6: -1.5 +- 0.2 (6 Naechte, Welle erklaert 100 %); gewichtetes Mittel -1.4 +- 0.4 (ohne Nullpunkt +- 0.2); einfaches Mittel -1.2 +- 0.5
+      Unsicherheit je Besuch aus Wiederholungsstichproben der Naechte (Standardabweichung; in Klammern robust): 0.7 (0.6), 1.1 (0.9), 0.5 (0.4), 1.0 (0.2); mit der jeweils groesseren Unsicherheit: einfaches Mittel -1.2 +- 0.6, gewichtetes Mittel -1.1 +- 0.5
+      spaetere Besuche: Streuung der Unterschiede 0.88 %, groesster 1.9 %; Unsicherheit je Unterschied mit dieser Streuung: 1.2, 1.6, 1.0, 1.3; gewichtetes Mittel -1.2 +- 0.7 (ohne Nullpunkt +- 0.6), einfaches Mittel -1.2 +- 0.7
+ Begleiter, G auf V umgerechnet: Nullpunkt aus 11 spaeteren Besuchen, Unsicherheit 0.47 %; fruehe Besuche: Tag 1717.6: +0.1 +- 0.8 (20 Naechte, Welle erklaert 89 %); Tag 1752.2: -1.0 +- 1.3 (20 Naechte, Welle erklaert 39 %); Tag 1876.8: -0.2 +- 0.4 (16 Naechte, Welle erklaert 93 %); Tag 1905.6: +0.3 +- 0.2 (6 Naechte, Welle erklaert 100 %); gewichtetes Mittel +0.2 +- 0.5 (ohne Nullpunkt +- 0.2); einfaches Mittel -0.2 +- 0.6
+      Unsicherheit je Besuch aus Wiederholungsstichproben der Naechte (Standardabweichung; in Klammern robust): 0.7 (0.6), 1.1 (0.9), 0.5 (0.4), 1.0 (0.2); mit der jeweils groesseren Unsicherheit: einfaches Mittel -0.2 +- 0.7, gewichtetes Mittel -0.2 +- 0.6
+      spaetere Besuche: Streuung der Unterschiede 1.25 %, groesster 2.2 %; Unsicherheit je Unterschied mit dieser Streuung: 1.5, 1.8, 1.3, 1.6; gewichtetes Mittel -0.2 +- 0.9 (ohne Nullpunkt +- 0.8), einfaches Mittel -0.2 +- 0.9
+ Stern, V, Periode 3.152 d: Nullpunkt aus 10 spaeteren Besuchen, Unsicherheit 0.53 %; fruehe Besuche: Tag 1717.6: -4.1 +- 1.5 (20 Naechte, Welle erklaert 25 %); Tag 1752.2: -5.5 +- 1.1 (20 Naechte, Welle erklaert 43 %); Tag 1876.8: -9.3 +- 1.2 (16 Naechte, Welle erklaert 48 %); Tag 1905.6: -8.0 +- 0.9 (6 Naechte, Welle erklaert 97 %); gewichtetes Mittel -7.2 +- 0.8 (ohne Nullpunkt +- 0.6); einfaches Mittel -6.7 +- 0.8
+      Unsicherheit je Besuch aus Wiederholungsstichproben der Naechte (Standardabweichung; in Klammern robust): 0.7 (0.6), 1.2 (1.1), 1.0 (0.9), 5.4 (0.7); mit der jeweils groesseren Unsicherheit: einfaches Mittel -6.7 +- 1.6, gewichtetes Mittel -6.7 +- 0.9
+      spaetere Besuche: Streuung der Unterschiede 1.34 %, groesster 2.8 %; Unsicherheit je Unterschied mit dieser Streuung: 2.0, 1.8, 1.8, 5.6; gewichtetes Mittel -6.5 +- 1.2 (ohne Nullpunkt +- 1.1), einfaches Mittel -6.7 +- 1.7
+ Stern, V, Periode 3.212 d: Nullpunkt aus 10 spaeteren Besuchen, Unsicherheit 0.72 %; fruehe Besuche: Tag 1717.6: -2.8 +- 1.0 (20 Naechte, Welle erklaert 50 %); Tag 1752.2: -5.7 +- 1.2 (20 Naechte, Welle erklaert 5 %); Tag 1876.8: -7.6 +- 0.6 (16 Naechte, Welle erklaert 85 %); Tag 1905.6: -6.9 +- 2.2 (6 Naechte, Welle erklaert 87 %); gewichtetes Mittel -6.2 +- 0.9 (ohne Nullpunkt +- 0.5); einfaches Mittel -5.7 +- 1.0
+      Unsicherheit je Besuch aus Wiederholungsstichproben der Naechte (Standardabweichung; in Klammern robust): 1.1 (1.1), 0.8 (0.7), 0.4 (0.4), 8.7 (2.0); mit der jeweils groesseren Unsicherheit: einfaches Mittel -5.7 +- 2.3, gewichtetes Mittel -6.3 +- 0.9
+      spaetere Besuche: Streuung der Unterschiede 1.81 %, groesster 4.3 %; Unsicherheit je Unterschied mit dieser Streuung: 2.1, 2.2, 1.9, 8.9; gewichtetes Mittel -5.5 +- 1.4 (ohne Nullpunkt +- 1.2), einfaches Mittel -5.7 +- 2.5
+
+TEIL 3 (E-5): Phase der zwei gedeckten tiefen Durchgaenge in Wiederholungsstichproben der 45-Tage-Naechte, Periode fest und frei
+ Periode fest: innerhalb von 0,1 Umlaeufen am Minimum: erster Durchgang 100 %, zweiter 100 %, beide 100 % der 1000 Stichproben; innerhalb von 0,2: beide 100 %
+ Periode frei: innerhalb von 0,1 Umlaeufen am Minimum: erster Durchgang 94 %, zweiter 80 %, beide 80 % der 1000 Stichproben; innerhalb von 0,2: beide 97 %
+ freie Periode in den Stichproben: Median 3.190 d, 16. bis 84. Perzentil 3.190 bis 3.206 d

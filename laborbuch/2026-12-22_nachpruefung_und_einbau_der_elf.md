@@ -266,3 +266,13 @@ gilt jetzt als offen; die Zählung ist vier monatelang dunklere Sterne, fünf
 Rotationsminima und zwei offene Fälle. Nach chromosphärischem Index oder
 Röntgenquelle sehr aktiv sind zehn der elf. Maßgeblich ist der Eintrag
 `2026-12-22_dritte_nachpruefung_rotationsphase.md`.
+
+## Nachtrag vom 22.12.2026, 23:10 Uhr MEZ
+
+Die Grenze für die Hälfte der Sterne mit der kleineren Streuung war nach innen
+gerundet. Nach außen gerundet ist sie 0,14 %, nicht 0,13 %, und die Hauptgrenze
+0,019 %, nicht 0,018 %. Die elf ausgeschlossenen Sterne sind in G über 10 %
+tief, nicht in allen drei Farben.
+
+Maßgeblich ist der Eintrag
+`2026-12-22_fremdes_gutachten_und_vierte_nachpruefung.md`.

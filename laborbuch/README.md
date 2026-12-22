@@ -30,7 +30,8 @@ Das Laborbuch hält fest, was wann gemacht wurde, was schiefging und warum welch
 | [2026-12-19, Kandidaten](2026-12-19_einzelansicht_13_kandidaten.md) | Einzelansicht der 13 Kandidaten |
 | [2026-12-19, Paper](2026-12-19_paper_erster_entwurf.md) | Erster vollständiger Entwurf des Papers |
 | [2026-12-21](2026-12-21_ueberarbeitung_nach_gutachten.md) | Das Paper nach dem Gutachten: Nachprüfung, Berichtigungen, Gestrichenes, offene Entscheidungen |
-| [2026-12-22](2026-12-22_unruhige_elf_einzelpruefung.md) | Die elf tiefen Verdunkelungen der „zu unruhigen“ Sterne, einzeln geprüft (Ergebnis im letzten Eintrag berichtigt) |
+| [2026-12-22](2026-12-22_unruhige_elf_einzelpruefung.md) | Die elf tiefen Verdunkelungen der „zu unruhigen“ Sterne, einzeln geprüft (Ergebnis in späteren Einträgen berichtigt) |
 | [2026-12-22, Nachprüfung](2026-12-22_nachpruefung_und_einbau_der_elf.md) | Sechs Restpunkte der Nachprüfung eingearbeitet, die elf Sterne ins Paper aufgenommen, drei weite Begleiter gefunden |
 | [2026-12-22, Einordnung](2026-12-22_zweite_nachpruefung_einordnung_der_elf.md) | Zweite Nachprüfung: Von den elf waren vier monatelang dunkler, fünf nur im Rotationsminimum; der dort vermutete Messfehler ist im nächsten Eintrag zurückgenommen |
 | [2026-12-22, Rotationsphase](2026-12-22_dritte_nachpruefung_rotationsphase.md) | Dritte Nachprüfung: Der vermeintliche Messfehler von Gaia war ein Fehler im Vergleich (Rotationsphase nicht eingerechnet); jetzt vier monatelang dunkler, fünf Rotationsminima, zwei offen |
+| [2026-12-22, fremdes Gutachten](2026-12-22_fremdes_gutachten_und_vierte_nachpruefung.md) | Gutachten eines anderen KI-Systems und vierte Nachprüfung: Obergrenzen nach außen gerundet (0,019 %), vier Aussagen abgeschwächt oder berichtigt, die Zählung bleibt |

@@ -654,3 +654,21 @@ he must be able to stand behind every sentence.
 - Not examined: the Gaia epoch spectra and epoch positions of the candidates,
   independent brightness measurements from 2014 and 2015 for candidates 9 and
   10, the dependence of the runs on the visit interval.
+
+## Addendum of 22 December 2026, 23:10 CET
+
+Three statements of this entry have been corrected since an external review
+was checked:
+
+1. "Fewer than 0.018 per cent" and "one in 5,500" were rounded inwards.
+   Rounded outwards: fewer than 0.019 per cent, one in 5,400.
+2. "This excludes an opaque occulter" (candidate 13) is too strong. 78% of
+   the weight of the fit lies on a single NEOWISE visit; without it, 2.1 to
+   3.3 standard errors remain. An opaque occulter is unlikely, not excluded.
+   The infrared deficit itself holds (1.9 ± 0.4%).
+3. "All 13 in the more active half, the odds of chance would be 1 in 8,000"
+   holds against arbitrary stars. Compared with stars of the same scatter,
+   the candidates are not more active (mean rank 0.725 against 0.74 to 0.75).
+
+The entry `2026-12-22_fremdes_gutachten_und_vierte_nachpruefung.md`
+takes precedence.

@@ -1,4 +1,4 @@
-\begin{thebibliography}{81}
+\begin{thebibliography}{83}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 
 \bibitem[{Andrae {et~al.}(2018)Andrae, Fouesneau, Creevey,
@@ -45,6 +45,10 @@ Boyajian, T.~S., Alonso, R., Ammerman, A., {et~al.} 2018, \apjl, 853, L8
 Boyajian, T.~S., LaCourse, D.~M., Rappaport, S.~A., {et~al.} 2016, \mnras, 457,
   3988
 
+\bibitem[{Brady {et~al.}(2004)Brady, Creighton, \& Wiseman}]{Brady2004}
+Brady, P.~R., Creighton, J. D.~E., \& Wiseman, A.~G. 2004, Classical and
+  Quantum Gravity, 21, S1775
+
 \bibitem[{Burdge \& Householder(2026)}]{BurdgeHouseholder2026}
 Burdge, K.~B. \& Householder, A. 2026, arXiv e-prints, arXiv:2612.20959
 
@@ -60,6 +64,10 @@ Casagrande, L. \& VandenBerg, D.~A. 2018, \mnras, 479, L102
   {et~al.}}]{Chornay2026}
 Chornay, N., Holl, B., Rimoldini, L., {et~al.} 2026, arXiv e-prints,
   arXiv:2612.02893
+
+\bibitem[{Cutri {et~al.}(2015)Cutri, Mainzer, Conrow, {et~al.}}]{Cutri2015}
+Cutri, R.~M., Mainzer, A., Conrow, T., {et~al.} 2015, {Explanatory Supplement
+  to the NEOWISE Data Release Products}, IPAC/Caltech
 
 \bibitem[{Cutri {et~al.}(2013)Cutri, Wright, Conrow, {et~al.}}]{Cutri2013}
 Cutri, R.~M., Wright, E.~L., Conrow, T., {et~al.} 2013, {Explanatory Supplement

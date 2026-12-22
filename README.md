@@ -9,9 +9,9 @@
 [Read the paper draft (PDF)](paper/main.pdf) · [Results](#what-came-out) · [Lab notebook](laborbuch/en/README.md) · [Reproduce it](#reproduce-it) · [Deutsche Übersicht](LIESMICH.md)
 
 > **Status, 22 December 2026: working draft, not submitted, not peer reviewed.**
-> The searches are complete. The paper has been revised after an internal review; the numbers below are those of the revised draft. Interpretation and wording can still change.
+> The searches are complete. The paper has been revised after an internal review and a review by another AI system; the numbers below are those of the revised draft. Interpretation and wording can still change.
 
-Stars like the Sun are supposed to be boring: their brightness barely changes by a fraction of a percent. Yet a few have been caught dimming for weeks or months without an obvious reason. The best known is Tabby's Star, which lost up to a fifth of its light in irregular dips. How common such behaviour is among the Sun's neighbours, and at depths of only a few percent, was not known. This project takes a complete sample, applies the same fixed rule to every star, and counts.
+Stars like the Sun are supposed to be boring: their brightness barely changes by a fraction of a percent. Yet a few have been caught dimming for weeks or months without an obvious reason. The best known is Tabby's Star, which lost up to a fifth of its light in irregular dips. How common such behaviour is among the Sun's neighbours, and at depths of only a few percent, was not known. This project takes a sample limited by distance, colour and brightness, applies the same fixed rule to every star, and counts.
 
 ## What came out
 
@@ -25,12 +25,12 @@ Stars like the Sun are supposed to be boring: their brightness barely changes by
 | No infrared excess | 14 |
 | No eclipses in TESS data: **candidates** | **13** |
 
-- **Thirteen stars dimmed by 2.5 to 7 percent in at least two visits in a row.** How long each event lasted is only loosely known. That is 0.061 percent of the 21,187 stars in which a candidate could have been found. It is *not* a robust occurrence rate: with other reasonable thresholds the count runs from 1 to 27, chance alone would give about 2.6, and at most four of the thirteen survive all three alternative ways of processing the data.
-- **All thirteen are active, variable stars.** Among the 10,593 stars with below-median scatter, none satisfies the rule. The evidence favours starspots.
-- **The deepest event is real.** HD 78964 faded by 7 percent while its companion star, 11 arcseconds away and measured in the same passes, did not. In independent infrared data (NEOWISE) the dimming is there too, and much weaker, as expected of cool spots.
-- **Deep, months-long dimmings are rare in stars of low variability.** Dimmings of 10 to 40 percent lasting 100 to 300 days occurred in fewer than 0.018 percent of the 21,187 stars. They do occur in more variable stars, which the search excludes: eleven of 260 such stars fell more than 10 percent below their normal brightness. [Checked one by one](laborbuch/en/2026-12-22_dritte_nachpruefung_rotationsphase.md), four were fainter for months, five only at the low points of their rotation, and two are undecided. Nothing found so far calls for an explanation other than starspots.
+- **Thirteen stars dimmed by 2.5 to 7 percent in at least two visits in a row.** How long each event lasted is only loosely known. That is 0.061 percent of the 21,187 stars in which a candidate could have been found. It is *not* a robust occurrence rate: with other reasonable thresholds the count runs from 1 to 27, shuffling the visits of each star in time still gives about 2.6, and at most four of the thirteen survive all three alternative ways of processing the data.
+- **All thirteen are active, variable stars.** They are no more active than other stars with the same scatter, but among the 10,593 stars with below-median scatter none satisfies the rule. The evidence favours starspots.
+- **The deepest event is the best supported.** HD 78964 faded by 7 percent while its companion star, 11 arcseconds away and measured in the same passes, did not. Independent infrared data (NEOWISE) show a deficit in the same years, 1.9 ± 0.4 percent relative to the companion, consistent with cool spots. An opaque body in front of the star is unlikely, but not excluded.
+- **Deep, months-long dimmings are rare in stars of low variability.** Dimmings of 10 to 40 percent lasting 100 to 300 days occurred in fewer than 0.019 percent of the 21,187 stars. They do occur in more variable stars, which the search excludes: eleven of 260 such stars fell more than 10 percent below their normal brightness in Gaia's G band. [Checked one by one](laborbuch/en/2026-12-22_dritte_nachpruefung_rotationsphase.md), four were fainter for months, five only at the low points of their rotation, and two are undecided. Nothing found so far calls for an explanation other than starspots.
 - **No brightening was found** once close pairs are removed.
-- **Early events need independent confirmation.** Of the five candidates whose events fall early in the mission, only HD 78964 has it. The other four are unconfirmed, and two of them may be instrumental.
+- **Early events need independent confirmation.** Of the five candidates whose events fall early in the mission, only HD 78964 has independent support. The other four are unconfirmed, and two of them may be instrumental.
 
 <p align="center">
   <img src="paper/abb/fig_candidates.png" alt="Gaia light curves of the 13 candidates from 2014 to 2020 in three colour bands, with the detected dimming marked in each" width="100%">

@@ -1,0 +1,110 @@
+Nachtraegliche Pruefung (post hoc), nicht Teil der festgeschriebenen Plaene.
+Kandidat 13 (HD 78964) in NEOWISE: Nullpunkt, gleiche Aufnahmen, Hebelwirkung einzelner Besuche
+
+Einzelaufnahmen: Kandidat 606 in 22 Besuchen, Begleiter 612 in 22 Besuchen
+Die Mittel je Besuch stimmen mit den gespeicherten des Pruefpakets ueberein (beide Sterne, W1 und W2).
+
+TEIL 1: Abweichungen des Nullpunkts laut Dokumentation (Tabelle 2)
+  Tabelle 2 hat 114003 Umlaeufe von MJD 56784.3 bis 60523.3; W2 im Abschnitt 57000 bis 57071: Median +4.0, 71 Tage davor -4.6, 71 Tage danach -2.0 Tausendstel; W2 2014.3 bis 2016.0: 5. bis 95. Hundertstel -6.8 bis +5.4; W2 2016.0 bis 2020.0: 5. bis 95. Hundertstel -4.2 bis +15.6; W2 2020.0 bis 2024.7: 5. bis 95. Hundertstel +2.7 bis +26.0
+  Aufnahmen ohne Eintrag in Tabelle 2: Kandidat 27, Begleiter 28 (die Tabelle beginnt bei MJD 56784, der erste Besuch liegt davor)
+
+TEIL 2: gleiche Aufnahmen
+  Aufnahmen mit beiden Sternen (gleicher Umlauf, gleiches Bild): 599 von 606 des Kandidaten und 612 des Begleiters
+  Besuch  Tag    MJD      Jahr   Aufn. K/B/beide   Abweichung W1  W2 (Spanne)   K W2 roh  K W2 berichtigt  B W2 roh  K-B Mittel  K-B gleiche Aufn.
+     0    1468  56664.8  2014.02    26/ 27/ 26         +nan  +nan ( nan)     +13.0      +nan          +1.0    +11.2      +13.0 +- 5.6
+     1    1645  56842.0  2014.50    35/ 36/ 35         +0.2  +1.9 ( 3.3)     +20.5     +29.2          -8.0    +27.8      +28.0 +- 4.4
+     2    1832  57029.4* 2015.02    25/ 25/ 25         -1.9  +5.1 ( 3.2)     +12.5     +18.1          +0.0    +11.8      +21.0 +- 6.7
+     3    2006  57202.7  2015.49    28/ 32/ 28         -0.1  +5.1 ( 2.8)      +6.0     +11.5          -2.5     +7.7       +5.5 +- 7.7
+     4    2197  57393.9  2016.01    22/ 23/ 21         -1.3  -2.7 ( 2.8)     -10.0      +3.3         -12.0     +1.2       +8.0 +- 6.5
+     5    2365  57561.5  2016.47    25/ 26/ 25         +0.1  +3.9 ( 3.4)      +0.5      +7.7          -5.0     +4.8       +9.0 +- 6.3
+     6    2561  57758.1  2017.01    22/ 21/ 21         -1.1  -0.8 ( 2.1)     -13.0      -1.2         -12.0     -1.8       +6.0 +- 11.8
+     7    2725  57922.0  2017.46    29/ 29/ 29         +0.4  +6.7 ( 2.7)      -0.5      +3.7          +0.0     -1.2       -3.0 +- 5.2
+     8    2926  58122.6  2018.01    25/ 25/ 24         -0.6  +2.2 ( 2.9)     -11.5      -1.4         -16.0     +3.8       -1.0 +- 7.4
+     9    3086  58282.9  2018.45    30/ 29/ 29         +1.6 +12.6 ( 4.8)      +0.5      -1.5          +1.0     -1.2       -3.0 +- 5.2
+    10    3292  58489.2  2019.01    28/ 28/ 27         -0.1  +5.0 ( 3.3)      +1.0      +6.6         -12.5    +12.8      +21.0 +- 7.9
+    11    3452  58649.2  2019.45    33/ 33/ 33         +2.9 +19.8 ( 6.4)      +7.5      +0.1         +11.0     -4.2       +0.0 +- 6.1
+    12    3657  58853.6  2020.01    22/ 22/ 22         +0.0  +6.3 ( 4.0)      -0.5      +4.3          -7.5     +6.3       -0.0 +- 6.1
+    13    3817  59013.6  2020.45    26/ 26/ 26         +3.2 +22.6 ( 3.6)      -4.0     -15.2         +13.5    -18.3      -15.0 +- 9.1
+    14    4022  59219.2  2021.01    38/ 37/ 36         +0.0  +6.8 ( 2.9)      -4.5      +0.0          -8.0     +2.8      +13.0 +- 6.7
+    15    4181  59378.3  2021.45    32/ 32/ 32         +3.5 +23.1 ( 5.8)      -3.0     -14.8         +11.0    -14.8       -4.0 +- 10.2
+    16    4388  59584.8  2022.01    30/ 30/ 30         -0.1  +6.5 ( 3.7)      -8.5      -3.6         -12.0     +2.8       +2.5 +- 6.8
+    17    4548  59744.9  2022.45    25/ 25/ 25         +3.3 +19.9 ( 3.9)     +13.5      +5.6         +20.0     -7.2       +0.0 +- 7.8
+    18    4752  59949.0  2023.01    24/ 25/ 24         +1.1  +7.7 ( 2.0)      -6.5      -2.7          +4.0    -11.2       -9.0 +- 4.7
+    19    4912  60108.9  2023.45    21/ 21/ 21         +2.7 +18.8 ( 4.2)      +7.5      -1.5         +19.0    -12.2       -5.0 +- 6.5
+    20    5118  60315.4  2024.01    44/ 44/ 44         +0.8  +9.2 ( 4.1)      -3.5      -3.0         +12.0    -16.3      -12.0 +- 6.3
+    21    5276  60473.5  2024.45    16/ 16/ 16         +9.1 +41.7 ( 5.4)     +18.5     -13.6         +31.5    -13.7       -7.0 +- 23.7
+  (Tausendstel Groessenklassen gegen den Median aller Besuche, positiv = dunkler; * = im Abschnitt mit falschem W2-Nullpunkt)
+  Abweichung W2 am Besuch im fehlerhaften Abschnitt (Tag 1832): +5.1 Tausendstel = 0.47 %; an den uebrigen Besuchen bis Tag 2200: +nan, +1.9, +5.1, -2.7; im Bezugszeitraum Median +6.8, Spanne -2.7 bis +23.1
+  Kandidat: Steigung der Besuchswerte gegen die dokumentierte Abweichung im Bezugszeitraum +0.56 (Gleichlauf +0.65; 1 = folgt ihr ganz)
+  Begleiter: Steigung der Besuchswerte gegen die dokumentierte Abweichung im Bezugszeitraum +1.29 (Gleichlauf +0.87; 1 = folgt ihr ganz)
+  Kandidat minus Begleiter (gleiche Aufnahmen): Steigung der Besuchswerte gegen die dokumentierte Abweichung im Bezugszeitraum -0.58 (Gleichlauf -0.53; 1 = folgt ihr ganz)
+
+TEIL 3: Senkung der ersten Besuche und Verhaeltnis W2/G (Prozent des Lichts, positiv = dunkler)
+ Bezugszeitraum Tag 2100 bis 5200 (wie bisher):
+  Kandidat allein, roh: Streuung eines Besuchs 0.48 % (17 Besuche); die ersten 3: +1.46, +2.14, +1.42 %; Mittel +1.67 +- 0.31 % (5.4-facher Fehler); 0 von 15 Folgen aus 3 aufeinanderfolgenden Bezugsbesuchen erreichen das Mittel (groesste +0.72 %)
+      ohne je einen der fruehen Besuche: ohne Tag 1468: +1.78 +- 0.37; ohne Tag 1645: +1.44 +- 0.37; ohne Tag 1832: +1.80 +- 0.37
+      W/G aus 3 Besuchen (Tage 1832, 2006, 2197): 0.279 +- 0.088, Abstand zu 1: 8.2-facher Fehler; Gewicht der Besuche 77.5 %, 20.1 %, 2.4 %
+      ohne Tag 1832: 0.221 +- 0.185 (4.2); ohne Tag 2006: 0.264 +- 0.098 (7.5); ohne Tag 2197: 0.305 +- 0.089 (7.8)
+  Kandidat allein, um Tabelle 2 berichtigt: Streuung eines Besuchs 0.33 % (17 Besuche); die ersten 2: +2.76, +1.76 %; Mittel +2.26 +- 0.26 % (8.8-facher Fehler); 0 von 16 Folgen aus 2 aufeinanderfolgenden Bezugsbesuchen erreichen das Mittel (groesste +0.61 %)
+      ohne je einen der fruehen Besuche: ohne Tag 1645: +1.76 +- 0.35; ohne Tag 1832: +2.76 +- 0.35
+      W/G aus 3 Besuchen (Tage 1832, 2006, 2197): 0.391 +- 0.061, Abstand zu 1: 9.9-facher Fehler; Gewicht der Besuche 77.5 %, 20.1 %, 2.4 %
+      ohne Tag 1832: 0.476 +- 0.129 (4.1); ohne Tag 2006: 0.370 +- 0.069 (9.2); ohne Tag 2197: 0.389 +- 0.062 (9.8)
+  Begleiter allein, roh: Streuung eines Besuchs 1.63 % (17 Besuche); die ersten 3: +0.09, -0.74, +0.00 %; Mittel -0.22 +- 1.06 % (-0.2-facher Fehler); 8 von 15 Folgen aus 3 aufeinanderfolgenden Bezugsbesuchen erreichen das Mittel (groesste +1.31 %)
+      ohne je einen der fruehen Besuche: ohne Tag 1468: -0.37 +- 1.25; ohne Tag 1645: +0.05 +- 1.25; ohne Tag 1832: -0.32 +- 1.25
+      W/G aus 3 Besuchen (Tage 1832, 2006, 2197): -0.051 +- 0.299, Abstand zu 1: 3.5-facher Fehler; Gewicht der Besuche 77.5 %, 20.1 %, 2.4 %
+      ohne Tag 1832: -0.225 +- 0.630 (1.9); ohne Tag 2006: -0.040 +- 0.334 (3.1); ohne Tag 2197: -0.019 +- 0.302 (3.4)
+  Kandidat minus Begleiter, Mittel je Besuch: Streuung eines Besuchs 0.82 % (17 Besuche); die ersten 3: +1.14, +2.64, +1.19 %; Mittel +1.66 +- 0.53 % (3.1-facher Fehler); 0 von 15 Folgen aus 3 aufeinanderfolgenden Bezugsbesuchen erreichen das Mittel (groesste +0.58 %)
+      ohne je einen der fruehen Besuche: ohne Tag 1468: +1.91 +- 0.63; ohne Tag 1645: +1.17 +- 0.63; ohne Tag 1832: +1.89 +- 0.63
+      W/G aus 3 Besuchen (Tage 1832, 2006, 2197): 0.267 +- 0.150, Abstand zu 1: 4.9-facher Fehler; Gewicht der Besuche 77.5 %, 20.1 %, 2.4 %
+      ohne Tag 1832: 0.331 +- 0.316 (2.1); ohne Tag 2006: 0.249 +- 0.168 (4.5); ohne Tag 2197: 0.267 +- 0.152 (4.8)
+  Kandidat minus Begleiter, gleiche Aufnahmen: Streuung eines Besuchs 0.68 % (17 Besuche); die ersten 3: +1.19, +2.55, +1.92 %; Mittel +1.88 +- 0.44 % (4.2-facher Fehler); 0 von 15 Folgen aus 3 aufeinanderfolgenden Bezugsbesuchen erreichen das Mittel (groesste +0.70 %)
+      ohne je einen der fruehen Besuche: ohne Tag 1468: +2.23 +- 0.52; ohne Tag 1645: +1.55 +- 0.52; ohne Tag 1832: +1.87 +- 0.52
+      W/G aus 3 Besuchen (Tage 1832, 2006, 2197): 0.372 +- 0.125, Abstand zu 1: 5.0-facher Fehler; Gewicht der Besuche 77.5 %, 20.1 %, 2.4 %
+      ohne Tag 1832: 0.278 +- 0.264 (2.7); ohne Tag 2006: 0.414 +- 0.140 (4.2); ohne Tag 2197: 0.360 +- 0.127 (5.1)
+  W1: Kandidat allein, roh: Streuung eines Besuchs 0.48 % (17 Besuche); die ersten 3: +1.87, +2.95, +1.05 %; Mittel +1.96 +- 0.31 % (6.3-facher Fehler); 0 von 15 Folgen aus 3 aufeinanderfolgenden Bezugsbesuchen erreichen das Mittel (groesste +0.46 %)
+      ohne je einen der fruehen Besuche: ohne Tag 1468: +2.00 +- 0.37; ohne Tag 1645: +1.46 +- 0.37; ohne Tag 1832: +2.41 +- 0.37
+      W/G aus 3 Besuchen (Tage 1832, 2006, 2197): 0.214 +- 0.088, Abstand zu 1: 9.0-facher Fehler; Gewicht der Besuche 77.5 %, 20.1 %, 2.4 %
+      ohne Tag 1832: 0.192 +- 0.185 (4.4); ohne Tag 2006: 0.220 +- 0.098 (8.0); ohne Tag 2197: 0.213 +- 0.089 (8.9)
+  W1: Kandidat allein, berichtigt: Streuung eines Besuchs 0.65 % (17 Besuche); die ersten 2: +2.99, +1.26 %; Mittel +2.13 +- 0.50 % (4.3-facher Fehler); 0 von 16 Folgen aus 2 aufeinanderfolgenden Bezugsbesuchen erreichen das Mittel (groesste +0.40 %)
+      ohne je einen der fruehen Besuche: ohne Tag 1645: +1.26 +- 0.68; ohne Tag 1832: +2.99 +- 0.68
+      W/G aus 3 Besuchen (Tage 1832, 2006, 2197): 0.261 +- 0.119, Abstand zu 1: 6.2-facher Fehler; Gewicht der Besuche 77.5 %, 20.1 %, 2.4 %
+      ohne Tag 1832: 0.251 +- 0.251 (3.0); ohne Tag 2006: 0.271 +- 0.133 (5.5); ohne Tag 2197: 0.255 +- 0.120 (6.2)
+ Bezugszeitraum Tag 2200 bis 5200 (getrennt von der Geraden):
+  Kandidat allein, roh: Streuung eines Besuchs 0.37 % (16 Besuche); die ersten 3: +1.35, +2.03, +1.30 %; Mittel +1.56 +- 0.25 % (6.3-facher Fehler); 0 von 14 Folgen aus 3 aufeinanderfolgenden Bezugsbesuchen erreichen das Mittel (groesste +0.60 %)
+      ohne je einen der fruehen Besuche: ohne Tag 1468: +1.67 +- 0.29; ohne Tag 1645: +1.33 +- 0.29; ohne Tag 1832: +1.69 +- 0.29
+      W/G aus 3 Besuchen (Tage 1832, 2006, 2197): 0.248 +- 0.069, Abstand zu 1: 10.9-facher Fehler; Gewicht der Besuche 77.5 %, 20.1 %, 2.4 %
+      ohne Tag 1832: 0.164 +- 0.145 (5.8); ohne Tag 2006: 0.237 +- 0.077 (9.9); ohne Tag 2197: 0.276 +- 0.070 (10.4)
+  Kandidat allein, um Tabelle 2 berichtigt: Streuung eines Besuchs 0.28 % (16 Besuche); die ersten 2: +2.77, +1.77 %; Mittel +2.27 +- 0.21 % (10.6-facher Fehler); 0 von 15 Folgen aus 2 aufeinanderfolgenden Bezugsbesuchen erreichen das Mittel (groesste +0.43 %)
+      ohne je einen der fruehen Besuche: ohne Tag 1645: +1.77 +- 0.29; ohne Tag 1832: +2.77 +- 0.29
+      W/G aus 3 Besuchen (Tage 1832, 2006, 2197): 0.394 +- 0.051, Abstand zu 1: 11.9-facher Fehler; Gewicht der Besuche 77.5 %, 20.1 %, 2.4 %
+      ohne Tag 1832: 0.481 +- 0.107 (4.8); ohne Tag 2006: 0.372 +- 0.057 (11.0); ohne Tag 2197: 0.391 +- 0.051 (11.8)
+  Begleiter allein, roh: Streuung eines Besuchs 1.49 % (16 Besuche); die ersten 3: +0.05, -0.79, -0.05 %; Mittel -0.26 +- 0.98 % (-0.3-facher Fehler); 8 von 14 Folgen aus 3 aufeinanderfolgenden Bezugsbesuchen erreichen das Mittel (groesste +1.26 %)
+      ohne je einen der fruehen Besuche: ohne Tag 1468: -0.42 +- 1.15; ohne Tag 1645: -0.00 +- 1.15; ohne Tag 1832: -0.37 +- 1.15
+      W/G aus 3 Besuchen (Tage 1832, 2006, 2197): -0.063 +- 0.274, Abstand zu 1: 3.9-facher Fehler; Gewicht der Besuche 77.5 %, 20.1 %, 2.4 %
+      ohne Tag 1832: -0.248 +- 0.578 (2.2); ohne Tag 2006: -0.051 +- 0.307 (3.4); ohne Tag 2197: -0.031 +- 0.277 (3.7)
+  Kandidat minus Begleiter, Mittel je Besuch: Streuung eines Besuchs 0.82 % (16 Besuche); die ersten 3: +1.17, +2.66, +1.21 %; Mittel +1.68 +- 0.54 % (3.1-facher Fehler); 0 von 14 Folgen aus 3 aufeinanderfolgenden Bezugsbesuchen erreichen das Mittel (groesste +0.60 %)
+      ohne je einen der fruehen Besuche: ohne Tag 1468: +1.94 +- 0.63; ohne Tag 1645: +1.19 +- 0.63; ohne Tag 1832: +1.91 +- 0.63
+      W/G aus 3 Besuchen (Tage 1832, 2006, 2197): 0.273 +- 0.150, Abstand zu 1: 4.8-facher Fehler; Gewicht der Besuche 77.5 %, 20.1 %, 2.4 %
+      ohne Tag 1832: 0.343 +- 0.316 (2.1); ohne Tag 2006: 0.255 +- 0.168 (4.4); ohne Tag 2197: 0.273 +- 0.152 (4.8)
+  Kandidat minus Begleiter, gleiche Aufnahmen: Streuung eines Besuchs 0.54 % (16 Besuche); die ersten 3: +1.24, +2.59, +1.96 %; Mittel +1.93 +- 0.36 % (5.4-facher Fehler); 0 von 14 Folgen aus 3 aufeinanderfolgenden Bezugsbesuchen erreichen das Mittel (groesste +0.68 %)
+      ohne je einen der fruehen Besuche: ohne Tag 1468: +2.28 +- 0.42; ohne Tag 1645: +1.60 +- 0.42; ohne Tag 1832: +1.91 +- 0.42
+      W/G aus 3 Besuchen (Tage 1832, 2006, 2197): 0.385 +- 0.100, Abstand zu 1: 6.1-facher Fehler; Gewicht der Besuche 77.5 %, 20.1 %, 2.4 %
+      ohne Tag 1832: 0.301 +- 0.211 (3.3); ohne Tag 2006: 0.425 +- 0.112 (5.1); ohne Tag 2197: 0.372 +- 0.101 (6.2)
+  W1: Kandidat allein, roh: Streuung eines Besuchs 0.65 % (16 Besuche); die ersten 3: +1.89, +2.97, +1.08 %; Mittel +1.98 +- 0.42 % (4.7-facher Fehler); 0 von 14 Folgen aus 3 aufeinanderfolgenden Bezugsbesuchen erreichen das Mittel (groesste +0.48 %)
+      ohne je einen der fruehen Besuche: ohne Tag 1468: +2.02 +- 0.50; ohne Tag 1645: +1.48 +- 0.50; ohne Tag 1832: +2.43 +- 0.50
+      W/G aus 3 Besuchen (Tage 1832, 2006, 2197): 0.220 +- 0.119, Abstand zu 1: 6.6-facher Fehler; Gewicht der Besuche 77.5 %, 20.1 %, 2.4 %
+      ohne Tag 1832: 0.203 +- 0.251 (3.2); ohne Tag 2006: 0.225 +- 0.133 (5.8); ohne Tag 2197: 0.219 +- 0.120 (6.5)
+  W1: Kandidat allein, berichtigt: Streuung eines Besuchs 0.69 % (16 Besuche); die ersten 2: +3.01, +1.29 %; Mittel +2.15 +- 0.53 % (4.0-facher Fehler); 0 von 15 Folgen aus 2 aufeinanderfolgenden Bezugsbesuchen erreichen das Mittel (groesste +0.42 %)
+      ohne je einen der fruehen Besuche: ohne Tag 1645: +1.29 +- 0.72; ohne Tag 1832: +3.01 +- 0.72
+      W/G aus 3 Besuchen (Tage 1832, 2006, 2197): 0.267 +- 0.127, Abstand zu 1: 5.8-facher Fehler; Gewicht der Besuche 77.5 %, 20.1 %, 2.4 %
+      ohne Tag 1832: 0.263 +- 0.268 (2.8); ohne Tag 2006: 0.277 +- 0.142 (5.1); ohne Tag 2197: 0.260 +- 0.128 (5.8)
+
+Die bisherigen Zahlen des Papers (kandidat13_farben.py) kommen mit dem Bezugszeitraum 2100 bis 5200 wieder heraus.
+
+TEIL 4: Jahreszeit. NEOWISE besucht den Stern im Januar und im Juli aus entgegengesetzter Richtung; die dokumentierte Abweichung des Nullpunkts und der Unterschied Kandidat minus Begleiter wechseln beide mit der Jahreszeit.
+  Bezugsbesuche im Januar (9): dokumentierte Abweichung W2 Median +6.3; Kandidat minus Begleiter (gleiche Aufnahmen) Median 173.5, Streuung 8.2 Tausendstel
+  Bezugsbesuche im Juli (8): dokumentierte Abweichung W2 Median +19.3; Kandidat minus Begleiter (gleiche Aufnahmen) Median 168.0, Streuung 3.7 Tausendstel
+  Kandidat minus Begleiter, gleiche Aufnahmen: jeder fruehe Besuch gegen den Median der Bezugsbesuche derselben Jahreszeit: +0.96, +1.69, +2.81 % (Januar 2014, Januar 2015, Juli 2014); Mittel +1.82 +- 0.43 % (4.3-facher Fehler)
+  Kandidat minus Begleiter, Mittel je Besuch: jeder fruehe Besuch gegen den Median der Bezugsbesuche derselben Jahreszeit: +0.78, +0.83, +3.04 % (Januar 2014, Januar 2015, Juli 2014); Mittel +1.55 +- 0.38 % (4.1-facher Fehler)
+  Kandidat allein, roh: jeder fruehe Besuch gegen den Median der Bezugsbesuche derselben Jahreszeit: +1.78, +1.73, +1.83 % (Januar 2014, Januar 2015, Juli 2014); Mittel +1.78 +- 0.33 % (5.4-facher Fehler)
+  Steigung des Unterschieds gegen die dokumentierte Abweichung -0.58 +- 0.24; auf die 2 gedeckten fruehen Besuche angewandt, erklaert sie +0.34 % der Senkung von 1.88 %

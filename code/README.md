@@ -53,7 +53,7 @@ These programs implement the plans in [`../laborbuch/en/`](../laborbuch/en/READM
 | `einzelansicht.py` | One sheet per candidate |
 | `kandidaten_durchgaenge.py`, `ereignisbesuche.py`, `kandidaten_hinweise.py` | The single measurements behind each event |
 | `neowise_kandidaten.py`, `tess_*.py` | Infrared and TESS light curves of the candidates |
-| `begleiter_kandidat13.py`, `kandidat13_farben.py`, `neowise_begleiter13.py` | Candidate 13 (HD 78964) and its companion star |
+| `begleiter_kandidat13.py`, `kandidat13_farben.py`, `neowise_begleiter13.py`, `kandidat13_w2_kalibrierung.py` | Candidate 13 (HD 78964) and its companion star |
 
 ## Analyses made after the results were known
 
@@ -65,6 +65,7 @@ These programs implement the plans in [`../laborbuch/en/`](../laborbuch/en/READM
 | `roh_suche.py`, `flag_statistik.py`, `tabbys_stern.py` | Search without cleaning, statistics of the quality flags, Tabby's Star |
 | `paper_daten.py`, `paper_nachtrag.py` | Counts for the paper |
 | `gutachten_*.py` | Robustness checks prompted by the internal review of the first draft (labels G-001 to G-049 in the comments refer to its findings); `gutachten_gestrichene_zahlen.py` lists the numbers dropped or changed since the first draft, `gutachten_streuung_nach_einsetzen.py` and `gutachten_streuung_ohne_episode.py` test how an event changes the scatter of its own star |
-| `unruhige_abruf.py`, `unruhige_pruefung.py`, `unruhige_gruppen.py`, `unruhige_weite_begleiter.py`, `unruhige_einordnung.py`, `unruhige_rotationsphase.py` | Vetting of the eleven deep dimmings among the stars excluded as too variable: retrieval of ASAS-SN, TESS, NEOWISE and DR3 data, the quantities per star, and the comparison of space motions with young moving groups, and the search for wide companions measured in the same passes, and what the deep visits are (months-long dimming, rotational minimum or undecided), with the rotational phase of one disputed star |
+| `unruhige_abruf.py`, `unruhige_pruefung.py`, `unruhige_gruppen.py`, `unruhige_weite_begleiter.py`, `unruhige_einordnung.py`, `unruhige_rotationsphase.py`, `unruhige_durchgaenge_3224.py` | Vetting of the eleven deep dimmings among the stars excluded as too variable: retrieval of ASAS-SN, TESS, NEOWISE and DR3 data, the quantities per star, and the comparison of space motions with young moving groups, and the search for wide companions measured in the same passes, and what the deep visits are (months-long dimming, rotational minimum or undecided), with the rotational phase of one disputed star |
+| `fremdgutachten_pruefungen.py` | Checks prompted by a review of the draft by another AI system: rounding of the limits, activity against control stars of equal scatter, recovery by number of visits, trends, colours |
 | `kandidaten_asassn_genauigkeit.py` | How precisely a Gaia visit of a candidate can be compared with ASAS-SN |
 | `readme_grafiken.py` | The figures of the main page |

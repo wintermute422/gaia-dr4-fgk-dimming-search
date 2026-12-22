@@ -1,0 +1,53 @@
+NACHTRAEGLICH (post hoc). Nachrechnungen zum Gutachten eines fremden Sprachmodells vom 22.12.2026.
+
+A  Aktivitaetsrang der Kandidaten gegen Vergleichssterne (R23)
+  Raenge der 13 Kandidaten wie im Paper: Mittel 0.72535, Spanne 0.512 bis 0.918; Vergleichsmenge: 20585 Sterne des wirksamen Nenners mit Rang, ohne die Kandidaten
+  Schwankung der Kandidaten mit und ohne ihre Episode (Prozent): 1: 0.44/0.42, 2: 0.35/0.23, 3: 0.37/0.27, 4: 0.32/0.22, 5: 0.46/0.40, 6: 0.52/0.39, 7: 0.48/0.44, 8: 0.28/0.27, 9: 0.42/0.41, 10: 0.41/0.36, 11: 0.64/0.62, 12: 0.64/0.58, 13: 0.84/0.65
+  Je Kandidat die naechsten Vergleichssterne; 100.000-mal je einen ziehen; Anteil der Ziehungen, deren mittlerer Rang den der Kandidaten erreicht:
+    Farbe, Helligkeit, Besuche, 25 Nachbarn: mittlerer Rang der Vergleichssterne 0.499, Anteil 0.00103 (mittlere Schwankung der Vergleichssterne 0.17 %)
+    Farbe, Helligkeit, Besuche, 100 Nachbarn: mittlerer Rang der Vergleichssterne 0.498, Anteil 0.00124 (mittlere Schwankung der Vergleichssterne 0.15 %)
+    dazu gemessene Schwankung, 25 Nachbarn: mittlerer Rang der Vergleichssterne 0.740, Anteil 0.67281 (mittlere Schwankung der Vergleichssterne 0.47 %)
+    dazu gemessene Schwankung, 100 Nachbarn: mittlerer Rang der Vergleichssterne 0.750, Anteil 0.75197 (mittlere Schwankung der Vergleichssterne 0.48 %)
+    dazu Schwankung, fuer die Kandidaten ohne ihre Episode, 25 Nachbarn: mittlerer Rang der Vergleichssterne 0.706, Anteil 0.31566 (mittlere Schwankung der Vergleichssterne 0.41 %)
+    dazu Schwankung, fuer die Kandidaten ohne ihre Episode, 100 Nachbarn: mittlerer Rang der Vergleichssterne 0.704, Anteil 0.31524 (mittlere Schwankung der Vergleichssterne 0.41 %)
+  Mittlerer Rang nach Zehnteln der Schwankung (wirksamer Nenner mit Rang): 0.03-0.07 %: 0.34; 0.07-0.09 %: 0.35; 0.09-0.10 %: 0.34; 0.10-0.12 %: 0.33; 0.12-0.14 %: 0.35; 0.14-0.18 %: 0.37; 0.18-0.27 %: 0.47; 0.27-0.45 %: 0.64; 0.45-0.68 %: 0.77; 0.68-1.98 %: 0.87
+  Sterne der Vergleichsmenge mit Schwankung ab 0.28 % (kleinste eines Kandidaten): 5986, mittlerer Rang 0.770, Anteil in der aktiveren Haelfte 92 %
+  ebenso ab 0.22 % (kleinste Schwankung eines Kandidaten ohne Episode): 7049, mittlerer Rang 0.735, Anteil in der aktiveren Haelfte 87 %
+
+B  Trefferquote tiefer eingesetzter Ereignisse nach Zahl der Besuche (R04)
+  Einsetzversuche: 33949 brauchbare Sterne ohne eigenes Ereignis in G, davon 21169 im wirksamen Nenner (von 21187); tiefster Kandidat 7.0251 %
+  staub, 10 %, 100 Tage: alle 77.32 %; 30 bis 34 Besuche: 62.64 % von 7672; 35 bis 44 Besuche: 72.83 % von 5675; 45 bis mehr Besuche: 94.98 % von 7822
+  grau, 10 %, 100 Tage: alle 77.57 %; 30 bis 34 Besuche: 63.43 % von 7672; 35 bis 44 Besuche: 72.37 % von 5675; 45 bis mehr Besuche: 95.22 % von 7822
+  staub, 10 %, 300 Tage: alle 97.18 %; 30 bis 34 Besuche: 96.23 % von 7672; 35 bis 44 Besuche: 97.37 % von 5675; 45 bis mehr Besuche: 97.95 % von 7822
+  staub, 40 %, 100 Tage: alle 79.29 %; 30 bis 34 Besuche: 67.04 % von 7672; 35 bis 44 Besuche: 77.13 % von 5675; 45 bis mehr Besuche: 92.87 % von 7822
+  grau, 10 %, 10 Tage: Trefferquote 0.90 %
+  grau, 40 %, 10 Tage: Trefferquote 2.33 %
+
+C  Trends mit und ohne den Stern ohne Farbpruefung (R13)
+  Regel erfuellt: 100 ({'ja': 99, 'nicht_pruefbar': 1}); nach den Schritten 1, 2, 4: 59 ({'ja': 58, 'nicht_pruefbar': 1}): 28 dunkler, 31 heller, zweiseitige Binomialwahrscheinlichkeit 0.795
+  ohne Farbpruefung: 3750749314160085248, Messungen BP 18, RP 17 (verlangt je 20), Steigung -0.27 %/Jahr
+  nur mit Farbpruefung: 58: 27 dunkler, 31 heller
+  Trefferquote Trend -0.75 %/Jahr (grau, alle Sterne des Gitters): 79.7 %, unbrauchbar geworden 3.5 %
+  Trefferquote Trend -1.00 %/Jahr (grau, alle Sterne des Gitters): 45.8 %, unbrauchbar geworden 44.0 %
+
+D  Nachbarkontrolle: pruefbare Ereignisse (R19)
+  die 13 Kandidaten: {'allein': 8, 'nicht_pruefbar': 5}
+
+E  Farbverhaeltnis BP/RP der Kandidaten (R11)
+  alle mit Verhaeltnis: n = 12, Mittel 1.37585, Fehler des Mittels aus der Streuung 0.04278, Abstand zu 1,66: 6.64-facher Fehler
+  ohne Kandidat 10: n = 11, Mittel 1.41283, Fehler des Mittels aus der Streuung 0.02355, Abstand zu 1,66: 10.50-facher Fehler
+  gemeinsame Farbbesuche je Kandidat: 1: 2, 2: 2, 3: 0, 4: 2, 5: 2, 6: 2, 7: 2, 8: 2, 9: 1, 10: 2, 11: 2, 12: 2, 13: 4
+
+F  Ausgeschlossene Sterne mit tiefen Folgen nach beiden Regeln (R12)
+  ausgeschlossen und durch die Schritte 1, 2, 4: 260; mit mindestens zwei aufeinanderfolgenden Besuchen ueber 10 % in G: 17; davon mit BP und RP im Median mindestens 0,30 der Tiefe in G: 11; mit mindestens einer Folge, die die Farbpruefung der Hauptsuche besteht: 8, davon unter den 11: 7
+  die 11: Median der Tiefe in den tiefen Besuchen G 10.29 bis 15.70 %, BP 10.11 bis 18.32 %, RP 9.05 bis 13.25 %; RP unter 10 %: 7, BP unter 10 %: 0, alle drei ab 10 %: 4; kleinster Anteil BP oder RP an G 0.79 bis 0.97
+  die uebrigen 6: G 14.4 bis 22.6 %, BP 0.0 bis 5.8 %, RP -1.2 bis 2.8 %; groesster Anteil 0.19
+  wirksamer Nenner (21187 Sterne): Ereignisse in G 17, davon mit tiefstem Besuch ueber 10 %: 1 (6162611426413334400); Schwelle der Hauptsuche dort hoechstens 10 %, jede tiefe Folge waere also ein Ereignis
+  der Bedeckungsstern: tiefste zwei Besuche 23.49 und 9.90 %, aufeinanderfolgend: True
+
+G  Staubartige Einsetzvorlage: Verhaeltnis der Staerken (R05)
+  Vorlage laut trefferquote.py: Tiefe in BP = 1.2600 x G, in RP = 0.7590 x G (Verhaeltnis der Bruchteile 1.660)
+    Tiefe 2 % in G: Verhaeltnis der Staerken (-ln f) im Maximum 1.668
+    Tiefe 10 % in G: Verhaeltnis der Staerken (-ln f) im Maximum 1.706
+    Tiefe 20 % in G: Verhaeltnis der Staerken (-ln f) im Maximum 1.763
+    Tiefe 40 % in G: Verhaeltnis der Staerken (-ln f) im Maximum 1.938

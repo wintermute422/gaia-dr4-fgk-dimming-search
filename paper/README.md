@@ -36,18 +36,44 @@ a rotational modulation of 9-13% that ASAS-SN recorded in the same weeks, while 
 other phases. With the phase allowed for, *Gaia* is still 5-6% fainter than ASAS-SN at these transits (3-6% at all
 four visits of that season), and the data do not say which survey is right. The star is now counted as undecided.
 
+A fourth re-check on the same night added five points on that star, and a review written by another AI system at the
+request of the author was checked point by point
+([German](../laborbuch/2026-12-22_fremdes_gutachten_und_vierte_nachpruefung.md),
+[English](../laborbuch/en/2026-12-22_fremdes_gutachten_und_vierte_nachpruefung.md);
+`../code/unruhige_durchgaenge_3224.py`, `../code/kandidat13_w2_kalibrierung.py`,
+`../code/fremdgutachten_pruefungen.py`). For the star: its deep visit of 20 February 2015 consists of two transits
+through the two fields of view of *Gaia*, 1.8 hours apart and equally deep, of which the frozen cleaning rule had
+rejected one. The comparison with ASAS-SN now carries uncertainties: over that season *Gaia* is 4.9 ± 1.2% fainter
+(5.6 ± 1.2% after converting *G* to *V*), against 1.2 ± 0.7% for its companion.
+
+The external review had recomputed the candidates and the tables and found the numbers correct. Its objections
+concern what the numbers are said to mean, and most of them hold. What changed in the paper:
+
+- All upper limits are now rounded upwards: the main limit is 0.019% (was 0.018%), the limit for the half of the stars
+  with the smaller scatter 0.14% (was 0.13%).
+- The infrared deficit of candidate 13 (1.9 ± 0.4% at 4.6 µm) withstands the documented zero-point errors of NEOWISE
+  and a comparison restricted to visits of the same season. The earlier statement that it excludes an opaque occulter
+  did not hold: 78% of the weight of that fit lies on one visit, and without it the result is 2.1 to 3.3 standard
+  errors from grey. An opaque occulter is now called disfavoured, not excluded.
+- The 13 candidates are active stars, but not more active than other stars of the same photometric scatter. Their
+  activity therefore says nothing beyond the fact that the rule selects variable stars.
+- The eleven excluded stars are more than 10% below their baseline in *G*, not in all three bands (in seven of them
+  the median deficit in RP is below 10%).
+- The detection efficiency depends strongly on the number of visits: for the event that sets the main limit it is
+  63% for stars with 30 to 34 visits and 95% for stars with 45 or more.
+
 | File | Content |
 |---|---|
 | `main.tex` | The complete source of the text. It contains no hand-typed result: every number is a macro from `numbers.tex`, and the larger tables are read from `tab/`. |
-| `main.pdf` | The built draft (24 pages: 13 of main text with references, 11 of appendices). This exceeds the limit of A&A (12 + 8); the text has not been shortened to fit, because the choice of journal is open. |
+| `main.pdf` | The built draft (26 pages: 14 of main text with references, 12 of appendices). This exceeds the limit of A&A (12 + 8); the text has not been shortened to fit, because the choice of journal is open. |
 | `numbers.tex`, `tab/` | Written by `zahlen.py` from the files in `../ergebnisse/` (including `../ergebnisse/gutachten/`, the calculations made for the revision) and `../daten/`. Do not edit by hand. |
 | `zahlen.log` | The same numbers as a plain list, one macro per line. |
 | `abb/` | Figures, drawn by `abbildungen.py` (`fleckenfarbe.py` is the black-body estimate for starspots used by `zahlen.py` and in one of the figures). |
-| `refs.bib` | Written by `quellen/baue_bib.py`: 87 entries, of which the paper cites 81. |
+| `refs.bib` | Written by `quellen/baue_bib.py`: 89 entries, of which the paper cites 83. |
 | `quellenpruefung.md` | For each reference: how it was checked against the original, and which entries are cited (in German). |
 | `quellen/` | How the references were checked. `hole_arxiv.py` fetched the arXiv record of each paper (`ids.txt`, `ids_gutachten.txt` for those added in the revision, and `ids_unruhige.txt` for the seven added with the vetting of the eleven excluded stars; `arxiv_angaben.json`); `bib_abgleich.py` looked the same papers up in the reference lists of other papers; `bib_belege.py` wrote `bib_belege.csv`, which names every such entry for the 36 references checked in that way. Rows marked "nein" there cite the preprint or, for Ricker et al., the 2014 conference version of the same paper. |
 | `baue.sh` | Builds the PDF (pdflatex, bibtex, pdflatex twice). |
-| `abstract_woerter.py` | Counts the words of the abstract: 286. The journal class counts about two more and allows 300. |
+| `abstract_woerter.py` | Counts the words of the abstract: 297. The journal class counts about two more and allows 300. |
 
 ## How to rebuild
 
@@ -60,7 +86,7 @@ python abbildungen.py ../ergebnisse ../daten # abb/*.pdf and abb/*.png (optional
 bash baue.sh main                            # main.pdf
 ```
 
-`zahlen.py` contains about 260 consistency checks and stops with an error if one of them fails, for example if a
+`zahlen.py` contains about 340 consistency checks and stops with an error if one of them fails, for example if a
 number quoted in a sentence no longer agrees with the table it comes from.
 
 `zahlen.py` and `abbildungen.py` need the light curves of the stars that satisfy the search rule
@@ -78,6 +104,17 @@ star whose deep transits are compared with ASAS-SN and NEOWISE at their rotation
 *Gaia* visit of a candidate can be compared with ASAS-SN is in
 `../ergebnisse/gutachten/kandidaten_asassn_genauigkeit.csv`, written by `../code/kandidaten_asassn_genauigkeit.py` from
 the ASAS-SN light curves in `../daten/asassn/`.
+
+Three further inputs were added on the night of 22 December 2026. `../ergebnisse/unruhige/durchgaenge_3224_zahlen.csv`
+(written by `../code/unruhige_durchgaenge_3224.py`) holds the single transits of the deep visits of the eleven
+excluded stars, including those that the cleaning rejected, and the comparison of one of them with ASAS-SN with
+uncertainties. `../ergebnisse/kandidat13_w2_kalibrierung_zahlen.csv` (written by
+`../code/kandidat13_w2_kalibrierung.py`) holds the checks of the infrared deficit of candidate 13; that program reads
+the single NEOWISE exposures of the candidate and its companion and the zero-point residuals per scan from
+`../daten/neowise13/`, which is not in the archive (the option `--abruf` fetches all three again from IRSA).
+`../ergebnisse/fremdgutachten/pruefungen_zahlen.csv` (written by `../code/fremdgutachten_pruefungen.py`) holds the
+remaining recomputations: activity ranks against matched control stars, efficiency by number of visits, median depths
+per band of the excluded stars, and the counts of the trend and ensemble sections.
 
 The A&A class files (`aa.cls`, `aa.bst`, `linenoaa.sty`; version 9.4 of 27 November 2025) are copyrighted by
 EDP Sciences and therefore not included here. They are part of the LaTeX macro package on the A&A author pages

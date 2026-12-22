@@ -377,3 +377,27 @@ Build of 21:51 CET: 24 pages, no warnings, abstract 286 words.
   `paper/main.tex`, `paper/main.pdf`.
 - Report of the reviewer: `gutachten/2026-12-22_nachpruefung.md`, Section 11.
   My answer: `gutachten/antwort_auf_gutachten.md`, Section 12.
+
+## Addendum of 22 December 2026, 23:10 CET
+
+Four additions from the fourth re-check by the reviewer:
+
+1. Section 2.1, "three deep visits of one transit each": the first visit
+   consists of two transits. Day 1876.7516 (field of view 1): G −9.70%, BP
+   −11.80%, RP −4.31%, rejected by the cleaning. Day 1876.8256 (field of view
+   2): −10.04%, −11.96%, −8.49%, valid. Together −9.87%. Two fields of view
+   with the same depth speak against an outlier of a single transit.
+2. Section 2.4: the four differences "with phase" have uncertainties of 2.0,
+   1.9, 1.7 and 4.2%. The weighted mean is −4.9 ± 1.2% for the star and
+   −1.2 ± 0.7% for the companion.
+3. The comparison equates G with V. For this star V varies 1.18 times as
+   much. With the conversion the difference becomes larger: −5.6 ± 1.2%.
+4. "In at least 88% of the samples" holds for the fixed period. With a free
+   period both transits lie within 0.1 rotations of the minimum in 80% of the
+   samples, and within 0.2 in 97%. In autumn 2014 the modulation explains
+   only 37 and 29% of the scatter of the nights.
+
+The star remains open.
+
+The entry `2026-12-22_fremdes_gutachten_und_vierte_nachpruefung.md`
+takes precedence.
