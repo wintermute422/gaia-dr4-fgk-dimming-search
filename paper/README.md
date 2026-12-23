@@ -74,6 +74,20 @@ deviation), and 1.3 ± 0.6% if a linear trend over the later visits is allowed f
 companion falls by 0.9 ± 0.3%. What the paper says about the cause is unchanged: an opaque occulter is disfavoured,
 not excluded.
 
+A sixth re-check on the same day again found no wrong number, and four small points on candidate 13
+([German](../laborbuch/2026-12-23_sechste_nachpruefung_blenden_und_bildguete.md),
+[English](../laborbuch/en/2026-12-23_sechste_nachpruefung_blenden_und_bildguete.md);
+`../code/kandidat13_w2_blenden.py`). Together with a further check of my own they make the infrared support for that
+event weaker than the paragraph above suggests. The early NEOWISE visits contain more exposures of the best image
+quality than the later ones (79% against 44%); with such exposures alone the deficit is 1.3 ± 0.7%. The deficit is
+smaller in the better-fitted half of the exposures (1.1 to 1.3%) than in the other half (2.1 to 3.2%), and in the
+better-fitted half the summed light of candidate and companion shows no significant deficit (0.2 ± 0.3%). Aperture
+photometry of the pair as a whole, which involves no profile fit, gives 0.7 to 1.3% with errors of 0.3 to 0.6%, and
+only 0.1 to 0.6% against a linear trend. Both stars carry a warning flag for scattered light in nearly all exposures.
+Over twelve readings the deficit of the candidate is 1.1 to 1.8% and lies 1.6 to 4.4 standard errors from zero; no
+reading gives a brightening. The paper now calls the infrared deficit likely but not secure. Its other conclusions
+are unchanged: a null result with upper limits.
+
 | File | Content |
 |---|---|
 | `main.tex` | The complete source of the text. It contains no hand-typed result: every number is a macro from `numbers.tex`, and the larger tables are read from `tab/`. |
@@ -85,7 +99,7 @@ not excluded.
 | `quellenpruefung.md` | For each reference: how it was checked against the original, and which entries are cited (in German). |
 | `quellen/` | How the references were checked. `hole_arxiv.py` fetched the arXiv record of each paper (`ids.txt`, `ids_gutachten.txt` for those added in the revision, and `ids_unruhige.txt` for the seven added with the vetting of the eleven excluded stars; `arxiv_angaben.json`); `bib_abgleich.py` looked the same papers up in the reference lists of other papers; `bib_belege.py` wrote `bib_belege.csv`, which names every such entry for the 36 references checked in that way. Rows marked "nein" there cite the preprint or, for Ricker et al., the 2014 conference version of the same paper. |
 | `baue.sh` | Builds the PDF (pdflatex, bibtex, pdflatex twice). |
-| `abstract_woerter.py` | Counts the words of the abstract: 297. The journal class counts about two more and allows 300. |
+| `abstract_woerter.py` | Counts the words of the abstract: 298. The journal class counts about two more and allows 300. |
 
 ## How to rebuild
 
@@ -133,6 +147,14 @@ One more input was added on 23 December 2026. `../ergebnisse/kandidat13_w2_vergl
 an extract of the AllWISE catalogue around the candidate and the single NEOWISE exposures of nine stars, also from
 `../daten/neowise13/` (not in the archive; the option `--abruf` fetches them again from IRSA, which takes about ten
 minutes), and it uses the exposures and the residuals that `kandidat13_w2_kalibrierung.py` has stored there.
+
+A further input was added on 23 December 2026 with the sixth re-check. `../ergebnisse/kandidat13_w2_blenden_zahlen.csv`
+and `../ergebnisse/kandidat13_w2_blenden_tabelle.csv` (written by `../code/kandidat13_w2_blenden.py`) hold the checks
+of the warning flags, of the image quality, of the quality of the profile fits, and of the aperture magnitudes of
+candidate 13 and its companion. That program reads the single NEOWISE exposures of the pair and of the eight
+comparison stars once more, with the columns of the apertures and of the image quality
+(`../daten/neowise13/blenden_*.csv`, not in the archive; the option `--abruf` fetches them again from IRSA, which
+takes about eight minutes).
 
 The A&A class files (`aa.cls`, `aa.bst`, `linenoaa.sty`; version 9.4 of 27 November 2025) are copyrighted by
 EDP Sciences and therefore not included here. They are part of the LaTeX macro package on the A&A author pages

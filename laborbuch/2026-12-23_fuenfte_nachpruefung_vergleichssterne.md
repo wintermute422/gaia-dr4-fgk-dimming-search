@@ -307,3 +307,29 @@ bleibt bei "disfavoured, not excluded".
   `paper/main.tex`, `paper/main.pdf`, `paper/README.md`.
 - Bericht des Gutachters und meine Antwort liegen im Ordner `gutachten/`,
   der nicht im Archiv ist.
+
+## Nachtrag vom 23.12.2026, 03:25 Uhr MEZ
+
+Die sechste Nachprüfung des Gutachters und eine weitere Prüfung von mir
+schwächen ab, was dieser Eintrag über die Infrarot-Senkung von Kandidat 13
+sagt. Einzelheiten stehen im Eintrag
+`2026-12-23_sechste_nachpruefung_blenden_und_bildguete.md`.
+
+- Kurzfassung: "von einer zweiten Messung gestützt". Die Messung gegen die
+  acht Vergleichssterne steht (1,72 ± 0,36 %). Ihre Größe und Sicherheit
+  hängen aber an der Auswahl der Aufnahmen: über zwölf Lesarten 1,1 bis
+  1,8 % und 1,6 bis 4,4 Standardfehler. Das Paper sagt jetzt "likely but not
+  secure".
+- Kurzfassung: Die "ungünstigste ehrliche Lesart" (1,3 ± 0,6 %) ist nicht
+  die ungünstigste. Ungünstiger sind 1,10 ± 0,39 % (besser angepasste Hälfte
+  der Aufnahmen) und 1,43 ± 0,87 % (nur scharfe Aufnahmen, mit Gerade).
+- Abschnitt 3.3, Tabelle, Zeile "ohne je einen frühen Besuch": "ab 3,8"
+  Standardfehlern gilt mit der robusten Streuung der Bezugsbesuche. Mit der
+  gewöhnlichen sind es 3,0.
+- Abschnitt 3.6: Das typische Chi-Quadrat ist früh und später gleich. Die
+  Senkung ist aber in der besser angepassten Hälfte der Aufnahmen kleiner
+  als in der schlechteren (1,1 bis 1,3 gegen 2,1 bis 3,2 %), und die Summe
+  beider Sterne zeigt in der besseren Hälfte keine gesicherte Senkung
+  (0,18 ± 0,33 %).
+- Neu ist außerdem: Kandidat und Begleiter tragen bei 4,6 µm in 98 bis
+  100 % der Einzelaufnahmen ein Warnzeichen für Streulicht.

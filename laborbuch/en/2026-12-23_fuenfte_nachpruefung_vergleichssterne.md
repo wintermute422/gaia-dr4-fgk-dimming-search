@@ -305,3 +305,27 @@ excluded".
   `paper/main.pdf`, `paper/README.md`.
 - The reviewer's report and my answer are in the folder `gutachten/`, which
   is not in the archive.
+
+## Addendum of 23 December 2026, 03:25 CET
+
+The sixth re-check of the reviewer and a further check of my own weaken what
+this entry says about the infrared deficit of candidate 13. Details are in
+the entry `2026-12-23_sechste_nachpruefung_blenden_und_bildguete.md`.
+
+- Summary: "supported by a second measurement". The measurement against the
+  eight comparison stars stands (1.72 ± 0.36%). But its size and security
+  depend on the selection of the exposures: over twelve readings 1.1 to
+  1.8% and 1.6 to 4.4 standard errors. The paper now says "likely but not
+  secure".
+- Summary: the "least favourable honest reading" (1.3 ± 0.6%) is not the
+  least favourable. Less favourable are 1.10 ± 0.39% (better-fitted half of
+  the exposures) and 1.43 ± 0.87% (sharp exposures only, with a line).
+- Section 3.3, table, row "without each early visit in turn": "from 3.8"
+  standard errors holds with the robust scatter of the reference visits.
+  With the ordinary one it is 3.0.
+- Section 3.6: the typical chi-squared is the same early and later. But the
+  deficit is smaller in the better-fitted half of the exposures than in the
+  other (1.1 to 1.3 against 2.1 to 3.2%), and the sum of both stars shows
+  no secure deficit in the better-fitted half (0.18 ± 0.33%).
+- New in addition: at 4.6 µm candidate and companion carry a warning flag
+  for scattered light in 98 to 100% of the single exposures.

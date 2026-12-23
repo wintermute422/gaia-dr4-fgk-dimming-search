@@ -454,3 +454,14 @@ that are not right, and two have been superseded since. Details in the entry
   the companion have been done. Against eight comparison stars the candidate
   is 1.72 ± 0.36% fainter in the three early visits; with a line allowed in
   the reference period, 1.3 ± 0.6%.
+
+## Addendum of 23 December 2026, 03:25 CET
+
+- Summary: "What holds: the infrared deficit of candidate 13 itself." After
+  the sixth re-check it is likely but not secure: over twelve readings 1.1
+  to 1.8% and 1.6 to 4.4 standard errors, and in the better-fitted half of
+  the exposures the sum of both stars shows no secure deficit. See
+  `2026-12-23_sechste_nachpruefung_blenden_und_bildguete.md`.
+- Section 11: a second kind of measurement without profile fitting
+  (apertures) and the warning flags of the single exposures have been
+  checked in the meantime, in the same entry.

@@ -458,3 +458,15 @@ Einzelheiten im Eintrag `2026-12-23_fuenfte_nachpruefung_vergleichssterne.md`.
   Begleiter sind nachgeholt. Gegen acht Vergleichssterne ist der Kandidat in
   den drei frühen Besuchen 1,72 ± 0,36 % dunkler; mit einer erlaubten
   Geraden im Bezugszeitraum 1,3 ± 0,6 %.
+
+## Nachtrag vom 23.12.2026, 03:25 Uhr MEZ
+
+- Kurzfassung: "Was hält: Die Infrarot-Senkung von Kandidat 13 selbst." Nach
+  der sechsten Nachprüfung ist sie wahrscheinlich, aber nicht gesichert:
+  über zwölf Lesarten 1,1 bis 1,8 % und 1,6 bis 4,4 Standardfehler, und in
+  der besser angepassten Hälfte der Aufnahmen zeigt die Summe beider Sterne
+  keine gesicherte Senkung. Siehe
+  `2026-12-23_sechste_nachpruefung_blenden_und_bildguete.md`.
+- Abschnitt 11: Eine zweite Messweise ohne Profilanpassung (Blenden) und die
+  Warnzeichen der Einzelaufnahmen sind inzwischen geprüft, im selben
+  Eintrag.

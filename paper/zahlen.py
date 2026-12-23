@@ -2879,6 +2879,136 @@ assert _vz.guete_k_chi_bezug_min < _vz.guete_k_chi_frueh_min and _vz.guete_k_chi
 m("xvnbdef", 0, f"{_vz.k_nb2_mittel:.1f}")
 assert abs(_vz.k_nb2_mittel - _vz.k_mittel) < 0.1
 
+# ----------------------------------------------------------------- Sechste Nachpruefung des Gutachters (23.12.2026), Punkte S-1 bis S-4
+# Kandidat 13 in NEOWISE W2: Warnzeichen, Bildguete, Guete der Profilanpassung, Blenden statt Profilanpassung. NACHTRAEGLICH (post hoc).
+# Zuerst vom Gutachter gerechnet (gutachten/nachpruefung/j2 bis j13), hier aus code/kandidat13_w2_blenden.py (eigener Abruf).
+_bz = pd.to_numeric(pd.read_csv(f"{ERG}/kandidat13_w2_blenden_zahlen.csv").set_index("groesse").wert, errors="coerce")
+assert abs(_bz.pk_mittel - _vz.k_mittel) < 1e-3 and abs(_bz.pk_fehler - _vz.k_fehler) < 1e-3      # gibt die Reihe der fuenften Nachpruefung wieder
+assert _bz.aufnahmen_k_gepaart >= 0.99 * _bz.aufnahmen_k
+# S-1: kleinste Sicherheit ohne je einen fruehen Besuch, mit beiden Fehlerangaben
+assert ug(_bz.pk_ohne_besuch_sigma_min, 1) == makros["xvloovisitsig"]
+m("xsloovisitsigord", 0, ug(_bz.pk_ohne_besuch_sigma_gew_min, 1))
+assert _bz.pk_ohne_besuch_sigma_gew_min < _bz.pk_ohne_besuch_sigma_min
+# S-3: Warnzeichen der Einzelaufnahmen
+m("xsflagearly", 0, f"{100 * _bz.cc_k_h_frueh:.0f}"); m("xsflagref", 0, f"{100 * _bz.cc_k_h_bezug:.0f}")
+m("xsflagcompearly", 0, f"{100 * _bz.cc_b_h_frueh:.0f}"); m("xsflagcompref", 0, f"{100 * _bz.cc_b_h_bezug:.0f}")
+m("xsflagstarmax", 0, og(100 * _bz.cc_stern_max, 0))
+assert min(_bz.cc_k_h_frueh, _bz.cc_k_h_bezug, _bz.cc_b_h_frueh, _bz.cc_b_h_bezug) > 0.97 and _bz.cc_stern_max < 0.1
+# S-2: Bildguete
+m("xsqiearly", 0, f"{100 * _bz.qi1_frueh:.0f}"); m("xsqiref", 0, f"{100 * _bz.qi1_bezug:.0f}")
+m("xsqidiff", 0, f"{_bz.qi_unterschied_k:.1f}"); m("xsqidifferr", 0, f"{_bz.qi_unterschied_k_fehler:.1f}")
+assert abs(_bz.qi_unterschied_k) < _bz.qi_unterschied_k_fehler and abs(_bz.qi_verschiebung) < 0.1            # "does not bias measurably"
+m("xsqdef", 0, f"{_bz.q1k_mittel:.2f}"); m("xsqdeferr", 0, f"{_bz.q1k_fehler:.2f}"); m("xsqdefsig", 0, f"{_bz.q1k_sigma:.1f}")
+m("xsqdeferrord", 0, f"{_bz.q1k_fehler_gew:.2f}"); m("xsqdefsigord", 0, f"{_bz.q1k_sigma_gew:.1f}")
+m("xsqNabove", 0, wort(int(_bz.q1k_bezug_ueber_frueh_min)))
+assert int(_bz.q1k_n3) == 3 and int(_bz.q1k_nref) == 17 and _bz.q1k_gruppen_groesser == 0 and _bz.q1k_bezug_ueber_frueh_min == 2
+m("xsqtrenddef", 0, f"{_bz.q1k_gegen_gerade:.2f}"); m("xsqtrenddeferr", 0, f"{_bz.q1k_gegen_gerade_fehler:.2f}")
+m("xsqtrenddefsig", 0, ug(_bz.q1k_gegen_gerade_sigma, 1))
+m("xsqsum", 0, f"{_bz.q1s_mittel:.2f}"); m("xsqsumerr", 0, f"{max(_bz.q1s_fehler, _bz.q1s_fehler_gew):.2f}")
+m("xsqwgwo", 0, f"{_bz.q1k_wg_ohne:.2f}"); m("xsqwgwoerr", 0, f"{_bz.q1k_wg_ohne_fehler:.2f}")
+m("xsqwgwosiglo", 0, ug(_bz.q1k_wg_gew_ohne_abstand, 1)); m("xsqwgwosighi", 0, f"{_bz.q1k_wg_ohne_abstand:.1f}")
+assert abs(_bz.pk_wg_ohne - _vz.wg_ohne) < 1e-3 and _bz.q1k_wg_gew_ohne_abstand < _bz.q1k_wg_ohne_abstand
+# Guete der Profilanpassung
+m("xschicorr", 0, f"{abs(_bz.chi_gleichlauf_bezug):.2f}"); m("xschiN", int(_bz.chi_gleichlauf_bezug_n))
+m("xschiNearly", int(_bz.chi_gleichlauf_frueh_n))
+# wenige misslungene Anpassungen tragen den Gleichlauf (eigene Pruefung, ueber den Gutachter hinaus)
+m("xschiNalone", 0, wort(int(_bz.chi_allein_bezug), gross=True)); assert int(_bz.chi_allein_bezug) == 8 and int(_bz.chi_allein_frueh) == 0
+m("xschialonechilo", 0, ug(_bz.chi_allein_bezug_chi_min, 0)); m("xschialonechihi", 0, og(_bz.chi_allein_bezug_chi_max, 0))
+m("xschialonemaglo", 0, ug(_bz.chi_allein_bezug_abw_min / 1000, 1)); m("xschialonemaghi", 0, og(_bz.chi_allein_bezug_abw_max / 1000, 1))
+m("xschicorrwo", 0, f"{abs(_bz.chi_gleichlauf_ohne_allein_bezug):.2f}"); assert abs(_bz.chi_gleichlauf_ohne_allein_bezug) < 0.1 and abs(_bz.chi_gleichlauf_bis20_bezug) < 0.1
+m("xschirank", 0, f"{abs(_bz.chi_rang_bezug):.2f}"); assert -0.2 < _bz.chi_rang_bezug < 0
+m("xschits", 0, f"{abs(_bz.chi_theilsen_bezug):.0f}"); m("xschitslo", 0, f"{abs(_bz.chi_theilsen_bezug_lo):.0f}"); m("xschitshi", 0, f"{abs(_bz.chi_theilsen_bezug_hi):.0f}")
+assert _bz.chi_theilsen_bezug_lo < _bz.chi_theilsen_bezug < _bz.chi_theilsen_bezug_hi < 0
+m("xschitsearly", 0, f"{_bz.chi_theilsen_frueh:.0f}"); m("xschitsearlylo", 0, f"{abs(_bz.chi_theilsen_frueh_lo):.0f}"); m("xschitsearlyhi", 0, f"{_bz.chi_theilsen_frueh_hi:.0f}")
+assert _bz.chi_theilsen_frueh_lo < 0 < _bz.chi_theilsen_frueh < _bz.chi_theilsen_frueh_hi
+m("xschiNbadref", int(_bz.chi_ueber10_bezug)); m("xschiNbadearly", 0, wort(int(_bz.chi_ueber10_frueh)))
+_gf = lambda k: max(float(_bz[k + "_fehler"]), float(_bz[k + "_fehler_gew"]))                # die groessere der beiden Fehlerangaben
+m("xschiwo", 0, f"{_bz.chi_ohne10_k_mittel:.2f}"); m("xschiwoerr", 0, f"{_gf('chi_ohne10_k'):.2f}")
+m("xschiwosum", 0, f"{_bz.chi_ohne10_s_mittel:.2f}"); m("xschiwosumerr", 0, f"{_gf('chi_ohne10_s'):.2f}")
+m("xschiwofive", 0, f"{_bz.chi_ohne5_k_mittel:.2f}"); m("xschiwotwenty", 0, f"{_bz.chi_ohne20_k_mittel:.2f}")
+m("xschiwosumfive", 0, f"{_bz.chi_ohne5_s_mittel:.2f}"); m("xschiwosumtwenty", 0, f"{_bz.chi_ohne20_s_mittel:.2f}")
+assert _bz.chi_gleichlauf_ohne_allein_bezug > 0 and _bz.chi_ohne_k_sigma_gew_min > 3.5 and _bz.chi_ohne_s_sigma_gew_min > 3
+m("xschiwogood", 0, f"{_bz.chi_ohne10_gut_k_mittel:.2f}"); m("xschiwogooderr", 0, f"{_gf('chi_ohne10_gut_k'):.2f}")
+m("xschiwobad", 0, f"{_bz.chi_ohne10_schlecht_k_mittel:.2f}"); m("xschiwobaderr", 0, f"{_gf('chi_ohne10_schlecht_k'):.2f}")
+m("xschiwosumgood", 0, f"{_bz.chi_ohne10_gut_s_mittel:.2f}"); m("xschiwosumgooderr", 0, f"{_gf('chi_ohne10_gut_s'):.2f}")
+m("xschiwosumbad", 0, f"{_bz.chi_ohne10_schlecht_s_mittel:.2f}"); m("xschiwosumbaderr", 0, f"{_gf('chi_ohne10_schlecht_s'):.2f}")
+assert abs(_bz.chi_ohne10_gut_s_mittel) < 1.1 * _gf('chi_ohne10_gut_s')                    # "no significant deficit of the pair"
+m("xschistarcorr", 0, og(max(abs(_bz.chi_gleichlauf_stern_min), abs(_bz.chi_gleichlauf_stern_max)), 2))
+m("xschiapcorr", 0, og(max(abs(_bz.chi_gleichlauf_ap1), abs(_bz.chi_gleichlauf_ap8)), 2))
+assert _bz.chi_gleichlauf_bezug < -0.5 and _bz.chi_gleichlauf_frueh < 0 and _bz.chi_steigung_bezug < 0 and _bz.chi_steigung_s_bezug < 0
+m("xschimedearly", 0, f"{_bz.chi_median_frueh:.1f}"); m("xschimedref", 0, f"{_bz.chi_median_bezug:.1f}")
+m("xschigood", 0, f"{_bz.chi_alle_gut_mittel:.2f}"); m("xschigooderr", 0, f"{max(_bz.chi_alle_gut_fehler, _bz.chi_alle_gut_fehler_gew):.2f}")
+m("xschibad", 0, f"{_bz.chi_alle_schlecht_mittel:.2f}"); m("xschibaderr", 0, f"{max(_bz.chi_alle_schlecht_fehler, _bz.chi_alle_schlecht_fehler_gew):.2f}")
+m("xschigoodv", 0, f"{_bz.chi_besuch_gut_mittel:.2f}"); m("xschigoodverr", 0, f"{max(_bz.chi_besuch_gut_fehler, _bz.chi_besuch_gut_fehler_gew):.2f}")
+m("xschibadv", 0, f"{_bz.chi_besuch_schlecht_mittel:.2f}"); m("xschibadverr", 0, f"{max(_bz.chi_besuch_schlecht_fehler, _bz.chi_besuch_schlecht_fehler_gew):.2f}")
+_us = [float(_bz.chi_unterschied_sigma_min), float(_bz.chi_unterschied_sigma_max), float(_bz.chi_ohne10_unterschied_k_sigma), float(_bz.chi_ohne10_unterschied_k_sigma_gew)]
+m("xschidiffsiglo", 0, ug(min(_us), 1)); m("xschidiffsighi", 0, f"{max(_us):.1f}")
+m("xschisumgood", 0, f"{_bz.chi_alle_gut_s_mittel:.2f}"); m("xschisumgooderr", 0, f"{max(_bz.chi_alle_gut_s_fehler, _bz.chi_alle_gut_s_fehler_gew):.2f}")
+m("xschisumbad", 0, f"{_bz.chi_alle_schlecht_s_mittel:.2f}"); m("xschisumbaderr", 0, f"{max(_bz.chi_alle_schlecht_s_fehler, _bz.chi_alle_schlecht_s_fehler_gew):.2f}")
+m("xschisumgoodone", 0, f"{_bz.chi_alle_gut_s_mittel:.1f}"); m("xschisumgooderrone", 0, og(max(_bz.chi_alle_gut_s_fehler, _bz.chi_alle_gut_s_fehler_gew), 1))
+assert abs(_bz.chi_alle_gut_s_mittel) < max(_bz.chi_alle_gut_s_fehler, _bz.chi_alle_gut_s_fehler_gew)           # "shows no deficit"
+m("xschiadj", 0, f"{_bz.chi_ber_ts_k_mittel:.2f}"); m("xschiadjerr", 0, f"{_gf('chi_ber_ts_k'):.2f}")
+m("xschiadjsum", 0, f"{_bz.chi_ber_ts_s_mittel:.2f}"); m("xschiadjsumerr", 0, f"{_gf('chi_ber_ts_s'):.2f}")
+# S-4: Blenden statt Profilanpassung (die drei grossen Blenden, um beide Sterne)
+m("xsaprlo", 0, "19"); m("xsaprhi", 0, "25")
+_bt = pd.read_csv(f"{ERG}/kandidat13_w2_blenden_tabelle.csv")
+_bg = _bt[_bt.blende >= 6]
+assert len(_bg) == 6 and _bg.halbmesser.min() == 19.25 and _bg.halbmesser.max() == 24.75 and (_bg.mittel > 0).all()
+m("xsaplightlo", 0, f"{100 * _bz.ap_gross_licht_min:.0f}"); m("xsaplighthi", 0, f"{100 * _bz.ap_gross_licht_max:.0f}")
+m("xsapdeflo", 0, f"{_bz.ap_gross_min:.1f}"); m("xsapdefhi", 0, f"{_bz.ap_gross_max:.1f}")
+m("xsaperrlo", 0, f"{_bz.ap_gross_fehler_min:.1f}"); m("xsaperrhi", 0, f"{_bz.ap_gross_fehler_max:.1f}")
+m("xsapsiglo", 0, ug(_bz.ap_gross_sigma_min, 1)); m("xsapsighi", 0, f"{_bz.ap_gross_sigma_gew_max:.1f}"); m("xsapsigrob", 0, f"{_bz.ap_gross_sigma_max:.1f}")
+assert round(_bz.ap_gross_erwartet_min, 1) == round(_bz.ap_gross_erwartet_max, 1)
+m("xsapexp", 0, f"{_bz.ap_gross_erwartet_max:.1f}")
+m("xsaptriplelo", int(_bz.ap_gross_gruppen_min)); m("xsaptriplehi", int(_bz.ap_gross_gruppen_max))
+m("xsapselflo", 0, og(abs(_bz.ap_gross_selbst_min), 1)); m("xsapselfhi", 0, og(_bz.ap_gross_selbst_max, 1))
+assert _bz.ap_gross_selbst_min < 0 < _bz.ap_gross_selbst_max
+m("xsaploolo", 0, f"{_bz.ap_gross_ohne_min:.1f}"); m("xsaploohi", 0, f"{_bz.ap_gross_ohne_max:.1f}"); m("xsaploosig", 0, ug(_bz.ap_gross_ohne_sigma_min, 1))
+m("xsaptrendlo", 0, f"{_bz.ap_gross_gerade_min:.1f}"); m("xsaptrendhi", 0, f"{_bz.ap_gross_gerade_max:.1f}")
+m("xsaptrenderrlo", 0, f"{_bz.ap_gross_gerade_fehler_min:.1f}"); m("xsaptrenderrhi", 0, f"{_bz.ap_gross_gerade_fehler_max:.1f}")
+assert _bz.ap_gross_gerade_max < 1.3 * _bz.ap_gross_gerade_fehler_min          # mit Gerade: keine Stuetze
+m("xsapchigoodlo", 0, f"{_bz.chi_ap_gut_min:.1f}"); m("xsapchigoodhi", 0, f"{_bz.chi_ap_gut_max:.1f}")
+m("xsapchibadlo", 0, f"{_bz.chi_ap_schlecht_min:.1f}"); m("xsapchibadhi", 0, f"{_bz.chi_ap_schlecht_max:.1f}")
+_fe = [float(_bz[f"chi_ap{i}{a}_{h}_{f}"]) for i in (6, 7, 8) for a in "kb" for h in ("gut", "schlecht") for f in ("fehler", "fehler_gew")]
+m("xsapchierrlo", 0, f"{min(_fe):.1f}"); m("xsapchierrhi", 0, f"{max(_fe):.1f}")
+m("xsapprolo", 0, f"{abs(_bz.ap_gegen_pro_mittel_max):.1f}"); m("xsapprohi", 0, f"{abs(_bz.ap_gegen_pro_mittel_min):.1f}")
+m("xsapprosiglo", 0, ug(_bz.ap_gegen_pro_sigma_min, 1)); m("xsapprosighi", 0, f"{_bz.ap_gegen_pro_sigma_max:.1f}")
+assert _bz.ap_gegen_pro_mittel_max < 0                                          # in den Blenden heller als in der Profilanpassung
+m("xsapsmallscat", 0, f"{_bz.ap1k_streu_aufnahme:.0f}"); m("xsapsmalldiff", 0, f"{abs(_bz.ap1diff_mittel):.1f}"); m("xsapsmalldifferr", 0, f"{max(_bz.ap1diff_fehler, _bz.ap1diff_fehler_gew):.1f}")
+assert _bz.ap1diff_mittel < 0 and abs(_bz.ap1diff_mittel) < _bz.ap1diff_fehler
+# Spanne der Lesarten gegen die Vergleichssterne (ohne die schlechter angepassten Haelften): Wert und Abstand von null,
+# je Lesart mit der groesseren der beiden Fehlerangaben (robuste und gewoehnliche Streuung der Bezugsbesuche)
+_les = {"alle": (_vz.k_mittel, max(_vz.k_fehler, _vz.k_fehler_gew)),
+        "jahreszeit": (_vz.k_jz_mittel, _vz.k_jz_fehler),
+        "gerade": (_vz.k_gegen_gerade, _vz.k_gegen_gerade_fehler),
+        "beste": (_bz.q1k_mittel, _gf("q1k")),
+        "beste_gerade": (_bz.q1k_gegen_gerade, _bz.q1k_gegen_gerade_fehler),
+        "gut_alle": (_bz.chi_alle_gut_mittel, _gf("chi_alle_gut")),
+        "gut_besuch": (_bz.chi_besuch_gut_mittel, _gf("chi_besuch_gut")),
+        "gleiches_chi": (_bz.chi_ber_ts_k_mittel, _gf("chi_ber_ts_k")),
+        "ohne5": (_bz.chi_ohne5_k_mittel, _gf("chi_ohne5_k")), "ohne10": (_bz.chi_ohne10_k_mittel, _gf("chi_ohne10_k")),
+        "ohne20": (_bz.chi_ohne20_k_mittel, _gf("chi_ohne20_k")),
+        "ohne10_gut": (_bz.chi_ohne10_gut_k_mittel, _gf("chi_ohne10_gut_k"))}
+m("xsrangelo", 0, f"{min(a for a, _ in _les.values()):.1f}"); m("xsrangehi", 0, f"{max(a for a, _ in _les.values()):.1f}")
+m("xsrangesiglo", 0, ug(min(a / b for a, b in _les.values()), 1)); m("xsrangesighi", 0, f"{max(a / b for a, b in _les.values()):.1f}")
+m("xsNreadings", 0, wort(len(_les))); assert len(_les) == 12                      # die Aufzaehlung im Text nennt zwoelf
+assert _bz.ap_gross_gerade_min > 0                                                # "No reading gives a brightening"
+m("xsbadlo", 0, f"{min(_bz.chi_alle_schlecht_mittel, _bz.chi_besuch_schlecht_mittel, _bz.chi_ohne10_schlecht_k_mittel):.1f}")
+m("xsbadhi", 0, f"{max(_bz.chi_alle_schlecht_mittel, _bz.chi_besuch_schlecht_mittel, _bz.chi_ohne10_schlecht_k_mittel):.1f}")
+assert all(a > 0 for a, _ in _les.values()) and float(makros["xsrangesighi"]) < float(makros["xvdefsig"])
+# die Summe des Paars in denselben Lesarten
+_less = {"alle": (_vz.s_mittel, max(_vz.s_fehler, _vz.s_fehler_gew)), "gerade": (_vz.s_gegen_gerade, _vz.s_gegen_gerade_fehler),
+         "beste": (_bz.q1s_mittel, _gf("q1s")), "beste_gerade": (_bz.q1s_gegen_gerade, _bz.q1s_gegen_gerade_fehler),
+         "gut_alle": (_bz.chi_alle_gut_s_mittel, _gf("chi_alle_gut_s")), "gleiches_chi": (_bz.chi_ber_ts_s_mittel, _gf("chi_ber_ts_s")),
+         "ohne5": (_bz.chi_ohne5_s_mittel, _gf("chi_ohne5_s")), "ohne10": (_bz.chi_ohne10_s_mittel, _gf("chi_ohne10_s")),
+         "ohne20": (_bz.chi_ohne20_s_mittel, _gf("chi_ohne20_s")), "ohne10_gut": (_bz.chi_ohne10_gut_s_mittel, _gf("chi_ohne10_gut_s"))}
+m("xssumrangelo", 0, f"{min(a for a, _ in _less.values()):.1f}"); m("xssumrangehi", 0, f"{max(a for a, _ in _less.values()):.1f}")
+m("xssumrangesiglo", 0, ug(min(a / b for a, b in _less.values()), 1)); m("xssumrangesighi", 0, f"{max(a / b for a, b in _less.values()):.1f}")
+assert all(a > 0 for a, _ in _less.values())
+protokoll.append("Lesarten Kandidat 13 gegen Vergleichssterne (Wert, groesserer Fehler, Abstand): "
+                 + "; ".join(f"{k} {a:.2f} +- {b:.2f} ({a / b:.2f})" for k, (a, b) in _les.items()))
+protokoll.append("Lesarten Summe Kandidat + Begleiter: " + "; ".join(f"{k} {a:.2f} +- {b:.2f} ({a / b:.2f})" for k, (a, b) in _less.items()))
+
 # ----------------------------------------------------------------- Ausgabe
 with open("numbers.tex", "w") as f:
     f.write("% Erzeugt von zahlen.py aus den Ergebnisdateien. Nicht von Hand aendern.\n")

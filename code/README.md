@@ -54,6 +54,7 @@ These programs implement the plans in [`../laborbuch/en/`](../laborbuch/en/READM
 | `kandidaten_durchgaenge.py`, `ereignisbesuche.py`, `kandidaten_hinweise.py` | The single measurements behind each event |
 | `neowise_kandidaten.py`, `tess_*.py` | Infrared and TESS light curves of the candidates |
 | `begleiter_kandidat13.py`, `kandidat13_farben.py`, `neowise_begleiter13.py`, `kandidat13_w2_kalibrierung.py`, `kandidat13_w2_vergleichssterne.py` | Candidate 13 (HD 78964) and its companion star; the last one compares it at 4.6 µm with eight nearby stars instead (`--abruf` fetches the exposures from IRSA again, about ten minutes) |
+| `kandidat13_w2_blenden.py` | Candidate 13 at 4.6 µm by image quality, quality of the profile fit and aperture photometry (`--abruf` fetches the exposures again, about eight minutes) |
 
 ## Analyses made after the results were known
 
