@@ -20,6 +20,7 @@ Catalogue tables for the 40,805 stars of the sample. `source_id` is the Gaia DR4
 | `vsx_abgleich.csv` | Match of the candidates with the variable star index | AAVSO VSX |
 | `asassn/` | Ground-based photometry of nine stars; mostly saturated | ASAS-SN |
 | `unruhige/` | Data for the eleven deep dimmings among the stars excluded as too variable. In the archive: Gaia DR4 catalogue entries, neighbours, Gaia DR3 sources within 60 arcseconds (`weite_begleiter_dr3.csv`) and the parameters of young moving groups (`banyan_gruppen.csv`, from Gagné et al. 2018). Not in the archive: the retrieved light curves | Gaia DR4, Gaia DR3 (via VizieR), ASAS-SN, MAST, IRSA, arXiv:1801.09051 |
+| `katalogabgleich/` | Not in the archive: stored answers of SIMBAD and VizieR (extracts of catalogues of third parties), read by `code/katalogabgleich.py` | SIMBAD, VizieR |
 | `tesscut_abfrage/`, `tic_fassung/` | Saved query results for the candidates | MAST |
 | `stapel_liste.csv` | Which star was downloaded in which batch | this project |
 | `tabbys_stern_dr4.csv` | Gaia light curve of Tabby's Star | Gaia DR4 |

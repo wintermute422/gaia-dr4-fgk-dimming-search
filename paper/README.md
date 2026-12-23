@@ -104,16 +104,29 @@ With a different seed, the check in `zahlen.py` described below would stop in ab
 statements hold (count of the ninth re-check, which left no further point); in that case draw more often rather than
 widen the limits. The verdict of the paper is unchanged.
 
+On 23 December 2026 the cross-match with SIMBAD and with catalogues at VizieR was made up for. It had not been
+possible before, because the services at CDS were unreachable; it was made through mirrors, first by the internal
+reviewer (tenth round) and then with `../code/katalogabgleich.py`
+([German](../laborbuch/2026-12-23_katalogabgleich_simbad_vizier.md),
+[English](../laborbuch/en/2026-12-23_katalogabgleich_simbad_vizier.md)). SIMBAD (database as of April 2026) lists no
+candidate as a variable star or as an eclipsing or spectroscopic binary; the four eclipsing binaries it lists among
+the 18 other stars that satisfy the rule had already been removed. Three candidates (6, 11 and 13) have wide
+companions with a common proper motion, and for candidate 6 published radial velocities, the Hipparcos solution and a
+catalogue note point to a closer, unseen companion without establishing it. Published spectra describe candidate 13
+as a very active K dwarf with lithium, which fits the reading of its event as spots and does not test the event
+itself. No published spectrum of candidates 6, 10 and 13 was taken during an event. The counts and limits of the paper
+are unchanged; the new text (Sect. 3.3, 5.4, Appendices A, D and E) and ten new references add a page.
+
 | File | Content |
 |---|---|
 | `main.tex` | The complete source of the text. It contains no hand-typed result: every number is a macro from `numbers.tex`, and the larger tables are read from `tab/`. |
-| `main.pdf` | The built draft (28 pages: 14 of main text with references, 14 of appendices). This exceeds the limit of A&A (12 + 8); the text has not been shortened to fit, because the choice of journal is open. |
+| `main.pdf` | The built draft (29 pages: 15 of main text with references, 14 of appendices). This exceeds the limit of A&A (12 + 8); the text has not been shortened to fit, because the choice of journal is open. |
 | `numbers.tex`, `tab/` | Written by `zahlen.py` from the files in `../ergebnisse/` (including `../ergebnisse/gutachten/`, the calculations made for the revision) and `../daten/`. Do not edit by hand. |
 | `zahlen.log` | The same numbers as a plain list, one macro per line. |
 | `abb/` | Figures, drawn by `abbildungen.py` (`fleckenfarbe.py` is the black-body estimate for starspots used by `zahlen.py` and in one of the figures). |
-| `refs.bib` | Written by `quellen/baue_bib.py`: 89 entries, of which the paper cites 83. |
+| `refs.bib` | Written by `quellen/baue_bib.py`: 99 entries, of which the paper cites 93. |
 | `quellenpruefung.md` | For each reference: how it was checked against the original, and which entries are cited (in German). |
-| `quellen/` | How the references were checked. `hole_arxiv.py` fetched the arXiv record of each paper (`ids.txt`, `ids_gutachten.txt` for those added in the revision, and `ids_unruhige.txt` for the seven added with the vetting of the eleven excluded stars; `arxiv_angaben.json`); `bib_abgleich.py` looked the same papers up in the reference lists of other papers; `bib_belege.py` wrote `bib_belege.csv`, which names every such entry for the 36 references checked in that way. Rows marked "nein" there cite the preprint or, for Ricker et al., the 2014 conference version of the same paper. |
+| `quellen/` | How the references were checked. `hole_arxiv.py` fetched the arXiv record of each paper (`ids.txt`, `ids_gutachten.txt` for those added in the revision, `ids_unruhige.txt` for the seven added with the vetting of the eleven excluded stars, and `ids_zehn.txt` for the eight added with the catalogue cross-match of 23 December 2026; `arxiv_angaben.json`); `bib_abgleich.py` looked the same papers up in the reference lists of other papers; `bib_belege.py` wrote `bib_belege.csv`, which names every such entry for the 36 references checked in that way. Rows marked "nein" there cite the preprint or, for Ricker et al., the 2014 conference version of the same paper. |
 | `baue.sh` | Builds the PDF (pdflatex, bibtex, pdflatex twice). |
 | `abstract_woerter.py` | Counts the words of the abstract: 298. The journal class counts about two more and allows 300. |
 
@@ -128,7 +141,7 @@ python abbildungen.py ../ergebnisse ../daten # abb/*.pdf and abb/*.png (optional
 bash baue.sh main                            # main.pdf
 ```
 
-`zahlen.py` contains about 370 consistency checks and stops with an error if one of them fails, for example if a
+`zahlen.py` contains about 440 consistency checks and stops with an error if one of them fails, for example if a
 number quoted in a sentence no longer agrees with the table it comes from.
 
 `zahlen.py` and `abbildungen.py` need the light curves of the stars that satisfy the search rule
@@ -146,6 +159,16 @@ star whose deep transits are compared with ASAS-SN and NEOWISE at their rotation
 *Gaia* visit of a candidate can be compared with ASAS-SN is in
 `../ergebnisse/gutachten/kandidaten_asassn_genauigkeit.csv`, written by `../code/kandidaten_asassn_genauigkeit.py` from
 the ASAS-SN light curves in `../daten/asassn/`.
+
+The numbers of the catalogue cross-match of 23 December 2026 (SIMBAD entries, names, wide companions, published
+radial velocities, activity indices and lithium abundances) come from `../ergebnisse/katalogabgleich_zahlen.csv` and
+`../ergebnisse/katalogabgleich_kandidaten.csv`, written by `../code/katalogabgleich.py`. With the option `--abruf`
+that program queries catalogues at a VizieR mirror and asks SIMBAD; without it, it reads the answers it has stored in
+`../daten/katalogabgleich/`. These stored answers are extracts of catalogues of third parties and are not in the
+archive. On 23 December 2026 no SIMBAD mirror answered from the machine on which the program ran. It then evaluates
+the SIMBAD answers that the program of the internal reviewer had saved on the same morning (database as of April
+2026; `../daten/katalogabgleich/simbad_gutachter/`, also not in the archive), and it says so in its log. A rerun
+with `--abruf` asks SIMBAD itself and may therefore meet a newer state of the database.
 
 Three further inputs were added on the night of 22 December 2026. `../ergebnisse/unruhige/durchgaenge_3224_zahlen.csv`
 (written by `../code/unruhige_durchgaenge_3224.py`) holds the single transits of the deep visits of the eleven

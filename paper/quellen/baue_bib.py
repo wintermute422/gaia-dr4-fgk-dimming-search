@@ -19,10 +19,11 @@ ARXIV = json.load(open("arxiv_angaben.json"))
 # A&A (aa.bst): bis zu fuenf Autoren werden alle genannt, bei mehr die ersten drei und "et al."
 ALLE_BIS, DANN = 5, 3
 ERSATZ = {"é": "{\\'e}", "í": "{\\'\\i}", "á": "{\\'a}", "ø": "{\\o}", "ö": '{\\"o}', "ü": '{\\"u}', "ć": "{\\'c}",
-          "č": "{\\v{c}}", "ó": "{\\'o}", "ñ": "{\\~n}", "è": "{\\`e}", "ä": '{\\"a}', "ł": "{\\l}", "ń": "{\\'n}"}
+          "č": "{\\v{c}}", "ó": "{\\'o}", "ú": "{\\'u}", "ñ": "{\\~n}", "è": "{\\`e}", "ä": '{\\"a}', "ł": "{\\l}", "ń": "{\\'n}"}
 NAMEN = {"Apellániz, J. Maíz": "Ma{\\'\\i}z Apell{\\'a}niz, J.", "The Astropy Collaboration": "{Astropy Collaboration}",
          "Gaia Collaboration": "{Gaia Collaboration}", "González, M. Pantaleoni": "Pantaleoni Gonz{\\'a}lez, M.",
          "Davenport, James. R. A.": "Davenport, J. R. A.",
+         "da Silva, J. Gomes": "Gomes da Silva, J.", "Mena, E. Delgado": "Delgado Mena, E.", "de Lis, S. Bertrán": "Bertr{\\'a}n de Lis, S.",
          "Truemper, J.": 'Tr{\\"u}mper, J.'}        # arXiv schreibt den Umlaut als "ue"
 
 
@@ -143,6 +144,18 @@ Q = {
  "Andrae2018": ("1804.09374", 2018, r"\aap", "616", "A8", "10.1051/0004-6361/201732516", "bib", "DOI aus dem arXiv-Eintrag; Gleichung und Koeffizienten der bolometrischen Korrektur im arXiv-Quelltext gelesen (22.12.2026)", None),
  "Lehtinen2016": ("1509.06606", 2016, r"\aap", "588", "A38", "10.1051/0004-6361/201527420", "bib", "DOI aus dem arXiv-Eintrag; Kurzfassung gelesen (22.12.2026)", None),
  "Distefano2017": ("1706.07938", 2017, r"\aap", "606", "A58", "10.1051/0004-6361/201730967", "bib", "DOI aus dem arXiv-Eintrag; Kurzfassung gelesen (22.12.2026)", None),
+ # --- fuer den Abgleich mit SIMBAD und mit Katalogen bei VizieR ergaenzt (23.12.2026, zehnte Runde des Gutachters). Crossref ist aus der
+ #     Arbeitsumgebung nicht erreichbar; Autoren aus dem arXiv-Eintrag der Arbeit selbst (bei Mason2001 aus dem fremden Literaturverzeichnis) ---
+ "Wenger2000": ("astro-ph/0002110", 2000, r"\aaps", "143", "9", "10.1051/aas:2000332", "bib", "DOI aus dem arXiv-Eintrag; nur als Nachweis der Datenbank zitiert", None),
+ "Ochsenbein2000": ("astro-ph/0002122", 2000, r"\aaps", "143", "23", "10.1051/aas:2000169", "bib", "DOI aus dem arXiv-Eintrag; nur als Nachweis des Katalogdienstes zitiert", None),
+ "Mason2001": (None, 2001, r"\aj", "122", "3466", "10.1086/323920", "bib", "kein arXiv-Eintrag; Autoren, Band, Seite und DOI aus dem Literaturverzeichnis einer anderen Arbeit (arXiv-Quelltext); der Katalogeintrag B/wds bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2001AJ....122.3466M. Nur als Nachweis des Katalogs zitiert; die Angaben des Papers stammen aus dem Katalog (Fassung vom 19.10.2026)", ["Mason, B. D.", "Wycoff, G. L.", "Hartkopf, W. I.", "Douglass, G. G.", "Worley, C. E."]),
+ "ElBadry2021": ("2101.05282", 2021, r"\mnras", "506", "2269", "10.1093/mnras/stab323", "bib", "DOI aus dem arXiv-Eintrag; der Katalogeintrag J/MNRAS/506/2269 bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2021MNRAS.506.2269E. Die Angaben des Papers (Paare, Zufallswahrscheinlichkeit) stammen aus dem Katalog; Kurzfassung gelesen", None),
+ "Trifonov2020": ("2001.05942", 2020, r"\aap", "636", "A74", "10.1051/0004-6361/201936686", "seite", "Katalogeintrag J/A+A/636/A74 bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2020A&A...636A..74T; der arXiv-Eintrag nennt 'A&A 636, A74 (2020)' und die DOI. Die Geschwindigkeiten des Papers stammen aus dem Katalog; die Spaltenbeschreibung des Katalogs gelesen", None),
+ "GomesdaSilva2021": ("2012.10199", 2021, r"\aap", "646", "A77", "10.1051/0004-6361/202039765", "seite", "Katalogeintrag J/A+A/646/A77 bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2021A&A...646A..77G; der arXiv-Eintrag nennt 'A&A 646, A77 (2021)' und die DOI. Die Angaben des Papers stammen aus dem Katalog", None),
+ "DelgadoMena2015": ("1412.4618", 2015, r"\aap", "576", "A69", "10.1051/0004-6361/201425433", "seite", "Katalogeintrag J/A+A/576/A69 bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2015A&A...576A..69D; der arXiv-Eintrag nennt 'A&A 576, A69 (2015)' und die DOI. Die Angaben des Papers stammen aus der Katalogtabelle 'Li abundances for all stars used (tables 3--6)'", None),
+ "Soubiran2018": ("1804.09370", 2018, r"\aap", "616", "A7", "10.1051/0004-6361/201832795", "bib", "DOI aus dem arXiv-Eintrag; der Katalogeintrag J/A+A/616/A7 bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2018A&A...616A...7S. Die Angaben des Papers stammen aus dem Katalog", None),
+ "ZunigaFernandez2021": ("2010.08575", 2021, r"\aap", "645", "A30", "10.1051/0004-6361/202037830", "seite", "Katalogeintrag J/A+A/645/A30 bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2021A&A...645A..30Z; der arXiv-Eintrag nennt 'A&A 645, A30 (2021)' und die DOI. Die Angaben des Papers (Gruppen, Rotationsdauern) stammen aus der Katalogtabelle G4", None),
+ "Strassmeier2000": (None, 2000, r"\aaps", "142", "275", "", "seite", "kein arXiv-Eintrag; der Katalogeintrag J/A+AS/142/275 bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2000A&AS..142..275S und als ersten Autor 'Strassmeier K. G.'. Die weiteren Autoren und die DOI liessen sich an keiner erreichbaren Quelle pruefen und sind deshalb nicht angegeben ('et al.'). Die Angabe des Papers stammt aus dem Katalog", ["Strassmeier, K. G.", "others"]),
 }
 TITEL_ERSATZ = {"Boyajian2016": "Planet Hunters IX. KIC 8462852 -- where's the flux?",
                 "Radick2018": "Patterns of Variation for the Sun and Sun-like Stars",
@@ -252,8 +265,12 @@ aus `refs.bib`. Spalte "geprueft":
 - **bib**: dieselbe Arbeit (gleiche DOI oder gleiche arXiv-Nummer) steht mit diesen Angaben im Literaturverzeichnis mindestens
   einer anderen Arbeit, deren Quelltext von arXiv geladen wurde.
 - **arxiv**: es gibt nur den arXiv-Eintrag; die Arbeit wird als Vorabdruck zitiert.
-- **seite**: auf der Internetseite der Quelle selbst gelesen; bei drei Katalogarbeiten (Boller u. a. 2016, Freund u. a. 2022,
-  Schmitt & Liefke 2004) am Eintrag des zugehoerigen Katalogs bei VizieR, der Zeitschrift, Band und Seite nennt.
+- **seite**: auf der Internetseite der Quelle selbst gelesen; bei Katalogarbeiten (Boller u. a. 2016, Freund u. a. 2022,
+  Schmitt & Liefke 2004 und, seit dem Katalogabgleich vom 23.12.2026, Trifonov u. a. 2020, Gomes da Silva u. a. 2021,
+  Delgado Mena u. a. 2015, Zuniga-Fernandez u. a. 2021, Strassmeier u. a. 2000) am Eintrag des zugehoerigen Katalogs bei
+  VizieR, der Zeitschrift, Band und Seite nennt. Aus diesen Arbeiten uebernimmt das Paper nur Werte der Katalogtabellen.
+  Zu Strassmeier u. a. 2000 gibt es keinen arXiv-Eintrag; belegt sind der erste Autor, Zeitschrift, Band und Seite, die
+  uebrigen Autoren sind deshalb nicht genannt.
 
 Nicht zitiert, weil nicht am Original pruefbar: De u. a. 2023, Schaefer 2016, Hippke u. a. 2016, Lund u. a. 2016,
 Radick u. a. 1998, Hall u. a. 2009 und Strassmeier 2009 (bei den letzten drei ist der Crossref-Eintrag bestaetigt, der Text

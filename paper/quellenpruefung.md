@@ -8,8 +8,12 @@ aus `refs.bib`. Spalte "geprueft":
 - **bib**: dieselbe Arbeit (gleiche DOI oder gleiche arXiv-Nummer) steht mit diesen Angaben im Literaturverzeichnis mindestens
   einer anderen Arbeit, deren Quelltext von arXiv geladen wurde.
 - **arxiv**: es gibt nur den arXiv-Eintrag; die Arbeit wird als Vorabdruck zitiert.
-- **seite**: auf der Internetseite der Quelle selbst gelesen; bei drei Katalogarbeiten (Boller u. a. 2016, Freund u. a. 2022,
-  Schmitt & Liefke 2004) am Eintrag des zugehoerigen Katalogs bei VizieR, der Zeitschrift, Band und Seite nennt.
+- **seite**: auf der Internetseite der Quelle selbst gelesen; bei Katalogarbeiten (Boller u. a. 2016, Freund u. a. 2022,
+  Schmitt & Liefke 2004 und, seit dem Katalogabgleich vom 23.12.2026, Trifonov u. a. 2020, Gomes da Silva u. a. 2021,
+  Delgado Mena u. a. 2015, Zuniga-Fernandez u. a. 2021, Strassmeier u. a. 2000) am Eintrag des zugehoerigen Katalogs bei
+  VizieR, der Zeitschrift, Band und Seite nennt. Aus diesen Arbeiten uebernimmt das Paper nur Werte der Katalogtabellen.
+  Zu Strassmeier u. a. 2000 gibt es keinen arXiv-Eintrag; belegt sind der erste Autor, Zeitschrift, Band und Seite, die
+  uebrigen Autoren sind deshalb nicht genannt.
 
 Nicht zitiert, weil nicht am Original pruefbar: De u. a. 2023, Schaefer 2016, Hippke u. a. 2016, Lund u. a. 2016,
 Radick u. a. 1998, Hall u. a. 2009 und Strassmeier 2009 (bei den letzten drei ist der Crossref-Eintrag bestaetigt, der Text
@@ -18,7 +22,7 @@ war aber nicht zugaenglich) sowie Projektseiten ohne Begutachtung.
 Vor der Einreichung noch einmal pruefen: alle Vorabdrucke (inzwischen erschienen?), Band und Seite von Distefano u. a. 2026
 (Gaia-DR4-Aktivitaet), der Vorabdruck der Gaia-DR4-Uebersicht.
 
-Von den 89 Eintraegen in `refs.bib` zitiert das Paper zurzeit 83 (aus `main.tex` gelesen), darunter 10 Vorabdrucke: Bodman2018, GaiaDR4, Gavras2026, Chornay2026, Fabricius2026, Bell2026, WolkGuillochon2026, Mahlke2026, BurdgeHouseholder2026, Liu2026.
+Von den 99 Eintraegen in `refs.bib` zitiert das Paper zurzeit 93 (aus `main.tex` gelesen), darunter 10 Vorabdrucke: Bodman2018, GaiaDR4, Gavras2026, Chornay2026, Fabricius2026, Bell2026, WolkGuillochon2026, Mahlke2026, BurdgeHouseholder2026, Liu2026.
 In `refs.bib`, aber zurzeit nicht zitiert: Tzanidakis2023, Shapiro2014, Evans2018, Madurga2026, SocasNavarro2026, ZhuLiu2026.
 
 | Schluessel | Arbeit | Fundstelle | arXiv | DOI | geprueft | Bemerkung |
@@ -106,6 +110,16 @@ In `refs.bib`, aber zurzeit nicht zitiert: Tzanidakis2023, Shapiro2014, Evans201
 | Andrae2018 | Andrae, R. u. a. 2018 | aap 616, A8 | arXiv:1804.09374 | 10.1051/0004-6361/201732516 | bib | DOI aus dem arXiv-Eintrag; Gleichung und Koeffizienten der bolometrischen Korrektur im arXiv-Quelltext gelesen (22.12.2026) |
 | Lehtinen2016 | Lehtinen, J. u. a. 2016 | aap 588, A38 | arXiv:1509.06606 | 10.1051/0004-6361/201527420 | bib | DOI aus dem arXiv-Eintrag; Kurzfassung gelesen (22.12.2026) |
 | Distefano2017 | Distefano, E. u. a. 2017 | aap 606, A58 | arXiv:1706.07938 | 10.1051/0004-6361/201730967 | bib | DOI aus dem arXiv-Eintrag; Kurzfassung gelesen (22.12.2026) |
+| Wenger2000 | Wenger, M. u. a. 2000 | aaps 143, 9 | arXiv:astro-ph/0002110 | 10.1051/aas:2000332 | bib | DOI aus dem arXiv-Eintrag; nur als Nachweis der Datenbank zitiert |
+| Ochsenbein2000 | Ochsenbein, F. u. a. 2000 | aaps 143, 23 | arXiv:astro-ph/0002122 | 10.1051/aas:2000169 | bib | DOI aus dem arXiv-Eintrag; nur als Nachweis des Katalogdienstes zitiert |
+| Mason2001 | Mason, B. D. u. a. 2001 | aj 122, 3466 | - | 10.1086/323920 | bib | kein arXiv-Eintrag; Autoren, Band, Seite und DOI aus dem Literaturverzeichnis einer anderen Arbeit (arXiv-Quelltext); der Katalogeintrag B/wds bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2001AJ....122.3466M. Nur als Nachweis des Katalogs zitiert; die Angaben des Papers stammen aus dem Katalog (Fassung vom 19.10.2026) |
+| ElBadry2021 | El-Badry, K. u. a. 2021 | mnras 506, 2269 | arXiv:2101.05282 | 10.1093/mnras/stab323 | bib | DOI aus dem arXiv-Eintrag; der Katalogeintrag J/MNRAS/506/2269 bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2021MNRAS.506.2269E. Die Angaben des Papers (Paare, Zufallswahrscheinlichkeit) stammen aus dem Katalog; Kurzfassung gelesen |
+| Trifonov2020 | Trifonov, T. u. a. 2020 | aap 636, A74 | arXiv:2001.05942 | 10.1051/0004-6361/201936686 | seite | Katalogeintrag J/A+A/636/A74 bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2020A&A...636A..74T; der arXiv-Eintrag nennt 'A&A 636, A74 (2020)' und die DOI. Die Geschwindigkeiten des Papers stammen aus dem Katalog; die Spaltenbeschreibung des Katalogs gelesen |
+| GomesdaSilva2021 | Gomes da Silva, J. u. a. 2021 | aap 646, A77 | arXiv:2012.10199 | 10.1051/0004-6361/202039765 | seite | Katalogeintrag J/A+A/646/A77 bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2021A&A...646A..77G; der arXiv-Eintrag nennt 'A&A 646, A77 (2021)' und die DOI. Die Angaben des Papers stammen aus dem Katalog |
+| DelgadoMena2015 | Delgado Mena, E. u. a. 2015 | aap 576, A69 | arXiv:1412.4618 | 10.1051/0004-6361/201425433 | seite | Katalogeintrag J/A+A/576/A69 bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2015A&A...576A..69D; der arXiv-Eintrag nennt 'A&A 576, A69 (2015)' und die DOI. Die Angaben des Papers stammen aus der Katalogtabelle 'Li abundances for all stars used (tables 3--6)' |
+| Soubiran2018 | Soubiran, C. u. a. 2018 | aap 616, A7 | arXiv:1804.09370 | 10.1051/0004-6361/201832795 | bib | DOI aus dem arXiv-Eintrag; der Katalogeintrag J/A+A/616/A7 bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2018A&A...616A...7S. Die Angaben des Papers stammen aus dem Katalog |
+| ZunigaFernandez2021 | Z\'u\~niga-Fern\'andez, S. u. a. 2021 | aap 645, A30 | arXiv:2010.08575 | 10.1051/0004-6361/202037830 | seite | Katalogeintrag J/A+A/645/A30 bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2021A&A...645A..30Z; der arXiv-Eintrag nennt 'A&A 645, A30 (2021)' und die DOI. Die Angaben des Papers (Gruppen, Rotationsdauern) stammen aus der Katalogtabelle G4 |
+| Strassmeier2000 | Strassmeier, K. G. u. a. 2000 | aaps 142, 275 | - | - | seite | kein arXiv-Eintrag; der Katalogeintrag J/A+AS/142/275 bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2000A&AS..142..275S und als ersten Autor 'Strassmeier K. G.'. Die weiteren Autoren und die DOI liessen sich an keiner erreichbaren Quelle pruefen und sind deshalb nicht angegeben ('et al.'). Die Angabe des Papers stammt aus dem Katalog |
 | McKinney2010 | McKinney 2010 | Proc. 9th Python in Science Conf., 56 | - | 10.25080/Majora-92bf1922-00a | crossref | |
 | Cutri2013 | Cutri u. a. 2013 | Explanatory Supplement to the AllWISE Data Release Products | - | - | seite | Autoren und Stand ('Last update: 6 January 2014') auf der IRSA-Seite des Supplements gelesen; Jahr 2013 = Jahr der Datenfreigabe, nicht gesondert nachgeprueft |
 | Cutri2015 | Cutri u. a. 2015 | Explanatory Supplement to the NEOWISE Data Release Products | - | - | seite | Autoren und Stand ('Last update: 12 November 2024') auf der IRSA-Seite gelesen; Abschnitt IV.2.d.ii und Tabelle 2 am 22.12.2026 abgerufen; Jahr 2015 = Jahr der ersten Datenfreigabe, nicht gesondert nachgeprueft |

@@ -1,0 +1,547 @@
+groesse,wert
+begleiter_K06_abstand,21.075451972212992
+begleiter_K06_au,1182.167848652834
+begleiter_K06_bp_rp,2.883758
+begleiter_K06_dkms,0.8627937749570512
+begleiter_K06_dpm,3.2447657850760194
+begleiter_K06_dr3,5773607957721187584
+begleiter_K06_g,15.074627
+begleiter_K06_plx,17.7911
+begleiter_K06_winkel,24.243265151558766
+begleiter_K11_abstand,85.8902077923679
+begleiter_K11_au,4990.599160528976
+begleiter_K11_bp_rp,3.822268
+begleiter_K11_dkms,0.34237628485841776
+begleiter_K11_dpm,1.2430060337745652
+begleiter_K11_dr3,966080535923037312
+begleiter_K11_g,17.48197
+begleiter_K11_plx,17.2859
+begleiter_K11_winkel,85.99844931744991
+begleiter_K13_abstand,10.627746278303219
+begleiter_K13_au,638.9093721551513
+begleiter_K13_bp_rp,0.977378
+begleiter_K13_dkms,1.0009185197951949
+begleiter_K13_dpm,3.5122000227777477
+begleiter_K13_dr3,5296896205962076416
+begleiter_K13_g,9.299583
+begleiter_K13_plx,16.6062
+begleiter_K13_winkel,66.35760107209815
+dr3_gleich_dr4,42
+elbadry_K06_au,1182.1678572807493
+elbadry_K06_bogensek,21.075452125968674
+elbadry_K06_partner,5773607957721187584
+elbadry_K06_zufall,0.00015369809444407858
+elbadry_K11_au,4990.595017514277
+elbadry_K11_bogensek,85.89020787389671
+elbadry_K11_partner,966080535923037312
+elbadry_K11_zufall,0.000775168854764809
+elbadry_K13_au,639.98614732516
+elbadry_K13_bogensek,10.627746045751366
+elbadry_K13_partner,5296896205962076416
+elbadry_K13_zufall,9.437654394445387e-06
+elf_abd_paper_veroeffentlicht,
+elf_col_wahrsch_banyan_min,0.99202
+elf_col_wahrsch_min,0.942
+elf_knapp_gruppe_veroeffentlicht,ABDMG
+elf_knapp_name,HD31652
+elf_knapp_source_id,3183414542727824896
+elf_knapp_wahrsch_banyan,1.0
+elf_n_col_paper,3
+elf_n_col_veroeffentlicht,3
+elf_n_knapp,1
+elf_z21_abweichung_in_fehlern_max,0.7889587224344994
+elf_z21_perioden,4.10 2.90 1.31 3.20
+elf_z21_perioden_paper,4.16 2.92 1.37 3.21
+elf_z21_verhaeltnis_max,0.9975680791073324
+elf_z21_verhaeltnis_min,0.9595473089108667
+gomes_K06_abstand_ereignis,-2.934058211798856
+gomes_K06_anteil,0.12205882352941176
+gomes_K06_anteil_42,0.16632016632016633
+gomes_K06_bis,2013-03-07
+gomes_K06_bv,0.648
+gomes_K06_logg,4.39
+gomes_K06_logrhk,-4.6126
+gomes_K06_median_vergleich,-4.9296500000000005
+gomes_K06_n_mindestens_so_aktiv,83
+gomes_K06_n_mindestens_so_aktiv_42,80
+gomes_K06_n_vergleich,680
+gomes_K06_n_vergleich_42,481
+gomes_K06_naechte,2
+gomes_K06_nobs,6
+gomes_K06_rot_aktiv,12.85274505024665
+gomes_K06_rot_sehr_aktiv,5.8955436016961045
+gomes_K06_smw,0.2629
+gomes_K06_stern,HD 131218
+gomes_K06_tau,11.871543024779761
+gomes_K06_teff,5797.0
+gomes_K06_von,2004-05-21
+gomes_K13_abstand_ereignis,-2.639476384011914
+gomes_K13_anteil,0.03488372093023256
+gomes_K13_anteil_42,0.03614457831325301
+gomes_K13_bis,2011-04-13
+gomes_K13_bv,0.851
+gomes_K13_logg,4.58
+gomes_K13_logrhk,-4.3256
+gomes_K13_median_vergleich,-4.84995
+gomes_K13_n_mindestens_so_aktiv,12
+gomes_K13_n_mindestens_so_aktiv_42,12
+gomes_K13_n_vergleich,344
+gomes_K13_n_vergleich_42,332
+gomes_K13_naechte,6
+gomes_K13_nobs,9
+gomes_K13_rot_aktiv,4.8372015584071155
+gomes_K13_rot_sehr_aktiv,6.2473064654130015
+gomes_K13_smw,0.6243
+gomes_K13_stern,HD 78964
+gomes_K13_tau,20.903201761755383
+gomes_K13_teff,5195.0
+gomes_K13_von,2004-01-28
+gomes_n,1674
+harps_K06_abstand_ereignis,-3.754399156357522
+harps_K06_begleiter_hoechstens,0.5323164473591706
+harps_K06_begleiter_mg,11.325641003815148
+harps_K06_bis,2013.1796590554413
+harps_K06_diff,23.016666666662786
+harps_K06_diff_drs,22.42666666666628
+harps_K06_diff_drs_fehler,3.37944933055319
+harps_K06_diff_fehler,3.8933171517936995
+harps_K06_diff_serval,24.200666666666663
+harps_K06_frueh_bis,2005.3707455989052
+harps_K06_jahre,7.948100962810713
+harps_K06_mittel_frueh,24656.322333333334
+harps_K06_mittel_spaet,24679.338999999996
+harps_K06_n,6
+harps_K06_n_frueh,3
+harps_K06_n_spaet,3
+harps_K06_name,HD131218
+harps_K06_spaet_von,2012.363226803559
+harps_K06_streu_alle,13.308628233844058
+harps_K06_streu_alle_serval,14.952469129433663
+harps_K06_von,2004.3851796577683
+harps_K13_abstand_ereignis,-3.360654946640352
+harps_K13_bis,2011.2788214373716
+harps_K13_dlw_andere_max,2.15
+harps_K13_dlw_andere_min,-15.44
+harps_K13_dlw_erste,28.33
+harps_K13_erste_minus_zweite,53.27100000000064
+harps_K13_erste_minus_zweite_drs,53.289999999999964
+harps_K13_erste_zweite_minuten,13.031999990344048
+harps_K13_fwhm_andere_max,7.23271
+harps_K13_fwhm_andere_min,7.15653
+harps_K13_fwhm_erste,7.28069
+harps_K13_kontrast_andere_max,57.69488
+harps_K13_kontrast_andere_min,57.30024
+harps_K13_kontrast_erste,55.5247
+harps_K13_n,9
+harps_K13_n_bis_2005,7
+harps_K13_n_spaet,1
+harps_K13_name,HD78964
+harps_K13_snr_andere_max,61.9
+harps_K13_snr_andere_min,37.4
+harps_K13_snr_erste,64.3
+harps_K13_spaet_minus_frueh,11.669571428570634
+harps_K13_spanne_ohne_erste,18.46100000000024
+harps_K13_streu_alle,18.421757999110273
+harps_K13_streu_alle_serval,17.571164897670023
+harps_K13_streu_bis_2005,4.401824313363206
+harps_K13_streu_ohne_erste,5.7991733262473275
+harps_K13_streu_ohne_erste_drs,5.719010279010656
+harps_K13_streu_ohne_erste_serval,5.728892723667088
+harps_K13_von,2004.0732423819304
+hd_nur_in_iv25,K09
+kandidaten_mit_begleiter,6 11 13
+kandidaten_mit_harps,6 13
+kandidaten_rv_standard,6 10 13
+li_K13_a,1.37
+li_K13_grenze,
+li_K13_stern,HD 78964
+li_K13_teff,5195.0
+li_grenzen_max,1.16
+li_grenzen_median,0.065
+li_n_grenzen,80
+li_n_katalog,836
+li_n_nachweis,1
+li_n_nah,81
+li_nachweise,HD 78964
+n_elbadry,3
+n_elf,11
+n_elf_m10,2
+n_elf_m11,1
+n_elf_z21,4
+n_kandidaten,13
+n_kandidaten_gcvs_sb9,0
+n_kandidaten_mit_begleiter,3
+n_mit_hd,8
+n_mit_wds,2
+n_regel_gcvs_sb9,3
+n_regel_uebrige,18
+regel_gcvs_sb9,455772347387763840 3899219736513734528 6162611426413334400
+simbad_K01_arbeiten,4
+simbad_K01_eintrag,1
+simbad_K01_hd,HD  61491
+simbad_K01_name,HD  61491
+simbad_K01_sptyp,G3V
+simbad_K01_typ,*
+simbad_K01_typen,* NIR
+simbad_K02_arbeiten,8
+simbad_K02_eintrag,1
+simbad_K02_hd,HD 272697
+simbad_K02_name,HD 272697
+simbad_K02_sptyp,K0
+simbad_K02_typ,*
+simbad_K02_typen,* NIR
+simbad_K03_eintrag,0
+simbad_K03_umkreis30,0
+simbad_K04_arbeiten,4
+simbad_K04_eintrag,1
+simbad_K04_hd,HD 288672
+simbad_K04_name,HD 288672
+simbad_K04_sptyp,G0
+simbad_K04_typ,*
+simbad_K04_typen,* NIR
+simbad_K05_arbeiten,5
+simbad_K05_eintrag,1
+simbad_K05_hd,
+simbad_K05_name,TYC 1444-463-1
+simbad_K05_sptyp,
+simbad_K05_typ,*
+simbad_K05_typen,* NIR
+simbad_K06_arbeiten,49
+simbad_K06_eintrag,1
+simbad_K06_hd,HD 131218
+simbad_K06_name,HD 131218
+simbad_K06_sptyp,G3V
+simbad_K06_typ,*
+simbad_K06_typen,* ** NIR
+simbad_K07_arbeiten,6
+simbad_K07_eintrag,1
+simbad_K07_hd,
+simbad_K07_name,StKM 1-1721
+simbad_K07_sptyp,K7
+simbad_K07_typ,*
+simbad_K07_typen,* NIR
+simbad_K08_arbeiten,3
+simbad_K08_eintrag,1
+simbad_K08_hd,
+simbad_K08_name,LSPM J2340+1005
+simbad_K08_sptyp,
+simbad_K08_typ,PM*
+simbad_K08_typen,* NIR PM*
+simbad_K09_arbeiten,1
+simbad_K09_eintrag,1
+simbad_K09_hd,
+simbad_K09_name,TYC 1298-126-1
+simbad_K09_sptyp,
+simbad_K09_typ,*
+simbad_K09_typen,* NIR
+simbad_K10_arbeiten,43
+simbad_K10_eintrag,1
+simbad_K10_hd,HD 149028
+simbad_K10_name,HD 149028
+simbad_K10_sptyp,GV
+simbad_K10_typ,PM*
+simbad_K10_typen,* NIR PM*
+simbad_K11_arbeiten,6
+simbad_K11_eintrag,1
+simbad_K11_hd,HD  48469
+simbad_K11_name,HD  48469
+simbad_K11_sptyp,G5
+simbad_K11_typ,Em*
+simbad_K11_typen,* Em* NIR Opt PM*
+simbad_K12_arbeiten,2
+simbad_K12_eintrag,1
+simbad_K12_hd,
+simbad_K12_name,TYC 4493-1186-1
+simbad_K12_sptyp,
+simbad_K12_typ,*
+simbad_K12_typen,* NIR
+simbad_K13_arbeiten,46
+simbad_K13_eintrag,1
+simbad_K13_hd,HD  78964
+simbad_K13_name,HD  78964
+simbad_K13_sptyp,G6/K1(III)
+simbad_K13_typ,PM*
+simbad_K13_typen,* ** NIR PM*
+simbad_R01_arbeiten,1
+simbad_R01_eintrag,1
+simbad_R01_hd,HD  31734B
+simbad_R01_name,HD  31734B
+simbad_R01_sptyp,
+simbad_R01_typ,PM*
+simbad_R01_typen,* ** PM*
+simbad_R02_arbeiten,1
+simbad_R02_eintrag,1
+simbad_R02_hd,HD   6918B
+simbad_R02_name,HD   6918B
+simbad_R02_sptyp,
+simbad_R02_typ,*
+simbad_R02_typen,* **
+simbad_R03_eintrag,0
+simbad_R03_umkreis30,-1
+simbad_R04_arbeiten,87
+simbad_R04_eintrag,1
+simbad_R04_entfernt_durch,Schritt 2
+simbad_R04_hd,HD  14384
+simbad_R04_name,V* V505 Per
+simbad_R04_sptyp,F5
+simbad_R04_typ,SB*
+simbad_R04_typen,* EB* NIR SB* UV V*
+simbad_R05_arbeiten,2
+simbad_R05_eintrag,1
+simbad_R05_hd,
+simbad_R05_name,TYC 4127-729-1
+simbad_R05_sptyp,
+simbad_R05_typ,*
+simbad_R05_typen,* NIR
+simbad_R06_eintrag,0
+simbad_R06_umkreis30,-1
+simbad_R07_arbeiten,4
+simbad_R07_eintrag,1
+simbad_R07_hd,
+simbad_R07_name,TYC 3469-1350-1
+simbad_R07_sptyp,
+simbad_R07_typ,PM*
+simbad_R07_typen,* NIR PM*
+simbad_R08_arbeiten,1
+simbad_R08_eintrag,1
+simbad_R08_hd,
+simbad_R08_name,BD+57  1638A
+simbad_R08_sptyp,
+simbad_R08_typ,PM*
+simbad_R08_typen,* ** PM*
+simbad_R09_arbeiten,5
+simbad_R09_eintrag,1
+simbad_R09_hd,
+simbad_R09_name,BD+40  4628
+simbad_R09_sptyp,G0
+simbad_R09_typ,*
+simbad_R09_typen,*
+simbad_R10_arbeiten,6
+simbad_R10_eintrag,1
+simbad_R10_hd,HD 333557
+simbad_R10_name,HD 333557
+simbad_R10_sptyp,G5
+simbad_R10_typ,PM*
+simbad_R10_typen,* NIR PM*
+simbad_R11_arbeiten,16
+simbad_R11_eintrag,1
+simbad_R11_entfernt_durch,Schritt 2
+simbad_R11_hd,HD 103694
+simbad_R11_name,HD 103694
+simbad_R11_sptyp,K2
+simbad_R11_typ,SB*
+simbad_R11_typen,* EB* NIR PM* SB* V* X
+simbad_R12_arbeiten,1
+simbad_R12_eintrag,1
+simbad_R12_hd,
+simbad_R12_name,TYC  998-2316-1
+simbad_R12_sptyp,
+simbad_R12_typ,PM*
+simbad_R12_typen,* MIR NIR PM*
+simbad_R13_arbeiten,2
+simbad_R13_eintrag,1
+simbad_R13_hd,
+simbad_R13_name,WT 160A
+simbad_R13_sptyp,
+simbad_R13_typ,PM*
+simbad_R13_typen,* ** PM*
+simbad_R14_arbeiten,2
+simbad_R14_eintrag,1
+simbad_R14_hd,
+simbad_R14_name,CD-44   732
+simbad_R14_sptyp,
+simbad_R14_typ,PM*
+simbad_R14_typen,* NIR PM*
+simbad_R15_arbeiten,1
+simbad_R15_eintrag,1
+simbad_R15_entfernt_durch,Schritt 1 und Schritt 2
+simbad_R15_hd,HD  69863B
+simbad_R15_name,* C Car B
+simbad_R15_sptyp,F2V
+simbad_R15_typ,EB*
+simbad_R15_typen,* ** EB* NIR
+simbad_R16_arbeiten,3
+simbad_R16_eintrag,1
+simbad_R16_hd,HD 130940B
+simbad_R16_name,HD 130940B
+simbad_R16_sptyp,
+simbad_R16_typ,PM*
+simbad_R16_typen,* ** PM*
+simbad_R17_arbeiten,24
+simbad_R17_eintrag,1
+simbad_R17_entfernt_durch,TESS
+simbad_R17_hd,HD 116447
+simbad_R17_name,V* V1177 Cen
+simbad_R17_sptyp,G5V
+simbad_R17_typ,EB*
+simbad_R17_typen,* EB* NIR V*
+simbad_R18_arbeiten,1
+simbad_R18_eintrag,1
+simbad_R18_hd,
+simbad_R18_name,CD-49 13860B
+simbad_R18_sptyp,
+simbad_R18_typ,PM*
+simbad_R18_typen,* ** PM*
+simbad_U01_arbeiten,31
+simbad_U01_eintrag,1
+simbad_U01_hd,
+simbad_U01_name,CD-40  2458
+simbad_U01_sptyp,K0V
+simbad_U01_typ,Er*
+simbad_U01_typen,* ** Er* NIR Ro* V* X
+simbad_U02_arbeiten,24
+simbad_U02_eintrag,1
+simbad_U02_hd,HD  31652
+simbad_U02_name,HD  31652
+simbad_U02_sptyp,G6/8V
+simbad_U02_typ,PM*
+simbad_U02_typen,* NIR PM*
+simbad_U03_arbeiten,6
+simbad_U03_eintrag,1
+simbad_U03_hd,
+simbad_U03_name,ASAS J054101+2036.3
+simbad_U03_sptyp,K6
+simbad_U03_typ,Ro*
+simbad_U03_typen,* NIR Ro* V* X
+simbad_U04_arbeiten,7
+simbad_U04_eintrag,1
+simbad_U04_hd,
+simbad_U04_name,TYC  613-247-1
+simbad_U04_sptyp,
+simbad_U04_typ,*
+simbad_U04_typen,* NIR
+simbad_U05_arbeiten,13
+simbad_U05_eintrag,1
+simbad_U05_hd,
+simbad_U05_name,Wolf 1259
+simbad_U05_sptyp,
+simbad_U05_typ,Em*
+simbad_U05_typen,* Em* NIR Opt PM*
+simbad_U06_arbeiten,35
+simbad_U06_eintrag,1
+simbad_U06_hd,HD  27679
+simbad_U06_name,HD  27679
+simbad_U06_sptyp,G2V
+simbad_U06_typ,Er*
+simbad_U06_typen,* Er* NIR V* X
+simbad_U07_arbeiten,11
+simbad_U07_eintrag,1
+simbad_U07_hd,
+simbad_U07_name,TYC  119-1242-1
+simbad_U07_sptyp,K5
+simbad_U07_typ,*
+simbad_U07_typen,* NIR Opt
+simbad_U08_arbeiten,4
+simbad_U08_eintrag,1
+simbad_U08_hd,
+simbad_U08_name,TYC 3590-1727-1
+simbad_U08_sptyp,
+simbad_U08_typ,*
+simbad_U08_typen,* NIR X
+simbad_U09_arbeiten,1
+simbad_U09_eintrag,1
+simbad_U09_hd,
+simbad_U09_name,TYC 1368-1528-1
+simbad_U09_sptyp,
+simbad_U09_typ,*
+simbad_U09_typen,* NIR
+simbad_U10_arbeiten,6
+simbad_U10_eintrag,1
+simbad_U10_hd,
+simbad_U10_name,BD+52   910
+simbad_U10_sptyp,
+simbad_U10_typ,PM*
+simbad_U10_typen,* NIR PM* Ro* V* X
+simbad_U11_arbeiten,23
+simbad_U11_eintrag,1
+simbad_U11_hd,
+simbad_U11_name,AG+19 1315
+simbad_U11_sptyp,K0
+simbad_U11_typ,Ro*
+simbad_U11_typen,* ** NIR Ro* UV V*
+simbad_ausgewertet,1
+simbad_elf_veraenderlich,U01 U03 U06 U10 U11
+simbad_herkunft,gespeicherte Antworten des Gutachters
+simbad_kandidaten_doppelt,K06 K13
+simbad_kandidaten_emission,K11
+simbad_kandidaten_ohne,K03
+simbad_kandidaten_veraenderlich,
+simbad_n_elf_eintrag,11
+simbad_n_gefunden,39
+simbad_n_kandidaten_eintrag,12
+simbad_n_regel_doppelt,7
+simbad_n_regel_veraenderlich,4
+simbad_quelle,"Lauf 23.12.2026 05:22:03 UTC, Basis https://simbad.idia.ac.za/simbad/sim-tap/sync"
+simbad_regel_doppelt,R01 R02 R08 R13 R15 R16 R18
+simbad_regel_veraenderlich,R04 R11 R15 R17
+simbad_stand,2026-04-22
+soubiran_K06_abstand_ereignis,-11.563763892839233
+soubiran_K06_art,VAL
+soubiran_K06_bis,2005.3702943189596
+soubiran_K06_id,HIP073372
+soubiran_K06_instrumente,H
+soubiran_K06_n,3
+soubiran_K06_n_mes,3
+soubiran_K06_rv,24.586
+soubiran_K06_streu,0.0039
+soubiran_K06_tage,360.0
+soubiran_K06_von,2004.384668035592
+soubiran_K10_abstand_ereignis,-1.5333181992482423
+soubiran_K10_art,CAL1
+soubiran_K10_bis,2017.2388774811773
+soubiran_K10_id,HIP080936
+soubiran_K10_instrumente,S
+soubiran_K10_n,5
+soubiran_K10_n_mes,5
+soubiran_K10_rv,-32.398
+soubiran_K10_streu,0.0188
+soubiran_K10_tage,3270.0
+soubiran_K10_von,2008.2861054072553
+soubiran_K13_abstand_ereignis,-9.551180696126949
+soubiran_K13_art,VAL
+soubiran_K13_bis,2005.088295687885
+soubiran_K13_id,HIP044814
+soubiran_K13_instrumente,H
+soubiran_K13_n,7
+soubiran_K13_n_mes,7
+soubiran_K13_rv,6.11
+soubiran_K13_streu,0.0259
+soubiran_K13_tage,371.0
+soubiran_K13_von,2004.072553045859
+strassmeier_K10_namen,HD149028
+strassmeier_K10_tabelle,tablea1
+strassmeier_K10_tabellen,1
+strassmeier_K10_zeilen,2
+wds_K06_AB_entdecker,HJ 4703
+wds_K06_AB_jahr1,1835
+wds_K06_AB_jahr2,2015
+wds_K06_AB_kennzeichen,N W
+wds_K06_AB_mag1,8.810
+wds_K06_AB_mag2,12.50
+wds_K06_AB_n,6
+wds_K06_AB_name,14597-7831
+wds_K06_AB_pa1,225
+wds_K06_AB_pa2,232
+wds_K06_AB_sep1,10.0
+wds_K06_AB_sep2,15.00
+wds_K06_anmerkungen,Primary is astrometric binary? [Tok2014d]
+wds_K13_AB_entdecker,HJ 4185
+wds_K13_AB_jahr1,1837
+wds_K13_AB_jahr2,2016
+wds_K13_AB_kennzeichen,NT
+wds_K13_AB_mag1,9.560
+wds_K13_AB_mag2,9.85
+wds_K13_AB_n,25
+wds_K13_AB_name,09080-6402
+wds_K13_AB_pa1,243
+wds_K13_AB_pa2,246
+wds_K13_AB_sep1,15.0
+wds_K13_AB_sep2,10.60
+wds_K13_anmerkungen,"B is CPD-63@1097. [] || SWR  67. Probably dwarfs, not giants (as per Houk). CPM pair [Skf2004]"
+wdsnachbar_K06_abstand,15.034338835139222
+wdsnachbar_K06_dr3,5773607919061587328
+wdsnachbar_K06_e_plx,0.0137
+wdsnachbar_K06_g,11.3969
+wdsnachbar_K06_pc,3935.4584809130265
+wdsnachbar_K06_plx,0.2541
+wdsnachbar_K06_winkel,231.73582456701345

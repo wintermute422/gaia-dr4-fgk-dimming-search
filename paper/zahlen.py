@@ -332,6 +332,21 @@ HIPP = pd.read_csv(f"{ERG}/gutachten/hipparcos_1997.csv").set_index("hip")      
 NACHBAR = {"allein": "a", "nicht_pruefbar": "--", "gemeinsam": "c"}
 
 
+# Zehnte Runde des Gutachters (23.12.2026), W-6: Namen der Kandidaten aus dem Abgleich mit dem Tycho-2/HD-Verzeichnis und mit SIMBAD
+# (code/katalogabgleich.py, nachtraeglich). Eine HD-Nummer steht in Tabelle D.2 nur, wenn das Verzeichnis IV/25 (Fabricius et al. 2002) sie
+# dem Tycho-2-Stern zuordnet UND SIMBAD den Stern unter ihr fuehrt. Kandidat 9 hat in IV/25 die Nummer HD 245796, in SIMBAD aber nicht; er
+# behaelt deshalb seinen Tycho-2-Namen, unter dem SIMBAD ihn findet.
+_kak = pd.read_csv(f"{ERG}/katalogabgleich_kandidaten.csv", dtype=str, keep_default_na=False).set_index("kandidat")
+
+
+def _hdname(nr):
+    z = _kak.loc[str(nr)]
+    return f"HD {z.hd}" if z.hd and "".join(z.simbad_name.split()) == f"HD{z.hd}" else ""
+
+
+assert [n for n in range(1, 14) if _hdname(n)] == [1, 2, 4, 6, 10, 11, 13] and _kak.hd["9"] == "245796" and not _hdname(9)
+
+
 def pz(x, stellen=2):
     return "--" if not np.isfinite(x) else f"{100 * x:.{stellen}f}"
 
@@ -353,7 +368,9 @@ for nr, r in enumerate(kand.itertuples(), start=1):
     if np.isfinite(t.HIP):
         assert int(t.HIP) in HIPP.index and np.isfinite(HIPP.hd[int(t.HIP)]), t.HIP
     name = (f"HD {int(HIPP.hd[int(t.HIP)])}" if np.isfinite(t.HIP) else
-            (f"TYC {'-'.join(str(int(x)) for x in str(t.TYC).split('-'))}" if isinstance(t.TYC, str) else f"2MASS J{t.TWOMASS}"))
+            (_hdname(nr) or (f"TYC {'-'.join(str(int(x)) for x in str(t.TYC).split('-'))}" if isinstance(t.TYC, str) else f"2MASS J{t.TWOMASS}")))
+    assert not np.isfinite(t.HIP) or name == _hdname(nr), nr          # Hipparcos, Tycho-2/HD-Verzeichnis und SIMBAD nennen dieselbe HD-Nummer
+    assert int(_kak.source_id[str(nr)]) == sid
     gelistet = sid in rot.index
     ptext = "--" if not gelistet else ("\\ldots" if not (np.isfinite(prot) and prot > 0) else f"{prot:.1f}")
     if nr == 13:      # Gutachten G-045: Die gelistete Periode ist die Verdunkelung selbst, deshalb eingeklammert (Fussnote der Tabelle)
@@ -3086,6 +3103,80 @@ protokoll.append("Siebte Nachpruefung: Summe im besser angepassten Teil " + "; "
 protokoll.append("Lesarten Kandidat 13 gegen Vergleichssterne (Wert, groesserer Fehler, Abstand): "
                  + "; ".join(f"{k} {a:.2f} +- {b:.2f} ({a / b:.2f})" for k, (a, b) in _les.items()))
 protokoll.append("Lesarten Summe Kandidat + Begleiter: " + "; ".join(f"{k} {a:.2f} +- {b:.2f} ({a / b:.2f})" for k, (a, b) in _less.items()))
+
+# ----------------------------------------------------------------- Zehnte Runde des Gutachters (23.12.2026), W-1 bis W-5
+# Abgleich mit SIMBAD und mit Katalogen bei VizieR, weite Begleiter (code/katalogabgleich.py; nachtraeglich). Die SIMBAD-Angaben stammen aus
+# den Antworten, die das Programm des Gutachters am 23.12.2026 am Spiegel in Kapstadt geholt hat (Stand der Datenbank: April 2026), hier mit
+# eigenem Programm ausgewertet; alle anderen Angaben aus eigenen Abfragen am VizieR-Spiegel des CfA.
+_kz = pd.read_csv(f"{ERG}/katalogabgleich_zahlen.csv", dtype=str, keep_default_na=False).set_index("groesse").wert
+_kf = lambda k: float(_kz[k])
+assert int(_kz["n_kandidaten"]) == 13 and int(_kz["n_regel_uebrige"]) == 18 and int(_kz["n_elf"]) == 11 and int(_kz["dr3_gleich_dr4"]) == 42
+# SIMBAD: 12 von 13 Kandidaten haben einen Eintrag, keiner ist als Veraenderlicher, Bedeckungs- oder spektroskopischer Doppelstern gefuehrt
+assert int(_kz["simbad_ausgewertet"]) == 1 and _kz["simbad_stand"].startswith("2026-04")
+assert int(_kz["simbad_n_kandidaten_eintrag"]) == 12 and _kz["simbad_kandidaten_ohne"] == "K03" and int(_kz["simbad_K03_umkreis30"]) == 0
+assert _kz["simbad_kandidaten_veraenderlich"] == "" and _kz["simbad_kandidaten_doppelt"] == "K06 K13" and _kz["simbad_kandidaten_emission"] == "K11"
+assert int(_kz["n_kandidaten_gcvs_sb9"]) == 0                                    # unabhaengig von SIMBAD: kein Kandidat im GCVS oder im SB9
+assert _kz["simbad_regel_veraenderlich"] == "R04 R11 R15 R17" and int(_kz["simbad_n_regel_veraenderlich"]) == 4
+assert [_kz[f"simbad_{x}_name"] for x in ("R04", "R11", "R15", "R17")] == ["V* V505 Per", "HD 103694", "* C Car B", "V* V1177 Cen"]
+assert [_kz[f"simbad_{x}_entfernt_durch"] for x in ("R04", "R11", "R15", "R17")] == ["Schritt 2", "Schritt 2", "Schritt 1 und Schritt 2", "TESS"]
+assert all("EB*" in _kz[f"simbad_{x}_typen"].split() for x in ("R04", "R11", "R15", "R17"))      # alle vier fuehrt SIMBAD (auch) als Bedeckungsveraenderliche
+assert "Em*" in _kz["simbad_K11_typen"].split() and all("**" in _kz[f"simbad_{x}_typen"].split() for x in ("K06", "K13"))
+assert _kz["wds_K06_AB_name"] != "" and int(_kz["wds_K06_AB_n"]) >= 2
+m("kaNsimbad", int(_kz["simbad_n_kandidaten_eintrag"])); m("kaNrulebin", 0, wort(int(_kz["simbad_n_regel_veraenderlich"])))
+# weite Begleiter: eigene Suche in Gaia DR3 und Katalog von El-Badry et al. (2021) nennen dieselben drei
+assert _kz["kandidaten_mit_begleiter"] == "6 11 13" and int(_kz["n_elbadry"]) == 3
+assert all(_kz[f"elbadry_K{n_:02d}_partner"] == _kz[f"begleiter_K{n_:02d}_dr3"] for n_ in (6, 11, 13))
+assert max(_kf(f"elbadry_K{n_:02d}_zufall") for n_ in (6, 11, 13)) < 1e-3
+assert _kf("begleiter_K06_bp_rp") > 2.5 and _kf("begleiter_K11_bp_rp") > 2.5                    # beide rot: M-Zwerge
+m("kasixsep", 0, f"{_kf('begleiter_K06_abstand'):.1f}"); m("kasixau", 0, tz(round(_kf("begleiter_K06_au"), -1))); m("kasixg", 0, f"{_kf('begleiter_K06_g'):.1f}")
+m("kaelevensep", 0, f"{_kf('begleiter_K11_abstand'):.0f}"); m("kaelevenau", 0, tz(round(_kf("begleiter_K11_au"), -2))); m("kaeleveng", 0, f"{_kf('begleiter_K11_g'):.1f}")
+m("kasixscan", 0, f"{_kf('begleiter_K06_abstand') / 60:.2f}")                                  # Abstand durch 60 Bogensekunden je Sekunde Abtastung
+# der WDS-Nachbar von Kandidat 6 ist ein Hintergrundstern
+assert abs(_kf("wdsnachbar_K06_abstand") - float(_kz["wds_K06_AB_sep2"])) < 0.5 and abs(_kf("wdsnachbar_K06_winkel") - float(_kz["wds_K06_AB_pa2"])) < 2
+assert _kf("wdsnachbar_K06_plx") / _kf("wdsnachbar_K06_e_plx") > 10 and _kf("wdsnachbar_K06_plx") < 1 and "astrometric binary" in _kz["wds_K06_anmerkungen"]
+m("kasixwdssep", 0, f"{_kf('wdsnachbar_K06_abstand'):.0f}"); m("kasixwdsplx", 0, f"{_kf('wdsnachbar_K06_plx'):.2f}")
+# HARPS, Kandidat 6: 2012-2013 gegen 2004-2005, in drei Auswertungen 22 bis 24 m/s, Fehler 3.4 bis 3.9 m/s
+_d6 = [_kf("harps_K06_diff"), _kf("harps_K06_diff_drs"), _kf("harps_K06_diff_serval")]
+assert all(22 <= x <= 24.5 for x in _d6) and 3 < _kf("harps_K06_diff_drs_fehler") <= _kf("harps_K06_diff_fehler") < 4 and _kf("harps_K06_begleiter_hoechstens") < 1
+assert int(_kz["harps_K06_n_frueh"]) == 3 == int(_kz["harps_K06_n_spaet"]) and 2004 < _kf("harps_K06_von") < _kf("harps_K06_frueh_bis") < 2006
+assert 2012 < _kf("harps_K06_spaet_von") < _kf("harps_K06_bis") < 2014
+m("kasixNharps", 0, wort(int(_kz["harps_K06_n"]))); m("kasixrv", 0, f"{_kf('harps_K06_diff'):.0f}"); m("kasixrverr", 0, f"{np.ceil(_kf('harps_K06_diff_fehler')):.0f}")
+# HARPS, Kandidat 13: neun Spektren 2004 bis 2011; das erste weicht ab, die anderen acht streuen um 6 m/s
+assert int(_kz["harps_K13_n"]) == 9 and 2004 < _kf("harps_K13_von") < 2005 and 2011 < _kf("harps_K13_bis") < 2012 and round(_kf("harps_K13_erste_zweite_minuten")) == 13
+assert all(round(_kf(k_)) == 6 for k_ in ("harps_K13_streu_ohne_erste", "harps_K13_streu_ohne_erste_drs", "harps_K13_streu_ohne_erste_serval"))
+# die abweichende erste Aufnahme hat ein flacheres (Contrast) und breiteres (FWHM der DRS, dLW von SERVAL) Linienprofil als die anderen acht
+assert _kf("harps_K13_kontrast_erste") < _kf("harps_K13_kontrast_andere_min") and _kf("harps_K13_fwhm_erste") > _kf("harps_K13_fwhm_andere_max") and _kf("harps_K13_dlw_erste") > _kf("harps_K13_dlw_andere_max")
+m("kathirteenrvscatter", 0, f"{_kf('harps_K13_streu_ohne_erste'):.0f}"); m("kathirteenrvjump", 0, f"{_kf('harps_K13_erste_minus_zweite'):.0f}")
+# Aktivitaet und Lithium, Kandidat 13: mit beiden Grenzen fuer "Zwerg" (log g >= 4.0 oder 4.2) 12 Sterne mindestens so aktiv, 3.5 und 3.6 %
+_ant = [100 * _kf("gomes_K13_anteil"), 100 * _kf("gomes_K13_anteil_42")]
+assert _kz["gomes_K13_stern"] == "HD 78964" and int(_kz["gomes_K13_n_mindestens_so_aktiv"]) == 12 == int(_kz["gomes_K13_n_mindestens_so_aktiv_42"]) and all(3 < a_ < 4 for a_ in _ant)
+m("kathirteenrhk", 0, f"{_kf('gomes_K13_logrhk'):.2f}"); m("kathirteenactpct", 0, f"{np.ceil(max(_ant)):.0f}")
+assert _kz["li_K13_stern"] == "HD 78964" and _kz["li_K13_grenze"] == "" and int(_kz["li_n_nachweis"]) == 1 and _kz["li_nachweise"] == "HD 78964"
+m("kathirteenli", 0, f"{_kf('li_K13_a'):.2f}"); m("kaNlinear", int(_kz["li_n_nah"]))
+# Kandidat 10: Eichstern der Radialgeschwindigkeit (fuenf SOPHIE-Messungen 2008 bis 2017), Ca-II-Emission
+assert _kz["soubiran_K10_id"] == "HIP080936" and int(_kz["soubiran_K10_n"]) == 5 == int(_kz["soubiran_K10_n_mes"]) and _kz["soubiran_K10_instrumente"] == "S"
+assert 2008 < _kf("soubiran_K10_von") < 2009 and 2017 < _kf("soubiran_K10_bis") < 2018
+# Strassmeier et al. (2000): der Stern steht in Tabelle A1 ("Stars with CaII H&K emission"), nicht in A2 ("Stars without emission")
+assert _kz["strassmeier_K10_tabelle"] == "tablea1" and int(_kz["strassmeier_K10_zeilen"]) == 2 and _kz["strassmeier_K10_namen"] == "HD149028" == "".join(_hdname(10).split())
+m("katenrvscatter", 0, f"{1000 * _kf('soubiran_K10_streu'):.0f}")
+# kein HARPS- oder SOPHIE-Spektrum aus einem Ereignis: das jeweils naechste liegt 1.5 bis 3.8 Jahre davor
+_luecke = [-_kf("harps_K06_abstand_ereignis"), -_kf("harps_K13_abstand_ereignis"), -_kf("soubiran_K10_abstand_ereignis")]
+assert min(_luecke) > 1
+m("kaspecgapsix", 0, f"{_luecke[0]:.1f}"); m("kaspecgapthirteen", 0, f"{_luecke[1]:.1f}"); m("kaspecgapten", 0, f"{_luecke[2]:.1f}")
+# Kandidat 6: das Ereignis besteht aus zwei Besuchen (Tabelle 2); der Begleiter in 21 Bogensekunden waere ein Vergleichsstern in denselben Durchgaengen
+assert _hdname(6) == "HD 131218" and _kz["harps_K06_name"] == "HD131218" and _kz["harps_K13_name"] == "HD78964"
+# die elf Sterne: die drei Columba-Sterne des Papers und der Stern knapp ausserhalb (AB Doradus) sind als Mitglieder veroeffentlicht
+assert int(_kz["elf_n_col_paper"]) == 3 == int(_kz["elf_n_col_veroeffentlicht"]) and makros["unNcol"] == wort(3)
+assert int(_kz["elf_knapp_source_id"]) == int(_fast.source_id.iloc[0]) and _kz["elf_knapp_gruppe_veroeffentlicht"] == "ABDMG" and _kz["elf_knapp_name"] == "HD31652"
+assert _kz["elf_abd_paper_veroeffentlicht"] == ""                                # zum AB-Doradus-Stern des Papers steht in den drei Katalogen nichts
+_pw = min(_kf("elf_col_wahrsch_min"), _kf("elf_col_wahrsch_banyan_min"), _kf("elf_knapp_wahrsch_banyan"))
+assert 0.94 <= _pw < 0.95 and _kf("elf_z21_abweichung_in_fehlern_max") < 1 and 0.95 < _kf("elf_z21_verhaeltnis_min") < _kf("elf_z21_verhaeltnis_max") < 1.0
+m("kagroupprob", 0, f"{100 * _pw:.0f}")
+assert int(_kz["simbad_n_elf_eintrag"]) == 11 and len(_kz["simbad_elf_veraenderlich"].split()) == 5
+m("kaNelfvar", 0, wort(len(_kz["simbad_elf_veraenderlich"].split())))
+protokoll.append(f"Katalogabgleich (zehnte Runde): SIMBAD {_kz['simbad_herkunft']} ({_kz['simbad_quelle']}), Stand {_kz['simbad_stand']}; Kandidat 6 HARPS "
+                 + ", ".join(f"{x:+.1f}" for x in _d6) + f" m/s (Fehler {_kf('harps_K06_diff_drs_fehler'):.1f} bis {_kf('harps_K06_diff_fehler'):.1f}); Kandidat 13 Anteil mindestens so aktiver "
+                 f"Sterne {_ant[0]:.1f} und {_ant[1]:.1f} %; Abstand der Spektren vom Ereignis " + ", ".join(f"{x:.1f}" for x in _luecke) + " Jahre")
 
 # ----------------------------------------------------------------- Ausgabe
 with open("numbers.tex", "w") as f:

@@ -1,4 +1,4 @@
-\begin{thebibliography}{83}
+\begin{thebibliography}{93}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 
 \bibitem[{Andrae {et~al.}(2018)Andrae, Fouesneau, Creevey,
@@ -76,6 +76,11 @@ Cutri, R.~M., Wright, E.~L., Conrow, T., {et~al.} 2013, {Explanatory Supplement
 \bibitem[{Deeg {et~al.}(2018)Deeg, Alonso, Nespral, \& Boyajian}]{Deeg2018}
 Deeg, H.~J., Alonso, R., Nespral, D., \& Boyajian, T. 2018, \aap, 610, L12
 
+\bibitem[{Delgado~Mena {et~al.}(2015)Delgado~Mena, Bertr{\'a}n~de Lis,
+  Adibekyan, {et~al.}}]{DelgadoMena2015}
+Delgado~Mena, E., Bertr{\'a}n~de Lis, S., Adibekyan, V.~Z., {et~al.} 2015,
+  \aap, 576, A69
+
 \bibitem[{Distefano {et~al.}(2023)Distefano, Lanzafame, Brugaletta,
   {et~al.}}]{Distefano2023}
 Distefano, E., Lanzafame, A.~C., Brugaletta, E., {et~al.} 2023, \aap, 674, A20
@@ -88,6 +93,9 @@ Distefano, E., Lanzafame, A.~C., Lanza, A., Messina, S., \& Spada, F. 2017,
 \bibitem[{Distefano {et~al.}(2026)Distefano, Lanzafame, Lanza,
   {et~al.}}]{Distefano2026}
 Distefano, E., Lanzafame, A.~C., Lanza, A.~F., {et~al.} 2026, \aap, in press
+
+\bibitem[{El-Badry {et~al.}(2021)El-Badry, Rix, \& Heintz}]{ElBadry2021}
+El-Badry, K., Rix, H.-W., \& Heintz, T.~M. 2021, \mnras, 506, 2269
 
 \bibitem[{{ESA} \& {DPAC}(2026)}]{GaiaDR4doc}
 {ESA} \& {DPAC}. 2026, {Gaia Data Release 4 Documentation, release 1.0},
@@ -140,6 +148,10 @@ Gavras, P., Rimoldini, L., Chornay, N., {et~al.} 2026, arXiv e-prints,
 
 \bibitem[{Gehrels(1986)}]{Gehrels1986}
 Gehrels, N. 1986, \apj, 303, 336
+
+\bibitem[{Gomes~da Silva {et~al.}(2021)Gomes~da Silva, Santos, Adibekyan,
+  {et~al.}}]{GomesdaSilva2021}
+Gomes~da Silva, J., Santos, N.~C., Adibekyan, V., {et~al.} 2021, \aap, 646, A77
 
 \bibitem[{Harris {et~al.}(2020)Harris, Millman, van~der Walt,
   {et~al.}}]{Harris2020}
@@ -218,6 +230,11 @@ Ma{\'\i}z~Apell{\'a}niz, J., Holgado, G., Pantaleoni~Gonz{\'a}lez, M., \&
   {et~al.}}]{Marshall2023}
 Marshall, J.~P., Ertel, S., Kemper, F., {et~al.} 2023, \apj, 954, 140
 
+\bibitem[{Mason {et~al.}(2001)Mason, Wycoff, Hartkopf, Douglass, \&
+  Worley}]{Mason2001}
+Mason, B.~D., Wycoff, G.~L., Hartkopf, W.~I., Douglass, G.~G., \& Worley, C.~E.
+  2001, \aj, 122, 3466
+
 \bibitem[{McKinney(2010)}]{McKinney2010}
 McKinney, W. 2010, in Proceedings of the 9th Python in Science Conference, ed.
   S.~{van der Walt} \& J.~Millman, 56
@@ -233,6 +250,10 @@ Montet, B.~T. \& Simon, J.~D. 2016, \apjl, 830, L39
 
 \bibitem[{Montet {et~al.}(2017)Montet, Tovar, \& Foreman-Mackey}]{Montet2017}
 Montet, B.~T., Tovar, G., \& Foreman-Mackey, D. 2017, \apj, 851, 116
+
+\bibitem[{Ochsenbein {et~al.}(2000)Ochsenbein, Bauer, \&
+  Marcout}]{Ochsenbein2000}
+Ochsenbein, F., Bauer, P., \& Marcout, J. 2000, \aaps, 143, 23
 
 \bibitem[{Patel {et~al.}(2014)Patel, Metchev, \& Heinze}]{Patel2014}
 Patel, R.~I., Metchev, S.~A., \& Heinze, A. 2014, \apjs, 212, 10
@@ -294,9 +315,20 @@ Shappee, B.~J., Prieto, J.~L., Grupe, D., {et~al.} 2014, \apj, 788, 48
 \bibitem[{Simon {et~al.}(2018)Simon, Shappee, Pojmanski, {et~al.}}]{Simon2018}
 Simon, J.~D., Shappee, B.~J., Pojmanski, G., {et~al.} 2018, \apj, 853, 77
 
+\bibitem[{Soubiran {et~al.}(2018)Soubiran, Jasniewicz, Chemin,
+  {et~al.}}]{Soubiran2018}
+Soubiran, C., Jasniewicz, G., Chemin, L., {et~al.} 2018, \aap, 616, A7
+
 \bibitem[{Stassun {et~al.}(2019)Stassun, Oelkers, Paegert,
   {et~al.}}]{Stassun2019}
 Stassun, K.~G., Oelkers, R.~J., Paegert, M., {et~al.} 2019, \aj, 158, 138
+
+\bibitem[{Strassmeier {et~al.}(2000)}]{Strassmeier2000}
+Strassmeier, K.~G. {et~al.} 2000, \aaps, 142, 275
+
+\bibitem[{Trifonov {et~al.}(2020)Trifonov, Tal-Or, Zechmeister,
+  {et~al.}}]{Trifonov2020}
+Trifonov, T., Tal-Or, L., Zechmeister, M., {et~al.} 2020, \aap, 636, A74
 
 \bibitem[{Tzanidakis {et~al.}(2025)Tzanidakis, Davenport, Caplar,
   {et~al.}}]{Tzanidakis2025}
@@ -313,6 +345,10 @@ Wang, S. \& Chen, X. 2019, \apj, 877, 116
 \bibitem[{Watson {et~al.}(2006)Watson, Henden, \& Price}]{Watson2006}
 Watson, C.~L., Henden, A.~A., \& Price, A. 2006, in Society for Astronomical
   Sciences Annual Symposium, Vol.~25, 47
+
+\bibitem[{Wenger {et~al.}(2000)Wenger, Ochsenbein, Egret,
+  {et~al.}}]{Wenger2000}
+Wenger, M., Ochsenbein, F., Egret, D., {et~al.} 2000, \aaps, 143, 9
 
 \bibitem[{Wolk \& Guillochon(2026)}]{WolkGuillochon2026}
 Wolk, J. \& Guillochon, J. 2026, arXiv e-prints, arXiv:2612.21476
@@ -331,5 +367,11 @@ Wright, J.~T. \& Sigurdsson, S. 2016, \apjl, 829, L3
   Boyajian}]{Wyatt2018}
 Wyatt, M.~C., van Lieshout, R., Kennedy, G.~M., \& Boyajian, T.~S. 2018,
   \mnras, 473, 5286
+
+\bibitem[{Z{\'u}{\~n}iga-Fern{\'a}ndez
+  {et~al.}(2021)Z{\'u}{\~n}iga-Fern{\'a}ndez, Bayo, Elliott,
+  {et~al.}}]{ZunigaFernandez2021}
+Z{\'u}{\~n}iga-Fern{\'a}ndez, S., Bayo, A., Elliott, P., {et~al.} 2021, \aap,
+  645, A30
 
 \end{thebibliography}

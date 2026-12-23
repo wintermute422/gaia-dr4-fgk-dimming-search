@@ -65,7 +65,7 @@ Tabby's Star itself would not have been flagged: its dips lasted days, and the d
 
 The one adjustment the plan allowed was used on 7 December: the depth threshold went from 5 to 2 percent after a test on 360 light curves. With the original threshold only one candidate would remain. The plans were not registered with a third party, and version control began on 10 December.
 
-Not everything could be fixed in advance. The most consequential later choice is what counts as a "known variable" star: leaving out stars already flagged as variable in the previous Gaia release gives seven candidates instead of thirteen. Everything decided after the results were known is marked *post hoc* in the paper and listed in its Appendix A.
+Not everything could be fixed in advance. The most consequential later choice is what counts as a "known variable" star: leaving out stars already flagged as variable in the previous Gaia release gives seven candidates instead of thirteen. Leaving out three candidates with [known wide companions](laborbuch/en/2026-12-23_katalogabgleich_simbad_vizier.md) would give ten. Everything decided after the results were known is marked *post hoc* in the paper and listed in its Appendix A.
 
 ## What is in this repository
 

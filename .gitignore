@@ -72,3 +72,6 @@ ergebnisse/gutachten/kandidaten_asassn_genauigkeit_besuche.csv
 
 # NEOWISE-Einzelaufnahmen (fremde Messreihen)
 daten/neowise13/
+
+# Gespeicherte Antworten von SIMBAD und VizieR (Kataloge Dritter)
+daten/katalogabgleich/

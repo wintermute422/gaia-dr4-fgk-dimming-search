@@ -23,6 +23,7 @@ Tables and logs written by the programs in [`../code/`](../code/README.md). Logs
 | `kandidaten_*`, `gaia_eintraege/`, `neowise/` | Checks of single candidates: single measurements, neighbours, catalogue entries, infrared |
 | `tess_*` | TESS light curves of the candidates: sectors, periods, blending; the eclipsing binary V1177 Cen |
 | `begleiter_kandidat13.*`, `kandidat13_farben.*`, `neowise_begleiter13.*`, `kandidat13_w2_kalibrierung*`, `kandidat13_w2_vergleichssterne*`, `kandidat13_w2_blenden*` | Candidate 13 (HD 78964) and its companion, with the check of the NEOWISE calibration and the comparison with eight nearby stars, also by image quality and with aperture photometry |
+| `katalogabgleich*` | Cross-match with SIMBAD and VizieR: one row per candidate (`_kandidaten`), wide companions (`_begleiter`), HARPS radial velocities (`_harps`), the eleven excluded stars (`_elf`), all quantities (`_zahlen`) and the log |
 | `aktivitaet*`, `zusammenhaenge.log` | Relation to stellar activity and other properties |
 | `zeit*`, `nachbar_*`, `doppelte_durchgaenge.log` | Traces of the instrument in the data |
 | `sammel_nachtrag.*`, `lauf_*` | Follow-up analyses of the ensemble test |

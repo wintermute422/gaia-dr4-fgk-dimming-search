@@ -1,0 +1,146 @@
+Abgleich mit SIMBAD und VizieR, weite Begleiter (nachtraeglich, 23.12.2026)
+==============================================================================
+Sterne: 13 Kandidaten, 18 uebrige Regel-Sterne, 11 unruhige; Gaia-DR3-Kennung gleich der DR4-Kennung bei 42 von 42; Epoche 2017.5; groesste Verschiebung bis 2000: 6.1 Bogensekunden
+
+2. HD-Nummern der Tycho-2-Sterne (IV/25)
+  K01 TYC 6539-02839-1: HD 61491 (n_HD=1, n_TYC=1, Kennzeichen '', Ort 0.3 Bogensekunden vom Kandidaten)
+  K02 TYC 8078-01045-1: HD 272697 (n_HD=1, n_TYC=1, Kennzeichen '', Ort 0.2 Bogensekunden vom Kandidaten)
+  K04 TYC 0137-01620-1: HD 288672 (n_HD=1, n_TYC=1, Kennzeichen '', Ort 0.2 Bogensekunden vom Kandidaten)
+  K05 TYC 1444-00463-1: keine HD-Nummer
+  K06 TYC 9432-03228-1 HIP 73372: HD 131218 (n_HD=1, n_TYC=1, Kennzeichen '', Ort 0.2 Bogensekunden vom Kandidaten)
+  K07 TYC 5146-00151-1: keine HD-Nummer
+  K08 TYC 1173-01410-1: keine HD-Nummer
+  K09 TYC 1298-00126-1: HD 245796 (n_HD=1, n_TYC=1, Kennzeichen '', Ort 0.1 Bogensekunden vom Kandidaten)
+  K10 TYC 0968-01329-1 HIP 80936: HD 149028 (n_HD=1, n_TYC=1, Kennzeichen '', Ort 0.9 Bogensekunden vom Kandidaten)
+  K11 TYC 3390-00663-1: HD 48469 (n_HD=1, n_TYC=1, Kennzeichen '', Ort 0.7 Bogensekunden vom Kandidaten)
+  K12 TYC 4493-01186-1: keine HD-Nummer
+  K13 TYC 8935-02648-1 HIP 44814: HD 78964 (n_HD=1, n_TYC=1, Kennzeichen '', Ort 0.5 Bogensekunden vom Kandidaten)
+
+3. Washington Double Star Catalog (B/wds) bis 60 Bogensekunden
+  K06 WDS 14597-7831 HJ 4703 AB: 6 Messungen 1835 bis 2015, Abstand 10.0 -> 15.00, Winkel 225 -> 232, 8.810 und 12.50 mag, Kennzeichen 'N W', 0.23 Bogensekunden vom Kandidaten
+      Anmerkung: 20706 | 14597-7831 | HJ 4703 | Primary is astrometric binary? | Tok2014d
+  K13 WDS 09080-6402 HJ 4185 : 25 Messungen 1837 bis 2016, Abstand 15.0 -> 10.60, Winkel 243 -> 246, 9.560 und 9.85 mag, Kennzeichen 'NT', 10.66 Bogensekunden vom Kandidaten
+      Anmerkung: 14232 | 09080-6402 | HJ 4185 | B is CPD-63@1097.
+      Anmerkung: 14233 | 09080-6402 | HJ 4185 | SWR  67. Probably dwarfs, not giants (as per Houk). CPM pair | Skf2004
+
+4. Gaia DR3 (I/355) bis 20000 au: Parallaxe innerhalb von 1 mas und Eigenbewegung innerhalb von 5 mas/Jahr
+  K06: Gaia DR3 5773607957721187584 in 21.1 Bogensekunden (1182 au, Winkel 24 Grad), Parallaxe 17.79 +- 0.02 (Kandidat 17.83), Eigenbewegung um 3.24 mas/Jahr (0.86 km/s) verschieden, G = 15.07, BP-RP = 2.88
+  K11: Gaia DR3 966080535923037312 in 85.9 Bogensekunden (4991 au, Winkel 86 Grad), Parallaxe 17.29 +- 0.12 (Kandidat 17.21), Eigenbewegung um 1.24 mas/Jahr (0.34 km/s) verschieden, G = 17.48, BP-RP = 3.82
+  K13: Gaia DR3 5296896205962076416 in 10.6 Bogensekunden (639 au, Winkel 66 Grad), Parallaxe 16.61 +- 0.01 (Kandidat 16.63), Eigenbewegung um 3.51 mas/Jahr (1.00 km/s) verschieden, G = 9.30, BP-RP = 0.98
+  Kandidaten mit Begleiter: 6 11 13 (3 Begleiter); die anderen 10 haben keinen
+  Umgebung von Kandidat 6 bis 30 Bogensekunden (alle Quellen):
+    Gaia DR3 5773607957721881856: 6.2 Bogensekunden, Winkel 289 Grad, G = 19.78, Parallaxe 0.15 +- 0.67 mas
+    Gaia DR3 5773607888999446656: 12.5 Bogensekunden, Winkel 72 Grad, G = 19.50, Parallaxe 1.29 +- 0.29 mas
+    Gaia DR3 5773607923359419008: 14.3 Bogensekunden, Winkel 223 Grad, G = 17.95, Parallaxe 1.94 +- 0.22 mas
+    Gaia DR3 5773607919061587328: 15.0 Bogensekunden, Winkel 232 Grad, G = 11.40, Parallaxe 0.25 +- 0.01 mas
+    Gaia DR3 5773607888999533056: 17.5 Bogensekunden, Winkel 107 Grad, G = 20.55, Parallaxe 0.99 +- 0.94 mas
+    Gaia DR3 5773607889001706368: 19.3 Bogensekunden, Winkel 162 Grad, G = 19.07, Parallaxe 0.29 +- 0.20 mas
+    Gaia DR3 5773607923357617792: 19.4 Bogensekunden, Winkel 219 Grad, G = 17.55, Parallaxe 0.06 +- 0.10 mas
+    Gaia DR3 5773607957721187584: 21.1 Bogensekunden, Winkel 24 Grad, G = 15.07, Parallaxe 17.79 +- 0.02 mas
+    Gaia DR3 5773607888997881984: 21.4 Bogensekunden, Winkel 79 Grad, G = 19.85, Parallaxe 0.28 +- 0.34 mas
+    Gaia DR3 5773607957717537024: 23.0 Bogensekunden, Winkel 308 Grad, G = 20.03, Parallaxe 0.99 +- 0.40 mas
+    Gaia DR3 5773607923361447552: 25.2 Bogensekunden, Winkel 242 Grad, G = 15.01, Parallaxe 0.55 +- 0.02 mas
+    Gaia DR3 5773607884701849856: 27.4 Bogensekunden, Winkel 112 Grad, G = 19.16, Parallaxe 0.02 +- 0.23 mas
+
+5. Katalog weiter Doppelsterne (El-Badry et al. 2021)
+  K06: Paar mit Gaia 5773607957721187584, 21.1 Bogensekunden, 1182 au, Art MSMS, Wahrscheinlichkeit eines Zufallspaars 1.5e-04
+  K11: Paar mit Gaia 966080535923037312, 85.9 Bogensekunden, 4991 au, Art MSMS, Wahrscheinlichkeit eines Zufallspaars 7.8e-04
+  K13: Paar mit Gaia 5296896205962076416, 10.6 Bogensekunden, 640 au, Art MSMS, Wahrscheinlichkeit eines Zufallspaars 9.4e-06
+
+6. HARPS-Radialgeschwindigkeiten (Trifonov et al. 2020); RVdrsnzp = Geschwindigkeit der Standardauswertung mit Nachtkorrektur, m/s
+  K06 = HD131218: 6 Spektren, 2004.39 bis 2013.18; Streuung aller 13.3 m/s (SERVAL 15.0), mittlerer Einzelfehler 2.7 m/s; Ereignis 2016.93 bis 2016.97, naechstes Spektrum 3.8 Jahre davor
+      2004.385: 24656.4; 2004.396: 24652.8; 2005.371: 24659.8; 2012.363: 24681.1; 2012.454: 24672.9; 2013.180: 24684.0
+      3 Spektren bis 2005.4: Mittel 24656.3 m/s; 3 ab 2012.4: 24679.3 m/s; Unterschied +23.0 +- 3.9 m/s (SERVAL +24.2; ohne Nachtkorrektur +22.4 +- 3.4) nach 7.9 Jahren; der Begleiter in 1182 au (M_G = 11.3) kann in dieser Zeit hoechstens 0.53 m/s bewirken (mit 0.5 Sonnenmassen gerechnet)
+  K13 = HD78964: 9 Spektren, 2004.07 bis 2011.28; Streuung aller 18.4 m/s (SERVAL 17.6), mittlerer Einzelfehler 1.7 m/s; Ereignis 2014.64 bis 2015.09, naechstes Spektrum 3.4 Jahre davor
+      2004.073: 6223.8; 2004.073: 6170.5; 2004.084: 6171.0; 2004.382: 6173.4; 2004.922: 6168.4; 2004.996: 6162.8; 2005.010: 6175.4; 2005.089: 6165.4; 2011.279: 6181.2
+      Linienprofil der ersten Aufnahme gegen die anderen acht: Contrast 55.52 gegen 57.30 bis 57.69; FWHMDRS 7.28 gegen 7.16 bis 7.23; dLW 28.33 gegen -15.44 bis 2.15; SNRDRS 64.30 gegen 37.40 bis 61.90
+      erste Aufnahme +53.3 m/s gegen die zweite, 13 Minuten spaeter; ohne die erste: Streuung 5.8 m/s (SERVAL 5.7), Spanne 18.5 m/s; 7 bis 2005: 4.4 m/s; 1 danach liegt +11.7 m/s darueber
+
+7. Chromosphaerische Aktivitaet (Gomes da Silva et al. 2021)
+  Katalog: 1674 Sterne, 1587 mit log R'HK
+  K06 = HD 131218: S = 0.263, log R'HK = -4.61 (B-V = 0.648, 5797 K, log g = 4.39, 6 Spektren in 2 Naechten, 2004-05-21 bis 2013-03-07); unter 680 Zwergen (log g >= 4.0) mit B-V innerhalb von 0.1 (Median -4.93) sind 83 mindestens so aktiv, den Stern mitgezaehlt (12.2 %); Rotationsdauer aus der Aktivitaet 12.9 Tage (aktiver Ast) oder 5.9 Tage (sehr aktiver Ast), Umwaelzzeit 11.9 Tage (Umwaelzzeit nicht an der Quelle geprueft, nur zur Einordnung); mit log g >= 4.2: 80 von 481 (16.6 %)
+  K13 = HD 78964: S = 0.624, log R'HK = -4.33 (B-V = 0.851, 5195 K, log g = 4.58, 9 Spektren in 6 Naechten, 2004-01-28 bis 2011-04-13); unter 344 Zwergen (log g >= 4.0) mit B-V innerhalb von 0.1 (Median -4.85) sind 12 mindestens so aktiv, den Stern mitgezaehlt (3.5 %); Rotationsdauer aus der Aktivitaet 4.8 Tage (aktiver Ast) oder 6.2 Tage (sehr aktiver Ast), Umwaelzzeit 20.9 Tage (Umwaelzzeit nicht an der Quelle geprueft, nur zur Einordnung); mit log g >= 4.2: 12 von 332 (3.6 %)
+
+8. Lithium (Delgado Mena et al. 2015)
+  K13 = HD 78964: A(Li) = 1.37 bei 5195 K, Kennzeichen der Grenze '' (leer = Nachweis); Katalog 836 Sterne; innerhalb von 100 K: 81 Sterne, davon 1 mit Nachweis (HD 78964) und 80 mit oberer Grenze (Median 0.07, groesste 1.16)
+
+9. Kandidat 10: Ca-II-Emission (Strassmeier et al. 2000) und Standardsterne der Radialgeschwindigkeit (Soubiran et al. 2018)
+  J/A+AS/142/275/tablea1: abst=0.01; Name=HD149028; Vmag=8.52; SpT=G; B-V=0.76; Teff=5390; plx=20.62; VMAG=5.09; LC=5; MT=3; V-R=0.62; I(K)=1.5; HJD=2451241.0191; RV=-31.6; e_RV=0.8; Uvel=-36.6; Vvel=-16.1; Wvel=-0.3; logFK=6.13; logFH=6.08; logF'K=6.08; logF'H=6.02; R(HK)=5e-05; vsini=6.0; WSr=504; ISr=0.77; Simbad=Simbad; ra_k=247.90447; de_k=+12.42155
+  J/A+AS/142/275/tablea1: abst=0.01; Name=HD149028; Vmag=8.52; SpT=G; B-V=0.76; Teff=5390; plx=20.62; VMAG=5.09; LC=5; MT=3; V-R=0.62; HJD=2451241.9679; RV=-33.0; e_RV=0.6; Ha1A=373; logFHa=6.31; vsini=7.4; Simbad=Simbad; ra_k=247.90447; de_k=+12.42155
+  K06 = HIP073372: RV 24.586 km/s, Streuung 4 m/s aus 3 Messungen ueber 360 Tage, Art 'VAL'; Einzelmessungen: 3 (2004.38, 2004.40, 2005.37), Instrumente H; Ereignis 2016.93 bis 2016.97, naechste Messung 11.6 Jahre davor
+  K10 = HIP080936: RV -32.398 km/s, Streuung 19 m/s aus 5 Messungen ueber 3270 Tage, Art 'CAL1'; Einzelmessungen: 5 (2008.29, 2011.34, 2013.10, 2013.17, 2017.24), Instrumente S; Ereignis 2014.70 bis 2014.80, naechste Messung 1.5 Jahre davor
+  K13 = HIP044814: RV 6.110 km/s, Streuung 26 m/s aus 7 Messungen ueber 371 Tage, Art 'VAL'; Einzelmessungen: 7 (2004.07, 2004.08, 2004.38, 2004.92, 2005.00, 2005.01, 2005.09), Instrumente H; Ereignis 2014.64 bis 2015.09, naechste Messung 9.6 Jahre davor
+
+10. Bekannte Veraenderliche (GCVS) und spektroskopische Doppelsterne (SB9) unter den 31 Regel-Sternen, unabhaengig von SIMBAD
+  R04 (Gaia DR4 455772347387763840): GCVS V0505 Per (Typ EA/DM, 0.03 Bogensekunden); SB9 Nr. 2042 (HIP 10961, 0.03 Bogensekunden)
+  R11 (Gaia DR4 3899219736513734528): GCVS V0614 Vir (Typ EA, 0.10 Bogensekunden)
+  R17 (Gaia DR4 6162611426413334400): GCVS V1177 Cen (Typ EA, 0.04 Bogensekunden)
+  Kandidaten mit Eintrag: 0 von 13; uebrige Regel-Sterne mit Eintrag: 3 von 18
+
+11. Die elf unruhigen Sterne in Messina et al. (2010, 2011) und Zuniga-Fernandez et al. (2021)
+  U01 (Gaia DR4 5570338906629079936): Periode im Paper 4.16 Tage, Gruppe im Paper 'COL'; Messina 2010: TYC 7617-0549-1, Gruppe COL, Periode 4.13 Tage; Messina 2011: Gruppe Columba, Periode 4.14 Tage; Zuniga-Fernandez 2021: CD-402458, Periode 4.10 +- 0.70 Tage, Gruppe (SACY) 'COL' 0.949, Gruppe (BANYAN) 'COL' 1.000, RV 25.56 km/s aus 4 Spektren
+  U02 (Gaia DR4 3183414542727824896): Periode im Paper 2.92 Tage, Gruppe im Paper 'ABDMG knapp'; Zuniga-Fernandez 2021: HD31652, Periode 2.90 +- 0.30 Tage, Gruppe (SACY) '', Gruppe (BANYAN) 'ABD' 1.000, RV 22.88 km/s aus 6 Spektren
+  U03 (Gaia DR4 3402663135604113920): Periode im Paper 0.42 Tage, Gruppe im Paper ''; in keinem der drei Kataloge
+  U04 (Gaia DR4 2580008196400260224): Periode im Paper 6.57 Tage, Gruppe im Paper ''; in keinem der drei Kataloge
+  U05 (Gaia DR4 65119748682966912): Periode im Paper 6.11 Tage, Gruppe im Paper 'ABDMG'; in keinem der drei Kataloge
+  U06 (Gaia DR4 4896343707641120384): Periode im Paper 1.37 Tage, Gruppe im Paper 'COL'; Messina 2010: TYC 6457-2731-1, Gruppe COL; Zuniga-Fernandez 2021: HD27679, Periode 1.31 +- 0.07 Tage, Gruppe (SACY) 'COL' 0.993, Gruppe (BANYAN) 'COL' 1.000, RV 21.46 km/s aus 7 Spektren
+  U07 (Gaia DR4 3224016964521247616): Periode im Paper 3.21 Tage, Gruppe im Paper 'COL'; Zuniga-Fernandez 2021: TYC119-1242-1, Periode 3.20 +- 0.40 Tage, Gruppe (SACY) 'COL' 0.942, Gruppe (BANYAN) 'COL' 0.992, RV 21.86 km/s aus 2 Spektren
+  U08 (Gaia DR4 1972437209282328448): Periode im Paper 0.63 Tage, Gruppe im Paper ''; in keinem der drei Kataloge
+  U09 (Gaia DR4 864798399559046144): Periode im Paper 3.22 Tage, Gruppe im Paper ''; in keinem der drei Kataloge
+  U10 (Gaia DR4 260856423570080384): Periode im Paper 0.47 Tage, Gruppe im Paper ''; in keinem der drei Kataloge
+  U11 (Gaia DR4 1246567017319487104): Periode im Paper 1.83 Tage, Gruppe im Paper ''; in keinem der drei Kataloge
+  Im Paper Columba: 3, davon als Columba veroeffentlicht: 3 (Wahrscheinlichkeit SACY mindestens 0.942, BANYAN mindestens 0.992); der Stern knapp ausserhalb (Gaia DR4 3183414542727824896 = HD31652) ist veroeffentlicht als 'ABDMG' (BANYAN 1.000); der AB-Dor-Stern des Papers: '' (leer = in keinem der drei Kataloge)
+  Perioden bei Zuniga-Fernandez gegen das Paper: 4.10 2.90 1.31 3.20 gegen 4.16 2.92 1.37 3.21 Tage; Verhaeltnis 0.960 bis 0.998; groesste Abweichung 0.8 ihrer Fehler
+
+12. SIMBAD (TAP)
+  Herkunft: gespeicherte Antworten des Gutachters (Lauf 23.12.2026 05:22:03 UTC, Basis https://simbad.idia.ac.za/simbad/sim-tap/sync); juengste Aenderung eines Eintrags in SIMBAD: 2026-04-22
+  Unter ihrer Gaia-DR3-Kennung gefunden: 39 von 42
+  K01: HD  61491, Haupttyp *, alle Typen [* NIR], Spektraltyp 'G3V', 4 Arbeiten; HD  61491
+  K02: HD 272697, Haupttyp *, alle Typen [* NIR], Spektraltyp 'K0', 8 Arbeiten; HD 272697
+  K03 (Gaia DR4 5162104361086822912): kein Eintrag unter der Gaia-DR3-Kennung; im Umkreis von 30 Bogensekunden: kein Objekt
+  K04: HD 288672, Haupttyp *, alle Typen [* NIR], Spektraltyp 'G0', 4 Arbeiten; HD 288672
+  K05: TYC 1444-463-1, Haupttyp *, alle Typen [* NIR], Spektraltyp '', 5 Arbeiten; 
+  K06: HD 131218, Haupttyp *, alle Typen [* ** NIR], Spektraltyp 'G3V', 49 Arbeiten; CCDM J14596-7831A, HD 131218, HIP 73372, WDS J14597-7831A
+  K07: StKM 1-1721, Haupttyp *, alle Typen [* NIR], Spektraltyp 'K7', 6 Arbeiten; StKM 1-1721
+  K08: LSPM J2340+1005, Haupttyp PM*, alle Typen [* NIR PM*], Spektraltyp '', 3 Arbeiten; LSPM J2340+1005
+  K09: TYC 1298-126-1, Haupttyp *, alle Typen [* NIR], Spektraltyp '', 1 Arbeiten; 
+  K10: HD 149028, Haupttyp PM*, alle Typen [* NIR PM*], Spektraltyp 'GV', 43 Arbeiten; HD 149028, HIP 80936
+  K11: HD  48469, Haupttyp Em*, alle Typen [* Em* NIR Opt PM*], Spektraltyp 'G5', 6 Arbeiten; HD  48469
+  K12: TYC 4493-1186-1, Haupttyp *, alle Typen [* NIR], Spektraltyp '', 2 Arbeiten; 
+  K13: HD  78964, Haupttyp PM*, alle Typen [* ** NIR PM*], Spektraltyp 'G6/K1(III)', 46 Arbeiten; ** HJ 4185B, CCDM J09080-6402B, HD  78964, HIP 44814, WDS J09080-6402B
+  R01: HD  31734B, Haupttyp PM*, alle Typen [* ** PM*], Spektraltyp '', 1 Arbeiten; ** HO  222B, CCDM J04596+3135B, HD  31734B, WDS J04596+3135B
+  R02: HD   6918B, Haupttyp *, alle Typen [* **], Spektraltyp '', 1 Arbeiten; CCDM J01106+5101P, HD   6918B, WDS J01106+5101Ab
+  R03 (Gaia DR4 431230148337203072): kein Eintrag unter der Gaia-DR3-Kennung; im Umkreis von 30 Bogensekunden: nicht abgefragt
+  R04: V* V505 Per, Haupttyp SB*, alle Typen [* EB* NIR SB* UV V*], Spektraltyp 'F5', 87 Arbeiten; HD  14384, HIP 10961, V* V505 Per
+  R05: TYC 4127-729-1, Haupttyp *, alle Typen [* NIR], Spektraltyp '', 2 Arbeiten; 
+  R06 (Gaia DR4 1186325492493205376): kein Eintrag unter der Gaia-DR3-Kennung; im Umkreis von 30 Bogensekunden: nicht abgefragt
+  R07: TYC 3469-1350-1, Haupttyp PM*, alle Typen [* NIR PM*], Spektraltyp '', 4 Arbeiten; 
+  R08: BD+57  1638A, Haupttyp PM*, alle Typen [* ** PM*], Spektraltyp '', 1 Arbeiten; ** TDS  802A, WDS J16061+5652A
+  R09: BD+40  4628, Haupttyp *, alle Typen [*], Spektraltyp 'G0', 5 Arbeiten; 
+  R10: HD 333557, Haupttyp PM*, alle Typen [* NIR PM*], Spektraltyp 'G5', 6 Arbeiten; HD 333557
+  R11: HD 103694, Haupttyp SB*, alle Typen [* EB* NIR PM* SB* V* X], Spektraltyp 'K2', 16 Arbeiten; HD 103694, V* V614 Vir
+  R12: TYC  998-2316-1, Haupttyp PM*, alle Typen [* MIR NIR PM*], Spektraltyp '', 1 Arbeiten; 
+  R13: WT 160A, Haupttyp PM*, alle Typen [* ** PM*], Spektraltyp '', 2 Arbeiten; ** JSP   62A, WDS J04519-6058A
+  R14: CD-44   732, Haupttyp PM*, alle Typen [* NIR PM*], Spektraltyp '', 2 Arbeiten; 
+  R15: * C Car B, Haupttyp EB*, alle Typen [* ** EB* NIR], Spektraltyp 'F2V', 1 Arbeiten; ** RMK    8B, CCDM J08153-6255B, HD  69863B, WDS J08153-6255B
+  R16: HD 130940B, Haupttyp PM*, alle Typen [* ** PM*], Spektraltyp '', 3 Arbeiten; ** HJ 4707B, HD 130940B, WDS J14542-6625B
+  R17: V* V1177 Cen, Haupttyp EB*, alle Typen [* EB* NIR V*], Spektraltyp 'G5V', 24 Arbeiten; HD 116447, HIP 65403, V* V1177 Cen
+  R18: CD-49 13860B, Haupttyp PM*, alle Typen [* ** PM*], Spektraltyp '', 1 Arbeiten; ** RST 1133B, CCDM J22288-4916B, WDS J22288-4915B
+  U01: CD-40  2458, Haupttyp Er*, alle Typen [* ** Er* NIR Ro* V* X], Spektraltyp 'K0V', 31 Arbeiten; ** CVN   74A, WDS J06261-4103A
+  U02: HD  31652, Haupttyp PM*, alle Typen [* NIR PM*], Spektraltyp 'G6/8V', 24 Arbeiten; HD  31652
+  U03: ASAS J054101+2036.3, Haupttyp Ro*, alle Typen [* NIR Ro* V* X], Spektraltyp 'K6', 6 Arbeiten; 
+  U04: TYC  613-247-1, Haupttyp *, alle Typen [* NIR], Spektraltyp '', 7 Arbeiten; 
+  U05: Wolf 1259, Haupttyp Em*, alle Typen [* Em* NIR Opt PM*], Spektraltyp '', 13 Arbeiten; Wolf 1259
+  U06: HD  27679, Haupttyp Er*, alle Typen [* Er* NIR V* X], Spektraltyp 'G2V', 35 Arbeiten; HD  27679
+  U07: TYC  119-1242-1, Haupttyp *, alle Typen [* NIR Opt], Spektraltyp 'K5', 11 Arbeiten; 
+  U08: TYC 3590-1727-1, Haupttyp *, alle Typen [* NIR X], Spektraltyp '', 4 Arbeiten; 
+  U09: TYC 1368-1528-1, Haupttyp *, alle Typen [* NIR], Spektraltyp '', 1 Arbeiten; 
+  U10: BD+52   910, Haupttyp PM*, alle Typen [* NIR PM* Ro* V* X], Spektraltyp '', 6 Arbeiten; 
+  U11: AG+19 1315, Haupttyp Ro*, alle Typen [* ** NIR Ro* UV V*], Spektraltyp 'K0', 23 Arbeiten; ** STF 1797B, CCDM J14020+1926B, HIP 68549, WDS J14020+1926B
+  Kandidaten mit Eintrag: 12 von 13 (ohne: [K03]); als veraenderlich, bedeckend oder spektroskopisch doppelt gefuehrt: Kandidaten [], uebrige Regel-Sterne [R04 R11 R15 R17], die elf [U01 U03 U06 U10 U11]
+  Als Komponente eines Doppelsterns (**): Kandidaten [K06 K13], uebrige Regel-Sterne [R01 R02 R08 R13 R15 R16 R18]; mit Emissionslinien (Em*): Kandidaten [K11]
+  R04 = V* V505 Per (Gaia DR4 455772347387763840): entfernt durch Schritt 2
+  R11 = HD 103694 (Gaia DR4 3899219736513734528): entfernt durch Schritt 2
+  R15 = * C Car B (Gaia DR4 5277370356917351936): entfernt durch Schritt 1 und Schritt 2
+  R17 = V* V1177 Cen (Gaia DR4 6162611426413334400): entfernt durch TESS
+  Namen: K09 hat in IV/25 die HD-Nummer '245796', in SIMBAD ''
