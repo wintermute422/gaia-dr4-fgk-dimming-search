@@ -81,17 +81,28 @@ A sixth re-check on the same day again found no wrong number, and four small poi
 event weaker than the paragraph above suggests. The early NEOWISE visits contain more exposures of the best image
 quality than the later ones (79% against 44%); with such exposures alone the deficit is 1.3 ± 0.7%. The deficit is
 smaller in the better-fitted half of the exposures (1.1 to 1.3%) than in the other half (2.1 to 3.2%), and in the
-better-fitted half the summed light of candidate and companion shows no significant deficit (0.2 ± 0.3%). Aperture
+better-fitted half the summed light of candidate and companion shows no significant deficit (0.2 to 0.7% in three
+divisions, with errors of 0.3 to 0.4%). Aperture
 photometry of the pair as a whole, which involves no profile fit, gives 0.7 to 1.3% with errors of 0.3 to 0.6%, and
 only 0.1 to 0.6% against a linear trend. Both stars carry a warning flag for scattered light in nearly all exposures.
 Over twelve readings the deficit of the candidate is 1.1 to 1.8% and lies 1.6 to 4.4 standard errors from zero; no
 reading gives a brightening. The paper now calls the infrared deficit likely but not secure. Its other conclusions
 are unchanged: a null result with upper limits.
 
+A seventh re-check confirmed these numbers and the wording "likely but not secure", and left five small points on the
+same passage ([German](../laborbuch/2026-12-23_siebte_nachpruefung_trennlinie_und_zufallsauswahl.md),
+[English](../laborbuch/en/2026-12-23_siebte_nachpruefung_trennlinie_und_zufallsauswahl.md)). The values of the
+better-fitted half depend on the exact dividing line: moved by a few percentiles, it gives 0.8 to 1.4% for the
+candidate and 0.2 to 0.4% for the summed light, so that the lower end of the range of twelve readings is not a
+bound. Against 20,000 random selections of the same number of exposures per visit, a difference between the better
+and the more poorly fitted part as large as observed occurs in 0.5%, 9%, and 2% of the cases for the three
+divisions; in two of them the dependence of the deficit on the fit quality is therefore unlikely to be chance. The
+verdict of the paper is unchanged.
+
 | File | Content |
 |---|---|
 | `main.tex` | The complete source of the text. It contains no hand-typed result: every number is a macro from `numbers.tex`, and the larger tables are read from `tab/`. |
-| `main.pdf` | The built draft (27 pages: 14 of main text with references, 13 of appendices). This exceeds the limit of A&A (12 + 8); the text has not been shortened to fit, because the choice of journal is open. |
+| `main.pdf` | The built draft (28 pages: 14 of main text with references, 14 of appendices). This exceeds the limit of A&A (12 + 8); the text has not been shortened to fit, because the choice of journal is open. |
 | `numbers.tex`, `tab/` | Written by `zahlen.py` from the files in `../ergebnisse/` (including `../ergebnisse/gutachten/`, the calculations made for the revision) and `../daten/`. Do not edit by hand. |
 | `zahlen.log` | The same numbers as a plain list, one macro per line. |
 | `abb/` | Figures, drawn by `abbildungen.py` (`fleckenfarbe.py` is the black-body estimate for starspots used by `zahlen.py` and in one of the figures). |
@@ -154,7 +165,10 @@ of the warning flags, of the image quality, of the quality of the profile fits, 
 candidate 13 and its companion. That program reads the single NEOWISE exposures of the pair and of the eight
 comparison stars once more, with the columns of the apertures and of the image quality
 (`../daten/neowise13/blenden_*.csv`, not in the archive; the option `--abruf` fetches them again from IRSA, which
-takes about eight minutes).
+takes about eight minutes). Since the seventh re-check the same program also writes
+`../ergebnisse/kandidat13_w2_blenden_trennlinie.csv` (the better-fitted part for dividing lines between the 35th and
+the 65th percentile of the fit quality) and draws 20,000 random selections per division with a fixed seed; a run
+without `--abruf` takes about four minutes.
 
 The A&A class files (`aa.cls`, `aa.bst`, `linenoaa.sty`; version 9.4 of 27 November 2025) are copyrighted by
 EDP Sciences and therefore not included here. They are part of the LaTeX macro package on the A&A author pages

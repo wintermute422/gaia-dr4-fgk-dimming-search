@@ -2979,7 +2979,7 @@ assert _bz.ap1diff_mittel < 0 and abs(_bz.ap1diff_mittel) < _bz.ap1diff_fehler
 # Spanne der Lesarten gegen die Vergleichssterne (ohne die schlechter angepassten Haelften): Wert und Abstand von null,
 # je Lesart mit der groesseren der beiden Fehlerangaben (robuste und gewoehnliche Streuung der Bezugsbesuche)
 _les = {"alle": (_vz.k_mittel, max(_vz.k_fehler, _vz.k_fehler_gew)),
-        "jahreszeit": (_vz.k_jz_mittel, _vz.k_jz_fehler),
+        "jahreszeit": (_vz.k_jz_mittel, float(_bz.jz_k_fehler_max)),      # groesste von vier Fehlerangaben (siebte Nachpruefung, T-4)
         "gerade": (_vz.k_gegen_gerade, _vz.k_gegen_gerade_fehler),
         "beste": (_bz.q1k_mittel, _gf("q1k")),
         "beste_gerade": (_bz.q1k_gegen_gerade, _bz.q1k_gegen_gerade_fehler),
@@ -2992,6 +2992,9 @@ _les = {"alle": (_vz.k_mittel, max(_vz.k_fehler, _vz.k_fehler_gew)),
 m("xsrangelo", 0, f"{min(a for a, _ in _les.values()):.1f}"); m("xsrangehi", 0, f"{max(a for a, _ in _les.values()):.1f}")
 m("xsrangesiglo", 0, ug(min(a / b for a, b in _les.values()), 1)); m("xsrangesighi", 0, f"{max(a / b for a, b in _les.values()):.1f}")
 m("xsNreadings", 0, wort(len(_les))); assert len(_les) == 12                      # die Aufzaehlung im Text nennt zwoelf
+# beide Programme geben fuer die Lesart "gleiche Jahreszeit" denselben Wert und denselben robusten Fehler je Jahreszeit
+assert abs(_vz.k_jz_mittel - _bz.jz_k_mittel) < 1e-6 and abs(_vz.k_jz_fehler - _bz.jz_k_fehler) < 1e-6
+assert _bz.jz_k_fehler_max >= max(_bz.jz_k_fehler, _bz.jz_k_fehler_gew, _bz.jz_k_fehler_alle, _bz.jz_k_fehler_gew_alle) - 1e-12
 assert _bz.ap_gross_gerade_min > 0                                                # "No reading gives a brightening"
 m("xsbadlo", 0, f"{min(_bz.chi_alle_schlecht_mittel, _bz.chi_besuch_schlecht_mittel, _bz.chi_ohne10_schlecht_k_mittel):.1f}")
 m("xsbadhi", 0, f"{max(_bz.chi_alle_schlecht_mittel, _bz.chi_besuch_schlecht_mittel, _bz.chi_ohne10_schlecht_k_mittel):.1f}")
@@ -3001,10 +3004,57 @@ _less = {"alle": (_vz.s_mittel, max(_vz.s_fehler, _vz.s_fehler_gew)), "gerade": 
          "beste": (_bz.q1s_mittel, _gf("q1s")), "beste_gerade": (_bz.q1s_gegen_gerade, _bz.q1s_gegen_gerade_fehler),
          "gut_alle": (_bz.chi_alle_gut_s_mittel, _gf("chi_alle_gut_s")), "gleiches_chi": (_bz.chi_ber_ts_s_mittel, _gf("chi_ber_ts_s")),
          "ohne5": (_bz.chi_ohne5_s_mittel, _gf("chi_ohne5_s")), "ohne10": (_bz.chi_ohne10_s_mittel, _gf("chi_ohne10_s")),
-         "ohne20": (_bz.chi_ohne20_s_mittel, _gf("chi_ohne20_s")), "ohne10_gut": (_bz.chi_ohne10_gut_s_mittel, _gf("chi_ohne10_gut_s"))}
+         "ohne20": (_bz.chi_ohne20_s_mittel, _gf("chi_ohne20_s")), "ohne10_gut": (_bz.chi_ohne10_gut_s_mittel, _gf("chi_ohne10_gut_s")),
+         "jahreszeit": (_bz.jz_s_mittel, float(_bz.jz_s_fehler_max)), "gut_besuch": (_bz.chi_besuch_gut_s_mittel, _gf("chi_besuch_gut_s"))}
+assert set(_less) == set(_les)                                                    # "in the corresponding readings": dieselben zwoelf
 m("xssumrangelo", 0, f"{min(a for a, _ in _less.values()):.1f}"); m("xssumrangehi", 0, f"{max(a for a, _ in _less.values()):.1f}")
 m("xssumrangesiglo", 0, ug(min(a / b for a, b in _less.values()), 1)); m("xssumrangesighi", 0, f"{max(a / b for a, b in _less.values()):.1f}")
 assert all(a > 0 for a, _ in _less.values())
+
+# Siebte Nachpruefung des Gutachters (23.12.2026), Punkte T-1 bis T-5; alles aus kandidat13_w2_blenden.py, Teil 7
+# T-1: die Summe des Paars im besser angepassten Teil in allen drei Teilungen
+m("xschisumgoodv", 0, f"{_bz.chi_besuch_gut_s_mittel:.2f}"); m("xschisumgoodverr", 0, f"{_gf('chi_besuch_gut_s'):.2f}")
+m("xschisumbadv", 0, f"{_bz.chi_besuch_schlecht_s_mittel:.2f}"); m("xschisumbadverr", 0, f"{_gf('chi_besuch_schlecht_s'):.2f}")
+_sg = {a: (float(_bz[k + "_mittel"]), _gf(k)) for a, k in (("alle", "chi_alle_gut_s"), ("besuch", "chi_besuch_gut_s"), ("ohne10", "chi_ohne10_gut_s"))}
+m("xschisumgoodlo", 0, f"{min(a for a, _ in _sg.values()):.1f}"); m("xschisumgoodhi", 0, f"{max(a for a, _ in _sg.values()):.1f}")
+m("xschisumgooderrlo", 0, f"{min(b for _, b in _sg.values()):.1f}"); m("xschisumgooderrhi", 0, f"{max(b for _, b in _sg.values()):.1f}")
+assert all(0 < a / b < 2 for a, b in _sg.values())                                # "no significant deficit": unter zwei Standardfehlern
+_se = {a: float(_bz[f"chi_{a}_gut_s_erwartet"]) for a in _sg}                     # erwartet, wenn nur der Kandidat dunkler war
+m("xschisumexplo", 0, f"{min(_se.values()):.1f}"); m("xschisumexphi", 0, f"{max(_se.values()):.1f}")
+assert all(abs(_sg[a][0] - _se[a]) < 2 * _sg[a][1] for a in _sg)                  # "also compatible with"
+_sb = {a: (float(_bz[f"chi_{a}_gut_b_mittel"]), _gf(f"chi_{a}_gut_b")) for a in _sg}   # der Begleiter in denselben Aufnahmen
+m("xschicompgoodabs", 0, og(max(abs(a) for a, _ in _sb.values()), 1))
+assert len({f"{b:.1f}" for _, b in _sb.values()}) == 1 and all(abs(a) < b for a, b in _sb.values())
+m("xschicompgooderr", 0, f"{max(b for _, b in _sb.values()):.1f}")
+# T-5: Anteil unter dem gemeinsamen Median
+m("xschibelowearly", 0, f"{100 * _bz.chi_unter_median_frueh:.0f}"); m("xschibelowref", 0, f"{100 * _bz.chi_unter_median_bezug:.0f}")
+assert round(float(makros["xschimedearly"]), 1) != round(float(makros["xschimedref"]), 1)        # "similar", nicht "the same"
+# T-3: die Trennlinie verschoben (45. bis 55. Hundertstel), und eine Aufnahme mehr
+m("xslinelo", 0, f"{_bz.linie_eng_k_alle_min:.1f}"); m("xslinehi", 0, f"{_bz.linie_eng_k_alle_max:.1f}")
+m("xslinesumlo", 0, f"{_bz.linie_eng_s_alle_min:.1f}"); m("xslinesumhi", 0, f"{_bz.linie_eng_s_alle_max:.1f}")
+m("xslinevlo", 0, f"{_bz.linie_eng_k_besuch_min:.1f}"); m("xslinevhi", 0, f"{_bz.linie_eng_k_besuch_max:.1f}")
+m("xslinevsumlo", 0, f"{_bz.linie_eng_s_besuch_min:.1f}"); m("xslinevsumhi", 0, f"{_bz.linie_eng_s_besuch_max:.1f}")
+m("xslinemin", 0, f"{_bz.linie_eng_k_alle_min:.2f}"); m("xslineminerr", 0, f"{_bz.linie_eng_k_alle_min_fehler:.2f}")
+assert _bz.linie_eng_k_alle_min < min(a for a, _ in _les.values())                # "the lower end is not a bound"
+assert _bz.linie_eng_k_alle_sigma_min >= float(makros["xsrangesiglo"])            # der Abstand von null bleibt in der genannten Spanne
+assert abs(_bz.linie_weit_k_alle_min - _bz.linie_eng_k_alle_min) < 1e-9           # auch zwischen dem 35. und 65. Hundertstel nicht kleiner
+m("xsoneexp", 0, f"{_bz.chi_ohne10_eine_mehr_k:.2f}"); assert _bz.chi_ohne10_eine_mehr_bezug == 1
+# T-3: gegen zufaellig gewaehlte Aufnahmen gleicher Zahl je Besuch
+def _anteil(p):
+    p = 100 * float(p)
+    return f"{p:.1f}" if p < 0.95 else f"{p:.0f}"
+m("xsrandN", 0, tz(_bz.zufall_ziehungen))
+for _a, _n in (("alle", "one"), ("besuch", "two"), ("ohne10", "three")):
+    m("xsrand" + _n, 0, _anteil(_bz[f"zufall_{_a}_k_beidseitig"])); m("xsrandsum" + _n, 0, _anteil(_bz[f"zufall_{_a}_s_beidseitig"]))
+assert sum(_bz[f"zufall_{a}_k_beidseitig"] < 0.05 for a in _sg) == 2 and sum(_bz[f"zufall_{a}_s_beidseitig"] < 0.05 for a in _sg) == 2
+assert _bz.zufall_besuch_k_beidseitig > 0.05 and _bz.zufall_besuch_s_beidseitig > 0.05     # "in two of the three divisions": nicht je Besuch
+# eine Nachkommastelle fuer Abschnitt 4.2 (T-5)
+m("xsqdefone", 0, f"{_bz.q1k_mittel:.1f}"); m("xsqdeferrordone", 0, f"{_gf('q1k'):.1f}")
+protokoll.append("Siebte Nachpruefung: Summe im besser angepassten Teil " + "; ".join(f"{a} {b:.2f} +- {c:.2f} (erwartet {_se[a]:.2f})" for a, (b, c) in _sg.items())
+                 + "; Begleiter " + "; ".join(f"{a} {b:+.2f} +- {c:.2f}" for a, (b, c) in _sb.items())
+                 + f"; gleiche Jahreszeit Kandidat {_bz.jz_k_mittel:.2f} +- {_bz.jz_k_fehler_max:.2f}, Summe {_bz.jz_s_mittel:.2f} +- {_bz.jz_s_fehler_max:.2f}"
+                 + "; zufaellige Auswahlen, beidseitig (Kandidat/Summe): "
+                 + "; ".join(f"{a} {100 * _bz[f'zufall_{a}_k_beidseitig']:.2f}/{100 * _bz[f'zufall_{a}_s_beidseitig']:.2f} %" for a in _sg))
 protokoll.append("Lesarten Kandidat 13 gegen Vergleichssterne (Wert, groesserer Fehler, Abstand): "
                  + "; ".join(f"{k} {a:.2f} +- {b:.2f} ({a / b:.2f})" for k, (a, b) in _les.items()))
 protokoll.append("Lesarten Summe Kandidat + Begleiter: " + "; ".join(f"{k} {a:.2f} +- {b:.2f} ({a / b:.2f})" for k, (a, b) in _less.items()))

@@ -335,3 +335,28 @@ the numbers).
   program fetches them again with `--abruf`, about eight minutes).
 - `paper/main.pdf`, `paper/zahlen.py`, `paper/README.md`.
 - `gutachten/antwort_auf_gutachten.md`, Section 15 (not in the archive).
+
+
+## Addendum of 23 December 2026, 04:45 CET
+
+The seventh re-check of the reviewer corrects and supplements this entry
+(details in the entry
+`2026-12-23_siebte_nachpruefung_trennlinie_und_zufallsauswahl.md`):
+
+- Section 4, table, row "reference visits of the same season only": correct is
+  1.71 ± 0.45% and 3.8 standard errors instead of 1.71 ± 0.39% and 4.3. The
+  row held the smaller error, although the table announces the larger one. The
+  range "1.6 to 4.4 standard errors" does not change as a result.
+- Section 5: the sentence "a likely but not secure deficit" is in Section 4.3
+  of the paper, not in 4.4.
+- Section 3.1: for the sum of both stars the division per visit was missing,
+  0.66 ± 0.41% in the better and 1.19 ± 0.45% in the more poorly fitted half.
+  Over all three divisions the sum shows 0.2 to 0.7% in the better half
+  (errors 0.3 to 0.4%). This is compatible with zero, but also with the 0.5 to
+  0.6% that are expected if the candidate alone was fainter. The sentence
+  that a deficit of the pair cannot be demonstrated there remains correct, but
+  says only half of it.
+- Summary and Section 4: the lower end of the range (1.1%) is not a bound.
+  With a slightly moved dividing line between better and more poorly fitted
+  exposures the better part gives 0.8 to 1.4%.
+- Section 5: since the build of 04:35 CET the paper has 28 pages.

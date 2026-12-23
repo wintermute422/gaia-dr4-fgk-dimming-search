@@ -37,3 +37,4 @@ Das Laborbuch hält fest, was wann gemacht wurde, was schiefging und warum welch
 | [2026-12-22, fremdes Gutachten](2026-12-22_fremdes_gutachten_und_vierte_nachpruefung.md) | Gutachten eines anderen KI-Systems und vierte Nachprüfung: Obergrenzen nach außen gerundet (0,019 %), vier Aussagen abgeschwächt oder berichtigt, die Zählung bleibt |
 | [2026-12-23](2026-12-23_fuenfte_nachpruefung_vergleichssterne.md) | Fünfte Nachprüfung: Kandidat 13 im Infraroten gegen acht Vergleichssterne, sechs kleine Berichtigungen |
 | [2026-12-23, Blenden](2026-12-23_sechste_nachpruefung_blenden_und_bildguete.md) | Sechste Nachprüfung: Bildgüte, Blenden und Anpassungsgüte; die Infrarot-Senkung von Kandidat 13 ist wahrscheinlich, aber nicht gesichert |
+| [2026-12-23, Trennlinie](2026-12-23_siebte_nachpruefung_trennlinie_und_zufallsauswahl.md) | Siebte Nachprüfung: Trennlinie, zufällige Auswahlen und die Summe des Paars; die Aussagen bleiben |

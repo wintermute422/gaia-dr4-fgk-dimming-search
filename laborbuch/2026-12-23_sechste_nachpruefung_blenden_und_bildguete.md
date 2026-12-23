@@ -339,3 +339,28 @@ mehr zu den Zahlen passt).
   holt sie mit `--abruf` neu, rund acht Minuten).
 - `paper/main.pdf`, `paper/zahlen.py`, `paper/README.md`.
 - `gutachten/antwort_auf_gutachten.md`, Abschnitt 15 (nicht im Archiv).
+
+
+## Nachtrag vom 23.12.2026, 04:45 Uhr MEZ
+
+Die siebte Nachprüfung des Gutachters berichtigt und ergänzt diesen Eintrag
+(Einzelheiten im Eintrag
+`2026-12-23_siebte_nachpruefung_trennlinie_und_zufallsauswahl.md`):
+
+- Abschnitt 4, Tabelle, Zeile "nur Bezugsbesuche gleicher Jahreszeit": Richtig
+  ist 1,71 ± 0,45 % und 3,8 Standardfehler statt 1,71 ± 0,39 % und 4,3. Dort
+  stand der kleinere Fehler, obwohl die Tabelle den größeren ankündigt. Die
+  Spanne "1,6 bis 4,4 Standardfehler" ändert sich dadurch nicht.
+- Abschnitt 5: Der Satz "a likely but not secure deficit" steht in Abschnitt
+  4.3 des Papers, nicht in 4.4.
+- Abschnitt 3.1: Für die Summe beider Sterne fehlte die Teilung je Besuch,
+  0,66 ± 0,41 % in der besser und 1,19 ± 0,45 % in der schlechter angepassten
+  Hälfte. Über alle drei Teilungen zeigt die Summe in der besseren Hälfte 0,2
+  bis 0,7 % (Fehler 0,3 bis 0,4 %). Das verträgt sich mit null, aber auch mit
+  den 0,5 bis 0,6 %, die zu erwarten sind, wenn nur der Kandidat dunkler war.
+  Der Satz "ist eine Senkung des Paars also nicht nachweisbar" bleibt richtig,
+  sagt aber nur die Hälfte.
+- Kurzfassung und Abschnitt 4: Der untere Rand der Spanne (1,1 %) ist keine
+  Grenze. Mit leicht verschobener Trennlinie zwischen besser und schlechter
+  angepassten Aufnahmen gibt der bessere Teil 0,8 bis 1,4 %.
+- Abschnitt 5: Das Paper hat seit dem Bau von 04:35 Uhr MEZ 28 Seiten.

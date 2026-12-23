@@ -30,6 +30,11 @@ eigenem Abruf und einem Programm des Projekts nachgerechnet werden.
     Begleiter angepasst wurde.) Die Senkung ohne diese Aufnahmen, die Teilung
     nach ihrem Ausschluss und Masse, die gegen einzelne Ausreisser unempfindlich
     sind (Rangkorrelation, Steigung nach Theil und Sen).
+ 7. Wie fest stehen die Haelften (siebte Nachpruefung des Gutachters, T-1 und
+    T-3 bis T-5)? Die Summe des Paars und der Begleiter in allen drei
+    Teilungen; die Trennlinie verschoben (35. bis 65. Hundertstel); der
+    Unterschied der Haelften gegen zufaellig gewaehlte Aufnahmen gleicher Zahl
+    je Besuch; die Lesart "gleiche Jahreszeit" mit beiden Fehlerangaben.
 
 Festlegungen, alle getroffen, als die Senkung bekannt war:
  - dieselben Aufnahmen, dieselben acht Vergleichssterne, dieselben Besuche und
@@ -60,10 +65,11 @@ Eingabe: ../daten/stichprobe_dr4.csv, ../ergebnisse/begleiter_kandidat13.csv,
          und kandidat13_w2_vergleichssterne.py; die Spalten der Blenden und der
          Bildguete werden mit --abruf neu von IRSA geholt, rund 8 Minuten)
 Ausgabe: ../ergebnisse/kandidat13_w2_blenden.log, ..._zahlen.csv, ..._besuche.csv,
-         ..._tabelle.csv
+         ..._tabelle.csv, ..._trennlinie.csv
 """
 import os
 import sys
+import warnings
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
@@ -82,6 +88,8 @@ GROSS = [6, 7, 8]
 KENNZEICHEN_MAX = 3
 CHI_MISSLUNGEN = 10                      # reduziertes Chi-Quadrat, ab dem eine Anpassung als misslungen gilt
 CHI_GRENZEN = (5, 10, 20)                # zum Vergleich gerechnete Grenzen
+ZIEHUNGEN = 20000                        # zufaellige Auswahlen je Teilung (Teil 7)
+SAAT = 20261223                          # Startwert des Zufallsgenerators
 ZAHLEN = vs.ZAHLEN            # vs.senkung schreibt dorthin
 sag = vs.sag
 
@@ -598,6 +606,185 @@ if __name__ == "__main__":
         steig = ZAHLEN["chi_theilsen_bezug"] if kennung == "k" else ZAHLEN["chi_theilsen_s_bezug"]
         kette(mag - steig / 1000 * (lchi - lmed_bezug), pro_stern, f"chi_ber_ts_{kennung}", f"{name}, auf gleiches Chi-Quadrat umgerechnet mit der "
               f"Steigung nach Theil und Sen ({steig:+.0f})")
+
+    # ------------------------------------------------- 7. Wie fest stehen die Haelften? (siebte Nachpruefung, T-1, T-3, T-4, T-5)
+    sag("\nTEIL 7: Summe und Begleiter in allen Teilungen; verschobene Trennlinie; zufaellig gewaehlte Aufnahmen; gleiche Jahreszeit")
+    # (a) Summe des Paars und Begleiter in der Teilung je Besuch; was fuer die Summe zu erwarten ist, wenn nur der Kandidat dunkler war
+    kette(summe_pro, pro_stern, "chi_besuch_gut_s", "Summe, besser angepasste Haelfte (Teilung je Besuch an dessen Median)", chi_k <= med_besuch)
+    kette(summe_pro, pro_stern, "chi_besuch_schlecht_s", "Summe, schlechter angepasste Haelfte (Teilung je Besuch)", chi_k > med_besuch)
+    teilungen = {"alle": (chi_k <= med_alle, chi_k > med_alle), "besuch": (chi_k <= med_besuch, chi_k > med_besuch),
+                 "ohne10": (chi_k <= med10, (chi_k > med10) & (chi_k <= CHI_MISSLUNGEN))}
+    gut_k = {"alle": "chi_alle_gut", "besuch": "chi_besuch_gut", "ohne10": "chi_ohne10_gut_k"}
+    gut_s = {"alle": "chi_alle_gut_s", "besuch": "chi_besuch_gut_s", "ohne10": "chi_ohne10_gut_s"}
+    schlecht_k = {"alle": "chi_alle_schlecht", "besuch": "chi_besuch_schlecht", "ohne10": "chi_ohne10_schlecht_k"}
+    schlecht_s = {"alle": "chi_alle_schlecht_s", "besuch": "chi_besuch_schlecht_s", "ohne10": "chi_ohne10_schlecht_s"}
+    for art, (gut_, schlecht_) in teilungen.items():
+        kette(pro_b, pro_stern, f"chi_{art}_gut_b", f"Begleiter, besser angepasste Haelfte (Teilung {art})", gut_)
+        erw = anteil * ZAHLEN[f"{gut_k[art]}_mittel"]
+        ZAHLEN[f"chi_{art}_gut_s_erwartet"] = erw
+        gf_ = max(ZAHLEN[f"{gut_s[art]}_fehler"], ZAHLEN[f"{gut_s[art]}_fehler_gew"])
+        sag(f"    Teilung {art}: Summe in der besseren Haelfte {ZAHLEN[f'{gut_s[art]}_mittel']:+.2f} +- {gf_:.2f} % (groesserer Fehler; "
+            f"{ZAHLEN[f'{gut_s[art]}_mittel'] / gf_:.1f}); erwartet, wenn nur der Kandidat um die {ZAHLEN[f'{gut_k[art]}_mittel']:.2f} % derselben "
+            f"Aufnahmen dunkler war: {erw:.2f} %")
+    ZAHLEN.update(chi_gut_s_min=min(ZAHLEN[f"{gut_s[a]}_mittel"] for a in teilungen), chi_gut_s_max=max(ZAHLEN[f"{gut_s[a]}_mittel"] for a in teilungen),
+                  chi_gut_s_erwartet_min=min(ZAHLEN[f"chi_{a}_gut_s_erwartet"] for a in teilungen),
+                  chi_gut_s_erwartet_max=max(ZAHLEN[f"chi_{a}_gut_s_erwartet"] for a in teilungen))
+
+    # (b) dieselbe Kette ohne Ausgabe, fuer viele Auswahlen
+    ST = np.column_stack([pro_stern[n].reindex(kk.index).values.astype(float) for n in namen])
+    ziel = {"k": pro_k.reindex(kk.index).values.astype(float), "s": summe_pro.reindex(kk.index).values.astype(float)}
+    bes, bes_liste, bez_auf = kk.besuch.values, list(v.index), im_bezug.values
+    ref_v = np.array([b in bezug_besuche for b in bes_liste])
+    fr_v = np.array([b in fruehe for b in bes_liste])
+    pos = {b: np.where(bes == b)[0] for b in bes_liste}
+    wurzel = lambda n3, nref: np.sqrt(1 / n3 + 1.57 / nref)
+
+    def schnell(ok, mit_fehler=False):
+        """Senkung (Prozent) von Kandidat und Summe fuer die Aufnahmen der Maske ok; dieselbe Rechnung wie kette()."""
+        aus = {}
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            M = np.where(ok[:, None], ST, np.nan)
+            R = 1000 * (M - np.nanmedian(M[bez_auf], axis=0))
+            z = np.where(np.isfinite(R).sum(axis=1) >= vs.MIN_STERNE, np.nanmean(R, axis=1), np.nan)
+        for w in ziel:
+            d = np.where(ok, 1000 * ziel[w] - z, np.nan)
+            x = np.full(len(bes_liste), np.nan)
+            for i, b in enumerate(bes_liste):
+                w_ = d[pos[b]]
+                w_ = w_[np.isfinite(w_)]
+                if len(w_) >= 3:
+                    x[i] = np.median(w_)
+            ref, drei = ref_v & np.isfinite(x), fr_v & np.isfinite(x)
+            s = prozent(x - np.median(x[ref]))
+            aus[w] = float(np.mean(s[drei]))
+            if mit_fehler:
+                rob, gew = float(prozent(vs.streu(x[ref]))), float(np.std(s[ref], ddof=1))
+                aus[w + "_fehler"] = max(rob, gew) * wurzel(drei.sum(), ref.sum())
+        return aus
+
+    chi_arr = chi_k.reindex(kk.index).values.astype(float)
+    masken = {a: (g_.reindex(kk.index).fillna(False).values.astype(bool), s_.reindex(kk.index).fillna(False).values.astype(bool))
+              for a, (g_, s_) in teilungen.items()}
+    for art, (g_, s_) in masken.items():                 # die schnelle Rechnung muss kette() wiedergeben
+        e_g, e_s = schnell(g_), schnell(s_)
+        assert abs(e_g["k"] - ZAHLEN[f"{gut_k[art]}_mittel"]) < 1e-9 and abs(e_g["s"] - ZAHLEN[f"{gut_s[art]}_mittel"]) < 1e-9, art
+        assert abs(e_s["k"] - ZAHLEN[f"{schlecht_k[art]}_mittel"]) < 1e-9 and abs(e_s["s"] - ZAHLEN[f"{schlecht_s[art]}_mittel"]) < 1e-9, art
+
+    # (c) Anteil der fruehen und der Bezugsaufnahmen unter dem gemeinsamen Median (T-5)
+    g_alle = masken["alle"][0]
+    mz = mit_z.values
+    ZAHLEN.update(chi_unter_median_frueh=float(g_alle[frueh.values & mz].mean()), chi_unter_median_bezug=float(g_alle[bez_auf & mz].mean()),
+                  chi_unter_median_frueh_n=int(g_alle[frueh.values & mz].sum()), chi_unter_median_bezug_n=int(g_alle[bez_auf & mz].sum()),
+                  chi_frueh_n=int((frueh.values & mz).sum()), chi_bezug_n=int((bez_auf & mz).sum()))
+    sag(f"  Unter dem gemeinsamen Median des Chi-Quadrat ({med_alle:.2f}) liegen {ZAHLEN['chi_unter_median_frueh_n']} von {ZAHLEN['chi_frueh_n']} "
+        f"fruehen Aufnahmen ({100 * ZAHLEN['chi_unter_median_frueh']:.0f} %) und {ZAHLEN['chi_unter_median_bezug_n']} von {ZAHLEN['chi_bezug_n']} "
+        f"Bezugsaufnahmen ({100 * ZAHLEN['chi_unter_median_bezug']:.0f} %)")
+
+    # (d) die Trennlinie verschoben: eine Linie fuer alle Aufnahmen, und je Besuch am selben Hundertstel seiner Aufnahmen
+    zeilen = []
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        for q in range(35, 66):
+            e1 = schnell(chi_arr <= np.nanpercentile(chi_arr, q), True)
+            linie_b = np.full(len(kk), np.nan)
+            for b in bes_liste:
+                if np.isfinite(chi_arr[pos[b]]).any():
+                    linie_b[pos[b]] = np.nanpercentile(chi_arr[pos[b]], q)
+            e2 = schnell(chi_arr <= linie_b, True)
+            zeilen.append({"hundertstel": q, "k_alle": e1["k"], "k_alle_fehler": e1["k_fehler"], "s_alle": e1["s"], "s_alle_fehler": e1["s_fehler"],
+                           "k_besuch": e2["k"], "k_besuch_fehler": e2["k_fehler"], "s_besuch": e2["s"], "s_besuch_fehler": e2["s_fehler"]})
+    linie = pd.DataFrame(zeilen).set_index("hundertstel")
+    assert abs(linie.k_alle[50] - ZAHLEN["chi_alle_gut_mittel"]) < 1e-9 and abs(linie.k_besuch[50] - ZAHLEN["chi_besuch_gut_mittel"]) < 1e-9
+    for name, von, bis in (("eng", 45, 55), ("weit", 35, 65)):
+        teil = linie.loc[von:bis]
+        for sp in ("k_alle", "s_alle", "k_besuch", "s_besuch"):
+            ZAHLEN.update({f"linie_{name}_{sp}_min": float(teil[sp].min()), f"linie_{name}_{sp}_max": float(teil[sp].max()),
+                           f"linie_{name}_{sp}_fehler_min": float(teil[sp + "_fehler"].min()), f"linie_{name}_{sp}_fehler_max": float(teil[sp + "_fehler"].max()),
+                           f"linie_{name}_{sp}_sigma_min": float((teil[sp] / teil[sp + "_fehler"]).min())})
+        sag(f"  Trennlinie am {von}. bis {bis}. Hundertstel des Chi-Quadrat, besser angepasster Teil: eine Linie fuer alle Aufnahmen Kandidat "
+            f"{teil.k_alle.min():.2f} bis {teil.k_alle.max():.2f} %, Summe {teil.s_alle.min():.2f} bis {teil.s_alle.max():.2f} %; je Besuch am selben "
+            f"Hundertstel Kandidat {teil.k_besuch.min():.2f} bis {teil.k_besuch.max():.2f} %, Summe {teil.s_besuch.min():.2f} bis {teil.s_besuch.max():.2f} %")
+    sag("    eine Linie, 45. bis 55.: Kandidat " + ", ".join(f"{a:.2f}" for a in linie.k_alle.loc[45:55]) + "; Summe "
+        + ", ".join(f"{a:.2f}" for a in linie.s_alle.loc[45:55]) + f"; Fehler {linie.k_alle_fehler.loc[45:55].min():.2f} bis "
+        f"{linie.k_alle_fehler.loc[45:55].max():.2f} und {linie.s_alle_fehler.loc[45:55].min():.2f} bis {linie.s_alle_fehler.loc[45:55].max():.2f}")
+    q_min = int(linie.k_alle.loc[45:55].idxmin())
+    ZAHLEN.update(linie_eng_k_alle_min_hundertstel=q_min, linie_eng_k_alle_min_fehler=float(linie.k_alle_fehler[q_min]),
+                  linie_eng_k_alle_min_sigma=float(linie.k_alle[q_min] / linie.k_alle_fehler[q_min]))
+    sag(f"    kleinster Wert des Kandidaten am {q_min}. Hundertstel: {linie.k_alle[q_min]:.2f} +- {linie.k_alle_fehler[q_min]:.2f} % "
+        f"({linie.k_alle[q_min] / linie.k_alle_fehler[q_min]:.1f}-fach); kleinstes Vielfaches des Fehlers zwischen dem 45. und 55.: "
+        f"{(linie.k_alle / linie.k_alle_fehler).loc[45:55].min():.2f}, zwischen dem 35. und 65.: {(linie.k_alle / linie.k_alle_fehler).min():.2f}")
+    linie.round(4).to_csv(f"{ERG}/kandidat13_w2_blenden_trennlinie.csv")
+    # eine einzige Aufnahme mehr: die naechste ueber der Linie der Teilung ohne misslungene Anpassungen
+    drueber = np.sort(chi_arr[np.isfinite(chi_arr) & (chi_arr > med10)])[0]
+    e_mehr = schnell(chi_arr <= drueber, True)
+    ist_bezug = bool(bez_auf[np.where(chi_arr == drueber)[0][0]])
+    ZAHLEN.update(chi_ohne10_eine_mehr_k=e_mehr["k"], chi_ohne10_eine_mehr_k_fehler=e_mehr["k_fehler"], chi_ohne10_eine_mehr_s=e_mehr["s"],
+                  chi_ohne10_eine_mehr_chi=float(drueber), chi_ohne10_eine_mehr_bezug=int(ist_bezug))
+    sag(f"  Teilung ohne misslungene Anpassungen: mit der naechsten Aufnahme ueber der Linie (Chi-Quadrat {drueber:.3f}, "
+        f"{'Bezugsbesuch' if ist_bezug else 'frueher Besuch'}) gibt der besser angepasste Teil {e_mehr['k']:.2f} +- {e_mehr['k_fehler']:.2f} % statt "
+        f"{ZAHLEN['chi_ohne10_gut_k_mittel']:.2f} % (Summe {e_mehr['s']:.2f} statt {ZAHLEN['chi_ohne10_gut_s_mittel']:.2f} %)")
+
+    # (e) Massstab: in jedem Besuch gleich viele Aufnahmen zufaellig statt nach dem Chi-Quadrat gewaehlt
+    rng = np.random.default_rng(SAAT)
+    for art, (g_, s_) in masken.items():
+        topf = g_ | s_
+        gemessen = {w: ZAHLEN[f"{(schlecht_k if w == 'k' else schlecht_s)[art]}_mittel"] - ZAHLEN[f"{(gut_k if w == 'k' else gut_s)[art]}_mittel"] for w in "ks"}
+        unt, gut_zufall = {"k": [], "s": []}, {"k": [], "s": []}
+        for _ in range(ZIEHUNGEN):
+            zg = np.zeros(len(kk), dtype=bool)
+            for b in bes_liste:
+                idx = pos[b][topf[pos[b]]]
+                n_gut = int(g_[idx].sum())
+                if n_gut:
+                    zg[rng.choice(idx, size=n_gut, replace=False)] = True
+            e_g, e_s = schnell(zg), schnell(topf & ~zg)
+            for w in "ks":
+                unt[w].append(e_s[w] - e_g[w])
+                gut_zufall[w].append(e_g[w])
+        for w in "ks":
+            u = np.array(unt[w])
+            ZAHLEN.update({f"zufall_{art}_{w}_gemessen": gemessen[w], f"zufall_{art}_{w}_mittel": float(np.nanmean(u)), f"zufall_{art}_{w}_streu": float(np.nanstd(u)),
+                           f"zufall_{art}_{w}_einseitig": float(np.mean(u >= gemessen[w])), f"zufall_{art}_{w}_beidseitig": float(np.mean(np.abs(u) >= abs(gemessen[w])))})
+        for w, gut_ in (("k", gut_k), ("s", gut_s)):
+            gz = np.array(gut_zufall[w])
+            ZAHLEN.update({f"zufall_{art}_gut_{w}_mittel": float(np.nanmean(gz)), f"zufall_{art}_gut_{w}_streu": float(np.nanstd(gz)),
+                           f"zufall_{art}_gut_{w}_so_klein": float(np.mean(gz <= ZAHLEN[f"{gut_[art]}_mittel"]))})
+        sag(f"  Teilung {art}, {ZIEHUNGEN} zufaellige Auswahlen gleicher Zahl je Besuch: Unterschied schlechter minus besser Kandidat "
+            f"{gemessen['k']:+.2f} % (zufaellig {ZAHLEN[f'zufall_{art}_k_mittel']:+.2f} +- {ZAHLEN[f'zufall_{art}_k_streu']:.2f}; so gross in "
+            f"{100 * ZAHLEN[f'zufall_{art}_k_einseitig']:.1f} %, dem Betrag nach in {100 * ZAHLEN[f'zufall_{art}_k_beidseitig']:.1f} %); Summe "
+            f"{gemessen['s']:+.2f} % ({ZAHLEN[f'zufall_{art}_s_mittel']:+.2f} +- {ZAHLEN[f'zufall_{art}_s_streu']:.2f}; "
+            f"{100 * ZAHLEN[f'zufall_{art}_s_einseitig']:.1f} %, {100 * ZAHLEN[f'zufall_{art}_s_beidseitig']:.1f} %); Summe im besseren Teil "
+            f"{ZAHLEN[f'{gut_s[art]}_mittel']:+.2f} % (zufaellig {ZAHLEN[f'zufall_{art}_gut_s_mittel']:+.2f} +- {ZAHLEN[f'zufall_{art}_gut_s_streu']:.2f}; "
+            f"so klein in {100 * ZAHLEN[f'zufall_{art}_gut_s_so_klein']:.2f} %); Kandidat im besseren Teil {ZAHLEN[f'{gut_k[art]}_mittel']:+.2f} % "
+            f"(zufaellig {ZAHLEN[f'zufall_{art}_gut_k_mittel']:+.2f} +- {ZAHLEN[f'zufall_{art}_gut_k_streu']:.2f}; so klein in "
+            f"{100 * ZAHLEN[f'zufall_{art}_gut_k_so_klein']:.1f} %)")
+    ZAHLEN["zufall_ziehungen"] = ZIEHUNGEN
+
+    # (f) gleiche Jahreszeit mit beiden Fehlerangaben, Kandidat und Summe (T-4)
+    alle_s = kette(summe_pro, pro_stern, "tmp_s_alle", "", None, None, False)
+    for kennung, name, erg in (("k", "Kandidat", alle), ("s", "Summe", alle_s)):
+        senk, var_r, var_g, rest, gewicht = [], 0.0, 0.0, [], 0.0
+        x = erg["reihe"]
+        for jz in (True, False):
+            r_, f_ = erg["ref"] & (v.januar.values == jz), erg["drei"] & (v.januar.values == jz)
+            rob = float(prozent(vs.streu(x[r_])))
+            gew = float(np.std(prozent(x[r_] - np.median(x[r_])), ddof=1))
+            senk += [float(a) for a in prozent(x[f_] - np.median(x[r_]))]
+            var_r += f_.sum() * rob ** 2 + f_.sum() ** 2 * 1.57 * rob ** 2 / r_.sum()
+            var_g += f_.sum() * gew ** 2 + f_.sum() ** 2 * 1.57 * gew ** 2 / r_.sum()
+            rest += [float(a) for a in (x[r_] - np.median(x[r_]))]
+            gewicht += (f_.sum() / erg["drei"].sum()) ** 2 * 1.57 / r_.sum()
+        # dieselbe Rechnung mit EINER Streuung aus allen Bezugsbesuchen (jeder um den Median seiner Jahreszeit); so rechnet der Gutachter
+        w_ = np.sqrt(1 / erg["drei"].sum() + gewicht)
+        rob_alle, gew_alle = float(prozent(vs.streu(np.array(rest)))) * w_, float(np.std(prozent(np.array(rest)), ddof=1)) * w_
+        fehler = {"fehler": float(np.sqrt(var_r) / len(senk)), "fehler_gew": float(np.sqrt(var_g) / len(senk)), "fehler_alle": rob_alle,
+                  "fehler_gew_alle": gew_alle}
+        ZAHLEN.update({f"jz_{kennung}_mittel": float(np.mean(senk)), f"jz_{kennung}_fehler_max": max(fehler.values()),
+                       **{f"jz_{kennung}_{a}": b for a, b in fehler.items()}})
+        sag(f"  {name}, jeder fruehe Besuch nur gegen Bezugsbesuche derselben Jahreszeit: {np.mean(senk):+.2f} %; Fehler mit der Streuung je Jahreszeit "
+            f"{fehler['fehler']:.2f} (robust) und {fehler['fehler_gew']:.2f} (gewoehnlich), mit einer Streuung aus allen Bezugsbesuchen "
+            f"{rob_alle:.2f} (robust) und {gew_alle:.2f} (gewoehnlich); groesster {max(fehler.values()):.2f} ({np.mean(senk) / max(fehler.values()):.1f}-fach)")
 
     # ------------------------------------------------- Ausgabe
     with open(f"{ERG}/kandidat13_w2_blenden.log", "w", encoding="utf-8") as f:
