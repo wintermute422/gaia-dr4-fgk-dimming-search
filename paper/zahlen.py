@@ -3042,6 +3042,14 @@ m("xsoneexp", 0, f"{_bz.chi_ohne10_eine_mehr_k:.2f}"); assert _bz.chi_ohne10_ein
 # T-3: gegen zufaellig gewaehlte Aufnahmen gleicher Zahl je Besuch
 # Achte Nachpruefung (23.12.2026), U-1: Ein Anteil p aus n Ziehungen hat den Zufallsfehler sqrt(p (1 - p) / n). Gedruckt wird
 # deshalb grob ("fewer than 1%", "about 10%"), und jede grobe Angabe muss um drei Zufallsfehler feststehen.
+# Neunte Nachpruefung (23.12.2026), zwei Anmerkungen des Gutachters ohne Forderung, hier festgehalten:
+# 1. Die Breiten fuer "about" (bei 10 und 16: +- 1.5; bei 2: +- 0.7) sind nachtraeglich gewaehlt. Der Lauf mit 20000 Ziehungen
+#    besteht die Bedingung beim Kandidaten in der Teilung je Besuch nur knapp (9.28 - 3 * 0.21 = 8.66 gegen 8.5) und spraeche
+#    fuer sich genommen eher fuer "about 9%". Dass "about 10%" stimmt, zeigen groessere Laeufe mit anderen Startwerten
+#    (Gutachter 9.62 +- 0.03 %, eigene Gegenprobe mit 100000 Ziehungen 9.66 +- 0.09 %), nicht diese Bedingung allein.
+# 2. Mit einem anderen Startwert bricht eine dieser Bedingungen in rund 5 % der Faelle ab, obwohl jede Angabe stimmt (Zaehlung
+#    des Gutachters; am engsten ist "about 2%" bei der Summe der dritten Teilung). Wer Startwert oder Aufnahmen aendert, zieht
+#    oefter (ZIEHUNGEN in code/kandidat13_w2_blenden.py) und laesst die Breiten, wie sie sind.
 m("xsrandN", 0, tz(_bz.zufall_ziehungen))
 _nz = int(_bz.zufall_ziehungen)
 def _zf(p):

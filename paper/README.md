@@ -97,9 +97,12 @@ candidate and 0.2 to 0.4% for the summed light, so that the lower end of the ran
 bound. Against 20,000 random selections of the same number of exposures per visit, a difference between the better
 and the more poorly fitted part as large as observed occurs in fewer than 1%, about 10%, and about 2% of the cases
 for the three divisions; in two of them the dependence of the deficit on the fit quality is therefore unlikely to be
-chance. (An eighth re-check with 200,000 to 1.2 million draws per division confirmed these fractions; they are given
-this coarsely because the last digit of a fraction from 20,000 draws depends on the seed.) The verdict of the paper
-is unchanged.
+chance. These fractions are given coarsely because the last digit of a fraction from 20,000 draws depends on the
+seed: the archived run gives 0.48 ± 0.05%, 9.28 ± 0.21%, and 2.00 ± 0.10%, whereas larger runs with other seeds
+(100,000 draws in a cross-check, 200,000 to 1.2 million in the eighth re-check) give 0.4%, 9.6 to 9.7%, and 2.0%.
+With a different seed, the check in `zahlen.py` described below would stop in about 5% of the cases although the
+statements hold (count of the ninth re-check, which left no further point); in that case draw more often rather than
+widen the limits. The verdict of the paper is unchanged.
 
 | File | Content |
 |---|---|

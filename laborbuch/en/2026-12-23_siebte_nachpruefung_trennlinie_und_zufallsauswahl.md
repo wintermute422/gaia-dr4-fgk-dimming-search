@@ -405,3 +405,42 @@ references, 14 of appendices), abstract 298 words, no warning. Changed:
 `code/kandidat13_w2_blenden.py`, `ergebnisse/kandidat13_w2_blenden_zahlen.csv`
 and `ergebnisse/kandidat13_w2_blenden.log`. Answer to the review:
 `gutachten/antwort_auf_gutachten.md`, Section 17 (not in the archive).
+
+
+## Addendum of 23 December 2026, 06:12 CET
+
+The reviewer has also checked the build of 05:38 (ninth re-check, report of
+23 December 2026, 06:08 CET): no wrong number and no remaining point. On
+their side the review is thereby closed; what remains open is for Chris to
+decide. This addendum changes nothing in the paper. I record two remarks of
+the reviewer, made without a demand, because they concern my own check (post
+hoc):
+
+- The widths with which `paper/zahlen.py` checks "about 10%", "about 16%" and
+  "about 2%" (8.5 to 11.5, 14.5 to 17.5 and 1.3 to 2.7, each with three
+  random errors) were chosen by me after the fact. My run with 20,000 draws
+  passes the condition for the candidate in the division per visit only
+  narrowly (8.66 against 8.5) and would, taken by itself, rather speak for
+  "about 9%". That "about 10%" is right is shown by the large runs of the
+  reviewer (9.62 ± 0.03%) and by my cross-check (9.66 ± 0.09%), not by the
+  check alone.
+- With a different seed `paper/zahlen.py` would, by the count of the
+  reviewer, stop in about 5% of the cases although every statement is right
+  (94.9% of their blocks of 20,000 draws pass all conditions; the tightest is
+  "about 2%" for the sum of the third division). As long as seed and
+  exposures stay fixed, this is of no consequence. Whoever changes either
+  should draw more often and leave the widths as they are. This now stands
+  as a note at the check and in `paper/README.md`; the values of the archived
+  run are given there as well, next to those of the larger runs.
+
+On the distance of 2.5 random errors from the addendum of 05:51: the
+reviewer has confirmed it. For this one number a distance that large has a
+probability of 1.2%; among twelve such numbers it occurs, by their count, in
+12.6% of the cases. "Unremarkable" is therefore right.
+
+Lesson: a check that protects a statement can itself give a false alarm. How
+often belongs written next to the check.
+
+Changed: `paper/zahlen.py` (a comment only; `numbers.tex`, the tables and
+`zahlen.log` are byte-identical, the paper is still the build of 05:38) and
+`paper/README.md`. Answer to the review: Section 18 (not in the archive).

@@ -407,3 +407,43 @@ und seine Quellen, `paper/zahlen.py`, `paper/README.md`,
 `code/kandidat13_w2_blenden.py`, `ergebnisse/kandidat13_w2_blenden_zahlen.csv`
 und `ergebnisse/kandidat13_w2_blenden.log`. Antwort auf das Gutachten:
 `gutachten/antwort_auf_gutachten.md`, Abschnitt 17 (nicht im Archiv).
+
+
+## Nachtrag vom 23.12.2026, 06:12 Uhr MEZ
+
+Der Gutachter hat auch den Bau von 05:38 Uhr gegengelesen (neunte
+Nachprüfung, Bericht vom 23.12.2026, 06:08 Uhr MEZ): keine falsche Zahl und
+kein Restpunkt. Von seiner Seite ist die Begutachtung damit abgeschlossen;
+offen ist, was Chris zu entscheiden hat. Am Paper ändert dieser Nachtrag
+nichts. Zwei Anmerkungen des Gutachters ohne Forderung halte ich fest, weil
+sie meine eigene Prüfbedingung betreffen (nachträglich, post hoc):
+
+- Die Breiten, mit denen `paper/zahlen.py` "about 10%", "about 16%" und
+  "about 2%" prüft (8,5 bis 11,5, 14,5 bis 17,5 und 1,3 bis 2,7, jeweils mit
+  drei Zufallsfehlern), habe ich nachträglich gewählt. Mein Lauf mit 20.000
+  Ziehungen besteht die Bedingung beim Kandidaten in der Teilung je Besuch
+  nur knapp (8,66 gegen 8,5) und spräche für sich genommen eher für "about
+  9%". Dass "about 10%" richtig ist, zeigen die großen Läufe des Gutachters
+  (9,62 ± 0,03 %) und meine Gegenprobe (9,66 ± 0,09 %), nicht die
+  Prüfbedingung allein.
+- Mit einem anderen Startwert bräche `paper/zahlen.py` nach der Zählung des
+  Gutachters in rund 5 % der Fälle ab, obwohl jede Angabe stimmt (94,9 %
+  seiner Blöcke zu 20.000 Ziehungen bestehen alle Bedingungen; am engsten ist
+  "about 2%" bei der Summe der dritten Teilung). Solange Startwert und
+  Aufnahmen fest bleiben, ist das ohne Belang. Wer eines von beiden ändert,
+  sollte öfter ziehen und die Breiten lassen, wie sie sind. Das steht jetzt
+  als Hinweis an der Prüfbedingung und in `paper/README.md`; dort stehen auch
+  die Werte des archivierten Laufs neben denen der größeren Läufe.
+
+Zum Abstand von 2,5 Zufallsfehlern aus dem Nachtrag von 05:51 Uhr: Der
+Gutachter hat ihn bestätigt. Für diese eine Zahl hat ein so großer Abstand
+1,2 % Wahrscheinlichkeit; unter zwölf solchen Zahlen kommt er nach seiner
+Zählung in 12,6 % der Fälle vor. "Nicht auffällig" trifft also zu.
+
+Lehre: Eine Prüfbedingung, die eine Aussage schützt, kann selbst falsch
+anschlagen. Wie oft, gehört an die Bedingung geschrieben.
+
+Geändert: `paper/zahlen.py` (nur ein Kommentar; `numbers.tex`, die Tabellen
+und `zahlen.log` sind byte-gleich, das Paper ist weiter der Bau von 05:38
+Uhr) und `paper/README.md`. Antwort auf das Gutachten: Abschnitt 18 (nicht im
+Archiv).
