@@ -1,0 +1,7 @@
+NACHTRAEGLICH (post hoc), Anlass: elfte Runde des Gutachtens (X-2). Aendert nichts an der festgeschriebenen Suche.
+Katalog: 25099 Paare mit Plx1 > 9.5 mas, 25415 mit Plx2 > 9.5 mas, zusammen 26292; mit R < 0.001 und Abstand bis 20000 au: 23870
+brauchbar: 34124 Sterne; mit Begleiter 6171 (18.08 %), mit Begleiter weiter als 5 Bogensekunden 3477 (10.19 %); P(mindestens 3 von 13) = 0.426 bzw. 0.14; erwartet unter 13: 2.35 bzw. 1.32
+nach_schritt1: 27343 Sterne; mit Begleiter 3185 (11.65 %), mit Begleiter weiter als 5 Bogensekunden 3181 (11.63 %); P(mindestens 3 von 13) = 0.187 bzw. 0.186; erwartet unter 13: 1.51 bzw. 1.51
+neff: 21187 Sterne; mit Begleiter 2695 (12.72 %), mit Begleiter weiter als 5 Bogensekunden 2695 (12.72 %); P(mindestens 3 von 13) = 0.224 bzw. 0.224; erwartet unter 13: 1.65 bzw. 1.65
+brauchbar_ohne_nah: 31430 Sterne; mit Begleiter 3477 (11.06 %), mit Begleiter weiter als 5 Bogensekunden 3477 (11.06 %); P(mindestens 3 von 13) = 0.167 bzw. 0.167; erwartet unter 13: 1.44 bzw. 1.44
+Wirksamer Nenner ohne Sterne mit Begleiter: 18492; 10 Kandidaten davon: 0.0541 % (gegenueber 13 von 21187: 0.0614 %)

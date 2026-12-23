@@ -156,6 +156,9 @@ Q = {
  "Soubiran2018": ("1804.09370", 2018, r"\aap", "616", "A7", "10.1051/0004-6361/201832795", "bib", "DOI aus dem arXiv-Eintrag; der Katalogeintrag J/A+A/616/A7 bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2018A&A...616A...7S. Die Angaben des Papers stammen aus dem Katalog", None),
  "ZunigaFernandez2021": ("2010.08575", 2021, r"\aap", "645", "A30", "10.1051/0004-6361/202037830", "seite", "Katalogeintrag J/A+A/645/A30 bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2021A&A...645A..30Z; der arXiv-Eintrag nennt 'A&A 645, A30 (2021)' und die DOI. Die Angaben des Papers (Gruppen, Rotationsdauern) stammen aus der Katalogtabelle G4", None),
  "Strassmeier2000": (None, 2000, r"\aaps", "142", "275", "", "seite", "kein arXiv-Eintrag; der Katalogeintrag J/A+AS/142/275 bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2000A&AS..142..275S und als ersten Autor 'Strassmeier K. G.'. Die weiteren Autoren und die DOI liessen sich an keiner erreichbaren Quelle pruefen und sind deshalb nicht angegeben ('et al.'). Die Angabe des Papers stammt aus dem Katalog", ["Strassmeier, K. G.", "others"]),
+ "Tokovinin2014": ("1401.6825", 2014, r"\aj", "147", "86", "10.1088/0004-6256/147/4/86", "seite", "der arXiv-Eintrag nennt '2014, AJ, 147, 86' und die DOI; der Katalogeintrag J/AJ/147/86 bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2014AJ....147...86T. Die Angabe des Papers stammt aus Tabelle 5 des Katalogs; im arXiv-Quelltext gelesen: der Abschnitt ueber astrometrische Doppelsterne (Art 'a'), der Satz zu den Fragezeichen (unsichere Faelle, bei Art 'a' verworfene Beschleunigungen) und die Tabelle der Quellenkuerzel (MK05 = Makarov & Kaplan 2005, N04)", None),
+ "Kervella2022": ("2109.10912", 2022, r"\aap", "657", "A7", "10.1051/0004-6361/202142146", "seite", "der arXiv-Eintrag nennt 'A&A 657, A7 (2022)' und die DOI; der Katalogeintrag J/A+A/657/A7 bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2022A&A...657A...7K. Die Angabe des Papers stammt aus der Katalogtabelle; die Spaltenbeschreibung des Katalogs gelesen", None),
+ "Brandt2021": ("2105.11662", 2021, r"\apjs", "254", "42", "10.3847/1538-4365/abf93c", "seite", "DOI aus dem arXiv-Eintrag (dort ohne Zeitschriftenangabe); Band und Seite aus dem Katalogeintrag J/ApJS/254/42 bei VizieR (Spiegel am CfA, 23.12.2026), der die Arbeit als 2021ApJS..254...42B nennt. Die Angabe des Papers stammt aus dem Katalog; die Spaltenbeschreibung des Katalogs gelesen", None),
 }
 TITEL_ERSATZ = {"Boyajian2016": "Planet Hunters IX. KIC 8462852 -- where's the flux?",
                 "Radick2018": "Patterns of Variation for the Sun and Sun-like Stars",
@@ -257,8 +260,9 @@ pruefliste.append("| Watson2006 | Watson u. a. 2006 | Society for Astronomical S
 open("../refs.bib", "w").write("% Erzeugt von quellen/baue_bib.py. Nicht von Hand aendern.\n\n" + "\n".join(eintraege))
 kopf = """# Pruefliste der Quellen des Papers
 
-Erzeugt von `quellen/baue_bib.py` (Stand 22. Dezember 2026, nach dem Gutachten um elf Quellen und fuer die Einzelpruefung der
-elf ausgeschlossenen Sterne um sieben weitere ergaenzt). Jede Zeile ist eine Quelle
+Erzeugt von `quellen/baue_bib.py` (Stand 23. Dezember 2026; nach dem Gutachten um elf Quellen, fuer die Einzelpruefung der
+elf ausgeschlossenen Sterne um sieben, fuer den Katalogabgleich vom 23.12.2026 um zehn und nach der elften Runde des
+Gutachters um drei weitere ergaenzt). Jede Zeile ist eine Quelle
 aus `refs.bib`. Spalte "geprueft":
 
 - **crossref**: Eintrag des Verlags bei Crossref ueber die DOI einzeln abgerufen und Zeitschrift, Band, Seite und Jahr verglichen.
@@ -267,7 +271,8 @@ aus `refs.bib`. Spalte "geprueft":
 - **arxiv**: es gibt nur den arXiv-Eintrag; die Arbeit wird als Vorabdruck zitiert.
 - **seite**: auf der Internetseite der Quelle selbst gelesen; bei Katalogarbeiten (Boller u. a. 2016, Freund u. a. 2022,
   Schmitt & Liefke 2004 und, seit dem Katalogabgleich vom 23.12.2026, Trifonov u. a. 2020, Gomes da Silva u. a. 2021,
-  Delgado Mena u. a. 2015, Zuniga-Fernandez u. a. 2021, Strassmeier u. a. 2000) am Eintrag des zugehoerigen Katalogs bei
+  Delgado Mena u. a. 2015, Zuniga-Fernandez u. a. 2021, Strassmeier u. a. 2000, Tokovinin 2014, Kervella u. a. 2022,
+  Brandt 2021) am Eintrag des zugehoerigen Katalogs bei
   VizieR, der Zeitschrift, Band und Seite nennt. Aus diesen Arbeiten uebernimmt das Paper nur Werte der Katalogtabellen.
   Zu Strassmeier u. a. 2000 gibt es keinen arXiv-Eintrag; belegt sind der erste Autor, Zeitschrift, Band und Seite, die
   uebrigen Autoren sind deshalb nicht genannt.

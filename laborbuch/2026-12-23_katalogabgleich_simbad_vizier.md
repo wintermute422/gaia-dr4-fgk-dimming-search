@@ -242,6 +242,13 @@ Das jeweils nächste Spektrum liegt 1,5 Jahre (Kandidat 10), 3,4 Jahre
 (Kandidat 13) und 3,8 Jahre (Kandidat 6) vor dem Ereignis. Die Literatur kann
 die Verdunkelungen also weder bestätigen noch widerlegen.
 
+Nachtrag, 23. Dezember 2026, 13:40 Uhr MEZ: Die Überschrift dieses Abschnitts
+geht zu weit. Sie gilt nur für Spektren vom Boden. Gaias eigener Spektrograph
+(RVS) hat zehn der 13 Kandidaten in den Besuchen der Ereignisse aufgenommen
+(19 gültige Aufnahmen, fünf bei Kandidat 13). Diese Spektren hat niemand
+angesehen. Siehe
+[Eintrag zur elften Runde](2026-12-23_elfte_runde_und_anhang_f.md), Abschnitt 2.
+
 ### 3.8 Die elf ausgeschlossenen Sterne (W-5)
 
 Das Paper hatte drei der elf aus ihrer Bewegung der Sterngruppe Columba

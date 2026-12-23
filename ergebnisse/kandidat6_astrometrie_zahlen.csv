@@ -1,0 +1,18 @@
+groesse,wert
+hip,73372
+tok_n_systeme,2
+tok_innen_art,a?
+tok_innen_bemerkung,MK05:a=7 N04:RV=const N=2
+tok_aussen_art,Xhp?
+tok_aussen_abstand,15.2
+tok_aussen_bemerkung,"HJ_4703 WDS:10""-->15""."
+wds_vermerk,Primary is astrometric binary?
+wds_vermerk_quelle,Tok2014d
+kervella_snr,1.43
+kervella_doppelstern,0
+kervella_dvt,17.02
+kervella_e_dvt,11.9
+kervella_snr_dr2,1.29
+kervella_doppelstern_dr2,0
+brandt_chi2,5.526
+brandt_p,0.0631

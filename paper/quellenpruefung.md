@@ -1,7 +1,8 @@
 # Pruefliste der Quellen des Papers
 
-Erzeugt von `quellen/baue_bib.py` (Stand 22. Dezember 2026, nach dem Gutachten um elf Quellen und fuer die Einzelpruefung der
-elf ausgeschlossenen Sterne um sieben weitere ergaenzt). Jede Zeile ist eine Quelle
+Erzeugt von `quellen/baue_bib.py` (Stand 23. Dezember 2026; nach dem Gutachten um elf Quellen, fuer die Einzelpruefung der
+elf ausgeschlossenen Sterne um sieben, fuer den Katalogabgleich vom 23.12.2026 um zehn und nach der elften Runde des
+Gutachters um drei weitere ergaenzt). Jede Zeile ist eine Quelle
 aus `refs.bib`. Spalte "geprueft":
 
 - **crossref**: Eintrag des Verlags bei Crossref ueber die DOI einzeln abgerufen und Zeitschrift, Band, Seite und Jahr verglichen.
@@ -10,7 +11,8 @@ aus `refs.bib`. Spalte "geprueft":
 - **arxiv**: es gibt nur den arXiv-Eintrag; die Arbeit wird als Vorabdruck zitiert.
 - **seite**: auf der Internetseite der Quelle selbst gelesen; bei Katalogarbeiten (Boller u. a. 2016, Freund u. a. 2022,
   Schmitt & Liefke 2004 und, seit dem Katalogabgleich vom 23.12.2026, Trifonov u. a. 2020, Gomes da Silva u. a. 2021,
-  Delgado Mena u. a. 2015, Zuniga-Fernandez u. a. 2021, Strassmeier u. a. 2000) am Eintrag des zugehoerigen Katalogs bei
+  Delgado Mena u. a. 2015, Zuniga-Fernandez u. a. 2021, Strassmeier u. a. 2000, Tokovinin 2014, Kervella u. a. 2022,
+  Brandt 2021) am Eintrag des zugehoerigen Katalogs bei
   VizieR, der Zeitschrift, Band und Seite nennt. Aus diesen Arbeiten uebernimmt das Paper nur Werte der Katalogtabellen.
   Zu Strassmeier u. a. 2000 gibt es keinen arXiv-Eintrag; belegt sind der erste Autor, Zeitschrift, Band und Seite, die
   uebrigen Autoren sind deshalb nicht genannt.
@@ -22,7 +24,7 @@ war aber nicht zugaenglich) sowie Projektseiten ohne Begutachtung.
 Vor der Einreichung noch einmal pruefen: alle Vorabdrucke (inzwischen erschienen?), Band und Seite von Distefano u. a. 2026
 (Gaia-DR4-Aktivitaet), der Vorabdruck der Gaia-DR4-Uebersicht.
 
-Von den 99 Eintraegen in `refs.bib` zitiert das Paper zurzeit 93 (aus `main.tex` gelesen), darunter 10 Vorabdrucke: Bodman2018, GaiaDR4, Gavras2026, Chornay2026, Fabricius2026, Bell2026, WolkGuillochon2026, Mahlke2026, BurdgeHouseholder2026, Liu2026.
+Von den 102 Eintraegen in `refs.bib` zitiert das Paper zurzeit 96 (aus `main.tex` gelesen), darunter 10 Vorabdrucke: Bodman2018, GaiaDR4, Gavras2026, Chornay2026, Fabricius2026, Bell2026, WolkGuillochon2026, Mahlke2026, BurdgeHouseholder2026, Liu2026.
 In `refs.bib`, aber zurzeit nicht zitiert: Tzanidakis2023, Shapiro2014, Evans2018, Madurga2026, SocasNavarro2026, ZhuLiu2026.
 
 | Schluessel | Arbeit | Fundstelle | arXiv | DOI | geprueft | Bemerkung |
@@ -120,6 +122,9 @@ In `refs.bib`, aber zurzeit nicht zitiert: Tzanidakis2023, Shapiro2014, Evans201
 | Soubiran2018 | Soubiran, C. u. a. 2018 | aap 616, A7 | arXiv:1804.09370 | 10.1051/0004-6361/201832795 | bib | DOI aus dem arXiv-Eintrag; der Katalogeintrag J/A+A/616/A7 bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2018A&A...616A...7S. Die Angaben des Papers stammen aus dem Katalog |
 | ZunigaFernandez2021 | Z\'u\~niga-Fern\'andez, S. u. a. 2021 | aap 645, A30 | arXiv:2010.08575 | 10.1051/0004-6361/202037830 | seite | Katalogeintrag J/A+A/645/A30 bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2021A&A...645A..30Z; der arXiv-Eintrag nennt 'A&A 645, A30 (2021)' und die DOI. Die Angaben des Papers (Gruppen, Rotationsdauern) stammen aus der Katalogtabelle G4 |
 | Strassmeier2000 | Strassmeier, K. G. u. a. 2000 | aaps 142, 275 | - | - | seite | kein arXiv-Eintrag; der Katalogeintrag J/A+AS/142/275 bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2000A&AS..142..275S und als ersten Autor 'Strassmeier K. G.'. Die weiteren Autoren und die DOI liessen sich an keiner erreichbaren Quelle pruefen und sind deshalb nicht angegeben ('et al.'). Die Angabe des Papers stammt aus dem Katalog |
+| Tokovinin2014 | Tokovinin, A. 2014 | aj 147, 86 | arXiv:1401.6825 | 10.1088/0004-6256/147/4/86 | seite | der arXiv-Eintrag nennt '2014, AJ, 147, 86' und die DOI; der Katalogeintrag J/AJ/147/86 bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2014AJ....147...86T. Die Angabe des Papers stammt aus Tabelle 5 des Katalogs; im arXiv-Quelltext gelesen: der Abschnitt ueber astrometrische Doppelsterne (Art 'a'), der Satz zu den Fragezeichen (unsichere Faelle, bei Art 'a' verworfene Beschleunigungen) und die Tabelle der Quellenkuerzel (MK05 = Makarov & Kaplan 2005, N04) |
+| Kervella2022 | Kervella, P. u. a. 2022 | aap 657, A7 | arXiv:2109.10912 | 10.1051/0004-6361/202142146 | seite | der arXiv-Eintrag nennt 'A&A 657, A7 (2022)' und die DOI; der Katalogeintrag J/A+A/657/A7 bei VizieR (Spiegel am CfA, 23.12.2026) nennt die Arbeit als 2022A&A...657A...7K. Die Angabe des Papers stammt aus der Katalogtabelle; die Spaltenbeschreibung des Katalogs gelesen |
+| Brandt2021 | Brandt, T. D. 2021 | apjs 254, 42 | arXiv:2105.11662 | 10.3847/1538-4365/abf93c | seite | DOI aus dem arXiv-Eintrag (dort ohne Zeitschriftenangabe); Band und Seite aus dem Katalogeintrag J/ApJS/254/42 bei VizieR (Spiegel am CfA, 23.12.2026), der die Arbeit als 2021ApJS..254...42B nennt. Die Angabe des Papers stammt aus dem Katalog; die Spaltenbeschreibung des Katalogs gelesen |
 | McKinney2010 | McKinney 2010 | Proc. 9th Python in Science Conf., 56 | - | 10.25080/Majora-92bf1922-00a | crossref | |
 | Cutri2013 | Cutri u. a. 2013 | Explanatory Supplement to the AllWISE Data Release Products | - | - | seite | Autoren und Stand ('Last update: 6 January 2014') auf der IRSA-Seite des Supplements gelesen; Jahr 2013 = Jahr der Datenfreigabe, nicht gesondert nachgeprueft |
 | Cutri2015 | Cutri u. a. 2015 | Explanatory Supplement to the NEOWISE Data Release Products | - | - | seite | Autoren und Stand ('Last update: 12 November 2024') auf der IRSA-Seite gelesen; Abschnitt IV.2.d.ii und Tabelle 2 am 22.12.2026 abgerufen; Jahr 2015 = Jahr der ersten Datenfreigabe, nicht gesondert nachgeprueft |

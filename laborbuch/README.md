@@ -40,3 +40,4 @@ Das Laborbuch hält fest, was wann gemacht wurde, was schiefging und warum welch
 | [2026-12-23, Trennlinie](2026-12-23_siebte_nachpruefung_trennlinie_und_zufallsauswahl.md) | Siebte Nachprüfung: Trennlinie, zufällige Auswahlen und die Summe des Paars; die Aussagen bleiben |
 | [2026-12-23, Katalogabgleich](2026-12-23_katalogabgleich_simbad_vizier.md) | Katalogabgleich nachgeholt: SIMBAD, VizieR und veröffentlichte Spektren |
 | [2026-12-23, arXiv](2026-12-23_arxiv_fassung_und_anhang_zur_pruefung.md) | Fassung für arXiv und das Open Journal of Astrophysics, Anhang zur Prüfung |
+| [2026-12-23, elfte Runde](2026-12-23_elfte_runde_und_anhang_f.md) | Elfte Runde: Gaia hat während der Ereignisse Spektren aufgenommen (noch nicht angesehen), weite Begleiter sind häufig, neuer Anhang F zur Prüfung der Ergebnisse |

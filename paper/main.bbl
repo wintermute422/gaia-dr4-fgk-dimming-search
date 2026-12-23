@@ -1,4 +1,4 @@
-\begin{thebibliography}{93}
+\begin{thebibliography}{96}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 
 \bibitem[{Andrae {et~al.}(2018)Andrae, Fouesneau, Creevey,
@@ -48,6 +48,9 @@ Boyajian, T.~S., LaCourse, D.~M., Rappaport, S.~A., {et~al.} 2016, \mnras, 457,
 \bibitem[{Brady {et~al.}(2004)Brady, Creighton, \& Wiseman}]{Brady2004}
 Brady, P.~R., Creighton, J. D.~E., \& Wiseman, A.~G. 2004, Classical and
   Quantum Gravity, 21, S1775
+
+\bibitem[{Brandt(2021)}]{Brandt2021}
+Brandt, T.~D. 2021, \apjs, 254, 42
 
 \bibitem[{Burdge \& Householder(2026)}]{BurdgeHouseholder2026}
 Burdge, K.~B. \& Householder, A. 2026, arXiv e-prints, arXiv:2612.20959
@@ -188,6 +191,10 @@ JoHantgen, B., Rowan, D.~M., For{\'e}s-Toribio, R., {et~al.} 2026, The Open
   {et~al.}}]{Kenworthy2023}
 Kenworthy, M., Lock, S., Kennedy, G., {et~al.} 2023, \nat, 622, 251
 
+\bibitem[{Kervella {et~al.}(2022)Kervella, Arenou, \&
+  Th{\'e}venin}]{Kervella2022}
+Kervella, P., Arenou, F., \& Th{\'e}venin, F. 2022, \aap, 657, A7
+
 \bibitem[{Kochanek {et~al.}(2017)Kochanek, Shappee, Stanek,
   {et~al.}}]{Kochanek2017}
 Kochanek, C.~S., Shappee, B.~J., Stanek, K.~Z., {et~al.} 2017, \pasp, 129,
@@ -325,6 +332,9 @@ Stassun, K.~G., Oelkers, R.~J., Paegert, M., {et~al.} 2019, \aj, 158, 138
 
 \bibitem[{Strassmeier {et~al.}(2000)}]{Strassmeier2000}
 Strassmeier, K.~G. {et~al.} 2000, \aaps, 142, 275
+
+\bibitem[{Tokovinin(2014)}]{Tokovinin2014}
+Tokovinin, A. 2014, \aj, 147, 86
 
 \bibitem[{Trifonov {et~al.}(2020)Trifonov, Tal-Or, Zechmeister,
   {et~al.}}]{Trifonov2020}

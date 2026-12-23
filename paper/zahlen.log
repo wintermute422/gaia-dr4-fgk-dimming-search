@@ -2297,3 +2297,19 @@ kaspecgapten                 1.5
 kagroupprob                  94
 kaNelfvar                    five
 Katalogabgleich (zehnte Runde): SIMBAD gespeicherte Antworten des Gutachters (Lauf 23.12.2026 05:22:03 UTC, Basis https://simbad.idia.ac.za/simbad/sim-tap/sync), Stand 2026-04-22; Kandidat 6 HARPS +23.0, +22.4, +24.2 m/s (Fehler 3.4 bis 3.9); Kandidat 13 Anteil mindestens so aktiver Sterne 3.5 und 3.6 %; Abstand der Spektren vom Ereignis 3.8, 3.4, 1.5 Jahre
+rvsNev                       19
+rvsNevcand                   ten
+rvsNevthirteen               five
+rvsNevthirteendeep           four
+rvsNthirteen                 27
+widepct                      12.7
+wideexp                      1.7
+wideprob                     0.22
+wideNrest                    18\,492
+widerate                     0.054
+kasixpmasnr                  1.4
+kasixhgcachi                 5.5
+kasixhgcap                   0.06
+Elfte Runde: RVS im Ereignis 19 gueltige Aufnahmen bei 10 Kandidaten (von 413 gueltigen, 735 Zeilen, 707 verschiedene Zeiten); weite Begleiter im wirksamen Nenner 12.72 % (2695), brauchbare 18.08 % (weiter als 5 Bogensekunden 10.19 %); Kandidat 6: Kervella 1.43, Brandt chi2 5.526 (P 0.0631)
+Anhang F: 475 assert-Anweisungen in zahlen.py, 2294 Makros
+Anhang F: Makros an 1690 Stellen in main.tex

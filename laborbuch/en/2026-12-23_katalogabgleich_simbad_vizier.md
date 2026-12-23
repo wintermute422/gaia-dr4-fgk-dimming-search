@@ -235,6 +235,12 @@ The closest spectrum lies 1.5 years (candidate 10), 3.4 years (candidate 13),
 and 3.8 years (candidate 6) before the event. The literature can therefore
 neither confirm nor refute the dimmings.
 
+Addendum, 23 December 2026, 13:40 CET: The heading of this section goes too
+far. It holds only for spectra taken from the ground. Gaia's own spectrograph
+(RVS) observed ten of the 13 candidates in the visits of the events (19 valid
+exposures, five for candidate 13). Nobody has looked at these spectra. See the
+[entry on the eleventh round](2026-12-23_elfte_runde_und_anhang_f.md), Section 2.
+
 ### 3.8 The eleven excluded stars (W-5)
 
 The paper had assigned three of the eleven to the stellar group Columba from

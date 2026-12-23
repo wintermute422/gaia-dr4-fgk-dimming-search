@@ -4128,5 +4128,40 @@
   "jref": "",
   "doi": "https://doi.org/10.1051/aas%3A2000169",
   "kommentar": "10 pages, 2 Postscript figures; to be published in A&AS"
+ },
+ "1401.6825": {
+  "titel": "From binaries to multiples I: Data on F and G dwarfs within 67 pc of the Sun",
+  "autoren": [
+   "Tokovinin, Andrei"
+  ],
+  "datum": "2014/01/27",
+  "online": "2014/01/27",
+  "jref": "2014, AJ, 147, 86",
+  "doi": "https://doi.org/10.1088/0004-6256/147/4/86",
+  "kommentar": "Accepted by AJ. 14 pages, 12 figures. Full tables are available at this http URL"
+ },
+ "2109.10912": {
+  "titel": "Stellar and substellar companions from Gaia EDR3 -- Proper motion anomaly and resolved common proper motion pairs",
+  "autoren": [
+   "Kervella, Pierre",
+   "Arenou, Frédéric",
+   "Thévenin, Frédéric"
+  ],
+  "datum": "2021/09/22",
+  "online": "2021/10/28",
+  "jref": "A&A 657, A7 (2022)",
+  "doi": "https://doi.org/10.1051/0004-6361/202142146",
+  "kommentar": "27 pages, 25 figures. Astronomy & Astrophysics, in press. The PMa and CPM catalogs are available for download from this https URL and will be available from the CDS/VizieR service"
+ },
+ "2105.11662": {
+  "titel": "The Hipparcos-Gaia Catalog of Accelerations: Gaia EDR3 Edition",
+  "autoren": [
+   "Brandt, Timothy D."
+  ],
+  "datum": "2021/05/25",
+  "online": "2021/05/25",
+  "jref": "",
+  "doi": "https://doi.org/10.3847/1538-4365/abf93c",
+  "kommentar": "18 pages, 8 figures, 4 tables. ApJS accepted. Catalog available pre-publication at this http URL"
  }
 }

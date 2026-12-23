@@ -3178,6 +3178,71 @@ protokoll.append(f"Katalogabgleich (zehnte Runde): SIMBAD {_kz['simbad_herkunft'
                  + ", ".join(f"{x:+.1f}" for x in _d6) + f" m/s (Fehler {_kf('harps_K06_diff_drs_fehler'):.1f} bis {_kf('harps_K06_diff_fehler'):.1f}); Kandidat 13 Anteil mindestens so aktiver "
                  f"Sterne {_ant[0]:.1f} und {_ant[1]:.1f} %; Abstand der Spektren vom Ereignis " + ", ".join(f"{x:.1f}" for x in _luecke) + " Jahre")
 
+# ----------------------------------------------------------------- Elfte Runde des Gutachters (23.12.2026), X-1 bis X-4, NACHTRAEGLICH
+def _lies_zahlen(datei):
+    return pd.read_csv(f"{ERG}/{datei}", dtype=str, keep_default_na=False).set_index("groesse").wert
+
+
+# X-4: Welche Stufe entfernt die vier Bedeckungsveraenderlichen unter den 18 uebrigen Regel-Sternen? (kandidaten_verdunkelungen.csv)
+_kv = pd.read_csv(f"{ERG}/kandidaten_verdunkelungen.csv").set_index("source_id")
+_rest18 = sorted(set(_kv.index) - set(int(x) for x in pd.read_csv(f"{ERG}/katalogabgleich_kandidaten.csv").source_id))
+assert len(_rest18) == 18
+_vier = {x: _rest18[int(x[1:]) - 1] for x in ("R04", "R11", "R15", "R17")}                      # Zaehlung wie in katalogabgleich.py
+assert [bool(_kv.schritt1_nachbar[_vier[x]]) for x in ("R04", "R11", "R15", "R17")] == [False, False, True, False]
+assert [bool(_kv.schritt2[_vier[x]]) for x in ("R04", "R11", "R15", "R17")] == [True, True, True, False]
+assert _kv.nachbar_abstand[_vier["R15"]] < 5 and _kz["simbad_R15_name"] == "* C Car B"         # C Car B: Nachbar innerhalb von 5 Bogensekunden
+
+# X-1: Aufnahmen des RVS in den Besuchen der Ereignisse (code/rvs_in_ereignissen.py)
+_rz = _lies_zahlen("rvs_in_ereignissen_zahlen.csv")
+assert int(_rz["n_kandidaten"]) == 13 and int(_rz["ereignis_besuche"]) == 28
+assert int(_rz["gueltig_gleich_rv_nb_transits"]) == 13                     # "gueltig" trifft bei allen 13 die Zahl rv_nb_transits des Sternkatalogs
+assert int(_rz["gueltig_doppelt_im_ereignis"]) == 0 == int(_rz["gueltig_doppelt"])           # keine gueltige Aufnahme ist doppelt gezaehlt
+assert int(_rz["im_ereignis_gueltig"]) == 19 and int(_rz["kandidaten_mit_gueltig_im_ereignis"]) == 10 and _rz["kandidaten_ohne"] == "9 10 11"
+assert int(_rz["k13_gueltig"]) == 27 == int(_rz["k13_rv_nb_transits"]) and int(_rz["k13_im_ereignis_gueltig"]) == 5 and int(_rz["k13_tiefster_besuch_gueltig"]) == 4
+assert round(-float(_rz["k13_tiefster_besuch_prozent"])) == int(makros["canddepthmaxround"])   # der tiefste Besuch ist der mit rund 7 %
+assert int(_rz["n_has_epoch_rvs"]) == 13 and int(_rz["n_has_epoch_rv"]) == 13 and _rz["abruf"] == "2026-12-23"
+m("rvsNev", int(_rz["im_ereignis_gueltig"])); m("rvsNevcand", 0, wort(int(_rz["kandidaten_mit_gueltig_im_ereignis"])))
+m("rvsNevthirteen", 0, wort(int(_rz["k13_im_ereignis_gueltig"]))); m("rvsNevthirteendeep", 0, wort(int(_rz["k13_tiefster_besuch_gueltig"])))
+m("rvsNthirteen", int(_rz["k13_gueltig"]))
+
+# X-2: weite Begleiter in der Stichprobe (code/weite_paare_stichprobe.py; Katalog von El-Badry et al. 2021, R < 0.001, bis 20000 au)
+_wz = _lies_zahlen("weite_paare_stichprobe_zahlen.csv")
+assert float(_wz["r_max"]) == 1e-3 and float(_wz["au_max"]) == 20000 and int(_wz["neff_n"]) == NEFF
+assert int(_wz["neff_begleiter"]) == int(_wz["neff_begleiter_weit"])         # im wirksamen Nenner sind alle Begleiter weiter als 5 Bogensekunden entfernt
+_pw_ = int(_wz["neff_begleiter"]) / NEFF
+assert 0.12 < _pw_ < 0.135 and abs(float(_wz["neff_begleiter_p3von13"]) - 0.224) < 0.002 and int(_wz["neff_ohne_begleiter"]) == NEFF - int(_wz["neff_begleiter"])
+m("widepct", 0, f"{100 * _pw_:.1f}"); m("wideexp", 0, f"{13 * _pw_:.1f}"); m("wideprob", 0, f"{float(_wz['neff_begleiter_p3von13']):.2f}")
+m("wideNrest", 0, tz(int(_wz["neff_ohne_begleiter"]))); m("widerate", 0, f"{100 * 10 / int(_wz['neff_ohne_begleiter']):.3f}")
+assert makros["widerate"] == "0.054" and makros["wideexp"] == "1.7"
+
+# X-3: Kandidat 6, Astrometrie (code/kandidat6_astrometrie.py)
+_az = _lies_zahlen("kandidat6_astrometrie_zahlen.csv")
+assert _az["tok_innen_art"] == "a?" and "MK05" in _az["tok_innen_bemerkung"] and "RV=const" in _az["tok_innen_bemerkung"] and _az["wds_vermerk_quelle"].startswith("Tok2014")
+assert "astrometric binary" in _az["wds_vermerk"] and int(_az["kervella_doppelstern"]) == 0 and float(_az["kervella_snr"]) < 2 and float(_az["brandt_p"]) > 0.05
+m("kasixpmasnr", 0, f"{float(_az['kervella_snr']):.1f}"); m("kasixhgcachi", 0, f"{float(_az['brandt_chi2']):.1f}"); m("kasixhgcap", 0, f"{float(_az['brandt_p']):.2f}")
+
+# Y-7: von Hand getippte Messwerte im Text, die sich an den Tabellen pruefen lassen (Anhaenge B und D)
+_sfi = sf.set_index("source_id")
+assert f"{_sfi.phot_g_mean_mag[5296896240321814144]:.2f}" == "9.63" and f"{_sfi.bp_rp[5296896240321814144]:.2f}" == "1.07"      # Kandidat 13 in Anhang D
+assert f"{_sfi.phot_g_mean_mag[4069746980613766144]:.1f}" == "8.5" and f"{_sfi.phot_g_mean_mag[146523294635998208]:.1f}" == "9.7"  # zwei Sterne in Anhang B
+protokoll.append(f"Elfte Runde: RVS im Ereignis {_rz['im_ereignis_gueltig']} gueltige Aufnahmen bei {_rz['kandidaten_mit_gueltig_im_ereignis']} Kandidaten "
+                 f"(von {_rz['rvs_gueltig']} gueltigen, {_rz['rvs_durchgaenge']} Zeilen, {_rz['rvs_verschiedene_zeiten']} verschiedene Zeiten); weite Begleiter im wirksamen Nenner "
+                 f"{100 * _pw_:.2f} % ({_wz['neff_begleiter']}), brauchbare {_wz['brauchbar_begleiter_prozent']} % (weiter als 5 Bogensekunden {_wz['brauchbar_begleiter_weit_prozent']} %); "
+                 f"Kandidat 6: Kervella {_az['kervella_snr']}, Brandt chi2 {_az['brandt_chi2']} (P {_az['brandt_p']})")
+
+# Anhang F nennt "more than 2000" Makros und "more than 400" Pruefbedingungen
+import ast as _ast
+_n_assert = sum(isinstance(_k, _ast.Assert) for _k in _ast.walk(_ast.parse(open(__file__, encoding="utf-8").read())))
+assert _n_assert > 400 and len(makros) > 2000, (_n_assert, len(makros))
+protokoll.append(f"Anhang F: {_n_assert} assert-Anweisungen in zahlen.py, {len(makros)} Makros")
+# Anhang F nennt "used in more than 1500 places": gezaehlt am zuletzt zusammengesetzten main.tex (ohne Kommentare)
+import os as _os, re as _re
+if _os.path.exists("main.tex"):
+    _txt = _re.sub(r"(?<!\\)%.*", "", open("main.tex", encoding="utf-8").read())
+    _n_stellen = sum(1 for _b in _re.findall(r"\\([A-Za-z]+)", _txt) if _b in makros)
+    assert _n_stellen > 1500, _n_stellen
+    protokoll.append(f"Anhang F: Makros an {_n_stellen} Stellen in main.tex")
+
 # ----------------------------------------------------------------- Ausgabe
 with open("numbers.tex", "w") as f:
     f.write("% Erzeugt von zahlen.py aus den Ergebnisdateien. Nicht von Hand aendern.\n")

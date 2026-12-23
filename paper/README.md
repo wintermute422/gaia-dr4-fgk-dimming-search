@@ -111,22 +111,38 @@ reviewer (tenth round) and then with `../code/katalogabgleich.py`
 [English](../laborbuch/en/2026-12-23_katalogabgleich_simbad_vizier.md)). SIMBAD (database as of April 2026) lists no
 candidate as a variable star or as an eclipsing or spectroscopic binary; the four eclipsing binaries it lists among
 the 18 other stars that satisfy the rule had already been removed. Three candidates (6, 11 and 13) have wide
-companions with a common proper motion, and for candidate 6 published radial velocities, the Hipparcos solution and a
-catalogue note point to a closer, unseen companion without establishing it. Published spectra describe candidate 13
+companions with a common proper motion, and for candidate 6 published radial velocities point to a closer, unseen
+companion without establishing it. Published spectra describe candidate 13
 as a very active K dwarf with lithium, which fits the reading of its event as spots and does not test the event
-itself. No published spectrum of candidates 6, 10 and 13 was taken during an event. The counts and limits of the paper
-are unchanged; the new text (Sect. 3.3, 5.4, Appendices A, D and E) and ten new references add a page.
+itself. No published ground-based spectrum of candidates 6, 10 and 13 was taken during an event. The counts and limits
+of the paper are unchanged; the new text (Sect. 3.3, 5.4, Appendices A, D and E) and ten new references add a page.
+
+The eleventh round of the internal review (23 December 2026) read that build and the draft of a new Appendix F. Its
+points were checked with programs of this project and worked in on the same day
+([German](../laborbuch/2026-12-23_elfte_runde_und_anhang_f.md),
+[English](../laborbuch/en/2026-12-23_elfte_runde_und_anhang_f.md)). *Gaia*'s own spectrograph did observe during the
+events: DR4 lists 19 valid RVS exposures in the event visits of ten candidates, five of them for candidate 13
+(`../code/rvs_in_ereignissen.py`). According to the DR4 table of source flags the epoch spectra exist; the data server
+of the archive did not deliver them, and they were not examined. Wide companions are common (12.7% of the stars of the
+effective sample have one in the catalogue of El-Badry et al. 2021, so that three among 13 candidates are not unusual;
+`../code/weite_paare_stichprobe.py`). For candidate 6 the astrometry adds nothing secure to the radial velocities: the
+catalogue note goes back to the Hipparcos acceleration solution, and the proper motions of Hipparcos and *Gaia* show
+no significant anomaly (`../code/kandidat6_astrometrie.py`). The new Appendix F, "Use of generative AI and validation
+of the results", says which steps were taken to test the results, how far each of them reaches, and what they do not
+replace. No count or limit of the paper changed; three references were added.
 
 | File | Content |
 |---|---|
-| `main.tex` | The complete source of the text. It contains no hand-typed result: every number is a macro from `numbers.tex`, and the larger tables are read from `tab/`. |
-| `main.pdf` | The built draft (29 pages: 15 of main text with references, 14 of appendices). This exceeds the limit of A&A (12 + 8); the text has not been shortened to fit, because the choice of journal is open. |
+| `main.tex` | The complete source of the text. Most measured numbers are macros from `numbers.tex`, and the larger tables are read from `tab/`. A few measured values in the appendices and in the account of the trial runs are typed by hand (Appendix F of the paper says so); some of them are covered by checks in `zahlen.py`. |
+| `main.pdf` | The built draft in the layout of A&A (31 pages: 15 of main text with references, 16 of appendices). A&A is no longer the intended journal, so its page limit (12 + 8) does not apply and the text has not been shortened. The version meant for arXiv is `main_arxiv.pdf`. |
+| `main_arxiv.pdf`, `arxiv/` | The same paper in the style of the Open Journal of Astrophysics (31 pages) and the source package it is compiled from (`ms.tex`, `numbers.tex`, `openjournal.cls`, `tab/`, `abb/`); see "The version for arXiv" below. Not uploaded anywhere. |
+| `arxiv_pruefung.txt` | Report of `arxiv_fassung.py` and `baue_arxiv.sh`: comparison of the wording and of the numbers of the two versions, errors and warnings of the build. |
 | `numbers.tex`, `tab/` | Written by `zahlen.py` from the files in `../ergebnisse/` (including `../ergebnisse/gutachten/`, the calculations made for the revision) and `../daten/`. Do not edit by hand. |
 | `zahlen.log` | The same numbers as a plain list, one macro per line. |
 | `abb/` | Figures, drawn by `abbildungen.py` (`fleckenfarbe.py` is the black-body estimate for starspots used by `zahlen.py` and in one of the figures). |
-| `refs.bib` | Written by `quellen/baue_bib.py`: 99 entries, of which the paper cites 93. |
+| `refs.bib` | Written by `quellen/baue_bib.py`: 102 entries, of which the paper cites 96. |
 | `quellenpruefung.md` | For each reference: how it was checked against the original, and which entries are cited (in German). |
-| `quellen/` | How the references were checked. `hole_arxiv.py` fetched the arXiv record of each paper (`ids.txt`, `ids_gutachten.txt` for those added in the revision, `ids_unruhige.txt` for the seven added with the vetting of the eleven excluded stars, and `ids_zehn.txt` for the eight added with the catalogue cross-match of 23 December 2026; `arxiv_angaben.json`); `bib_abgleich.py` looked the same papers up in the reference lists of other papers; `bib_belege.py` wrote `bib_belege.csv`, which names every such entry for the 36 references checked in that way. Rows marked "nein" there cite the preprint or, for Ricker et al., the 2014 conference version of the same paper. |
+| `quellen/` | How the references were checked. `hole_arxiv.py` fetched the arXiv record of each paper (`ids.txt`, `ids_gutachten.txt` for those added in the revision, `ids_unruhige.txt` for the seven added with the vetting of the eleven excluded stars, `ids_zehn.txt` for the eight added with the catalogue cross-match of 23 December 2026, and `ids_elf.txt` for the three added in the eleventh round; `arxiv_angaben.json`); `bib_abgleich.py` looked the same papers up in the reference lists of other papers; `bib_belege.py` wrote `bib_belege.csv`, which names every such entry for the 36 references checked in that way. Rows marked "nein" there cite the preprint or, for Ricker et al., the 2014 conference version of the same paper. |
 | `baue.sh` | Builds the PDF (pdflatex, bibtex, pdflatex twice). |
 | `abstract_woerter.py` | Counts the words of the abstract: 298. The journal class counts about two more and allows 300. |
 | `arxiv_fassung.py`, `baue_arxiv.sh` | Convert `main.tex` into the version for arXiv and the Open Journal of Astrophysics (class `openjournal.cls`) and compile it in an empty folder; see "The version for arXiv" below. |
@@ -159,14 +175,14 @@ structure become one paragraph without the labels), acknowledgements, the start 
 reference list (the content of `main.bbl` is inserted). All comments are removed, because arXiv publishes the source, and
 tables wider than the column are scaled down to its width (by at most 5%). The wording is not touched. `baue_arxiv.sh`
 compiles the result in an empty folder that holds only the files of the package and compares the two versions:
-checked on the build of 23 December 2026, 11:59 CET, the new version has 29 pages, the words of the source differ in five
+checked on the build of 23 December 2026, 13:33 CET, the new version has 31 pages, the words of the source differ in five
 places that belong to the layout ("Received", "accepted", the "1" at the author's name, and the "pc" of the title are
-gone, the heading "Acknowledgements" is added), and the text of the two PDFs contains the same 1,930 decimal numbers.
-The package itself (`arxiv/`, `main_arxiv.pdf`) will be added with the next build of the paper. Nothing has been
+gone, the heading "Acknowledgements" is added), and the text of the two PDFs contains the same 1,947 decimal numbers.
+The package is in `arxiv/`, the compiled version is `main_arxiv.pdf`. Nothing has been
 uploaded or submitted. Lab notebook: [German](../laborbuch/2026-12-23_arxiv_fassung_und_anhang_zur_pruefung.md),
 [English](../laborbuch/en/2026-12-23_arxiv_fassung_und_anhang_zur_pruefung.md).
 
-`zahlen.py` contains about 440 consistency checks and stops with an error if one of them fails, for example if a
+`zahlen.py` contains about 470 consistency checks and stops with an error if one of them fails, for example if a
 number quoted in a sentence no longer agrees with the table it comes from.
 
 `zahlen.py` and `abbildungen.py` need the light curves of the stars that satisfy the search rule
@@ -194,6 +210,14 @@ archive. On 23 December 2026 no SIMBAD mirror answered from the machine on which
 the SIMBAD answers that the program of the internal reviewer had saved on the same morning (database as of April
 2026; `../daten/katalogabgleich/simbad_gutachter/`, also not in the archive), and it says so in its log. A rerun
 with `--abruf` asks SIMBAD itself and may therefore meet a newer state of the database.
+
+The numbers of the eleventh round (23 December 2026) come from three files. `../ergebnisse/rvs_in_ereignissen_zahlen.csv`
+is written by `../code/rvs_in_ereignissen.py`, which needs the light curves and asks the *Gaia* archive for the table
+of RVS transits of the 13 candidates. `../ergebnisse/weite_paare_stichprobe_zahlen.csv` is written by
+`../code/weite_paare_stichprobe.py`, which fetches the pairs of El-Badry et al. (2021) with a parallax above 9.5 mas
+from VizieR. `../ergebnisse/kandidat6_astrometrie_zahlen.csv` is written by `../code/kandidat6_astrometrie.py` from
+three catalogues at VizieR. The stored answers are in `../daten/katalogabgleich/` and, like the others there, not in
+the archive.
 
 Three further inputs were added on the night of 22 December 2026. `../ergebnisse/unruhige/durchgaenge_3224_zahlen.csv`
 (written by `../code/unruhige_durchgaenge_3224.py`) holds the single transits of the deep visits of the eleven
