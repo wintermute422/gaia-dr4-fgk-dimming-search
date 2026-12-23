@@ -281,3 +281,127 @@ names the uncertainty.
 - `daten/neowise13/blenden_*.csv`: the fetches (not in the archive).
 - `paper/main.pdf`, `paper/zahlen.py`, `paper/README.md`.
 - `gutachten/antwort_auf_gutachten.md`, Section 16 (not in the archive).
+
+
+## Addendum of 23 December 2026, 05:51 CET
+
+The reviewer has checked the build of 04:35 (eighth re-check, report of
+23 December 2026, 05:29 CET). They find no wrong number and obtain all fixed
+new numbers equal to three digits. This addendum closes Section 5 and
+corrects three printed digits and one ambiguous sentence. Everything here is
+post hoc.
+
+### The discrepancy of Section 5 is resolved
+
+It was due neither to my program nor to the procedure. The reviewer read
+Part 7 of my program, obtained the measured differences equal to four digits,
+and recomputed with 1.2 million, 1.0 million and 200,000 draws for the three
+divisions. Their 13.2% for the division per visit came from only 1000 draws
+and was, by their count, an outlier (that high in 4 of 1000 blocks of 1000
+draws each). In addition they had counted the absolute value about the mean
+of the draws and not about zero. They now count as I do.
+
+I recomputed the second part: counted about the mean, I obtain 10.1% instead
+of 9.7% in the division per visit, that is 0.4 percentage points more (in
+Section 5 I had estimated at most 0.7). I did not recompute the outlier
+itself. The order of magnitude fits: a fraction of 10% from 1000 draws has a
+random error of just under one percentage point, and 13.2% lies a good three
+such errors above 10.1%.
+
+### The random error of my fractions
+
+A fraction p from n draws varies from run to run by sqrt(p (1 - p) / n). The
+table of Section 2.3 lacked this. I add it here, together with the large runs
+of the reviewer and a cross-check of my own with 100,000 draws per division
+and other seeds (a throwaway run with the same part of the program, not in
+the archive). Fraction of the random selections in which the difference
+between the two parts is, in absolute value, at least as large as measured,
+in percent:
+
+| Division | Quantity | 20,000 draws (program) | 100,000 draws (cross-check) | Reviewer (large runs) |
+|---|---|---|---|---|
+| median of all exposures | candidate | 0.48 ± 0.05 | 0.43 ± 0.02 | 0.442 ± 0.006 |
+| median of all exposures | sum | 0.32 ± 0.04 | 0.36 ± 0.02 | 0.395 ± 0.006 |
+| median of each visit | candidate | 9.28 ± 0.21 | 9.66 ± 0.09 | 9.62 ± 0.03 |
+| median of each visit | sum | 15.82 ± 0.26 | 16.18 ± 0.12 | 16.04 ± 0.04 |
+| without chi-square above 10 | candidate | 2.00 ± 0.10 | 2.01 ± 0.04 | 2.04 ± 0.03 |
+| without chi-square above 10 | sum | 2.33 ± 0.11 | 2.22 ± 0.05 | 2.19 ± 0.03 |
+
+Counted in the measured direction only (the more poorly fitted part fainter):
+with 20,000 draws 0.38 ± 0.04, 4.70 ± 0.15 and 1.29 ± 0.08% for the candidate
+and 0.19 ± 0.03, 7.85 ± 0.19 and 1.06 ± 0.07% for the sum; in the cross-check
+0.33 ± 0.02, 5.06 ± 0.07 and 1.25 ± 0.04% and 0.17 ± 0.01, 8.06 ± 0.09 and
+0.98 ± 0.03%; for the reviewer 0.34, 5.08 and 1.26% and 0.19, 8.03 and
+0.99%.
+
+The cross-check and the large runs agree: all twelve fractions lie at most
+about two random errors of the cross-check apart. My twelve values from 20,000
+draws lie up to 2.5 random errors from the large runs, farthest the one-sided
+fraction of the candidate in the division per visit (4.70 against 5.08%).
+For twelve numbers that are not independent of one another this is
+unremarkable. It does show, however, how far a single run can be off.
+
+### Three printed digits were not fixed (U-1)
+
+The paper gave 0.5%, 9% and 2% for the candidate and 0.3%, 16% and 2% for
+the sum. By the large runs it would be 0.4%, 10% and 2% and 0.4%, 16% and
+2%. The five blocks of 20,000 draws each of my cross-check show it directly:
+for the candidate in the division per visit they give 9.68, 9.47, 9.52, 9.90
+and 9.72%, rounded to whole percent thus once 9 and four times 10. In
+Section 7 I had written myself that one must draw often enough for the
+printed digit to be fixed, and did not keep to it for three of the six
+numbers. More draws alone hardly help for the first number, because the
+value lies close to the rounding boundary 0.45.
+
+The paper therefore now gives the fractions coarsely (Appendix D,
+paragraph (ii)): "occurs in fewer than 1%, about 10%, and about 2% of the
+cases for the three divisions (fewer than 1%, about 16%, and about 2% for the
+sum)". The numbers program `paper/zahlen.py` stops if one of these statements
+does not hold by three random errors, and likewise checks that the fraction
+lies below 5% in two of the three divisions and above it in the division per
+visit. The program `code/kandidat13_w2_blenden.py` now prints the random
+error as well (twelve new quantities `zufall_*_fehler`; all previous
+quantities are unchanged, because the seed is fixed). The statement of the
+paper does not change: in two of the three divisions the dependence on the
+quality of the fit is unlikely to be chance, in the third it is
+unremarkable.
+
+### An ambiguous sentence (U-2)
+
+Section 4.2 read: "It is smaller in the better-fitted half of the exposures
+than in the other, and there the summed light of the pair shows no
+significant deficit". "There" could also mean the more poorly fitted half,
+and there the sum shows 1.2 to 1.3%. It now reads: "In the better-fitted
+half of the exposures it is smaller than in the other and the summed light
+of the pair shows no significant deficit". The ambiguity had arisen when I
+shortened the paragraph for the page break (Section 3).
+
+### Same season (a hint of the reviewer, not a demand)
+
+Appendix D gave the reading "same season" as 1.7 ± 0.4%, whereas the list of
+the twelve readings carries it with the larger error 0.45. The sentence
+stands before the convention that the larger error applies in each case, so
+it was not wrong, but inconsistent. I added the distance from zero for all
+four error estimates of Section 2.4: "(3.7--4.4σ, depending on how the
+scatter of the reference visits is estimated)". The computed values are 3.79
+to 4.39; the lower end is rounded down.
+
+### Lessons
+
+- Whether a number from random draws is fixed is decided by its random error
+  relative to the distance from the nearest rounding boundary, not by the
+  number of draws alone. Always print the random error. If it does not fix
+  the last digit, write more coarsely.
+- A lesson of my own is only kept once a check enforces it. The new
+  condition in the numbers program does that for these fractions.
+- A sentence that I shorten for the page break must be read once more for
+  its references afterwards.
+
+### State and files
+
+Build of 23 December 2026, 05:38 CET: 28 pages (14 of main text with
+references, 14 of appendices), abstract 298 words, no warning. Changed:
+`paper/main.pdf` and its sources, `paper/zahlen.py`, `paper/README.md`,
+`code/kandidat13_w2_blenden.py`, `ergebnisse/kandidat13_w2_blenden_zahlen.csv`
+and `ergebnisse/kandidat13_w2_blenden.log`. Answer to the review:
+`gutachten/antwort_auf_gutachten.md`, Section 17 (not in the archive).

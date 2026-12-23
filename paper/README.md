@@ -95,9 +95,11 @@ same passage ([German](../laborbuch/2026-12-23_siebte_nachpruefung_trennlinie_un
 better-fitted half depend on the exact dividing line: moved by a few percentiles, it gives 0.8 to 1.4% for the
 candidate and 0.2 to 0.4% for the summed light, so that the lower end of the range of twelve readings is not a
 bound. Against 20,000 random selections of the same number of exposures per visit, a difference between the better
-and the more poorly fitted part as large as observed occurs in 0.5%, 9%, and 2% of the cases for the three
-divisions; in two of them the dependence of the deficit on the fit quality is therefore unlikely to be chance. The
-verdict of the paper is unchanged.
+and the more poorly fitted part as large as observed occurs in fewer than 1%, about 10%, and about 2% of the cases
+for the three divisions; in two of them the dependence of the deficit on the fit quality is therefore unlikely to be
+chance. (An eighth re-check with 200,000 to 1.2 million draws per division confirmed these fractions; they are given
+this coarsely because the last digit of a fraction from 20,000 draws depends on the seed.) The verdict of the paper
+is unchanged.
 
 | File | Content |
 |---|---|
@@ -167,8 +169,9 @@ comparison stars once more, with the columns of the apertures and of the image q
 (`../daten/neowise13/blenden_*.csv`, not in the archive; the option `--abruf` fetches them again from IRSA, which
 takes about eight minutes). Since the seventh re-check the same program also writes
 `../ergebnisse/kandidat13_w2_blenden_trennlinie.csv` (the better-fitted part for dividing lines between the 35th and
-the 65th percentile of the fit quality) and draws 20,000 random selections per division with a fixed seed; a run
-without `--abruf` takes about four minutes.
+the 65th percentile of the fit quality) and draws 20,000 random selections per division with a fixed seed; it
+prints each fraction with its random error, and `zahlen.py` checks that the coarse fractions quoted in the paper hold
+by three such errors. A run without `--abruf` takes about four minutes.
 
 The A&A class files (`aa.cls`, `aa.bst`, `linenoaa.sty`; version 9.4 of 27 November 2025) are copyrighted by
 EDP Sciences and therefore not included here. They are part of the LaTeX macro package on the A&A author pages

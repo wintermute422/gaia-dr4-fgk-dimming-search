@@ -725,7 +725,10 @@ if __name__ == "__main__":
         f"{'Bezugsbesuch' if ist_bezug else 'frueher Besuch'}) gibt der besser angepasste Teil {e_mehr['k']:.2f} +- {e_mehr['k_fehler']:.2f} % statt "
         f"{ZAHLEN['chi_ohne10_gut_k_mittel']:.2f} % (Summe {e_mehr['s']:.2f} statt {ZAHLEN['chi_ohne10_gut_s_mittel']:.2f} %)")
 
-    # (e) Massstab: in jedem Besuch gleich viele Aufnahmen zufaellig statt nach dem Chi-Quadrat gewaehlt
+    # (e) Massstab: in jedem Besuch gleich viele Aufnahmen zufaellig statt nach dem Chi-Quadrat gewaehlt.
+    #     Jeder Anteil p aus n Ziehungen hat den Zufallsfehler sqrt(p (1 - p) / n); er wird mit ausgegeben, weil die letzte
+    #     Stelle eines Anteils sonst vom Startwert abhaengt (achte Nachpruefung des Gutachters, U-1).
+    zufallsfehler = lambda p: float(np.sqrt(p * (1 - p) / ZIEHUNGEN))
     rng = np.random.default_rng(SAAT)
     for art, (g_, s_) in masken.items():
         topf = g_ | s_
@@ -746,15 +749,19 @@ if __name__ == "__main__":
             u = np.array(unt[w])
             ZAHLEN.update({f"zufall_{art}_{w}_gemessen": gemessen[w], f"zufall_{art}_{w}_mittel": float(np.nanmean(u)), f"zufall_{art}_{w}_streu": float(np.nanstd(u)),
                            f"zufall_{art}_{w}_einseitig": float(np.mean(u >= gemessen[w])), f"zufall_{art}_{w}_beidseitig": float(np.mean(np.abs(u) >= abs(gemessen[w])))})
+            for seite in ("einseitig", "beidseitig"):
+                ZAHLEN[f"zufall_{art}_{w}_{seite}_fehler"] = zufallsfehler(ZAHLEN[f"zufall_{art}_{w}_{seite}"])
         for w, gut_ in (("k", gut_k), ("s", gut_s)):
             gz = np.array(gut_zufall[w])
             ZAHLEN.update({f"zufall_{art}_gut_{w}_mittel": float(np.nanmean(gz)), f"zufall_{art}_gut_{w}_streu": float(np.nanstd(gz)),
                            f"zufall_{art}_gut_{w}_so_klein": float(np.mean(gz <= ZAHLEN[f"{gut_[art]}_mittel"]))})
         sag(f"  Teilung {art}, {ZIEHUNGEN} zufaellige Auswahlen gleicher Zahl je Besuch: Unterschied schlechter minus besser Kandidat "
             f"{gemessen['k']:+.2f} % (zufaellig {ZAHLEN[f'zufall_{art}_k_mittel']:+.2f} +- {ZAHLEN[f'zufall_{art}_k_streu']:.2f}; so gross in "
-            f"{100 * ZAHLEN[f'zufall_{art}_k_einseitig']:.1f} %, dem Betrag nach in {100 * ZAHLEN[f'zufall_{art}_k_beidseitig']:.1f} %); Summe "
+            f"{100 * ZAHLEN[f'zufall_{art}_k_einseitig']:.2f} +- {100 * ZAHLEN[f'zufall_{art}_k_einseitig_fehler']:.2f} %, dem Betrag nach in "
+            f"{100 * ZAHLEN[f'zufall_{art}_k_beidseitig']:.2f} +- {100 * ZAHLEN[f'zufall_{art}_k_beidseitig_fehler']:.2f} %); Summe "
             f"{gemessen['s']:+.2f} % ({ZAHLEN[f'zufall_{art}_s_mittel']:+.2f} +- {ZAHLEN[f'zufall_{art}_s_streu']:.2f}; "
-            f"{100 * ZAHLEN[f'zufall_{art}_s_einseitig']:.1f} %, {100 * ZAHLEN[f'zufall_{art}_s_beidseitig']:.1f} %); Summe im besseren Teil "
+            f"{100 * ZAHLEN[f'zufall_{art}_s_einseitig']:.2f} +- {100 * ZAHLEN[f'zufall_{art}_s_einseitig_fehler']:.2f} %, "
+            f"{100 * ZAHLEN[f'zufall_{art}_s_beidseitig']:.2f} +- {100 * ZAHLEN[f'zufall_{art}_s_beidseitig_fehler']:.2f} %); Summe im besseren Teil "
             f"{ZAHLEN[f'{gut_s[art]}_mittel']:+.2f} % (zufaellig {ZAHLEN[f'zufall_{art}_gut_s_mittel']:+.2f} +- {ZAHLEN[f'zufall_{art}_gut_s_streu']:.2f}; "
             f"so klein in {100 * ZAHLEN[f'zufall_{art}_gut_s_so_klein']:.2f} %); Kandidat im besseren Teil {ZAHLEN[f'{gut_k[art]}_mittel']:+.2f} % "
             f"(zufaellig {ZAHLEN[f'zufall_{art}_gut_k_mittel']:+.2f} +- {ZAHLEN[f'zufall_{art}_gut_k_streu']:.2f}; so klein in "

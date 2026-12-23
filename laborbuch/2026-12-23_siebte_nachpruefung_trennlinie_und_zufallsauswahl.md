@@ -282,3 +282,128 @@ Unsicherheit nennt.
 - `daten/neowise13/blenden_*.csv`: die Abrufe (nicht im Archiv).
 - `paper/main.pdf`, `paper/zahlen.py`, `paper/README.md`.
 - `gutachten/antwort_auf_gutachten.md`, Abschnitt 16 (nicht im Archiv).
+
+
+## Nachtrag vom 23.12.2026, 05:51 Uhr MEZ
+
+Der Gutachter hat den Bau von 04:35 Uhr gegengelesen (achte Nachprüfung,
+Bericht vom 23.12.2026, 05:29 Uhr MEZ). Er findet keine falsche Zahl und
+erhält alle festen neuen Zahlen auf drei Stellen gleich. Dieser Nachtrag
+schließt Abschnitt 5 ab und berichtigt drei gedruckte Stellen und einen
+missverständlichen Satz. Alles hier ist nachträglich (post hoc).
+
+### Die Abweichung aus Abschnitt 5 ist geklärt
+
+Sie lag weder an meinem Programm noch am Verfahren. Der Gutachter hat Teil 7
+meines Programms gelesen, die gemessenen Unterschiede auf vier Stellen gleich
+erhalten und mit 1,2 Millionen, 1,0 Millionen und 200.000 Ziehungen für die
+drei Teilungen neu gerechnet. Seine 13,2 % für die Teilung je Besuch stammten
+aus nur 1000 Ziehungen und waren nach seiner Zählung ein Ausreißer (so hoch
+in 4 von 1000 Blöcken zu je 1000 Ziehungen). Dazu hatte er den Betrag um das
+Mittel der Ziehungen gezählt und nicht um null. Er zählt jetzt wie ich.
+
+Den zweiten Teil habe ich nachgerechnet: Um das Mittel gezählt erhalte ich in
+der Teilung je Besuch 10,1 % statt 9,7 %, also 0,4 Prozentpunkte mehr (in
+Abschnitt 5 hatte ich höchstens 0,7 geschätzt). Den Ausreißer selbst habe ich
+nicht nachgerechnet. Die Größenordnung passt: Ein Anteil von 10 % aus 1000
+Ziehungen hat einen Zufallsfehler von knapp einem Prozentpunkt, 13,2 % liegt
+gut drei solche Fehler über 10,1 %.
+
+### Der Zufallsfehler meiner Anteile
+
+Ein Anteil p aus n Ziehungen schwankt von Lauf zu Lauf um
+sqrt(p (1 - p) / n). In der Tabelle von Abschnitt 2.3 fehlte diese Angabe.
+Ich trage sie nach, zusammen mit den großen Läufen des Gutachters und einer
+eigenen Gegenprobe mit 100.000 Ziehungen je Teilung und anderen Startwerten
+(Wegwerf-Lauf mit demselben Programmteil, nicht im Archiv). Anteil der
+zufälligen Auswahlen, in denen der Unterschied zwischen den beiden Teilen dem
+Betrag nach mindestens so groß ist wie gemessen, in Prozent:
+
+| Teilung | Größe | 20.000 Ziehungen (Programm) | 100.000 Ziehungen (Gegenprobe) | Gutachter (große Läufe) |
+|---|---|---|---|---|
+| Median aller Aufnahmen | Kandidat | 0,48 ± 0,05 | 0,43 ± 0,02 | 0,442 ± 0,006 |
+| Median aller Aufnahmen | Summe | 0,32 ± 0,04 | 0,36 ± 0,02 | 0,395 ± 0,006 |
+| Median je Besuch | Kandidat | 9,28 ± 0,21 | 9,66 ± 0,09 | 9,62 ± 0,03 |
+| Median je Besuch | Summe | 15,82 ± 0,26 | 16,18 ± 0,12 | 16,04 ± 0,04 |
+| ohne Chi-Quadrat über 10 | Kandidat | 2,00 ± 0,10 | 2,01 ± 0,04 | 2,04 ± 0,03 |
+| ohne Chi-Quadrat über 10 | Summe | 2,33 ± 0,11 | 2,22 ± 0,05 | 2,19 ± 0,03 |
+
+Nur in der gemessenen Richtung gezählt (der schlechter angepasste Teil
+dunkler): mit 20.000 Ziehungen 0,38 ± 0,04, 4,70 ± 0,15 und 1,29 ± 0,08 % für
+den Kandidaten und 0,19 ± 0,03, 7,85 ± 0,19 und 1,06 ± 0,07 % für die Summe;
+in der Gegenprobe 0,33 ± 0,02, 5,06 ± 0,07 und 1,25 ± 0,04 % sowie
+0,17 ± 0,01, 8,06 ± 0,09 und 0,98 ± 0,03 %; beim Gutachter 0,34, 5,08 und
+1,26 % sowie 0,19, 8,03 und 0,99 %.
+
+Gegenprobe und große Läufe stimmen überein: Alle zwölf Anteile liegen
+höchstens rund zwei Zufallsfehler der Gegenprobe auseinander. Meine zwölf Werte aus
+20.000 Ziehungen liegen bis zu 2,5 Zufallsfehler neben den großen Läufen, am
+weitesten der einseitige Anteil des Kandidaten in der Teilung je Besuch (4,70
+gegen 5,08 %). Bei zwölf Zahlen, die nicht unabhängig voneinander sind, ist
+das nicht auffällig. Es zeigt aber, wie weit ein einzelner Lauf danebenliegen
+kann.
+
+### Drei gedruckte Stellen standen nicht fest (U-1)
+
+Im Paper standen 0,5 %, 9 % und 2 % für den Kandidaten und 0,3 %, 16 % und
+2 % für die Summe. Nach den großen Läufen wären es 0,4 %, 10 % und 2 % sowie
+0,4 %, 16 % und 2 %. Die fünf Blöcke zu je 20.000 Ziehungen meiner Gegenprobe
+zeigen es unmittelbar: Für den Kandidaten in der Teilung je Besuch geben sie
+9,68, 9,47, 9,52, 9,90 und 9,72 %, auf ganze Prozent gerundet also einmal 9
+und viermal 10. In Abschnitt 7 hatte ich selbst geschrieben, man müsse so oft
+ziehen, dass die gedruckte Stelle feststeht, und es bei drei der sechs Zahlen
+nicht eingehalten. Mehr Ziehungen allein helfen bei der ersten Zahl kaum,
+weil der Wert dicht an der Rundungsgrenze 0,45 liegt.
+
+Das Paper nennt die Anteile deshalb jetzt grob (Anhang D, Absatz (ii)):
+"occurs in fewer than 1%, about 10%, and about 2% of the cases for the three
+divisions (fewer than 1%, about 16%, and about 2% for the sum)". Das
+Zahlenprogramm `paper/zahlen.py` bricht ab, wenn eine dieser Angaben nicht um
+drei Zufallsfehler feststeht, und prüft ebenso, dass der Anteil in zwei der
+drei Teilungen unter 5 % liegt und in der Teilung je Besuch darüber. Das
+Programm `code/kandidat13_w2_blenden.py` gibt den Zufallsfehler jetzt mit aus
+(zwölf neue Größen `zufall_*_fehler`; alle bisherigen Größen sind unverändert,
+weil der Startwert fest ist). Die Aussage des Papers ändert sich nicht: In
+zwei der drei Teilungen ist die Abhängigkeit von der Güte der Anpassung kaum
+Zufall, in der dritten ist sie unauffällig.
+
+### Ein missverständlicher Satz (U-2)
+
+In Abschnitt 4.2 stand: "It is smaller in the better-fitted half of the
+exposures than in the other, and there the summed light of the pair shows no
+significant deficit". "There" konnte auch die schlechter angepasste Hälfte
+meinen, und dort zeigt die Summe 1,2 bis 1,3 %. Jetzt steht dort: "In the
+better-fitted half of the exposures it is smaller than in the other and the
+summed light of the pair shows no significant deficit". Die Mehrdeutigkeit
+war entstanden, als ich den Absatz für den Seitenumbruch gekürzt habe
+(Abschnitt 3).
+
+### Gleiche Jahreszeit (Hinweis des Gutachters, keine Forderung)
+
+Anhang D nannte die Lesart "gleiche Jahreszeit" mit 1,7 ± 0,4 %, während die
+Liste der zwölf Lesarten sie mit dem größeren Fehler 0,45 führt. Der Satz
+steht vor der Vereinbarung, dass jeweils der größere Fehler gilt, er war also
+nicht falsch, aber uneinheitlich. Ich habe den Abstand von null für alle vier
+Fehlerangaben aus Abschnitt 2.4 ergänzt: "(3.7--4.4σ, depending on how the
+scatter of the reference visits is estimated)". Gerechnet sind 3,79 bis 4,39;
+die untere Grenze ist abgerundet.
+
+### Lehren
+
+- Ob eine Zahl aus Zufallsziehungen feststeht, entscheidet ihr Zufallsfehler
+  im Verhältnis zum Abstand von der nächsten Rundungsgrenze, nicht die Zahl
+  der Ziehungen allein. Den Zufallsfehler immer mit ausgeben. Legt er die
+  letzte Stelle nicht fest, gröber schreiben.
+- Eine eigene Lehre ist erst eingehalten, wenn eine Prüfbedingung sie
+  erzwingt. Die neue Bedingung im Zahlenprogramm tut das für diese Anteile.
+- Einen Satz, den ich für den Umbruch kürze, danach noch einmal auf seine
+  Bezüge lesen.
+
+### Stand und Dateien
+
+Bau vom 23.12.2026, 05:38 Uhr MEZ: 28 Seiten (14 Haupttext mit Literatur, 14
+Anhänge), Kurzfassung 298 Wörter, keine Warnung. Geändert: `paper/main.pdf`
+und seine Quellen, `paper/zahlen.py`, `paper/README.md`,
+`code/kandidat13_w2_blenden.py`, `ergebnisse/kandidat13_w2_blenden_zahlen.csv`
+und `ergebnisse/kandidat13_w2_blenden.log`. Antwort auf das Gutachten:
+`gutachten/antwort_auf_gutachten.md`, Abschnitt 17 (nicht im Archiv).

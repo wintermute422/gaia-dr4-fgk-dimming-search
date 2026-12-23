@@ -2257,14 +2257,16 @@ xslinemin                    0.79
 xslineminerr                 0.45
 xsoneexp                     1.46
 xsrandN                      20\,000
-xsrandone                    0.5
-xsrandsumone                 0.3
-xsrandtwo                    9
+xsrandone                    1
+xsrandsumone                 1
+xsrandtwo                    10
 xsrandsumtwo                 16
 xsrandthree                  2
 xsrandsumthree               2
+xsseassiglo                  3.7
+xsseassighi                  4.4
 xsqdefone                    1.3
 xsqdeferrordone              0.7
-Siebte Nachpruefung: Summe im besser angepassten Teil alle 0.18 +- 0.33 (erwartet 0.60); besuch 0.66 +- 0.41 (erwartet 0.51); ohne10 0.33 +- 0.34 (erwartet 0.52); Begleiter alle -0.14 +- 0.42; besuch -0.14 +- 0.43; ohne10 +0.12 +- 0.45; gleiche Jahreszeit Kandidat 1.71 +- 0.45, Summe 0.91 +- 0.26; zufaellige Auswahlen, beidseitig (Kandidat/Summe): alle 0.48/0.32 %; besuch 9.28/15.82 %; ohne10 2.00/2.33 %
+Siebte Nachpruefung: Summe im besser angepassten Teil alle 0.18 +- 0.33 (erwartet 0.60); besuch 0.66 +- 0.41 (erwartet 0.51); ohne10 0.33 +- 0.34 (erwartet 0.52); Begleiter alle -0.14 +- 0.42; besuch -0.14 +- 0.43; ohne10 +0.12 +- 0.45; gleiche Jahreszeit Kandidat 1.71 +- 0.45, Summe 0.91 +- 0.26; zufaellige Auswahlen, beidseitig (Kandidat/Summe): alle 0.48 +- 0.05 / 0.32 +- 0.04 %; besuch 9.28 +- 0.21 / 15.82 +- 0.26 %; ohne10 2.00 +- 0.10 / 2.33 +- 0.11 % (20000 Ziehungen); gleiche Jahreszeit, Abstand von null mit vier Fehlerangaben: 3.79 bis 4.39
 Lesarten Kandidat 13 gegen Vergleichssterne (Wert, groesserer Fehler, Abstand): alle 1.72 +- 0.45 (3.82); jahreszeit 1.71 +- 0.45 (3.79); gerade 1.26 +- 0.56 (2.23); beste 1.32 +- 0.67 (1.99); beste_gerade 1.43 +- 0.87 (1.65); gut_alle 1.31 +- 0.52 (2.54); gut_besuch 1.10 +- 0.39 (2.84); gleiches_chi 1.47 +- 0.42 (3.55); ohne5 1.69 +- 0.40 (4.19); ohne10 1.80 +- 0.41 (4.39); ohne20 1.73 +- 0.45 (3.85); ohne10_gut 1.13 +- 0.51 (2.22)
 Lesarten Summe Kandidat + Begleiter: alle 0.90 +- 0.27 (3.38); gerade 1.05 +- 0.33 (3.20); beste 0.86 +- 0.39 (2.24); beste_gerade 1.05 +- 0.49 (2.12); gut_alle 0.18 +- 0.33 (0.56); gleiches_chi 0.59 +- 0.38 (1.53); ohne5 1.00 +- 0.24 (4.14); ohne10 0.99 +- 0.27 (3.71); ohne20 0.89 +- 0.27 (3.32); ohne10_gut 0.33 +- 0.34 (0.97); jahreszeit 0.91 +- 0.26 (3.43); gut_besuch 0.66 +- 0.41 (1.61)

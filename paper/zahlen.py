@@ -3040,21 +3040,41 @@ assert _bz.linie_eng_k_alle_sigma_min >= float(makros["xsrangesiglo"])          
 assert abs(_bz.linie_weit_k_alle_min - _bz.linie_eng_k_alle_min) < 1e-9           # auch zwischen dem 35. und 65. Hundertstel nicht kleiner
 m("xsoneexp", 0, f"{_bz.chi_ohne10_eine_mehr_k:.2f}"); assert _bz.chi_ohne10_eine_mehr_bezug == 1
 # T-3: gegen zufaellig gewaehlte Aufnahmen gleicher Zahl je Besuch
-def _anteil(p):
-    p = 100 * float(p)
-    return f"{p:.1f}" if p < 0.95 else f"{p:.0f}"
+# Achte Nachpruefung (23.12.2026), U-1: Ein Anteil p aus n Ziehungen hat den Zufallsfehler sqrt(p (1 - p) / n). Gedruckt wird
+# deshalb grob ("fewer than 1%", "about 10%"), und jede grobe Angabe muss um drei Zufallsfehler feststehen.
 m("xsrandN", 0, tz(_bz.zufall_ziehungen))
-for _a, _n in (("alle", "one"), ("besuch", "two"), ("ohne10", "three")):
-    m("xsrand" + _n, 0, _anteil(_bz[f"zufall_{_a}_k_beidseitig"])); m("xsrandsum" + _n, 0, _anteil(_bz[f"zufall_{_a}_s_beidseitig"]))
-assert sum(_bz[f"zufall_{a}_k_beidseitig"] < 0.05 for a in _sg) == 2 and sum(_bz[f"zufall_{a}_s_beidseitig"] < 0.05 for a in _sg) == 2
-assert _bz.zufall_besuch_k_beidseitig > 0.05 and _bz.zufall_besuch_s_beidseitig > 0.05     # "in two of the three divisions": nicht je Besuch
+_nz = int(_bz.zufall_ziehungen)
+def _zf(p):
+    return (float(p) * (1 - float(p)) / _nz) ** 0.5
+def _unter(p, grenze):
+    """'fewer than <grenze> %': der Anteil liegt auch mit drei Zufallsfehlern darunter."""
+    assert 100 * (float(p) + 3 * _zf(p)) < grenze, (float(p), grenze)
+    return f"{grenze:d}"
+def _etwa(p, wert, breite):
+    """'about <wert> %': der Anteil liegt mit drei Zufallsfehlern zwischen wert - breite und wert + breite."""
+    assert wert - breite < 100 * (float(p) - 3 * _zf(p)) and 100 * (float(p) + 3 * _zf(p)) < wert + breite, (float(p), wert, breite)
+    return f"{wert:d}"
+m("xsrandone", 0, _unter(_bz.zufall_alle_k_beidseitig, 1)); m("xsrandsumone", 0, _unter(_bz.zufall_alle_s_beidseitig, 1))
+m("xsrandtwo", 0, _etwa(_bz.zufall_besuch_k_beidseitig, 10, 1.5)); m("xsrandsumtwo", 0, _etwa(_bz.zufall_besuch_s_beidseitig, 16, 1.5))
+m("xsrandthree", 0, _etwa(_bz.zufall_ohne10_k_beidseitig, 2, 0.7)); m("xsrandsumthree", 0, _etwa(_bz.zufall_ohne10_s_beidseitig, 2, 0.7))
+# "in two of the three divisions ... unlikely to be due to chance": unter 5 % in zwei Teilungen, darueber je Besuch, je um drei Zufallsfehler
+for _w in "ks":
+    assert all(_bz[f"zufall_{a}_{_w}_beidseitig"] + 3 * _zf(_bz[f"zufall_{a}_{_w}_beidseitig"]) < 0.05 for a in ("alle", "ohne10"))
+    assert _bz[f"zufall_besuch_{_w}_beidseitig"] - 3 * _zf(_bz[f"zufall_besuch_{_w}_beidseitig"]) > 0.05
+    assert all(abs(_bz[f"zufall_{a}_{_w}_beidseitig_fehler"] - _zf(_bz[f"zufall_{a}_{_w}_beidseitig"])) < 1e-12 for a in _sg)   # dieselbe Formel im Programm
+# Hinweis der achten Nachpruefung: die Lesart "gleiche Jahreszeit" in Anhang D mit dem Abstand von null fuer alle vier Fehlerangaben
+_jzs = [float(_bz.jz_k_mittel) / float(_bz[k]) for k in ("jz_k_fehler", "jz_k_fehler_gew", "jz_k_fehler_alle", "jz_k_fehler_gew_alle")]
+m("xsseassiglo", 0, ug(min(_jzs), 1)); m("xsseassighi", 0, f"{max(_jzs):.1f}")
+assert float(makros["xsseassiglo"]) >= float(makros["xsrangesiglo"]) and float(makros["xsseassighi"]) <= float(makros["xsrangesighi"])
 # eine Nachkommastelle fuer Abschnitt 4.2 (T-5)
 m("xsqdefone", 0, f"{_bz.q1k_mittel:.1f}"); m("xsqdeferrordone", 0, f"{_gf('q1k'):.1f}")
 protokoll.append("Siebte Nachpruefung: Summe im besser angepassten Teil " + "; ".join(f"{a} {b:.2f} +- {c:.2f} (erwartet {_se[a]:.2f})" for a, (b, c) in _sg.items())
                  + "; Begleiter " + "; ".join(f"{a} {b:+.2f} +- {c:.2f}" for a, (b, c) in _sb.items())
                  + f"; gleiche Jahreszeit Kandidat {_bz.jz_k_mittel:.2f} +- {_bz.jz_k_fehler_max:.2f}, Summe {_bz.jz_s_mittel:.2f} +- {_bz.jz_s_fehler_max:.2f}"
                  + "; zufaellige Auswahlen, beidseitig (Kandidat/Summe): "
-                 + "; ".join(f"{a} {100 * _bz[f'zufall_{a}_k_beidseitig']:.2f}/{100 * _bz[f'zufall_{a}_s_beidseitig']:.2f} %" for a in _sg))
+                 + "; ".join(f"{a} {100 * _bz[f'zufall_{a}_k_beidseitig']:.2f} +- {100 * _zf(_bz[f'zufall_{a}_k_beidseitig']):.2f} / "
+                             f"{100 * _bz[f'zufall_{a}_s_beidseitig']:.2f} +- {100 * _zf(_bz[f'zufall_{a}_s_beidseitig']):.2f} %" for a in _sg)
+                 + f" ({_nz} Ziehungen); gleiche Jahreszeit, Abstand von null mit vier Fehlerangaben: {min(_jzs):.2f} bis {max(_jzs):.2f}")
 protokoll.append("Lesarten Kandidat 13 gegen Vergleichssterne (Wert, groesserer Fehler, Abstand): "
                  + "; ".join(f"{k} {a:.2f} +- {b:.2f} ({a / b:.2f})" for k, (a, b) in _les.items()))
 protokoll.append("Lesarten Summe Kandidat + Begleiter: " + "; ".join(f"{k} {a:.2f} +- {b:.2f} ({a / b:.2f})" for k, (a, b) in _less.items()))
