@@ -129,6 +129,9 @@ are unchanged; the new text (Sect. 3.3, 5.4, Appendices A, D and E) and ten new 
 | `quellen/` | How the references were checked. `hole_arxiv.py` fetched the arXiv record of each paper (`ids.txt`, `ids_gutachten.txt` for those added in the revision, `ids_unruhige.txt` for the seven added with the vetting of the eleven excluded stars, and `ids_zehn.txt` for the eight added with the catalogue cross-match of 23 December 2026; `arxiv_angaben.json`); `bib_abgleich.py` looked the same papers up in the reference lists of other papers; `bib_belege.py` wrote `bib_belege.csv`, which names every such entry for the 36 references checked in that way. Rows marked "nein" there cite the preprint or, for Ricker et al., the 2014 conference version of the same paper. |
 | `baue.sh` | Builds the PDF (pdflatex, bibtex, pdflatex twice). |
 | `abstract_woerter.py` | Counts the words of the abstract: 298. The journal class counts about two more and allows 300. |
+| `arxiv_fassung.py`, `baue_arxiv.sh` | Convert `main.tex` into the version for arXiv and the Open Journal of Astrophysics (class `openjournal.cls`) and compile it in an empty folder; see "The version for arXiv" below. |
+| `vorlage_ojap/openjournal.cls` | The style file of the Open Journal of Astrophysics (version of 24 October 2026, LaTeX Project Public License), unchanged, taken from the source of a published paper of that journal at arXiv (arXiv:2612.31075). |
+| `arxiv_kurzfassung.txt` | The abstract as plain text for the submission form of arXiv, written by `arxiv_fassung.py`: 1,842 characters (the form allows 1,920). |
 
 ## How to rebuild
 
@@ -140,6 +143,28 @@ python abbildungen.py ../ergebnisse ../daten # abb/*.pdf and abb/*.png (optional
 (cd quellen && python baue_bib.py)           # refs.bib, quellenpruefung.md
 bash baue.sh main                            # main.pdf
 ```
+
+### The version for arXiv
+
+Astronomy & Astrophysics is no longer the intended journal (decision of the author of 23 December 2026: a journal that is
+free or cheap for authors, and arXiv before that). The class of A&A prints "A&A proofs" and "© ESO" on the pages and
+may not be redistributed, so the paper is converted for arXiv into the style file of the Open Journal of Astrophysics:
+
+```
+bash baue_arxiv.sh                           # arxiv/ (the package), main_arxiv.pdf, arxiv_pruefung.txt, arxiv_kurzfassung.txt
+```
+
+`arxiv_fassung.py` changes only what depends on the class: preamble, title block, abstract (the five parts of the A&A
+structure become one paragraph without the labels), acknowledgements, the start of the appendix, table notes, and the
+reference list (the content of `main.bbl` is inserted). All comments are removed, because arXiv publishes the source, and
+tables wider than the column are scaled down to its width (by at most 5%). The wording is not touched. `baue_arxiv.sh`
+compiles the result in an empty folder that holds only the files of the package and compares the two versions:
+checked on the build of 23 December 2026, 11:59 CET, the new version has 29 pages, the words of the source differ in five
+places that belong to the layout ("Received", "accepted", the "1" at the author's name, and the "pc" of the title are
+gone, the heading "Acknowledgements" is added), and the text of the two PDFs contains the same 1,930 decimal numbers.
+The package itself (`arxiv/`, `main_arxiv.pdf`) will be added with the next build of the paper. Nothing has been
+uploaded or submitted. Lab notebook: [German](../laborbuch/2026-12-23_arxiv_fassung_und_anhang_zur_pruefung.md),
+[English](../laborbuch/en/2026-12-23_arxiv_fassung_und_anhang_zur_pruefung.md).
 
 `zahlen.py` contains about 440 consistency checks and stops with an error if one of them fails, for example if a
 number quoted in a sentence no longer agrees with the table it comes from.

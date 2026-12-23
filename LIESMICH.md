@@ -9,7 +9,7 @@ Stand: 23. Dezember 2026. Alle Messreihen sind geladen, die Läufe mit den festg
 - `ergebnisse/` Protokolle und Tabellen aller Läufe, die Einzelblätter der 13 Kandidaten.
 - `daten/` Geladene Daten mit Herkunft: Stichprobe, Kataloge für die Filter, TESS-Dateien der Kandidaten (`tess/`), ASAS-SN (`asassn/`). In `daten/messreihen/` liegen alle Gaia-Messreihen: `stapel_alle.tar` (die 2.041 Stapel, wie sie vom Gaia-Archiv kamen) und `alle_messreihen.pkl` (dieselben Daten als eine Tabelle, gebaut von `code/messreihen_speicher.py` mit pandas 3.0). Messreihen und TESS-Dateien kommen nicht ins GitHub-Archiv.
 - `literatur/` Gelesene Arbeiten: `uebersicht.md` (Zusammenschau, hier zuerst lesen), `leseliste.md` (wann und wie gelesen), `boegen/` (ein Bewertungsbogen je Arbeit).
-- `paper/` Das Manuskript für Astronomy & Astrophysics (überarbeiteter Entwurf vom 23. Dezember 2026) samt den Programmen, die jede Zahl und jede Abbildung darin aus `ergebnisse/` erzeugen. Anleitung in `paper/README.md`. Die Vorlagendateien `aa.cls`, `aa.bst` und `linenoaa.sty` liegen zum Bauen hier, kommen aber wegen des Urheberrechts nicht ins GitHub-Archiv.
+- `paper/` Das Manuskript (überarbeiteter Entwurf vom 23. Dezember 2026, noch im Satz von Astronomy & Astrophysics; die Zeitschrift steht noch nicht fest) samt den Programmen, die jede Zahl und jede Abbildung darin aus `ergebnisse/` erzeugen. Anleitung in `paper/README.md`. Die Vorlagendateien `aa.cls`, `aa.bst` und `linenoaa.sty` liegen zum Bauen hier, kommen aber wegen des Urheberrechts nicht ins GitHub-Archiv.
 - `abbildungen/` Die Bilder für die englische `README.md` (Startseite des GitHub-Archivs).
 
 ## Programme
@@ -66,4 +66,4 @@ Für Läufe über alle Sterne braucht es die Messreihen. Sie liegen nicht im Git
 
 ## Lizenz
 
-Programme: [MIT](LICENSE). Texte, Abbildungen und eigene Ergebnistabellen: [CC BY 4.0](LICENSE-CC-BY-4.0.txt), Namensnennung Christian O. Menz. Für die Daten von Gaia, WISE, TESS, ASAS-SN, VSX und anderen gelten die Bedingungen der jeweiligen Anbieter.
+Programme: [MIT](LICENSE). Texte, Abbildungen und eigene Ergebnistabellen: [CC BY 4.0](LICENSE-CC-BY-4.0.txt), Namensnennung Christian O. Menz. Die Stildatei `paper/vorlage_ojap/openjournal.cls` stammt vom Open Journal of Astrophysics und steht unter der LaTeX Project Public License. Für die Daten von Gaia, WISE, TESS, ASAS-SN, VSX und anderen gelten die Bedingungen der jeweiligen Anbieter.

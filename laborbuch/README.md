@@ -39,3 +39,4 @@ Das Laborbuch hält fest, was wann gemacht wurde, was schiefging und warum welch
 | [2026-12-23, Blenden](2026-12-23_sechste_nachpruefung_blenden_und_bildguete.md) | Sechste Nachprüfung: Bildgüte, Blenden und Anpassungsgüte; die Infrarot-Senkung von Kandidat 13 ist wahrscheinlich, aber nicht gesichert |
 | [2026-12-23, Trennlinie](2026-12-23_siebte_nachpruefung_trennlinie_und_zufallsauswahl.md) | Siebte Nachprüfung: Trennlinie, zufällige Auswahlen und die Summe des Paars; die Aussagen bleiben |
 | [2026-12-23, Katalogabgleich](2026-12-23_katalogabgleich_simbad_vizier.md) | Katalogabgleich nachgeholt: SIMBAD, VizieR und veröffentlichte Spektren |
+| [2026-12-23, arXiv](2026-12-23_arxiv_fassung_und_anhang_zur_pruefung.md) | Fassung für arXiv und das Open Journal of Astrophysics, Anhang zur Prüfung |

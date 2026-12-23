@@ -109,6 +109,7 @@ To cite this work, use [`CITATION.cff`](CITATION.cff) ("Cite this repository" in
 | --- | --- |
 | Programs (`.py`, `.ps1`, `.bat`, `.sh`) | [MIT](LICENSE) |
 | Texts, figures and the project's own result tables, including the paper draft and the lab notebook | [CC BY 4.0](LICENSE-CC-BY-4.0.txt), credit: Christian O. Menz |
+| Style file `paper/vorlage_ojap/openjournal.cls`, by the Open Journal of Astrophysics | LaTeX Project Public License |
 | Data from Gaia, WISE, TESS, ASAS-SN, VSX and other sources (mainly in [`daten/`](daten/README.md)) | Terms of the respective provider |
 
 This work has made use of data from the European Space Agency (ESA) mission [Gaia](https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis Consortium ([DPAC](https://www.cosmos.esa.int/web/gaia/dpac/consortium)). It also uses data from TESS, WISE/NEOWISE, ASAS-SN, Hipparcos and the AAVSO International Variable Star Index; full acknowledgements are in the [paper](paper/main.pdf). Tabby's Star (KIC 8462852) was first described by Boyajian et al. 2016, ["Where's the flux?"](https://arxiv.org/abs/1509.03622).

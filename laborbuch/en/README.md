@@ -30,6 +30,7 @@ Each file here is the English translation of the German file with the same name 
 | [2026-12-23_sechste_nachpruefung_blenden_und_bildguete.md](2026-12-23_sechste_nachpruefung_blenden_und_bildguete.md) | Sixth re-check: image quality, apertures and fit quality; the infrared deficit of candidate 13 is likely but not secure |
 | [2026-12-23_siebte_nachpruefung_trennlinie_und_zufallsauswahl.md](2026-12-23_siebte_nachpruefung_trennlinie_und_zufallsauswahl.md) | Seventh re-check: dividing line, random selections and the summed light of the pair; the statements are unchanged |
 | [2026-12-23_katalogabgleich_simbad_vizier.md](2026-12-23_katalogabgleich_simbad_vizier.md) | Catalogue cross-match made up for: SIMBAD, VizieR, and published spectra |
+| [2026-12-23_arxiv_fassung_und_anhang_zur_pruefung.md](2026-12-23_arxiv_fassung_und_anhang_zur_pruefung.md) | Version for arXiv and the Open Journal of Astrophysics, appendix on validation |
 
 "Chris" in the entries is Christian O. Menz; "I" is the AI system Claude, which wrote them. The notebook is a contemporaneous record: earlier entries contain statements that later entries or the paper correct. The paper counts.
 
