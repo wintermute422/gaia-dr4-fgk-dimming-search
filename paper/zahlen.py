@@ -3230,6 +3230,270 @@ protokoll.append(f"Elfte Runde: RVS im Ereignis {_rz['im_ereignis_gueltig']} gue
                  f"{100 * _pw_:.2f} % ({_wz['neff_begleiter']}), brauchbare {_wz['brauchbar_begleiter_prozent']} % (weiter als 5 Bogensekunden {_wz['brauchbar_begleiter_weit_prozent']} %); "
                  f"Kandidat 6: Kervella {_az['kervella_snr']}, Brandt chi2 {_az['brandt_chi2']} (P {_az['brandt_p']})")
 
+# ----------------------------------------------------------------- zwoelfte Runde (post hoc): Gaias Spektren in den Ereignissen
+# rvs_spektren_ereignisse.py (eigene Nachrechnung; Messgroesse aus dem vorab abgelegten Plan gutachten/nachpruefung/z4_plan_grvs.md)
+def vz(x, stellen):
+    """Zahl mit Vorzeichen (fuer den Mathematiksatz); eine gerundete Null ohne Vorzeichen."""
+    return f"{0.0:.{stellen}f}" if round(float(x), stellen) == 0 else f"{float(x):+.{stellen}f}"
+
+
+_sz = pd.read_csv(f"{ERG}/rvs_spektren_zahlen.csv").set_index("groesse").wert.to_dict()
+_sk = pd.read_csv(f"{ERG}/rvs_spektren_kandidaten.csv")
+_st = pd.read_csv(f"{ERG}/rvs_spektren_ereignis_durchgaenge.csv")
+_sb = pd.read_csv(f"{ERG}/rvs_spektren_grvs_besuche.csv")
+_skK = _sk[_sk.groesse == "K"]
+assert int(_sz["K_kandidaten"]) == 8 == len(_skK) and int(_sz["K_spektren"]) == 11 == int(_skK.n_ereignis.sum()) and int(_sz["K_positiv"]) == 8
+assert sorted(_skK.nr) == [1, 2, 3, 5, 7, 8, 12, 13]
+assert int(_sz["K_zufall_mindestens"]) == 0 and int(_sz["A_zufall_mindestens"]) == 0 and int(_sz["ohne13_zufall_mindestens"]) == 0
+assert int(_sz["std_zufall_mindestens"]) == 0 and int(_sz["pixel_zufall_mindestens"]) == 0 and int(_sz["eigen_zufall_mindestens"]) == 0
+# die Werte des Gutachters aus seinem Protokoll z6_spektren_probe.log (von Hand uebertragen): stellengleich mit der eigenen Rechnung
+assert abs(_sz["K_mittel"] - 0.0680) < 5e-5 and abs(_sz["K_fehler"] - 0.0048) < 5e-5
+assert abs(_sz["ohne13_mittel"] - 0.0571) < 5e-5 and abs(_sz["ohne13_fehler"] - 0.0064) < 5e-5
+for _nr, _d in ((1, 0.0290), (2, 0.0809), (3, 0.0639), (5, 0.0825), (7, 0.0531), (8, 0.0780), (12, 0.0627), (13, 0.0826)):
+    assert abs(float(_skK.D[_skK.nr == _nr].iloc[0]) - _d) < 5e-5, _nr
+assert len(_st) == 19 == int(_sz["ereignis_durchgaenge"]) and int(_st.grvs_gueltig.sum()) == 11 and _st.nr.nunique() == 10
+assert int(_rz["im_ereignis_gueltig"]) == len(_st) and int(_rz["kandidaten_mit_gueltig_im_ereignis"]) == _st.nr.nunique()   # dieselben 19 wie in der elften Runde
+assert (_st.K_mehr[_st.grvs_gueltig] > 0).all() and (_st.grund[~_st.grvs_gueltig] == 4).all() and (_st.grund[_st.grvs_gueltig] == 0).all()
+assert sorted(set(_st.nr[~_st.grvs_gueltig])) == [3, 4, 6, 7, 13] and sorted(set(range(1, 14)) - set(_st.nr[_st.grvs_gueltig])) == [4, 6, 9, 10, 11]
+m("specNtransits", len(_st)); m("specNcandall", 0, wort(_st.nr.nunique())); m("specNvalid", int(_st.grvs_gueltig.sum()))
+m("specNcand", 0, wort(int(_sz["K_kandidaten"]))); m("specNinvalid", 0, wort(int((~_st.grvs_gueltig).sum())))
+m("specKpct", 0, f"{100 * _sz['K_mittel']:.1f}"); m("specKpcterr", 0, f"{100 * _sz['K_fehler']:.1f}")
+m("specK", 0, f"{_sz['K_mittel']:.3f}"); m("specKerr", 0, f"{_sz['K_fehler']:.3f}")
+m("specApct", 0, f"{100 * _sz['A_mittel']:.1f}"); m("specApcterr", 0, f"{100 * _sz['A_fehler']:.1f}")
+m("specW", 0, f"{_sz['W_mittel']:.1f}"); m("specWerr", 0, f"{_sz['W_fehler']:.1f}")
+m("specrandmax", 0, f"{100 * _sz['K_zufall_groesster']:.1f}")
+m("specKnothirteenpct", 0, f"{100 * _sz['ohne13_mittel']:.1f}"); m("specKnothirteenpcterr", 0, f"{100 * _sz['ohne13_fehler']:.1f}")
+m("specKstdpct", 0, f"{100 * _sz['std_mittel']:.1f}"); m("specKstdpcterr", 0, f"{100 * _sz['std_fehler']:.1f}")
+m("specKpixelpct", 0, f"{100 * _sz['pixel_mittel']:.1f}"); m("specKpixelpcterr", 0, f"{100 * _sz['pixel_fehler']:.1f}")
+m("specKallpct", 0, f"{100 * _sz['neben_mittel']:.1f}"); m("specKallpcterr", 0, f"{100 * _sz['neben_fehler']:.1f}")
+assert int(_sz["einzeln_ab3_robust"]) == int(_sz["einzeln_ab3_std"]) == 3
+assert sorted(_skK.nr[_skK.D / _skK.fehler >= 3]) == sorted(_skK.nr[_skK.D / _skK.fehler_std >= 3]) == [8, 12, 13]
+m("specNthreesig", 0, wort(int(_sz["einzeln_ab3_std"])))
+m("specKa", 0, f"{100 * _sz['K1_mittel']:.1f}"); m("specKaerr", 0, f"{100 * _sz['K1_fehler']:.1f}")
+m("specKb", 0, f"{100 * _sz['K2_mittel']:.1f}"); m("specKberr", 0, f"{100 * _sz['K2_fehler']:.1f}")
+m("specKc", 0, f"{100 * _sz['K3_mittel']:.1f}"); m("specKcerr", 0, f"{100 * _sz['K3_fehler']:.1f}")
+assert _sz["K2_mittel"] > _sz["K3_mittel"] > _sz["K1_mittel"]                      # 854 nm am staerksten, dann 866, dann 850
+m("specNrankmax", 0, wort(int(_sz["spektren_ueber_allen_uebrigen"]))); assert int(_sz["spektren_ueber_median"]) == 11
+m("specrankmin", 0, ug(100 * _sz["rang_kleinster"], 0))
+m("specf", 0, vz(_sz["f_ohne_mittel"], 3)); m("specferr", 0, f"{_sz['f_ohne_fehler']:.3f}")
+m("specfstray", 0, vz(_sz["f_ohne_fremdlicht"], 2)); m("specfbroad", 0, vz(_sz["f_ohne_verbreiterung"], 2))
+_fv = [(_sz[a + "mittel"], _sz[a + "fehler"], _sz[a + "fremdlicht"]) for a in ("f_", "f_ohne_", "f4_", "f4_ohne_")]      # die vier Fassungen
+_fabst = [(a - c) / b for a, b, c in _fv]
+assert min(_fabst) >= 5 and all(a > -0.01 for a, _, _ in _fv)
+m("specfverlo", 0, vz(min(a for a, _, _ in _fv), 3)); m("specfverhi", 0, vz(max(a for a, _, _ in _fv), 3)); m("specfminsig", 0, wort(int(np.floor(min(_fabst)))))
+m("specfreview", 0, vz(_sz["f4_mittel"], 3)); m("specfreviewerr", 0, f"{_sz['f4_fehler']:.3f}"); m("specfreviewstray", 0, vz(_sz["f4_fremdlicht"], 3))
+assert abs(_sz["f4_mittel"] - 0.043) < 0.0006 and abs(_sz["f4_fehler"] - 0.020) < 0.0006 and abs(_sz["f4_fremdlicht"] + 0.094) < 0.0006   # Werte der Begutachtung
+m("specrvmean", 0, vz(_sz["rv_ereignis_mittel"], 2)); m("specrvmax", 0, og(_sz["rv_ereignis_groesster_betrag"], 1))
+m("specslope", 0, vz(_sz["steigung"], 1)); m("specslopeerr", 0, f"{max(_sz['steigung_fehler'], _sz['steigung_fehler_ziehen']):.1f}")
+m("specNslopeneg", int(_sz["steigung_negativ"])); m("specNslopestars", int(_sz["steigung_sterne"])); m("specNslopetransits", int(_sz["steigung_n"]))
+m("specratio", 0, f"{_sz['verhaeltnis_beob_erw']:.1f}"); m("specratioerr", 0, f"{_sz['verhaeltnis_fehler']:.1f}")
+m("specratiolo", 0, ug(_sz["verhaeltnis_u"], 1)); m("specratiohi", 0, og(_sz["verhaeltnis_o"], 1))
+m("specq", 0, f"{_sz['q_alle']:.2f}"); m("specqerr", 0, f"{_sz['q_alle_fehler']:.2f}"); m("specNqvisits", 0, wort(int(_sz["q_alle_besuche"])))
+m("specqnothirteen", 0, f"{_sz['q_ohne_Kandidat_13']:.2f}"); m("specqnothirteenerr", 0, f"{_sz['q_ohne_Kandidat_13_fehler']:.2f}")
+assert len(_sb) == int(_sz["q_alle_besuche"]) and (_sb.d_rvs > 0).all()            # in jedem der Besuche ist G_RVS dunkler als sonst
+m("specstackpeak", 0, f"{100 * _sz['stapel_spitze']:.1f}")
+m("specstackwidth", 0, f"{_sz['stapel_halb_rechts'] - _sz['stapel_halb_links'] + 0.025:.3f}".rstrip("0"))
+_s13 = _st[_st.nr == 13]
+assert len(_s13) == 5 and int(_s13.grvs_gueltig.sum()) == 1 and abs(float(_s13.tag[_s13.grvs_gueltig].iloc[0]) - 1772.5) < 0.01
+m("specthirteenK", 0, f"{100 * float(_s13.K_mehr[_s13.grvs_gueltig].iloc[0]):.1f}")
+m("specthirteeng", 0, f"{-float(_s13.g_mehr_prozent[_s13.grvs_gueltig].iloc[0]):.1f}")
+m("specthirteenblendKlo", 0, ug(100 * _s13.K_mehr[~_s13.grvs_gueltig].min(), 0)); m("specthirteenblendKhi", 0, og(100 * _s13.K_mehr[~_s13.grvs_gueltig].max(), 0))
+m("specthirteenblendflo", 0, ug(-100 * _s13.f_mehr_ohne[~_s13.grvs_gueltig].max(), 0)); m("specthirteenblendfhi", 0, og(-100 * _s13.f_mehr_ohne[~_s13.grvs_gueltig].min(), 0))
+_su = _st[~_st.grvs_gueltig & (_st.nr != 13)]
+assert len(_su) == 4 and (_su.K_mehr > 0).all()
+m("specblendKlo", 0, ug(100 * _su.K_mehr.min(), 0)); m("specblendKhi", 0, og(100 * _su.K_mehr.max(), 0))
+m("specNinvalidcap", 0, wort(int((~_st.grvs_gueltig).sum()), gross=True)); m("specNrankmaxcap", 0, wort(int(_sz["spektren_ueber_allen_uebrigen"]), gross=True))
+m("specthreesiglist", 0, liste(sorted(_skK.nr[_skK.D / _skK.fehler_std >= 3])))
+# Gegenprobe mit den uebrigen Linien je Kandidat (rvs_spektren_linienprobe.csv; nachtraeglich), in vier Fassungen:
+# (a) alle Werte fern der Kalziumlinien, Vorlage mit den Vergleichsspektren; (b) dasselbe, Vorlagen ohne das Spektrum selbst;
+# (c) nur Werte, an denen die Vorlage mindestens 4 % unter dem Kontinuum liegt (Messgroesse der Begutachtung); (d) wie (c) mit Vorlagen wie (b)
+_lp = pd.read_csv(f"{ERG}/rvs_spektren_linienprobe.csv").sort_values("nr").reset_index(drop=True)
+assert list(_lp.nr) == sorted(_skK.nr) and np.allclose(_lp.K.values, _skK.sort_values("nr").D.values)
+_FASS = ["abstand_fremdlicht", "abstand_fremdlicht_ohne", "abstand_fremdlicht_4", "abstand_fremdlicht_4_ohne"]
+_nfass = (_lp[_FASS].values >= 2).sum(axis=1)
+_alle4 = [int(n) for n, k in zip(_lp.nr, _nfass) if k == 4]; _drei = [int(n) for n, k in zip(_lp.nr, _nfass) if k == 3]
+_wenig = [int(n) for n, k in zip(_lp.nr, _nfass) if 1 <= k <= 2]; _keine = [int(n) for n, k in zip(_lp.nr, _nfass) if k == 0]
+assert _alle4 == [8, 13] and _drei == [2, 5] and _wenig == [1, 7, 12] and _keine == [3], (_alle4, _drei, _wenig, _keine)
+m("speclineall", 0, " and ".join(str(n) for n in _alle4)); m("speclinethree", 0, " and ".join(str(n) for n in _drei)); m("speclinefew", 0, liste(_wenig))
+_l3 = _lp[_lp.nr == 3].iloc[0]
+_f3 = np.array([_l3.f, _l3.f_ohne, _l3.f4, _l3.f4_ohne]); _e3 = np.array([_l3.fehler, _l3.fehler_ohne, _l3.fehler4, _l3.fehler4_ohne])
+assert (_f3 < -0.03).all() and _l3.f_fremdlicht < 0 and (np.abs(_l3[_FASS].values.astype(float)) < 2).all()    # Kandidat 3: Linien in allen vier Fassungen flacher
+assert int(((_st.nr == 3) & ~_st.grvs_gueltig).sum()) == 1 and int(((_st.nr == 3) & _st.grvs_gueltig).sum()) == 1
+assert float(_st.f_mehr_ohne[(_st.nr == 3) & ~_st.grvs_gueltig].iloc[0]) < -0.04                                  # "as they are in its flagged one"
+m("specthreeflo", 0, ug(-100 * _f3.max(), 0)); m("specthreefhi", 0, og(-100 * _f3.min(), 0))
+m("specthreeferrlo", 0, ug(100 * _e3.min(), 0)); m("specthreeferrhi", 0, og(100 * _e3.max(), 0)); m("specthreefstray", 0, f"{-100 * _l3.f_fremdlicht:.0f}")
+m("specthreeK", 0, f"{100 * _l3.K:.1f}"); m("specthreeKerr", 0, f"{100 * _l3.K_fehler:.1f}")
+m("specKnothreepct", 0, f"{100 * _sz['ohne3_K']:.1f}"); m("specKnothreepcterr", 0, f"{100 * _sz['ohne3_K_fehler']:.1f}")
+assert _sz["ohne3_zufall_mindestens"] == 0 and _sz["ohne5_zufall_mindestens"] == 0 and _sz["ohne12_zufall_mindestens"] == 0
+assert f"{100 * _sz['ohne3_K']:.1f}" == f"{100 * _sz['K_mittel']:.1f}"                                             # Wortlaut: "the mean excess is the same"
+m("specfnofive", 0, vz(_sz["ohne5_f_ohne"], 3)); m("specfnofiveerr", 0, f"{_sz['ohne5_f_ohne_fehler']:.3f}"); m("specfnofivestray", 0, vz(_sz["ohne5_f_ohne_fremdlicht"], 2))
+assert (_sz["ohne5_f_ohne"] - _sz["ohne5_f_ohne_fremdlicht"]) / _sz["ohne5_f_ohne_fehler"] > 5   # auch ohne den genauesten Stern klar getrennt
+assert int(_lp.sort_values("fehler_ohne").nr.iloc[0]) == 5                                 # Kandidat 5 hat den kleinsten Fehler dieser Probe
+_dreisig = sorted(int(n) for n in _skK.nr[_skK.D / _skK.fehler_std >= 3])
+_beide = sorted(set(_alle4) & set(_dreisig))
+assert _beide == [8, 13] and _dreisig == [8, 12, 13]
+m("specbothlist", 0, " and ".join(str(n) for n in _beide)); m("specNboth", 0, wort(len(_beide)))
+# Nachbarsterne in denselben Durchgaengen (rvs_spektren_nachbarn.py; Probe, Regel und Auswahl der Begutachtung, Werte hier nachgerechnet)
+_nb = pd.read_csv(f"{ERG}/rvs_spektren_nachbarn.csv"); _nk = pd.read_csv(f"{ERG}/rvs_spektren_nachbarn_kandidaten.csv").sort_values("nr").reset_index(drop=True)
+_nz = pd.read_csv(f"{ERG}/rvs_spektren_nachbarn_zahlen.csv").set_index("groesse").wert
+# dreizehnte Runde (Punkt AA-2): auch bei den beiden Kandidaten, die beide Proben einzeln erfuellen, ist der Ueberschuss nach Abzug
+# des Mittels ihrer Nachbarn nur 2,8 und 2,2 Fehler gross; bei Kandidat 13 stammt der Fehler von seinen zwei Nachbarn.
+_nki = _nk.set_index("nr")
+assert _beide == [8, 13]
+m("specnbeightsig", 0, f"{_nki.D_minus_nachbarn[8] / _nki.fehler[8]:.1f}"); m("specnbthirteensig", 0, f"{_nki.D_minus_nachbarn[13] / _nki.fehler[13]:.1f}")
+assert makros["specnbeightsig"] == "2.8" and makros["specnbthirteensig"] == "2.2"                     # Werte der Begutachtung (Abschnitt 22.6)
+assert int(_nki.aufnahmen[13]) == 2 and _nki.nachbarn_fehler[13] > 3 * _nki.D_fehler[13]            # "the error being that of its two neighbours"
+assert int((_nki.nachbarn_K / _nki.nachbarn_fehler).idxmax()) == 8 and _nki.nachbarn_K[8] / _nki.nachbarn_fehler[8] > 3   # nur die Nachbarn von 8 liegen gesichert ueber null
+# nur die beiden Fassungen ohne Verschiebung (b und d): Fremdlicht einzeln ausgeschlossen ebenfalls nur bei 8 und 13
+assert sorted(int(n) for n in _lp.nr[(_lp.abstand_fremdlicht_ohne > 2) & (_lp.abstand_fremdlicht_4_ohne > 2)]) == [8, 13]
+# Verschiebung von f durch die eigene Vorlage, gepaart je Vergleichsspektrum (Punkt AA-4): Fassung a nach oben, Fassung c nach unten
+assert int(_sz["verschiebung_f_n"]) == int(_sz["verschiebung_f4_n"]) and int(_sz["verschiebung_f_sterne"]) == int(_sz["K_kandidaten"])
+assert _sz["verschiebung_f"] > 0 and int(_sz["verschiebung_f_sterne_positiv"]) == int(_sz["verschiebung_f_sterne"])
+assert _sz["verschiebung_f4"] < 0 and int(_sz["verschiebung_f4_sterne_positiv"]) <= 1 and -_sz["verschiebung_f4"] < 0.5 * _sz["verschiebung_f"]
+assert abs(_sz["verschiebung_f"] - 0.0332) < 1e-4 and abs(_sz["verschiebung_f_fehler"] - 0.0007) < 1e-4     # Werte der Begutachtung (22.4)
+assert abs(_sz["verschiebung_f4"] + 0.0142) < 1e-4 and abs(_sz["verschiebung_f4_fehler"] - 0.0017) < 1e-4
+assert abs((_sz["f_ohne_mittel"] - _sz["f_mittel"]) - _sz["verschiebung_f"]) < 0.002 and abs((_sz["f4_ohne_mittel"] - _sz["f4_mittel"]) - _sz["verschiebung_f4"]) < 0.002
+m("specNshift", int(_sz["verschiebung_f_n"])); m("specshiftab", 0, f"{_sz['verschiebung_f']:.3f}"); m("specshiftaberr", 0, f"{_sz['verschiebung_f_fehler']:.3f}")
+m("specshiftcd", 0, f"{-_sz['verschiebung_f4']:.3f}"); m("specshiftcderr", 0, f"{_sz['verschiebung_f4_fehler']:.3f}")
+m("specfd", 0, vz(_sz["f4_ohne_mittel"], 3)); m("specfderr", 0, f"{_sz['f4_ohne_fehler']:.3f}"); m("specfdstray", 0, vz(_sz["f4_ohne_fremdlicht"], 2))
+_nbh = _nb[_nb.n_vergleich >= 10]
+assert len(_nb) == int(_nz["auswahl_aufnahmen"]) == 27 and len(_nbh) == int(_nz["aufnahmen"]) and int(_nz["durchgaenge"]) == int(_st.grvs_gueltig.sum())
+assert list(_nk.nr) == list(_lp.nr) and int(_nz["urteil_unauffaellig"]) == 1 and int(_nz["z_ueber3"]) == 0 and int(_nz["variante_z_ueber3"]) == 0
+assert abs(_nz["z_mittel"]) <= 2 * _nz["z_fehler"] and int(_nz["D_minus_nachbarn_positiv"]) == len(_nk)
+assert np.allclose(_nk.D.values, _lp.K.values) and _nz["dt_groesster_s"] <= 180 and _nz["abstand_groesster"] <= 0.7 and _nz["g_schwaechster"] < 11
+assert abs(_nz["z_mittel"] - 0.24) < 0.006 and abs(_nz["K_mittel"] - 0.009) < 0.0006 and abs(_nz["D_minus_nachbarn"] - 0.060) < 0.0006   # Werte der Begutachtung
+m("specNnbsel", len(_nb)); m("specNnbspec", len(_nbh)); m("specNnbstars", int(_nz["sterne"]))
+m("specnbz", 0, vz(_nz["z_mittel"], 2)); m("specnbzerr", 0, f"{_nz['z_fehler']:.2f}"); m("specnbzmax", 0, vz(_nz["z_groesster"], 1))
+m("specNnbpos", int(_nz["z_positiv"])); m("specnbposp", 0, f"{_nz['z_positiv_p']:.2f}")
+m("specnbK", 0, f"{100 * _nz['K_mittel']:.1f}"); m("specnbKformal", 0, f"{100 * _nz['K_fehler_formal']:.1f}"); m("specnbKrand", 0, f"{100 * _nz['K_zufall_streuung']:.1f}")
+m("specnbrand", 0, f"{100 * _nz['K_zufall_mindestens']:.0f}"); assert 0.11 < _nz["anteil_am_ueberschuss"] < 0.145          # Wortlaut: "about an eighth"
+m("specnbD", 0, f"{100 * _nz['D_minus_nachbarn']:.1f}"); m("specnbDerr", 0, f"{100 * _nz['D_minus_nachbarn_fehler']:.1f}")
+m("specnbdtmax", 0, og(_nz["dt_groesster_s"], 0)); m("specnbdistmax", 0, og(_nz["abstand_groesster"], 2))
+m("specnbvarz", 0, vz(_nz["variante_z_mittel"], 2)); m("specnbvarzerr", 0, f"{_nz['variante_z_fehler']:.2f}"); m("specnbvarmin", 0, vz(_nz["variante_z_kleinster"], 1))
+assert _nz["variante_z_kleinster"] < -3 and int(_nb.n_vergleich.min()) < 10 and int((_nb.n_vergleich < 10).sum()) == 1
+m("specnbvarn", int(_nb.n_vergleich.min())); m("specnbfbias", 0, vz(_nz["zf_mittel"], 1)); m("specnbfloo", 0, vz(_nz["zf_ohne_mittel"], 2)); m("specnbzloo", 0, vz(_nz["z_ohne_mittel"], 2))
+assert _nz["zf_mittel"] < -3 * _nz["zf_fehler"] and abs(_nz["zf_ohne_mittel"]) < _nz["zf_fehler"]              # die Verschiebung ist deutlich und verschwindet
+# Tabelle D.5: Gegenproben je Kandidat
+zeilen = []
+for _a, _b, _c in zip(_lp.itertuples(), _nk.itertuples(), _skK.sort_values("nr").itertuples()):
+    assert _a.nr == _b.nr == _c.nr
+    zeilen.append(f"{_a.nr} & ${100 * _c.D:.1f}\\pm{100 * _c.fehler:.1f}$ & {_c.D / _c.fehler_std:.1f} & ${vz(_a.abstand_fremdlicht, 1)}$ & ${vz(_a.abstand_fremdlicht_ohne, 1)}$ & "
+                  f"${vz(_a.abstand_fremdlicht_4, 1)}$ & ${vz(_a.abstand_fremdlicht_4_ohne, 1)}$ & {_b.aufnahmen} & ${vz(100 * _b.nachbarn_K, 1)}\\pm{100 * _b.nachbarn_fehler:.1f}$ & "
+                  f"${vz(100 * _b.D_minus_nachbarn, 1)}\\pm{100 * _b.fehler:.1f}$ \\\\")
+open("tab/spectracontrols.tex", "w").write("\n".join(zeilen) + "\n")
+# Form des Ueberschusses: gemessen gegen Fremdlicht der noetigen Groesse im selben Stapel
+assert _sz["fremdlicht_halb_rechts"] - _sz["fremdlicht_halb_links"] >= 3 * (_sz["stapel_halb_rechts"] - _sz["stapel_halb_links"] + 0.025)
+m("specstraywidth", 0, f"{_sz['fremdlicht_halb_rechts'] - _sz['fremdlicht_halb_links']:.2f}"); m("specstraypeak", 0, f"{100 * _sz['fremdlicht_stapel_spitze']:.1f}")
+# Einzelwerte der beiden fruehen Kandidaten mit Spektrum, in Fehlern (gewoehnliche Streuung)
+_k2 = _skK[_skK.nr == 2].iloc[0]; _k13 = _skK[_skK.nr == 13].iloc[0]
+m("spectwosig", 0, f"{_k2.D / _k2.fehler_std:.1f}"); m("specthirteensig", 0, f"{_k13.D / _k13.fehler_std:.1f}")
+assert _k2.D / _k2.fehler_std < 3 < _k13.D / _k13.fehler_std
+# Zeitgang der Kalziumkerne ausserhalb der Ereignisse (rvs_spektren_zeitgang.py; Probe der Begutachtung, hier nachgerechnet)
+_zg = pd.read_csv(f"{ERG}/rvs_spektren_zeitgang.csv"); _zz = pd.read_csv(f"{ERG}/rvs_spektren_zeitgang_zahlen.csv").set_index("groesse").wert
+assert int(_zg.n.sum()) == int(_zz["durchgaenge_aussen"]) and int(_zz["sterne"]) == NK and float(_zg.bis[0]) == 2015.5
+assert _zz["frueh_K"] < 0 and abs(_zz["gang_je_jahr"]) < 2 * _zz["gang_fehler"]       # Wortlaut: frueh eher weniger gefuellt, kein Gang
+assert int(_zz["anpassung_n"]) == int(_sz["steigung_n"])                          # dieselben Durchgaenge wie fuer die Steigung
+assert _zz["frueh_ereignis_K_kleinster"] > 0 and _zz["frueh_andere_K"] < 0 and int(_zz["frueh_ereignis_spektren"]) == 3
+m("spectimeearly", 0, vz(100 * _zz["frueh_K"], 1)); m("spectimeearlyerr", 0, f"{100 * _zz['frueh_K_fehler']:.1f}")
+m("spectimelaterlo", 0, vz(100 * _zg.K_mittel[1:].min(), 1)); m("spectimelaterhi", 0, vz(100 * _zg.K_mittel[1:].max(), 1))
+m("spectimetrend", 0, vz(100 * _zz["gang_je_jahr"], 2)); m("spectimetrenderr", 0, f"{100 * _zz['gang_fehler']:.2f}")
+m("spectimeothers", 0, vz(100 * _zz["frueh_andere_K"], 1)); m("spectimeotherserr", 0, f"{100 * _zz['frueh_andere_K_fehler']:.1f}"); m("spectimeNothers", int(_zz["frueh_andere_n"]))
+m("spectimeNout", int(_zz["durchgaenge_aussen"]))
+_ohne = sorted(set(range(1, NK + 1)) - set(_st.nr[_st.grvs_gueltig]))
+m("specNnospecword", 0, wort(len(_ohne))); m("specnospeclist", 0, liste(_ohne)); assert len(_ohne) + int(_sz["K_kandidaten"]) == NK
+# uebrige Linien der vermischten Aufnahmen (Vorlagen ohne das Vergleichsspektrum selbst): flacher bei 3, 7 und 13, nicht bei 4 und 6
+_bl = _st[~_st.grvs_gueltig]
+_blflach = _bl[_bl.f_mehr_ohne < -0.04]; _blnicht = _bl[_bl.f_mehr_ohne >= -0.04]
+assert sorted(set(_blflach.nr)) == [3, 7, 13] and sorted(_blnicht.nr) == [4, 6] and len(_blflach) == 6 and (_blnicht.f_mehr_ohne.abs() < 0.04).all()
+assert (_bl.f4_mehr_ohne[_bl.nr.isin([3, 7, 13])] < -0.04).all()         # auch mit der zweiten Messgroesse
+m("specNblendshallow", 0, wort(len(_blflach))); m("specblendflo", 0, ug(-100 * _blflach.f_mehr_ohne.max(), 0)); m("specblendfhi", 0, og(-100 * _blflach.f_mehr_ohne.min(), 0))
+m("specfourK", 0, f"{100 * float(_bl.K_mehr[_bl.nr == 4].iloc[0]):.1f}"); m("specsixK", 0, f"{100 * float(_bl.K_mehr[_bl.nr == 6].iloc[0]):.1f}")
+m("specfourf", 0, vz(100 * float(_bl.f_mehr_ohne[_bl.nr == 4].iloc[0]), 0)); m("specsixf", 0, vz(100 * float(_bl.f_mehr_ohne[_bl.nr == 6].iloc[0]), 0))
+# Steigung ausserhalb der Ereignisse: vier Rechenwege, nur das Vorzeichen wird fest genannt (Hinweis des Gutachters vom 23.12.2026)
+_wege = ("steigung", "steigung_gewichtet", "steigung_mittel_abgezogen", "steigung_ohne_abzug")
+assert all(_sz[k] < 0 for k in _wege) and _sz["steigung_flachste"] == max(_sz[k] for k in _wege) and _sz["steigung_steilste"] == min(_sz[k] for k in _wege)
+# dreizehnte Runde (Punkt AA-6): dieselben vier Rechenwege mit der Helligkeit je Besuch statt je Durchgang, zusammen acht Fassungen
+assert _sz["steigung_besuch_steilste"] <= _sz["steigung_besuch_flachste"] < 0
+assert int(_sz["steigung_besuch_negativ"]) == int(_sz["steigung_negativ"]) and int(_sz["steigung_besuch_sterne"]) == int(_sz["steigung_sterne"])
+_sflach = max(_sz["steigung_flachste"], _sz["steigung_besuch_flachste"]); _ssteil = min(_sz["steigung_steilste"], _sz["steigung_besuch_steilste"])
+_vklein = min(_sz["verhaeltnis_kleinstes"], _sz["verhaeltnis_besuch_kleinstes"]); _vgross = max(_sz["verhaeltnis_groesstes"], _sz["verhaeltnis_besuch_groesstes"])
+m("specNslopevariants", 0, wort(2 * len(_wege))); m("specNslopebasic", 0, wort(len(_wege)))
+m("specslopeflat", 0, og(_sflach, 1)); m("specslopesteep", 0, ug(_ssteil, 1))
+m("specratiovarlo", 0, f"{_vklein:.1f}"); m("specratiovarhi", 0, og(_vgross, 1))
+assert _sz["verhaeltnis_kleinstes"] <= _sz["verhaeltnis_beob_erw"] <= _sz["verhaeltnis_groesstes"] and _vklein > 0.95     # "about 1.0"
+m("specNslopevisittransits", int(_sz["steigung_besuch_n"]))
+# Erwartung fuer das Verhaeltnis der Tiefen G_RVS/G: Schwarzkoerper-Flecken bei 858 nm (Mitte des RVS-Bereichs), 200 bis 1000 K kuehler,
+# fuer die Temperaturen der Kandidaten; Staub: Wang & Chen (2019, Tabelle 3), A/A_RP = 1,323 fuer G und 0,815 fuer das z-Band von
+# Pan-STARRS (wirksame Wellenlaenge 867,1 nm, im RVS-Bereich von 846 bis 870 nm). Bis zur dreizehnten Runde stand hier der Wert fuer RP
+# (767 nm), 1/1,323 = 0,76; er gilt nicht fuer den RVS-Bereich (Punkt AA-3 der Begutachtung, am arXiv-Text der Quelle selbst nachgeschlagen).
+_sr = [float(ff.infrarot_zu_g(858.0, t, t - d)) for t in (float(kand.teff.min()), float(kand.teff.max())) for d in (200.0, 1000.0)]
+m("spotrvsglo", 0, ug(min(_sr), 2)); m("spotrvsghi", 0, og(max(_sr), 2)); _staub = 0.815 / 1.323; m("dustrvsg", 0, f"{_staub:.2f}")
+m("specqgreysig", 0, ug((1.0 - _sz["q_alle"]) / _sz["q_alle_fehler"], 1))
+assert min(_sr) - 2 * _sz["q_alle_fehler"] < _sz["q_alle"] < max(_sr) and _staub < _sz["q_alle"] < min(_sr) and _sz["q_alle"] - _staub < _sz["q_alle_fehler"]   # "lies between the two and does not separate them"
+# die fuenf fruehen Kandidaten: wer hat ein gewertetes Spektrum im Ereignis?
+assert VOR == ((1660, 1740), (1880, 2000))
+_frueh = [i + 1 for i, t in enumerate(kand.beginn) if any(a_ <= t < e_ for a_, e_ in VOR)]
+_frueh_mit = [n for n in _frueh if n in set(_st.nr[_st.grvs_gueltig])]
+assert _frueh == [2, 9, 10, 11, 13] and _frueh_mit == [2, 13] and len(_frueh) == int(makros["Ncandearly"])
+m("specearlywithlist", 0, liste(_frueh_mit)); m("specearlywithoutlist", 0, liste([n for n in _frueh if n not in _frueh_mit]))
+m("specNearlywithout", 0, wort(len(_frueh) - len(_frueh_mit)))
+for _nr, _name in ((2, "two"), (13, "thirteen")):
+    _z = _skK[_skK.nr == _nr].iloc[0]
+    m(f"spec{_name}D", 0, f"{100 * _z.D:.1f}"); m(f"spec{_name}Derr", 0, f"{100 * max(_z.fehler, _z.fehler_std):.1f}")
+assert abs(float(makros["specthirteenD"]) - float(makros["specthirteenK"])) < 0.05
+# photosphaerische Linien in den gewerteten Aufnahmen dieser beiden: unveraendert (hoechstens 5 Prozent)
+_lpf = pd.read_csv(f"{ERG}/rvs_spektren_linienprobe.csv")
+assert (_lpf[_lpf.nr.isin(_frueh_mit)][["f", "f_ohne", "f4", "f4_ohne"]].values > -0.01).all()      # Wortlaut: "are not shallower"
+# Begleiter von Kandidat 13 in den Zeitfenstern des Kandidaten: nur vermischte Aufnahmen, und sie taeuschen eine Auffuellung vor
+assert "begleiter13_gueltig_D" not in _sz and int(_sz["begleiter13_alle_n"]) == 3
+m("specNcomp", 0, wort(int(_sz["begleiter13_alle_n"]))); m("speccompK", 0, f"{100 * _sz['begleiter13_alle_D']:.1f}"); m("speccompKerr", 0, f"{100 * _sz['begleiter13_alle_fehler']:.1f}")
+_sa = pd.read_csv(f"{ERG}/rvs_spektren_anzahl.csv")
+assert len(_sa) == NK and int(_sa.im_ereignis.sum()) == len(_st) and int(_sa.im_ereignis_gueltig.sum()) == int(_st.grvs_gueltig.sum())
+m("specNspecmin", int(_sa.spektren.min())); m("specNspecmax", int(_sa.spektren.max())); m("specNspecall", int(_sa.spektren.sum()))
+m("specNspecvalidmin", int(_sa.gueltig.min())); m("specNspecvalidmax", int(_sa.gueltig.max()))
+# eigener Abruf der RVS-Produkte gegen die Abrufe des Gutachters (rvs_abruf_vergleich.py)
+_av = pd.read_csv(f"{ERG}/rvs_abruf_vergleich.csv")
+assert len(_av) == 2 * (NK + 1) and (_av.gleich[_av.eigener_abruf]).all() and (_av.tabellen_eigen[_av.eigener_abruf] == _av.tabellen_gutachter[_av.eigener_abruf]).all()
+_avs = _av[_av.produkt == "EPOCH_SPECTRUM_RVS"]
+assert int(_avs.tabellen_gutachter[_avs.nr != "13B"].sum()) == int(_sa.spektren.sum())
+m("specNownfiles", int(_av.eigener_abruf.sum())); m("specNallfiles", len(_av))
+m("specNownspectra", int(_avs.tabellen_eigen.sum())); m("specNallspectra", int(_avs.tabellen_gutachter.sum()))
+assert 0 < int(_av.eigener_abruf.sum()) < len(_av)          # Wortlaut in Anhang D: "only part of the requests"
+_acht = sorted(int(n) for n in _skK.nr)
+_fehlt = {art: sorted(int(n) for n in _av.nr[(_av.produkt == art) & ~_av.eigener_abruf & (_av.nr.astype(str) != "13B")].astype(int) if int(n) in _acht)
+          for art in ("EPOCH_SPECTRUM_RVS", "EPOCH_PARAMETERS_RVS_SINGLE")}
+_kand = lambda l: ("candidate " if len(l) == 1 else "candidates ") + liste(l)
+_teile = ([f"the spectra of {_kand(_fehlt['EPOCH_SPECTRUM_RVS'])}"] if _fehlt["EPOCH_SPECTRUM_RVS"] else []) \
+    + ([f"the per-transit values of {_kand(_fehlt['EPOCH_PARAMETERS_RVS_SINGLE'])}"] if _fehlt["EPOCH_PARAMETERS_RVS_SINGLE"] else [])
+m("specownmissing", 0, ("among the " + wort(len(_acht)) + " candidates evaluated in Sect.~\\ref{sec:spectra}, " + " and ".join(_teile)
+                        + " are those of the retrieval of the review only") if _teile
+  else ("the files of all " + wort(len(_acht)) + " candidates evaluated in Sect.~\\ref{sec:spectra} are among those retrieved again"))
+m("specNcandminusone", 0, wort(int(_sz["K_kandidaten"]) - 1)); m("specslopefactor", 0, f"{_ssteil / _sflach:.1f}")
+assert sorted(set(range(1, NK + 1)) - set(_st.nr)) == [9, 10, 11]                       # "candidates 9, 10, and 11 have none"
+assert sorted(_sa.nr[(_sa.im_ereignis > 0) & (_sa.im_ereignis_gueltig == 0)]) == [4, 6]   # "whose only event spectra are blended"
+assert (_s13.tag[~_s13.grvs_gueltig].max() - _s13.tag[~_s13.grvs_gueltig].min()) < 1.0 and (~_s13.grvs_gueltig).sum() == 4   # ein Besuch, vier Aufnahmen
+assert _sz["stapel_halb_rechts"] - _sz["stapel_halb_links"] + 0.025 < 0.1 and abs(_sz["stapel_halb_links"] + _sz["stapel_halb_rechts"]) < 1e-9   # "less than 0.1 nm wide"
+m("specKloopct", 0, f"{100 * _sz['eigen_mittel']:.1f}"); m("specKloopcterr", 0, f"{100 * _sz['eigen_fehler']:.1f}")
+m("specrankp", 0, f"{_sz['rang_fisher_p']:.0e}".replace("e-0", r"\times10^{-") + "}")
+zeilen = []
+for _t in _st.itertuples():
+    zeilen.append(f"{_t.nr} & {_t.tag:.1f} & " + (r"\ldots" if not np.isfinite(_t.g_mehr_prozent) else f"${vz(_t.g_mehr_prozent, 1)}$") + " & "
+                  + ("yes" if _t.grvs_gueltig else "no") + f" & ${vz(100 * _t.K_mehr, 1)}$ & ${vz(100 * _t.f_mehr_ohne, 0)}$ \\\\")
+open("tab/spectra.tex", "w").write("\n".join(zeilen) + "\n")
+protokoll.append(f"Zwoelfte Runde, Spektren: K {_sz['K_mittel']:+.4f} +- {_sz['K_fehler']:.4f} ({int(_sz['K_spektren'])} Spektren, {int(_sz['K_kandidaten'])} Kandidaten, "
+                 f"Zufall {int(_sz['K_zufall_mindestens'])} von 200000, groesster {_sz['K_zufall_groesster']:+.4f}); Kontinuum {_sz['A_mittel']:+.4f} +- {_sz['A_fehler']:.4f}; "
+                 f"Steigung {_sz['steigung']:+.2f} +- {_sz['steigung_fehler']:.2f} (Ziehen {_sz['steigung_fehler_ziehen']:.2f}); Verhaeltnis {_sz['verhaeltnis_beob_erw']:.2f} +- {_sz['verhaeltnis_fehler']:.2f}; "
+                 f"f {_sz['f_mittel']:+.3f} +- {_sz['f_fehler']:.3f}; q {_sz['q_alle']:.2f} +- {_sz['q_alle_fehler']:.2f}")
+
+# Gegenprobe der Vergleichssterne der acht pruefbaren Kandidaten mit ganzen Besuchen (nachbarn_nicht_pruefbare.py, Punkt 6 des Plans)
+_gb = pd.read_csv(f"{ERG}/kandidaten_nachbarn_gegenprobe_besuche.csv").set_index("zufallsvergleich")
+_kn = pd.read_csv(f"{ERG}/kandidaten_nachbarn_gegenprobe.csv").iloc[0]
+assert int(_gb.messungen["ganze_besuche"]) == int(_kn.messungen) and abs(_gb.kennzahl["ganze_besuche"] - _kn.auffaelligkeit) < 1e-9
+assert abs(_gb.mittel_prozent["ganze_besuche"] - _kn.mittel_prozent) < 1e-9 and abs(_gb.p_kennzahl["einzelne_messungen"] - _kn.p_auffaelligkeit) < 0.002
+assert abs(_gb.p_mittel["einzelne_messungen"] - _kn.p_mittel) < 0.006
+m("Ncandnbvisits", int(_gb.besuche["ganze_besuche"]))
+m("pcandnbzvisit", 0, f"{_gb.p_kennzahl['ganze_besuche']:.2f}"); m("pcandnbmeanvisit", 0, f"{_gb.p_mittel['ganze_besuche']:.2f}")
+
 # Anhang F nennt "more than 2000" Makros und "more than 400" Pruefbedingungen
 import ast as _ast
 _n_assert = sum(isinstance(_k, _ast.Assert) for _k in _ast.walk(_ast.parse(open(__file__, encoding="utf-8").read())))
@@ -3242,6 +3506,11 @@ if _os.path.exists("main.tex"):
     _n_stellen = sum(1 for _b in _re.findall(r"\\([A-Za-z]+)", _txt) if _b in makros)
     assert _n_stellen > 1500, _n_stellen
     protokoll.append(f"Anhang F: Makros an {_n_stellen} Stellen in main.tex")
+    # Anhang F nennt, bei wie vielen Tabellen das Programm den Tabellenkoerper schreibt (zwoelfte Runde, Z-3)
+    _tabs = _re.findall(r"\\begin\{table\*?\}.*?\\end\{table\*?\}", _txt, flags=_re.S)
+    _n_prog = sum("\\tabinput{tab/" in _t for _t in _tabs)
+    m("aiNtab", len(_tabs)); m("aiNtabprog", _n_prog)
+    protokoll.append(f"Anhang F: {len(_tabs)} Tabellen, davon {_n_prog} mit Koerper aus zahlen.py")
 
 # ----------------------------------------------------------------- Ausgabe
 with open("numbers.tex", "w") as f:

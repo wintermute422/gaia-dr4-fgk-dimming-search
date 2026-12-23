@@ -408,7 +408,60 @@ def fig_restless():
     speichere(fig, "fig_restless")
 
 
+def fig_spectra():
+    """Gaias Spektren aus den Ereignissen (post hoc, zwoelfte Runde vom 23.12.2026; rvs_spektren_ereignisse.py).
+    (a) Mittel der Differenz Spektrum minus Vorlage ueber die elf Ereignis-Spektren mit gueltigem G_RVS und die
+        drei Linien des Ca-II-Tripletts, gegen den Abstand von der Linienmitte; Baender: 5000 Zufallsstapel aus
+        Spektren derselben Sterne ausserhalb der Ereignisse (68 und 95 Prozent).
+    (b) Auffuellung K je Durchgang gegen die Helligkeit in G im selben Durchgang, je Stern auf den Median
+        ausserhalb der Ereignisse bezogen; die Gerade ist nur an die Durchgaenge ausserhalb der Ereignisse angepasst."""
+    st = pd.read_csv(f"{ERG}/rvs_spektren_stapel.csv")
+    z = pd.read_csv(f"{ERG}/rvs_spektren_zahlen.csv").set_index("groesse").wert
+    d = pd.read_csv(f"{DAT}/messreihen/rvs_epochen/rvs_spektren_durchgaenge.csv")
+    ev = pd.read_csv(f"{ERG}/rvs_spektren_ereignis_durchgaenge.csv")
+    fig, (a, b) = plt.subplots(1, 2, figsize=(SEITE, 2.55), gridspec_kw={"wspace": 0.24})
+
+    a.fill_between(st.abstand_nm, 100 * st["zufall_2.5"], 100 * st["zufall_97.5"], color=HELLGRAU, alpha=0.45, lw=0, zorder=1)
+    a.fill_between(st.abstand_nm, 100 * st["zufall_16"], 100 * st["zufall_84"], color=HELLGRAU, alpha=0.9, lw=0, zorder=2)
+    a.axhline(0, color=GRAU, lw=0.4, zorder=3)
+    for spalte, strich in (("ereignis_850", (0, (1, 1.2))), ("ereignis_854", (0, (4, 1.5))), ("ereignis_866", (0, (4, 1.2, 1, 1.2)))):
+        a.plot(st.abstand_nm, 100 * st[spalte], color=GRAU, lw=0.7, ls=strich, zorder=4)
+    a.plot(st.abstand_nm, 100 * st.ereignis, color=TINTE, lw=1.2, marker="o", ms=2.6, mew=0, zorder=5)
+    a.set_xlim(-0.6, 0.6); a.set_ylim(-2.6, 6.4); a.minorticks_on()
+    a.set_xlabel("Distance from line centre (nm)"); a.set_ylabel("Event minus template (% of continuum)")
+    for y, strich, name in ((0.90, (0, (1, 1.2)), "850.0 nm"), (0.82, (0, (4, 1.5)), "854.4 nm"), (0.74, (0, (4, 1.2, 1, 1.2)), "866.5 nm")):
+        a.plot([0.70, 0.78], [y, y], transform=a.transAxes, color=GRAU, lw=0.7, ls=strich, clip_on=False)
+        a.text(0.80, y, name, transform=a.transAxes, fontsize=7, va="center")
+    a.plot([0.70, 0.78], [0.66, 0.66], transform=a.transAxes, color=TINTE, lw=1.2, marker="o", ms=2.6, mew=0)
+    a.text(0.80, 0.66, "mean", transform=a.transAxes, fontsize=7, va="center")
+    a.text(-0.57, -2.15, "grey: random stacks, 68 and 95%", fontsize=7, color=GRAU, va="center")
+    a.text(0.03, 0.90, "a", transform=a.transAxes, fontsize=9, fontweight="bold")
+
+    w = d[d.gewertet & np.isfinite(d.g_rel)]
+    aus = w[~w.im_ereignis]
+    med = aus.groupby("nr")[["K", "g_rel"]].median()
+    x = 100 * (aus.g_rel.values - med.g_rel.reindex(aus.nr).values); y = 100 * (aus.K.values - med.K.reindex(aus.nr).values)
+    assert len(aus) == int(z["steigung_n"])
+    b.axhline(0, color=GRAU, lw=0.4, zorder=1); b.axvline(0, color=GRAU, lw=0.4, zorder=1)
+    b.plot(x, y, ls="none", marker="o", ms=2.0, color=GRAU, mew=0, alpha=0.75, zorder=2)
+    xs = np.array([x.min(), x.max()]); b.plot(xs, z["steigung"] * xs, color=TINTE, lw=0.9, zorder=3)
+    xs = np.array([-7.7, x.min()]); b.plot(xs, z["steigung"] * xs, color=TINTE, lw=0.9, ls=(0, (3, 2)), zorder=3)
+    gut, vermischt = ev[ev.grvs_gueltig], ev[~ev.grvs_gueltig & np.isfinite(ev.g_mehr_prozent)]
+    b.plot(vermischt.g_mehr_prozent, 100 * vermischt.K_mehr, ls="none", marker="o", ms=4.0, mfc="white", mec=TINTE, mew=0.7, zorder=4)
+    b.plot(gut.g_mehr_prozent, 100 * gut.K_mehr, ls="none", marker="o", ms=4.2, color=TINTE, mec="white", mew=0.5, zorder=5)
+    b.set_xlim(-7.9, 2.6); b.set_ylim(-9, 21.5); b.minorticks_on()
+    b.set_xlabel("$G$ flux in the same transit, deviation (%)"); b.set_ylabel("Filling of the line cores $K$ (%)")
+    for yy, marke, name in ((0.90, dict(ms=4.2, color=TINTE, mec="white", mew=0.5), "event transits"),
+                            (0.82, dict(ms=4.0, mfc="white", mec=TINTE, mew=0.7), "event transits, blended"),
+                            (0.74, dict(ms=2.0, color=GRAU, mew=0, alpha=0.75), "other transits")):
+        b.plot([0.50], [yy], transform=b.transAxes, ls="none", marker="o", clip_on=False, **marke)
+        b.text(0.535, yy, name, transform=b.transAxes, fontsize=7, va="center")
+    b.text(0.03, 0.90, "b", transform=b.transAxes, fontsize=9, fontweight="bold")
+    fig.subplots_adjust(left=0.068, right=0.993, top=0.975, bottom=0.155)
+    speichere(fig, "fig_spectra")
+
+
 if __name__ == "__main__":
-    welche = sys.argv[3:] or ["sample", "efficiency", "candidates", "ensemble", "time", "thirteen", "restless"]
+    welche = sys.argv[3:] or ["sample", "efficiency", "candidates", "ensemble", "time", "thirteen", "restless", "spectra"]
     for name in welche:
         globals()["fig_" + name]()

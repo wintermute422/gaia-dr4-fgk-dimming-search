@@ -1,14 +1,14 @@
 Vergleich des Wortlauts main.tex (A&A) gegen ms.tex (openjournal)
-Woerter A&A-Fassung: 29733, neue Fassung: 29730
+Woerter A&A-Fassung: 34089, neue Fassung: 34086
 nur in der A&A-Fassung: {'pc': 1, '1': 1, 'Received': 1, 'accepted': 1}
 nur in der neuen Fassung: {'Acknowledgements': 1}
-Tabellen eingelesen: 11, Abbildungen: 7
-Makros in numbers.tex: 2294
-Zeichen der Kurzfassung als TeX-Text: 2095
-Kurzfassung fuer das Formular: 1842 Zeichen (hoechstens 1920), 308 Woerter
+Tabellen eingelesen: 13, Abbildungen: 8
+Makros in numbers.tex: 2478
+Zeichen der Kurzfassung als TeX-Text: 2120
+Kurzfassung fuer das Formular: 1863 Zeichen (hoechstens 1920), 308 Woerter
 Dateien im Paket: abb ms.tex numbers.tex openjournal.cls tab
-Seiten: 31
+Seiten: 35
 Fehler: 0, zu breite Zeilen: 0, undefinierte Verweise: 0, '??' im Text: 0
-Beschriftungen: 15 Tabellen, 7 Abbildungen
-Dezimalzahlen im Text: A&A-Fassung 1947, neue Fassung 1947; nur dort: {}; nur hier: {}
+Beschriftungen: 17 Tabellen, 8 Abbildungen
+Dezimalzahlen im Text: A&A-Fassung 2248, neue Fassung 2248; nur dort: {}; nur hier: {}
 Warnungen: 1x Package nameref Warning: The definition of \label has changed! ; 1x LaTeX Warning: Label `LastPage' multiply defined.; 2x LaTeX Warning: A float is stuck (cannot be placed).; 1x Class revtex4-1 Warning: Deferred float stuck during \clearpage proces; 1x LaTeX Warning: There were multiply-defined labels.

@@ -123,7 +123,7 @@ points were checked with programs of this project and worked in on the same day
 [English](../laborbuch/en/2026-12-23_elfte_runde_und_anhang_f.md)). *Gaia*'s own spectrograph did observe during the
 events: DR4 lists 19 valid RVS exposures in the event visits of ten candidates, five of them for candidate 13
 (`../code/rvs_in_ereignissen.py`). According to the DR4 table of source flags the epoch spectra exist; the data server
-of the archive did not deliver them, and they were not examined. Wide companions are common (12.7% of the stars of the
+of the archive did not deliver them that morning. They were examined in the twelfth round (below). Wide companions are common (12.7% of the stars of the
 effective sample have one in the catalogue of El-Badry et al. 2021, so that three among 13 candidates are not unusual;
 `../code/weite_paare_stichprobe.py`). For candidate 6 the astrometry adds nothing secure to the radial velocities: the
 catalogue note goes back to the Hipparcos acceleration solution, and the proper motions of Hipparcos and *Gaia* show
@@ -131,11 +131,39 @@ no significant anomaly (`../code/kandidat6_astrometrie.py`). The new Appendix F,
 of the results", says which steps were taken to test the results, how far each of them reaches, and what they do not
 replace. No count or limit of the paper changed; three references were added.
 
+In the twelfth round (23 December 2026) the data server answered again, and the internal review retrieved and
+analysed these spectra according to a plan it had filed beforehand. This project recomputed everything with programs
+of its own and added a new Sect. 4.3, a figure and two tables
+([German](../laborbuch/2026-12-23_spektren_aus_den_ereignissen.md),
+[English](../laborbuch/en/2026-12-23_spektren_aus_den_ereignissen.md)). In the 11 unblended spectra taken during the
+events of eight candidates, the cores of the Ca II infrared triplet are filled in relative to the other spectra of
+the same star, on average by 6.8 ± 0.5% of the core flux; no random selection of other spectra reaches this. This is
+enhanced chromospheric emission, which supports a dimming by magnetically active regions (starspots) and is not what
+an occulting body or dust produces. Four controls speak against an instrumental origin (other lines unchanged, radial
+velocities unchanged, excess confined to the line centres, other stars recorded in the same transits unremarkable),
+and there is no trend with time. The limits: the evidence is that of the group. Taken singly, the excess reaches three
+standard errors for three candidates and stray light is excluded in every version of the control for two; both hold
+for candidates 8 and 13 only, and even for these the excess is 2.8 and 2.2 standard errors once the mean of the
+neighbouring stars is subtracted. For candidate 3 the filling may be instrumental. Five candidates (4, 6, 9, 10, 11)
+and the deepest visit of candidate 13 have no usable spectrum. The whole analysis is post hoc, and an occulting body
+is not excluded by it. No count or limit of the paper changed.
+
+In the thirteenth round (23 December 2026, evening) the internal review recomputed these numbers with a new program
+of its own, found none wrong, and left eight small points, which are worked in (addendum at the end of the same lab
+notebook entry). Three of them concern content: for the single candidates the wording is now the one given above;
+the ratio expected for interstellar-like dust in the wavelength range of the spectrograph is about 0.62 (not 0.76,
+which holds for the *G*_RP band), so that the measured ratio of the depths, 0.70 ± 0.11, lies between dust and spots
+and still does not separate them; and of the four versions of the line control two are shifted by the way the
+template is built, one against the result and one in its favour, so that the paper quotes one of the two unshifted
+versions and names the other. A fourteenth round read the changed passages, found no number wrong and no point of
+content left, and asked for two wordings (the count of rounds in Appendix F and one parenthesis in Sect. 4.3). The
+build of 23 December 2026, 18:36 CET, differs from the one that was read (18:12 CET) at these two places only.
+
 | File | Content |
 |---|---|
 | `main.tex` | The complete source of the text. Most measured numbers are macros from `numbers.tex`, and the larger tables are read from `tab/`. A few measured values in the appendices and in the account of the trial runs are typed by hand (Appendix F of the paper says so); some of them are covered by checks in `zahlen.py`. |
-| `main.pdf` | The built draft in the layout of A&A (31 pages: 15 of main text with references, 16 of appendices). A&A is no longer the intended journal, so its page limit (12 + 8) does not apply and the text has not been shortened. The version meant for arXiv is `main_arxiv.pdf`. |
-| `main_arxiv.pdf`, `arxiv/` | The same paper in the style of the Open Journal of Astrophysics (31 pages) and the source package it is compiled from (`ms.tex`, `numbers.tex`, `openjournal.cls`, `tab/`, `abb/`); see "The version for arXiv" below. Not uploaded anywhere. |
+| `main.pdf` | The built draft in the layout of A&A (34 pages: 17 of main text with references, 17 of appendices). A&A is no longer the intended journal, so its page limit (12 + 8) does not apply and the text has not been shortened. The version meant for arXiv is `main_arxiv.pdf`. |
+| `main_arxiv.pdf`, `arxiv/` | The same paper in the style of the Open Journal of Astrophysics (35 pages) and the source package it is compiled from (`ms.tex`, `numbers.tex`, `openjournal.cls`, `tab/`, `abb/`); see "The version for arXiv" below. Not uploaded anywhere. |
 | `arxiv_pruefung.txt` | Report of `arxiv_fassung.py` and `baue_arxiv.sh`: comparison of the wording and of the numbers of the two versions, errors and warnings of the build. |
 | `numbers.tex`, `tab/` | Written by `zahlen.py` from the files in `../ergebnisse/` (including `../ergebnisse/gutachten/`, the calculations made for the revision) and `../daten/`. Do not edit by hand. |
 | `zahlen.log` | The same numbers as a plain list, one macro per line. |
@@ -175,9 +203,9 @@ structure become one paragraph without the labels), acknowledgements, the start 
 reference list (the content of `main.bbl` is inserted). All comments are removed, because arXiv publishes the source, and
 tables wider than the column are scaled down to its width (by at most 5%). The wording is not touched. `baue_arxiv.sh`
 compiles the result in an empty folder that holds only the files of the package and compares the two versions:
-checked on the build of 23 December 2026, 13:33 CET, the new version has 31 pages, the words of the source differ in five
+checked on the build of 23 December 2026, 18:36 CET, the new version has 35 pages, the words of the source differ in five
 places that belong to the layout ("Received", "accepted", the "1" at the author's name, and the "pc" of the title are
-gone, the heading "Acknowledgements" is added), and the text of the two PDFs contains the same 1,947 decimal numbers.
+gone, the heading "Acknowledgements" is added), and the text of the two PDFs contains the same 2,248 decimal numbers.
 The package is in `arxiv/`, the compiled version is `main_arxiv.pdf`. Nothing has been
 uploaded or submitted. Lab notebook: [German](../laborbuch/2026-12-23_arxiv_fassung_und_anhang_zur_pruefung.md),
 [English](../laborbuch/en/2026-12-23_arxiv_fassung_und_anhang_zur_pruefung.md).
@@ -218,6 +246,19 @@ of RVS transits of the 13 candidates. `../ergebnisse/weite_paare_stichprobe_zahl
 from VizieR. `../ergebnisse/kandidat6_astrometrie_zahlen.csv` is written by `../code/kandidat6_astrometrie.py` from
 three catalogues at VizieR. The stored answers are in `../daten/katalogabgleich/` and, like the others there, not in
 the archive.
+
+The numbers of the twelfth round (23 December 2026, Sect. 4.3) come from `../ergebnisse/rvs_spektren_*.csv`. They are
+written by three programs: `../code/rvs_spektren_ereignisse.py` (the spectra of the candidates; about three minutes),
+`../code/rvs_spektren_nachbarn.py` (other stars recorded in the same transits) and `../code/rvs_spektren_zeitgang.py`
+(the course with time). All three read the epoch spectra and per-transit values of the RVS under
+`../daten/messreihen/rvs_epochen/`, which are treated like the light curves and are not in the archive. These files
+were retrieved from the *Gaia* archive by the internal review (products `EPOCH_SPECTRUM_RVS` and
+`EPOCH_PARAMETERS_RVS_SINGLE`, by DataLink, without login). `../code/rvs_abruf_holen.sh` repeats the retrieval for the
+candidates, and `../code/rvs_abruf_vergleich.py` compares the result with the copies of the review
+(`../ergebnisse/rvs_abruf_vergleich.csv`): on 23 December 2026 the data server answered 17 of the 28 requests, and
+all 17 files have the same content. Among the eight candidates that are evaluated, the spectra of candidates 7 and 13
+and the per-transit values of candidates 5 and 8 are therefore those of the retrieval of the review only. The spectra of the neighbouring stars and their selection list are those of the
+review; the program checks the list against the per-transit values and recomputes the rest.
 
 Three further inputs were added on the night of 22 December 2026. `../ergebnisse/unruhige/durchgaenge_3224_zahlen.csv`
 (written by `../code/unruhige_durchgaenge_3224.py`) holds the single transits of the deep visits of the eleven

@@ -1,0 +1,182 @@
+NACHTRAEGLICH (post hoc), 23.12.2026: Gaias RVS-Spektren in den Ereignissen, eigene Nachrechnung des Schreib-Threads.
+
+Teil 1: Durchgaenge mit Spektrum je Kandidat (Hauptfassung: nur Durchgaenge mit gueltigem G_RVS)
+  Nr.  Spektren  gueltig  im Ereignis: alle / gueltig   RV km/s   Kerntiefe der Vorlage   Lage der Linienminima gegen die Erwartung (nm)
+    1        54       32             1 / 1           +16.1   0.66 0.55 0.55          -0.002 +0.003 -0.000   zugeordnet zu G ueber transit_id: 54 von 54
+    2        33       32             2 / 2            -7.3   0.64 0.52 0.51          -0.003 +0.000 -0.003   zugeordnet zu G ueber transit_id: 33 von 33
+    3        41       32             2 / 1           +28.8   0.61 0.52 0.50          -0.001 +0.001 -0.003   zugeordnet zu G ueber transit_id: 41 von 41
+    4        25       22             1 / 0           -13.4   0.64 0.54 0.53          +0.001 +0.003 -0.001   zugeordnet zu G ueber transit_id: 25 von 25
+    5        19       13             1 / 1            -0.3   0.64 0.55 0.54          -0.003 +0.001 -0.004   zugeordnet zu G ueber transit_id: 19 von 19
+    6        34       24             1 / 0           +24.7   0.64 0.53 0.54          -0.002 +0.005 -0.000   zugeordnet zu G ueber transit_id: 34 von 34
+    7        35       29             3 / 2           -29.2   0.62 0.53 0.49          +0.006 +0.004 -0.005   zugeordnet zu G ueber transit_id: 35 von 35
+    8        36       31             2 / 2            -3.7   0.63 0.52 0.51          -0.000 -0.000 -0.002   zugeordnet zu G ueber transit_id: 36 von 36
+    9        14       10             0 / 0           -17.3   0.63 0.53 0.52          -0.002 +0.001 -0.001   zugeordnet zu G ueber transit_id: 14 von 14
+   10        42       36             0 / 0           -32.4   0.63 0.54 0.52          +0.000 +0.001 -0.003   zugeordnet zu G ueber transit_id: 42 von 42
+   11        25       14             0 / 0           +22.5   0.62 0.52 0.50          -0.002 -0.002 +0.000   zugeordnet zu G ueber transit_id: 25 von 25
+   12        28       19             1 / 1           +10.4   0.66 0.57 0.55          -0.002 +0.002 -0.002   zugeordnet zu G ueber transit_id: 28 von 28
+   13        27       16             5 / 1            +6.1   0.67 0.59 0.56          -0.003 +0.001 -0.007   zugeordnet zu G ueber transit_id: 27 von 27
+  Spektren ohne obs_time_rv (Zeit dann aus G): 0; Zeit des Spektrums minus Zeit in G bei gleicher transit_id: Median +56 s, Spanne +51 bis +62 s (413 Durchgaenge)
+
+Teil 2: Kerne des Ca-II-Tripletts in den Durchgaengen der Ereignisse gegen die uebrigen desselben Sterns
+  Nr.  n im Ereignis  n aussen   D(K)      Fehler    D/Fehler   D(A) Kontinuum   D(W) pm    einzelne K im Ereignis (minus Median aussen)
+    1              1        31  +0.0290   0.0128      +2.3    +0.0173          +7.64    +0.029
+    2              2        30  +0.0809   0.0297      +2.7    +0.0400         +16.23    +0.041 +0.121
+    3              1        31  +0.0639   0.0401      +1.6    +0.0305          +7.23    +0.064
+    5              1        12  +0.0825   0.0281      +2.9    +0.0413         +20.75    +0.083
+    7              2        27  +0.0531   0.0271      +2.0    +0.0268          +6.71    +0.059 +0.047
+    8              2        29  +0.0780   0.0203      +3.8    +0.0380         +13.31    +0.065 +0.091
+   12              1        18  +0.0627   0.0094      +6.7    +0.0366         +10.48    +0.063
+   13              1        15  +0.0826   0.0074     +11.1    +0.0480         +19.84    +0.083
+  alle zusammen, K (Verhaeltnis): +0.0680 +- 0.0048 (14.0 Fehler), positiv bei 8 von 8 Kandidaten, 11 Spektren; Zufall: Streuung 0.0081, groesster Wert +0.0390, mindestens so gross: 0 von 200000
+  alle zusammen, A (Kontinuum): +0.0363 +- 0.0028 (13.0 Fehler), positiv bei 8 von 8 Kandidaten, 11 Spektren; Zufall: Streuung 0.0042, groesster Wert +0.0224, mindestens so gross: 0 von 200000
+  alle zusammen, W (pm): +12.2386 +- 1.5065 (8.1 Fehler), positiv bei 8 von 8 Kandidaten, 11 Spektren; Zufall: Streuung 1.7485, groesster Wert +9.5664, mindestens so gross: 0 von 200000
+  alle zusammen, K1 (850 nm): +0.0543 +- 0.0076 (7.1 Fehler), positiv bei 8 von 8 Kandidaten, 11 Spektren; Zufall: Streuung 0.0087, groesster Wert +0.0342, mindestens so gross: 0 von 200000
+  alle zusammen, K2 (854 nm): +0.0864 +- 0.0100 (8.6 Fehler), positiv bei 7 von 8 Kandidaten, 11 Spektren; Zufall: Streuung 0.0110, groesster Wert +0.0549, mindestens so gross: 0 von 200000
+  alle zusammen, K3 (866 nm): +0.0716 +- 0.0085 (8.4 Fehler), positiv bei 7 von 8 Kandidaten, 11 Spektren; Zufall: Streuung 0.0106, groesster Wert +0.0479, mindestens so gross: 0 von 200000
+  Nebenfassung (alle Durchgaenge mit Spektrum): K +0.1023 +- 0.0050, positiv bei 10 von 10, 19 Spektren; Zufall mindestens so gross: 0 von 200000   [Kandidaten 1, 2, 3, 4, 5, 6, 7, 8, 12, 13]
+  ausserhalb mit eigener Vorlage ohne das Spektrum selbst: K +0.0682 +- 0.0051, positiv bei 8 von 8, 11 Spektren; Zufall mindestens so gross: 0 von 200000   [Kandidaten 1, 2, 3, 5, 7, 8, 12, 13]
+     Nebenfassung Kandidat  1: n = 1, D = +0.0260 +- 0.0140
+     Nebenfassung Kandidat  2: n = 2, D = +0.0795 +- 0.0290
+     Nebenfassung Kandidat  3: n = 2, D = +0.0796 +- 0.0277
+     Nebenfassung Kandidat  4: n = 1, D = +0.0558 +- 0.0438
+     Nebenfassung Kandidat  5: n = 1, D = +0.0880 +- 0.0180
+     Nebenfassung Kandidat  6: n = 1, D = +0.0755 +- 0.0195
+     Nebenfassung Kandidat  7: n = 3, D = +0.0659 +- 0.0250
+     Nebenfassung Kandidat  8: n = 2, D = +0.0827 +- 0.0240
+     Nebenfassung Kandidat 12: n = 1, D = +0.0637 +- 0.0160
+     Nebenfassung Kandidat 13: n = 5, D = +0.1471 +- 0.0073
+  Variante, Kern aus den fuenf Werten naechst der Linienmitte: K +0.0584 +- 0.0040, positiv bei 8 von 8; Zufall mindestens so gross: 0 von 200000
+     je Kandidat (Nr.: D +- Fehler): 1: +0.0324 +- 0.0094; 2: +0.0726 +- 0.0270; 3: +0.0532 +- 0.0322; 5: +0.0801 +- 0.0243; 7: +0.0314 +- 0.0205; 8: +0.0664 +- 0.0198; 12: +0.0580 +- 0.0079; 13: +0.0694 +- 0.0061
+     ohne Kandidat 13: +0.0502 +- 0.0053
+  Variante, Fehler und Gewichte aus der gewoehnlichen Streuung ausserhalb statt der robusten: K +0.0628 +- 0.0072 (8.8 Fehler); Zufall mindestens so gross: 0 von 200000
+     je Kandidat (Nr.: D / Fehler robust, gewoehnlich): 1: 2.3, 2.0; 2: 2.7, 2.6; 3: 1.6, 1.8; 5: 2.9, 2.9; 7: 2.0, 2.0; 8: 3.8, 3.8; 12: 6.7, 3.6; 13: 11.1, 5.6
+  Alle Durchgaenge in den Ereignissen, auch die mit ungueltigem G_RVS (gegen die Vorlage der Hauptfassung; jeweils minus Median der gueltigen ausserhalb):
+     Nr.  Tag       G_RVS gueltig  Grund   K        f        RV km/s   G in diesem Durchgang %
+       1   2891.52  ja                 0   +0.029   +0.040     -0.1    -2.17
+       2   1961.48  ja                 0   +0.041   +0.050     +0.9    -2.67
+       2   2021.36  ja                 0   +0.121   -0.002     +1.2    -2.12
+       3   2218.39  ja                 0   +0.064   -0.144     -0.3    -2.68
+       3   2244.88  nein               4   +0.092   -0.100     +0.3    -2.31
+       4   2130.11  nein               4   +0.056   -0.025     +1.3    -2.70
+       5   3418.26  ja                 0   +0.083   +0.001     +0.8    -3.01
+       6   2532.67  nein               4   +0.072   -0.022     +0.2    -3.19
+       7   3039.55  ja                 0   +0.059   +0.033     -0.9    -2.39
+       7   3039.63  ja                 0   +0.047   -0.068     -0.4    -2.43
+       7   3062.30  nein               4   +0.084   -0.160     -0.5    -3.05
+       8   3451.09  ja                 0   +0.065   +0.035     -0.7    -1.91
+       8   3484.90  ja                 0   +0.091   -0.011     -0.9    -3.05
+      12   3584.35  ja                 0   +0.063   -0.062     -0.3    -3.39
+      13   1694.18  nein               4   +0.168   -0.244     -0.5    -
+      13   1694.43  nein               4   +0.145   -0.092     -1.7    -7.23
+      13   1694.76  nein               4   +0.150   -0.238     -2.1    -7.23
+      13   1694.93  nein               4   +0.195   -0.334     -0.1    -7.04
+      13   1772.50  ja                 0   +0.083   +0.007     +0.1    -5.29
+  ungueltige Durchgaenge in Ereignissen: 8 bei Kandidaten [3, 4, 6, 7, 13]; K +0.056 bis +0.195, f -0.334 bis -0.022; Kandidat 13 allein: f -0.334 bis -0.092
+  Radialgeschwindigkeit in den 11 gewerteten Ereignis-Durchgaengen minus Median ausserhalb: Mittel -0.03 km/s, groesster Betrag 1.18 km/s
+  Helligkeit in G ausserhalb der Ereignisse, getrennt nach dem Kennzeichen von G_RVS (Median in Prozent, Anzahl):
+     Kandidat  1: gueltig -0.33 (31), ungueltig -0.31 (22); K ungueltig minus gueltig: +0.007
+     Kandidat  3: gueltig -0.01 (30), ungueltig -0.17 (8); K ungueltig minus gueltig: -0.010
+     Kandidat  4: gueltig +0.01 (21), ungueltig -0.07 (2); K ungueltig minus gueltig: -0.009
+     Kandidat  5: gueltig +0.32 (11), ungueltig +0.04 (6); K ungueltig minus gueltig: -0.012
+     Kandidat  6: gueltig +0.02 (22), ungueltig -0.06 (9); K ungueltig minus gueltig: -0.003
+     Kandidat  7: gueltig -0.13 (27), ungueltig +0.04 (5); K ungueltig minus gueltig: -0.017
+     Kandidat  8: gueltig -0.10 (28), ungueltig -0.05 (5); K ungueltig minus gueltig: -0.019
+     Kandidat  9: gueltig -0.03 (9), ungueltig +0.05 (4); K ungueltig minus gueltig: +0.009
+     Kandidat 10: gueltig +0.00 (33), ungueltig -0.02 (6); K ungueltig minus gueltig: +0.010
+     Kandidat 11: gueltig -0.17 (14), ungueltig +0.15 (11); K ungueltig minus gueltig: -0.010
+     Kandidat 12: gueltig +0.18 (18), ungueltig +0.22 (9); K ungueltig minus gueltig: -0.017
+     Kandidat 13: gueltig +0.35 (14), ungueltig +0.16 (7); K ungueltig minus gueltig: +0.016
+  ohne Kandidat 13: K +0.0571 +- 0.0064, Zufall mindestens so gross: 0 von 200000
+  Rang der 11 Ereignis-Spektren unter den uebrigen desselben Sterns (Anteil darunter): 0.94 0.87 1.00 0.97 1.00 0.96 0.93 1.00 1.00 1.00 1.00
+  Verteilungsfrei (Rang je Stern, nach Fisher zusammengefasst; behandelt die 11 Spektren als unabhaengig): P = 1.8e-05
+
+  Gestapeltes Differenzspektrum der 11 Ereignis-Spektren (ungewichtet, drei Linien gemittelt): Mittel innerhalb 0,05 nm +0.0308 des Kontinuums; 5000 Zufallsstapel dort: 0.0045 Streuung, groesster +0.0147
+  Hoechster Wert +0.0449; ueber der halben Hoehe zwischen -0.025 und +0.025 nm
+
+Teil 3: K gegen die Helligkeit in G im selben Durchgang, nur Durchgaenge ausserhalb der Ereignisse
+  alle Kandidaten zusammen (je Stern um den Median verschoben): 286 Durchgaenge, Steigung -1.98 +- 0.26 (Ziehen mit Zuruecklegen: +- 0.31); negativ bei 12 von 13 Sternen
+  je Stern (Nr.: n, Steigung, Schwankung in G in Prozent): 1: 31, -2.1, 0.3; 2: 28, -3.2, 0.4; 3: 30, -0.8, 0.5; 4: 21, -4.5, 0.2; 5: 11, +0.0, 0.4; 6: 22, -2.2, 0.5; 7: 27, -2.1, 0.4; 8: 28, -5.3, 0.4; 9: 9, -6.0, 0.2; 10: 33, -2.4, 0.5; 11: 14, -2.9, 0.6; 12: 18, -1.2, 0.6; 13: 14, -1.4, 0.8
+  Ereignis-Durchgaenge mit gueltigem G im selben Durchgang: 11; K ueber dem Median aussen im Mittel +0.0677, nach der Beziehung erwartet +0.0559; Rest +0.0118 +- 0.0086
+  beobachtete Auffuellung durch die nach der Beziehung erwartete: 1.21 +- 0.27 (Ziehen mit Zuruecklegen ueber die Durchgaenge innen und aussen; 2,5- und 97,5-%-Wert 0.84 und 1.89)
+  Fassungen der Steigung und das Verhaeltnis beobachtet/erwartet in den Ereignissen dazu:
+    Median je Stern abgezogen, ungewichtet (Hauptfassung): -1.98; Verhaeltnis 1.21
+    Median je Stern abgezogen, gewichtet mit 1/Streuung von K je Stern zum Quadrat: -1.44; Verhaeltnis 1.66
+    Mittel je Stern abgezogen, ungewichtet: -2.21; Verhaeltnis 1.08
+    nichts abgezogen, eine Gerade mit Achsenabschnitt ueber alle Durchgaenge: -2.04; Verhaeltnis 1.17
+  Dasselbe mit der Helligkeit je Besuch: 297 Durchgaenge von 13 Sternen, Steigung negativ bei 12; Ereignis-Durchgaenge 11
+    Median je Stern abgezogen, ungewichtet: -2.14; Verhaeltnis 1.11
+    Median je Stern abgezogen, gewichtet: -1.50; Verhaeltnis 1.59
+    Mittel je Stern abgezogen, ungewichtet: -2.44; Verhaeltnis 0.98
+    nichts abgezogen: -2.23; Verhaeltnis 1.07
+
+Teil 4: photosphaerische Linien (f = 1: unveraendert). Vorhersage, wenn K von Fremdlicht oder verbreiterter Abbildung kaeme
+  Kandidat  1: D(f) = +0.040 +- 0.044; Fremdlicht 4.0 % des Kontinuums gaebe -0.039; Verbreiterung um 0.027 nm (Sigma) gaebe -0.157
+  Kandidat  2: D(f) = +0.024 +- 0.033; Fremdlicht 10.6 % des Kontinuums gaebe -0.096; Verbreiterung um 0.048 nm (Sigma) gaebe -0.253
+  Kandidat  3: D(f) = -0.144 +- 0.066; Fremdlicht 7.7 % des Kontinuums gaebe -0.072; Verbreiterung um 0.041 nm (Sigma) gaebe -0.207
+  Kandidat  5: D(f) = +0.001 +- 0.015; Fremdlicht 11.8 % des Kontinuums gaebe -0.105; Verbreiterung um 0.055 nm (Sigma) gaebe -0.310
+  Kandidat  7: D(f) = -0.018 +- 0.026; Fremdlicht 6.3 % des Kontinuums gaebe -0.059; Verbreiterung um 0.038 nm (Sigma) gaebe -0.178
+  Kandidat  8: D(f) = +0.012 +- 0.037; Fremdlicht 9.7 % des Kontinuums gaebe -0.088; Verbreiterung um 0.042 nm (Sigma) gaebe -0.248
+  Kandidat 12: D(f) = -0.062 +- 0.045; Fremdlicht 9.4 % des Kontinuums gaebe -0.086; Verbreiterung um 0.045 nm (Sigma) gaebe -0.289
+  Kandidat 13: D(f) = +0.007 +- 0.039; Fremdlicht 13.5 % des Kontinuums gaebe -0.119; Verbreiterung um 0.066 nm (Sigma) gaebe -0.360
+  alle zusammen: D(f) = -0.003 +- 0.010; Vorhersage Fremdlicht -0.092, Verbreiterung -0.271
+  mit Vorlagen ohne das jeweilige Vergleichsspektrum: D(f) = +0.0303 +- 0.0126; Vorhersage Fremdlicht -0.0870, Verbreiterung -0.2567
+     ohne Kandidat  3: D(f) = +0.0351 +- 0.0129, Vorhersage Fremdlicht -0.0876
+     ohne Kandidat  5: D(f) = +0.0260 +- 0.0149, Vorhersage Fremdlicht -0.0799
+     ohne Kandidat 12: D(f) = +0.0337 +- 0.0130, Vorhersage Fremdlicht -0.0871
+  je Kandidat mit solchen Vorlagen: D(f), Abstand von 'unveraendert', Abstand von der Vorhersage fuer Fremdlicht (in Fehlern):
+     Kandidat  1: +0.063 +- 0.048; +1.3; +2.1
+     Kandidat  2: +0.067 +- 0.033; +2.0; +5.0
+     Kandidat  3: -0.097 +- 0.066; -1.5; -0.4
+     Kandidat  5: +0.041 +- 0.024; +1.7; +6.1
+     Kandidat  7: +0.011 +- 0.028; +0.4; +2.5
+     Kandidat  8: +0.040 +- 0.037; +1.1; +3.5
+     Kandidat 12: -0.024 +- 0.052; -0.5; +1.2
+     Kandidat 13: +0.026 +- 0.042; +0.6; +3.5
+  zweite Messgroesse (Vorlage mindestens 4 % unter dem Kontinuum): D(f) = +0.0433 +- 0.0199; Vorhersage Fremdlicht -0.0943
+  zweite Messgroesse (Vorlage mindestens 4 % unter dem Kontinuum), Vorlagen ohne das Spektrum selbst: D(f) = +0.0290 +- 0.0227; Vorhersage Fremdlicht -0.0878
+  Abstand von der Vorhersage fuer Fremdlicht je Kandidat in den vier Fassungen (f, f ohne, f4, f4 ohne):
+     Kandidat  1: +1.8  +2.1  +0.9  +1.0
+     Kandidat  2: +3.6  +5.0  +2.1  +1.5
+     Kandidat  3: -1.1  -0.4  +0.2  +0.1
+     Kandidat  5: +7.3  +6.1  +3.0  +1.7
+     Kandidat  7: +1.6  +2.5  +1.2  +1.2
+     Kandidat  8: +2.7  +3.5  +2.6  +2.7
+     Kandidat 12: +0.5  +1.2  +2.9  +2.2
+     Kandidat 13: +3.2  +3.5  +4.7  +3.3
+  je Kandidat, Abstand in Fehlern von 'unveraendert' und von der Vorhersage fuer Fremdlicht:
+     Kandidat  1: +0.9 und +1.8
+     Kandidat  2: +0.7 und +3.6
+     Kandidat  3: -2.2 und -1.1
+     Kandidat  5: +0.1 und +7.3
+     Kandidat  7: -0.7 und +1.6
+     Kandidat  8: +0.3 und +2.7
+     Kandidat 12: -1.4 und +0.5
+     Kandidat 13: +0.2 und +3.2
+  Form: Fremdlicht gaebe im selben Stapel hoechstens +0.0366 des Kontinuums und laege zwischen -0.125 und +0.125 nm ueber der halben Hoehe (gemessen: -0.025 bis +0.025 nm)
+  ohne Kandidat  3: K +0.0680 +- 0.0049 (Zufall mindestens so gross: 0 von 200000); D(f) +0.0007 +- 0.0103, Vorhersage Fremdlicht -0.0923
+  ohne Kandidat  5: K +0.0675 +- 0.0049 (Zufall mindestens so gross: 0 von 200000); D(f) -0.0067 +- 0.0142, Vorhersage Fremdlicht -0.0792
+  ohne Kandidat 12: K +0.0699 +- 0.0057 (Zufall mindestens so gross: 0 von 200000); D(f) +0.0004 +- 0.0105, Vorhersage Fremdlicht -0.0921
+
+Teil 5: Helligkeit im RVS-Band (G_RVS) in den Besuchen der Ereignisse gegen die Tiefe in G in denselben Durchgaengen
+  Kandidat  1, Tag  2891.5: 1 Durchgaenge, G_RVS +1.65 +- 0.80 % dunkler, G +2.36 % dunkler
+  Kandidat  2, Tag  1961.5: 1 Durchgaenge, G_RVS +0.74 +- 1.70 % dunkler, G +2.53 % dunkler
+  Kandidat  2, Tag  2021.4: 1 Durchgaenge, G_RVS +0.44 +- 1.70 % dunkler, G +2.08 % dunkler
+  Kandidat  3, Tag  2218.4: 1 Durchgaenge, G_RVS +3.39 +- 1.38 % dunkler, G +2.58 % dunkler
+  Kandidat  5, Tag  3418.3: 1 Durchgaenge, G_RVS +2.84 +- 0.64 % dunkler, G +2.77 % dunkler
+  Kandidat  7, Tag  3039.6: 2 Durchgaenge, G_RVS +1.94 +- 1.06 % dunkler, G +2.55 % dunkler
+  Kandidat  8, Tag  3451.1: 1 Durchgaenge, G_RVS +2.49 +- 1.26 % dunkler, G +2.12 % dunkler
+  Kandidat  8, Tag  3484.9: 1 Durchgaenge, G_RVS +1.26 +- 1.26 % dunkler, G +3.20 % dunkler
+  Kandidat 12, Tag  3584.4: 1 Durchgaenge, G_RVS +1.91 +- 1.08 % dunkler, G +3.31 % dunkler
+  Kandidat 13, Tag  1772.5: 1 Durchgaenge, G_RVS +2.25 +- 1.15 % dunkler, G +5.11 % dunkler
+  Verhaeltnis der Tiefen G_RVS zu G, alle: 0.70 +- 0.11 (10 Besuche, 11 Durchgaenge)
+  Verhaeltnis der Tiefen G_RVS zu G, ohne Kandidat 13: 0.79 +- 0.13 (9 Besuche, 10 Durchgaenge)
+  Verhaeltnis der Tiefen G_RVS zu G, nur Kandidat 13: 0.44 +- 0.23 (1 Besuche, 1 Durchgaenge)
+
+Teil 6: Kontrolle am Begleiter von Kandidat 13 in den Zeitfenstern von Kandidat 13
+  nur gueltiges G_RVS: 29 Spektren, im Ereignis 3
+  alle Durchgaenge: 29 Spektren, im Ereignis 3; gewertet 3, D(K) = +0.0432 +- 0.0128
+  Kandidat 13, alle Durchgaenge im Ereignis (Tag, gueltiges G_RVS, Grund, K minus Median aussen): 1694.18 nein 4 +0.167; 1694.43 nein 4 +0.144; 1694.76 nein 4 +0.149; 1694.93 nein 4 +0.194; 1772.50 ja 0 +0.082
+
+Verschiebung von f durch die eigene Vorlage, gepaart je Vergleichsspektrum (gewoehnliche Vorlage minus Vorlage ohne das Spektrum selbst)
+  f: +0.0332 +- 0.0007 ueber 193 Vergleichsspektren; im Mittel je Stern positiv bei 8 von 8
+  f4: -0.0142 +- 0.0017 ueber 193 Vergleichsspektren; im Mittel je Stern positiv bei 1 von 8

@@ -1,0 +1,17 @@
+299 Durchgaenge ausserhalb der Ereignisse mit gueltigem G_RVS, 13 Sterne; 11 in Ereignissen
+
+(a) K minus Median des Sterns, ausserhalb der Ereignisse, nach Zeitabschnitten (gewichtet mit der Streuung des Sterns):
+    2014.0 bis 2015.5: n =  39 (10 Sterne), Mittel -0.0083 +- 0.0041, Median -0.0076
+    2015.5 bis 2016.5: n =  32 ( 9 Sterne), Mittel +0.0027 +- 0.0032, Median +0.0042
+    2016.5 bis 2017.5: n =  65 (13 Sterne), Mittel -0.0010 +- 0.0020, Median +0.0043
+    2017.5 bis 2018.5: n =  67 (13 Sterne), Mittel -0.0023 +- 0.0020, Median -0.0016
+    2018.5 bis 2020.5: n =  96 (13 Sterne), Mittel +0.0024 +- 0.0017, Median +0.0025
+
+(b) Anpassung K = b * Helligkeit + c * Jahr (n = 286): b = -1.496 +- 0.157, c = -0.00006 +- 0.00074 je Jahr
+    nur Zeit: c = +0.00188 +- 0.00081 je Jahr; nur Helligkeit: b = -1.492 +- 0.151
+
+(c) Ereignis-Spektren vor Mitte 2015 gegen die Spektren der ANDEREN Sterne innerhalb von 0.25 Jahren (ausserhalb von deren Ereignissen):
+    Kandidat  2, 2015.37: K minus Median +0.0407; andere Sterne: n = 14 (6 Sterne), Mittel -0.0086 +- 0.0064, groesster +0.0449
+    Kandidat  2, 2015.53: K minus Median +0.1211; andere Sterne: n = 7 (3 Sterne), Mittel +0.0013 +- 0.0104, groesster +0.0392
+    Kandidat 13, 2014.85: K minus Median +0.0826; andere Sterne: n = 25 (8 Sterne), Mittel -0.0084 +- 0.0050, groesster +0.0938
+    zusammen: 3 Ereignis-Spektren, Mittel +0.0815; andere Sterne in denselben Monaten: n = 41, Mittel -0.0087 +- 0.0039

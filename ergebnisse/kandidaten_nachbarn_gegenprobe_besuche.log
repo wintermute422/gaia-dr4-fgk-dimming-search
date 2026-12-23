@@ -1,0 +1,24 @@
+NACHTRAEGLICH (post hoc), 23.12.2026. Plan: ergebnisse/nachbarn_nicht_pruefbare_plan.md (vor dem Abruf festgelegt).
+Nachbar-Kontrolle mit Vergleichssternen ausserhalb der Stichprobe; Pruefung: nachbarn.pruefe_ereignis, unveraendert.
+
+Teil 1, Gegenprobe (a): derselbe Rechenweg an den pruefbaren Kandidaten mit den Sternen der Stichprobe
+  Kandidat  1: festgeschrieben allein (n = 1, Mittel +0.23 %, Sigma +2.03); hier allein (n = 1, Mittel +0.23 %, Sigma +2.03): stimmt
+  Kandidat  2: festgeschrieben nicht_pruefbar (n = 0); hier nicht_pruefbar (n = 0): stimmt
+  Kandidat  3: festgeschrieben nicht_pruefbar (n = 0); hier nicht_pruefbar (n = 0): stimmt
+  Kandidat  4: festgeschrieben nicht_pruefbar (n = 0); hier nicht_pruefbar (n = 0): stimmt
+  Kandidat  5: festgeschrieben allein (n = 2, Mittel +0.25 %, Sigma +2.08); hier allein (n = 2, Mittel +0.25 %, Sigma +2.08): stimmt
+  Kandidat  6: festgeschrieben nicht_pruefbar (n = 0); hier nicht_pruefbar (n = 0): stimmt
+  Kandidat  7: festgeschrieben nicht_pruefbar (n = 0); hier nicht_pruefbar (n = 0): stimmt
+  Kandidat  8: festgeschrieben allein (n = 2, Mittel +0.29 %, Sigma +1.46); hier allein (n = 2, Mittel +0.29 %, Sigma +1.46): stimmt
+  Kandidat  9: festgeschrieben allein (n = 5, Mittel +0.34 %, Sigma +3.86); hier allein (n = 5, Mittel +0.34 %, Sigma +3.86): stimmt
+  Kandidat 10: festgeschrieben allein (n = 4, Mittel +0.07 %, Sigma +0.20); hier allein (n = 4, Mittel +0.07 %, Sigma +0.20): stimmt
+  Kandidat 11: festgeschrieben allein (n = 1, Mittel -0.00 %, Sigma -0.01); hier allein (n = 1, Mittel -0.00 %, Sigma -0.01): stimmt
+  Kandidat 12: festgeschrieben allein (n = 1, Mittel +0.24 %, Sigma +1.30); hier allein (n = 1, Mittel +0.24 %, Sigma +1.30): stimmt
+  Kandidat 13: festgeschrieben allein (n = 11, Mittel +0.11 %, Sigma +0.86); hier allein (n = 11, Mittel +0.11 %, Sigma +0.86): stimmt
+  Uebereinstimmung mit dem festgeschriebenen Lauf: 13 von 13 (pruefbar dort: Kandidaten 1, 5, 8, 9, 10, 11, 12, 13)
+
+  Punkt 6, Gegenprobe des Rechenwegs: die zwei Kennzahlen fuer die acht pruefbaren Kandidaten (Sterne der Stichprobe)
+  acht pruefbare Kandidaten: 8 Kandidaten, 13 Besuche, 27 Vergleichsmessungen in den Ereignissen; Kennzahl +3.89, Mittel +0.178 % (positiv = dunkler), dunkler bei 7 von 8
+      Zufall, einzelne Messungen gezogen: Streuung der Kennzahl 1.50, P = 0.00717; Mittel +- 0.113 %, P = 0.06636
+      Zufall, ganze Besuche gezogen:     Streuung der Kennzahl 2.05, P = 0.03592; Mittel +- 0.187 %, P = 0.15323
+  kandidaten_nachbarn_gegenprobe.csv: 27 Messungen, Kennzahl +3.89, Mittel +0.178 %, P = 0.00663 und 0.06705: wiedergegeben

@@ -37,6 +37,7 @@ VORSPANN = r"""\pdfoutput=1
 \usepackage{xurl}
 \usepackage{adjustbox}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How often do nearby FGK dwarfs dim? A search of Gaia DR4 epoch photometry within 100 pc with pre-specified detection rules}, pdfauthor={Christian O. Menz}}
 \usepackage{orcidlink}
 
 \input{numbers}
@@ -124,6 +125,7 @@ def klartext(tex, makros):
             tex,
         )
     tex = re.sub(r"\\textit\{([^{}]*)\}", r"\1", tex)
+    tex = re.sub(r"\\ion\{([A-Za-z]+)\}\{([ivx]+)\}", lambda m: m.group(1) + " " + m.group(2).upper(), tex)   # \ion{Ca}{ii} -> Ca II
     tex = tex.replace("\\gbp", "G_{\\rm BP}").replace("\\grp", "G_{\\rm RP}")
     tex = tex.replace("\\,", " ").replace("\\%", "%").replace("--", "-").replace("{}", "")
     tex = re.sub(r"\s+", " ", tex).strip()

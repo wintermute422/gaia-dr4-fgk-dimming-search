@@ -1,0 +1,27 @@
+Auswahl der Begutachtung: 27 Aufnahmen von 25 Sternen; Abrufe: 25 Sterne mit Spektren, 851 Spektren, Werte je Durchgang fuer 96 Sterne
+Auswahl geprueft: alle 27 Aufnahmen mit gueltiger Radialgeschwindigkeit und gueltigem G_RVS, G < 11, hoechstens 0.55 Grad und 36 s vom Kandidaten (eigene Zeiten aus obs_time_rv)
+
+Hauptfassung (mindestens 10 Vergleichsspektren): 26 Aufnahmen von 24 Sternen zu 11 Durchgaengen von 8 Kandidaten
+   z: Mittel +0.24 +- 0.20 (aus der Streuung: 0.23), groesster +2.10, kleinster -2.54, ueber 3: 0, positiv 16 (P = 0.16)
+   K minus Median, gewichtet: +0.0088 +- 0.0033 (formal); Zufallsauswahlen aus anderen Durchgaengen derselben Sterne: Streuung 0.0048, mindestens so gross 5.2 %, dem Betrag nach 7.2 %
+   uebrige Linien der Nachbarn: Mittel von z_f -0.69 +- 0.20
+   mit Vorlagen ohne das jeweilige Vergleichsspektrum: Mittel von z +0.25, groesster +2.37; uebrige Linien: Mittel von z_f +0.05
+   D minus Nachbarn je Kandidat, gewichtet: +0.0601 +- 0.0074; positiv bei 8 von 8; Mittel der Nachbarn = 13 % des Ueberschusses der Kandidaten
+
+   Kandidat  1: z = -2.5; -0.8; -1.0; Nachbarn -0.0403 +- 0.0156; D +0.0290 +- 0.0128; D minus Nachbarn +0.0693 +- 0.0202
+   Kandidat  2: z = +0.8; -1.0; Nachbarn -0.0075 +- 0.0228; D +0.0809 +- 0.0297; D minus Nachbarn +0.0884 +- 0.0375
+   Kandidat  3: z = -1.2; +0.4; -0.6; Nachbarn -0.0213 +- 0.0213; D +0.0639 +- 0.0401; D minus Nachbarn +0.0853 +- 0.0454
+   Kandidat  5: z = -0.5; +0.7; Nachbarn +0.0050 +- 0.0230; D +0.0825 +- 0.0281; D minus Nachbarn +0.0775 +- 0.0363
+   Kandidat  7: z = +0.2; +1.3; +1.1; -1.5; +0.6; Nachbarn +0.0176 +- 0.0134; D +0.0531 +- 0.0271; D minus Nachbarn +0.0354 +- 0.0302
+   Kandidat  8: z = +0.6; +2.1; +1.6; +0.9; -0.1; +2.1; Nachbarn +0.0187 +- 0.0055; D +0.0780 +- 0.0203; D minus Nachbarn +0.0593 +- 0.0211
+   Kandidat 12: z = +1.7; +0.9; -0.9; Nachbarn +0.0067 +- 0.0049; D +0.0627 +- 0.0094; D minus Nachbarn +0.0560 +- 0.0106
+   Kandidat 13: z = +0.6; +0.8; Nachbarn +0.0240 +- 0.0255; D +0.0826 +- 0.0074; D minus Nachbarn +0.0586 +- 0.0265
+
+Variante (mindestens 5 Vergleichsspektren): 27 Aufnahmen von 25 Sternen zu 11 Durchgaengen von 8 Kandidaten
+   z: Mittel +0.09 +- 0.19 (aus der Streuung: 0.27), groesster +2.10, kleinster -3.87, ueber 3: 0, positiv 16 (P = 0.22)
+   K minus Median, gewichtet: +0.0071 +- 0.0033 (formal); Zufallsauswahlen aus anderen Durchgaengen derselben Sterne: Streuung 0.0047, mindestens so gross 8.9 %, dem Betrag nach 14.0 %
+   uebrige Linien der Nachbarn: Mittel von z_f -0.78 +- 0.19
+   mit Vorlagen ohne das jeweilige Vergleichsspektrum: Mittel von z +0.14, groesster +2.37; uebrige Linien: Mittel von z_f +0.10
+   D minus Nachbarn je Kandidat, gewichtet: +0.0616 +- 0.0074; positiv bei 8 von 8; Mittel der Nachbarn = 10 % des Ueberschusses der Kandidaten
+
+Urteil nach der Regel der Begutachtung (Mittel von z innerhalb von 2 Fehlern bei null, kein Nachbar ueber 3): Nachbarn unauffaellig

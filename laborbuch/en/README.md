@@ -32,6 +32,7 @@ Each file here is the English translation of the German file with the same name 
 | [2026-12-23_katalogabgleich_simbad_vizier.md](2026-12-23_katalogabgleich_simbad_vizier.md) | Catalogue cross-match made up for: SIMBAD, VizieR, and published spectra |
 | [2026-12-23_arxiv_fassung_und_anhang_zur_pruefung.md](2026-12-23_arxiv_fassung_und_anhang_zur_pruefung.md) | Version for arXiv and the Open Journal of Astrophysics, appendix on validation |
 | [2026-12-23_elfte_runde_und_anhang_f.md](2026-12-23_elfte_runde_und_anhang_f.md) | Eleventh round: Gaia took spectra during the events (not yet examined), wide companions are common, new Appendix F on the validation of the results |
+| [2026-12-23_spektren_aus_den_ereignissen.md](2026-12-23_spektren_aus_den_ereignissen.md) | Gaia spectra taken during the events: for eight candidates as a group the calcium lines are filled in, which supports starspots. The addendum at the end corrects four statements; for no single candidate is the finding secure |
 
 "Chris" in the entries is Christian O. Menz; "I" is the AI system Claude, which wrote them. The notebook is a contemporaneous record: earlier entries contain statements that later entries or the paper correct. The paper counts.
 
