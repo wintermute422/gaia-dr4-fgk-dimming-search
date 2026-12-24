@@ -277,7 +277,7 @@ simbad_R02_sptyp,
 simbad_R02_typ,*
 simbad_R02_typen,* **
 simbad_R03_eintrag,0
-simbad_R03_umkreis30,-1
+simbad_R03_umkreis30,0
 simbad_R04_arbeiten,87
 simbad_R04_eintrag,1
 simbad_R04_entfernt_durch,Schritt 2
@@ -294,7 +294,7 @@ simbad_R05_sptyp,
 simbad_R05_typ,*
 simbad_R05_typen,* NIR
 simbad_R06_eintrag,0
-simbad_R06_umkreis30,-1
+simbad_R06_umkreis30,3
 simbad_R07_arbeiten,4
 simbad_R07_eintrag,1
 simbad_R07_hd,
@@ -461,7 +461,7 @@ simbad_U11_typ,Ro*
 simbad_U11_typen,* ** NIR Ro* UV V*
 simbad_ausgewertet,1
 simbad_elf_veraenderlich,U01 U03 U06 U10 U11
-simbad_herkunft,gespeicherte Antworten des Gutachters
+simbad_herkunft,eigene Abfrage
 simbad_kandidaten_doppelt,K06 K13
 simbad_kandidaten_emission,K11
 simbad_kandidaten_ohne,K03
@@ -471,7 +471,7 @@ simbad_n_gefunden,39
 simbad_n_kandidaten_eintrag,12
 simbad_n_regel_doppelt,7
 simbad_n_regel_veraenderlich,4
-simbad_quelle,"Lauf 23.12.2026 05:22:03 UTC, Basis https://simbad.idia.ac.za/simbad/sim-tap/sync"
+simbad_quelle,https://simbad.idia.ac.za/simbad/sim-tap/sync
 simbad_regel_doppelt,R01 R02 R08 R13 R15 R16 R18
 simbad_regel_veraenderlich,R04 R11 R15 R17
 simbad_stand,2026-04-22

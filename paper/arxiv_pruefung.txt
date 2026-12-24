@@ -1,14 +1,14 @@
 Vergleich des Wortlauts main.tex (A&A) gegen ms.tex (openjournal)
-Woerter A&A-Fassung: 34089, neue Fassung: 34086
+Woerter A&A-Fassung: 35911, neue Fassung: 35908
 nur in der A&A-Fassung: {'pc': 1, '1': 1, 'Received': 1, 'accepted': 1}
 nur in der neuen Fassung: {'Acknowledgements': 1}
-Tabellen eingelesen: 13, Abbildungen: 8
-Makros in numbers.tex: 2478
+Tabellen eingelesen: 14, Abbildungen: 8
+Makros in numbers.tex: 2556
 Zeichen der Kurzfassung als TeX-Text: 2120
 Kurzfassung fuer das Formular: 1863 Zeichen (hoechstens 1920), 308 Woerter
 Dateien im Paket: abb ms.tex numbers.tex openjournal.cls tab
-Seiten: 35
+Seiten: 36
 Fehler: 0, zu breite Zeilen: 0, undefinierte Verweise: 0, '??' im Text: 0
-Beschriftungen: 17 Tabellen, 8 Abbildungen
-Dezimalzahlen im Text: A&A-Fassung 2248, neue Fassung 2248; nur dort: {}; nur hier: {}
-Warnungen: 1x Package nameref Warning: The definition of \label has changed! ; 1x LaTeX Warning: Label `LastPage' multiply defined.; 2x LaTeX Warning: A float is stuck (cannot be placed).; 1x Class revtex4-1 Warning: Deferred float stuck during \clearpage proces; 1x LaTeX Warning: There were multiply-defined labels.
+Beschriftungen: 18 Tabellen, 8 Abbildungen
+Dezimalzahlen im Text: A&A-Fassung 2318, neue Fassung 2318; nur dort: {}; nur hier: {}
+Warnungen: 1x Package nameref Warning: The definition of \label has changed! ; 1x LaTeX Warning: Label `LastPage' multiply defined.; 6x LaTeX Warning: A float is stuck (cannot be placed).; 3x Class revtex4-1 Warning: Deferred float stuck during \clearpage proces; 1x LaTeX Warning: There were multiply-defined labels.

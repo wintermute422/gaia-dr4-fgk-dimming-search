@@ -3113,6 +3113,7 @@ _kf = lambda k: float(_kz[k])
 assert int(_kz["n_kandidaten"]) == 13 and int(_kz["n_regel_uebrige"]) == 18 and int(_kz["n_elf"]) == 11 and int(_kz["dr3_gleich_dr4"]) == 42
 # SIMBAD: 12 von 13 Kandidaten haben einen Eintrag, keiner ist als Veraenderlicher, Bedeckungs- oder spektroskopischer Doppelstern gefuehrt
 assert int(_kz["simbad_ausgewertet"]) == 1 and _kz["simbad_stand"].startswith("2026-04")
+assert _kz["simbad_herkunft"] == "eigene Abfrage"       # Anhang A, Punkt 11: seit dem 24.12.2026 eigene Abfragen (vorher gespeicherte Antworten des Gutachters)
 assert int(_kz["simbad_n_kandidaten_eintrag"]) == 12 and _kz["simbad_kandidaten_ohne"] == "K03" and int(_kz["simbad_K03_umkreis30"]) == 0
 assert _kz["simbad_kandidaten_veraenderlich"] == "" and _kz["simbad_kandidaten_doppelt"] == "K06 K13" and _kz["simbad_kandidaten_emission"] == "K11"
 assert int(_kz["n_kandidaten_gcvs_sb9"]) == 0                                    # unabhaengig von SIMBAD: kein Kandidat im GCVS oder im SB9
@@ -3458,16 +3459,14 @@ _avs = _av[_av.produkt == "EPOCH_SPECTRUM_RVS"]
 assert int(_avs.tabellen_gutachter[_avs.nr != "13B"].sum()) == int(_sa.spektren.sum())
 m("specNownfiles", int(_av.eigener_abruf.sum())); m("specNallfiles", len(_av))
 m("specNownspectra", int(_avs.tabellen_eigen.sum())); m("specNallspectra", int(_avs.tabellen_gutachter.sum()))
-assert 0 < int(_av.eigener_abruf.sum()) < len(_av)          # Wortlaut in Anhang D: "only part of the requests"
-_acht = sorted(int(n) for n in _skK.nr)
-_fehlt = {art: sorted(int(n) for n in _av.nr[(_av.produkt == art) & ~_av.eigener_abruf & (_av.nr.astype(str) != "13B")].astype(int) if int(n) in _acht)
-          for art in ("EPOCH_SPECTRUM_RVS", "EPOCH_PARAMETERS_RVS_SINGLE")}
-_kand = lambda l: ("candidate " if len(l) == 1 else "candidates ") + liste(l)
-_teile = ([f"the spectra of {_kand(_fehlt['EPOCH_SPECTRUM_RVS'])}"] if _fehlt["EPOCH_SPECTRUM_RVS"] else []) \
-    + ([f"the per-transit values of {_kand(_fehlt['EPOCH_PARAMETERS_RVS_SINGLE'])}"] if _fehlt["EPOCH_PARAMETERS_RVS_SINGLE"] else [])
-m("specownmissing", 0, ("among the " + wort(len(_acht)) + " candidates evaluated in Sect.~\\ref{sec:spectra}, " + " and ".join(_teile)
-                        + " are those of the retrieval of the review only") if _teile
-  else ("the files of all " + wort(len(_acht)) + " candidates evaluated in Sect.~\\ref{sec:spectra} are among those retrieved again"))
+assert int(_av.eigener_abruf.sum()) == len(_av) and bool(_av.gleich.all())      # Wortlaut in Anhang D: "retrieved all ... files again", "Each file has the same content"
+assert int(_avs.tabellen_eigen.sum()) == int(_avs.tabellen_gutachter.sum())     # alle Spektren selbst abgerufen
+# eigener Abruf der RVS-Produkte der Nachbarsterne (rvs_abruf_nachbarn_holen.sh, rvs_abruf_nachbarn_vergleich.py; 24.12.2026)
+_avn = pd.read_csv(f"{ERG}/rvs_abruf_vergleich_nachbarn.csv")
+_avns = _avn[_avn.produkt == "EPOCH_SPECTRUM_RVS"]
+assert len(_avn) == 2 * _avn.source_id.nunique() and bool(_avn.eigener_abruf.all()) and bool(_avn.gleich.all())    # Anhang D: "found every table identical"
+assert (_avn.tabellen_eigen == _avn.tabellen_gutachter).all()
+m("specNnbfilestars", int(_avn.source_id.nunique())); m("specNnbfilespectra", int(_avns.tabellen_eigen.sum()))
 m("specNcandminusone", 0, wort(int(_sz["K_kandidaten"]) - 1)); m("specslopefactor", 0, f"{_ssteil / _sflach:.1f}")
 assert sorted(set(range(1, NK + 1)) - set(_st.nr)) == [9, 10, 11]                       # "candidates 9, 10, and 11 have none"
 assert sorted(_sa.nr[(_sa.im_ereignis > 0) & (_sa.im_ereignis_gueltig == 0)]) == [4, 6]   # "whose only event spectra are blended"
@@ -3493,6 +3492,144 @@ assert abs(_gb.mittel_prozent["ganze_besuche"] - _kn.mittel_prozent) < 1e-9 and 
 assert abs(_gb.p_mittel["einzelne_messungen"] - _kn.p_mittel) < 0.006
 m("Ncandnbvisits", int(_gb.besuche["ganze_besuche"]))
 m("pcandnbzvisit", 0, f"{_gb.p_kennzahl['ganze_besuche']:.2f}"); m("pcandnbmeanvisit", 0, f"{_gb.p_mittel['ganze_besuche']:.2f}")
+
+# ----------------------------------------------------------------- Nachbar-Kontrolle mit Vergleichssternen ausserhalb der Stichprobe
+# nachtraeglich, 24.12.2026 (nachbarn_nicht_pruefbare.py; Plan nachbarn_nicht_pruefbare_plan.md, am 23.12.2026 vor dem Abruf abgelegt)
+_np = pd.read_csv(f"{ERG}/nachbarn_nicht_pruefbare.csv")
+_nps = pd.read_csv(f"{ERG}/nachbarn_nicht_pruefbare_sterne.csv")
+_npz = _lies_zahlen("nachbarn_nicht_pruefbare_zahlen.csv")
+_npf = lambda schl: float(_npz[schl])
+_nh = _np[_np.vergleich == "ausserhalb_der_stichprobe"].sort_values("kandidat").reset_index(drop=True)
+assert _nh.kandidat.tolist() == [2, 3, 4, 6, 7] and wort(len(_nh)) == makros["xrNcandnbuntest"]     # genau die fuenf "untestable" der festgeschriebenen Kontrolle
+assert wort(int(makros["Ncandalone"])) == makros["xrNcandnbtest"]                                    # dieselben acht in beiden Schreibweisen
+assert int(_npz["gegenprobe_a_stimmt"]) == NK                                                        # "reproduces the labels and the numbers ... for all 13 candidates"
+assert (_nh.urteil == "allein").all() and int(_npz["n_gemeinsam"]) == 0 and int(_npz["n_allein"]) == len(_nh)
+assert (_nh.sigma_erwartet >= 3).all() and (_nh.sigma_dunkler < 3).all()                             # "informative in each case"
+_nbg = int(_npz["begleiter6_source_id"])
+_nu = _nps[_nps.benutzt & (_nps.vergleichsstern != _nbg)]
+assert len(_nu) == int(_nh.vergleichssterne.sum()) and (_nu.groupby("kandidat").size() == 6).all()
+assert ((_nps[_nps.vergleichsstern != _nbg].groupby("kandidat").size()) == 8).all()                  # "the eight nearest ... the six nearest of them"
+assert (_nu.gueltig_g >= 10).all() and _nu.abstand_bogensek.min() >= 10 and _nu.abstand_bogensek.max() <= 0.7 * 3600 and _nu.g_mag.max() < 13
+m("npNcand", 0, wort(len(_nh))); m("nplist", 0, liste(_nh.kandidat)); m("npNstars", len(_nu))
+m("npdistmin", 0, f"{_nu.abstand_bogensek.min():.0f}"); m("npdistmax", 0, f"{_nu.abstand_bogensek.max():.0f}")
+m("npgmin", 0, f"{_nu.g_mag.min():.2f}"); m("npgmax", 0, f"{_nu.g_mag.max():.2f}")              # zwei Stellen wie in der Ergebnistabelle (kein zweites Runden)
+_ncg = sfi_.phot_g_mean_mag[_nh.source_id.astype("int64").tolist()]
+assert len(_ncg) == len(_nh) and [gg_nr for gg_nr in _nh.kandidat] == [int(kand.index[kand.source_id == x][0]) + 1 for x in _nh.source_id]
+m("npcandgmin", 0, f"{_ncg.min():.1f}"); m("npcandgmax", 0, f"{_ncg.max():.1f}")
+_ndg = _nu.g_mag - _nu.kandidat.map(dict(zip(_nh.kandidat, _ncg.values)))
+m("npNfainter", int((_ndg > 0).sum())); m("npdgmed", 0, f"{_ndg.median():.1f}")
+assert not (_nu.g_mag.round(2) == 12.00).any()                                                       # die Teilung bei G = 12 ist an der gerundeten Tabelle eindeutig
+m("npNbright", int((_nu.g_mag < 12).sum())); m("npNfaint", int((_nu.g_mag >= 12).sum()))
+assert float(sfi_.phot_g_mean_mag[kand.source_id].max()) < 12                                         # "all candidates are brighter than that"
+m("npNmeas", int(_nh.vergleichsmessungen.sum())); m("npNtransits", int(_nh.durchgaenge_ereignis.sum())); m("npNrow", int(_nh.gleiche_reihe.sum()))
+assert int(_nh.vergleichsmessungen.sum()) == int(_npf("punkt6_fuenf_besuche_messungen"))
+m("npsigmin", 0, vz(_nh.sigma_dunkler.min(), 1)); m("npsigmax", 0, vz(_nh.sigma_dunkler.max(), 1))
+m("npexpmin", 0, f"{_nh.sigma_erwartet.min():.0f}"); m("npexpmax", 0, f"{_nh.sigma_erwartet.max():.0f}")
+m("npstrmin", 0, f"{_nh.staerke_prozent.min():.1f}"); m("npstrmax", 0, f"{_nh.staerke_prozent.max():.1f}")
+assert abs(_nh.staerke_prozent.min() - 100 * kand.ausschlag[kand.source_id.isin(_nh.source_id)].min()) < 1e-3
+# Gegenprobe (b): Fehlalarm an den Besuchen ausserhalb des Ereignisses
+assert int(_nh.gegenprobe_nicht_pruefbar.sum()) == 0
+m("npfaNshared", 0, wort(int(_nh.gegenprobe_gemeinsam.sum()))); m("npfaN", int((_nh.gegenprobe_gemeinsam + _nh.gegenprobe_allein).sum()))
+# veraenderliche Vergleichssterne; Werte ohne sie (Ergaenzung nach dem Ergebnis)
+assert _npf("ruhig_grenze_prozent") == 2.0
+_nvar = _nu[_nu.streuung_prozent > 2.0]
+assert len(_nvar) == sum(int(_npz[f"K{k:02d}_ruhig_sterne_weggelassen"]) for k in _nh.kandidat) and sorted(_nvar.kandidat) == [4, 6, 7]   # "candidates 4, 6, and 7"
+assert _nu.streuung_prozent[_nu.streuung_prozent <= 2.0].max() < 1.0
+m("npNvar", 0, wort(len(_nvar))); m("npNvarcap", 0, wort(len(_nvar), gross=True))
+m("npvarmin", 0, f"{_nvar.streuung_prozent.min():.0f}"); m("npvarmax", 0, f"{_nvar.streuung_prozent.max():.0f}")
+_nqm = [_npf(f"K{k:02d}_ruhig_mittel_prozent") for k in _nh.kandidat]                                 # Fluss, negativ = dunkler
+assert all(_npz[f"K{k:02d}_ruhig_urteil"] == "allein" and _npf(f"K{k:02d}_ruhig_sigma_erwartet") >= 3 for k in _nh.kandidat)   # "changes no label"
+assert min(_nqm) < 0 < max(_nqm)
+m("npquietfaint", 0, f"{-min(_nqm):.2f}"); m("npquietbright", 0, f"{max(_nqm):.2f}")
+# die einfachen Mittel der Kandidaten mit einem veraenderlichen Vergleichsstern werden von diesem bestimmt
+assert all(abs(_nh.mittel_prozent[_nh.kandidat == k].iloc[0]) > 5 * abs(_npf(f"K{k:02d}_ruhig_mittel_prozent")) for k in (4, 6, 7))
+assert all(abs(_npf(f"K{k:02d}_ruhig_mittel_prozent") - _npf(f"K{k:02d}_mittel_prozent_genau")) < 1e-9 for k in (2, 3))   # ohne veraenderlichen Vergleichsstern: dieselben Werte
+# Begleiter von Kandidat 6
+assert int(_npz["K06_begleiter_vergleichsmessungen"]) == 1 and int(_npz["K06_begleiter_durchgaenge_ereignis"]) == 2
+assert _npz["K06_begleiter_urteil"] == "allein_nicht_aussagekraeftig" and _npf("K06_begleiter_sigma_erwartet") < 3 and _npf("K06_begleiter_mittel_prozent") > 0
+m("npcompg", 0, f"{_npf('begleiter6_g'):.1f}"); m("npcompdist", 0, f"{_npf('begleiter6_abstand'):.0f}")
+m("npcompmean", 0, f"{_npf('K06_begleiter_mittel_prozent'):.1f}"); m("npcompsig", 0, f"{-_npf('K06_begleiter_sigma_dunkler'):.1f}")
+m("npcompexp", 0, f"{_npf('K06_begleiter_sigma_erwartet'):.1f}")
+# Punkt 6 des Plans: Wiederholung des gemeinsamen Anteils (Urteil: Kennzahl, ganze Besuche gezogen, P < 0,05)
+assert _npz["punkt6_wiederholt"] == "False" and _npf("punkt6_fuenf_besuche_p_kennzahl") >= 0.05      # "It is not reproduced"
+assert abs(_npf("punkt6_acht_besuche_mittel_prozent") - float(_kn.mittel_prozent)) < 1e-9 and f"{_npf('punkt6_acht_besuche_p_kennzahl'):.2f}" == makros["pcandnbzvisit"]
+m("npsixz", 0, vz(_npf("punkt6_fuenf_besuche_kennzahl"), 2)); m("npsixpz", 0, f"{_npf('punkt6_fuenf_besuche_p_kennzahl'):.2f}")
+m("npsixpzsingle", 0, f"{_npf('punkt6_fuenf_einzeln_p_kennzahl'):.2f}")
+m("npsixmean", 0, vz(_npf("punkt6_fuenf_besuche_mittel_prozent"), 2)); m("npsixmeanerr", 0, f"{_npf('punkt6_fuenf_besuche_zufall_mittel_fehler'):.2f}")
+assert int(_npf("punkt6_fuenf_ruhig_besuche_messungen")) == int(_nh.vergleichsmessungen.sum()) - int(_nvar.im_ereignis_n.sum())
+m("npsixqz", 0, vz(_npf("punkt6_fuenf_ruhig_besuche_kennzahl"), 2)); m("npsixqpz", 0, f"{_npf('punkt6_fuenf_ruhig_besuche_p_kennzahl'):.2f}")
+m("npsixqmean", 0, vz(_npf("punkt6_fuenf_ruhig_besuche_mittel_prozent"), 3)); m("npsixqmeanerr", 0, f"{_npf('punkt6_fuenf_ruhig_besuche_zufall_mittel_fehler'):.3f}")
+_npow = float(_kn.mittel_prozent) / _npf("punkt6_fuenf_ruhig_besuche_zufall_mittel_fehler")
+assert 4.5 <= _npow < 5.5                                                                            # "at about five times the error"
+m("npsixqpower", 0, wort(int(round(_npow))))
+m("npsixbrightz", 0, vz(_npf("punkt6_fuenf_hell_besuche_kennzahl"), 2)); m("npsixbrightpz", 0, f"{_npf('punkt6_fuenf_hell_besuche_p_kennzahl'):.2f}")
+m("npsixfaintz", 0, vz(_npf("punkt6_fuenf_schwach_besuche_kennzahl"), 2)); m("npsixfaintpz", 0, f"{_npf('punkt6_fuenf_schwach_besuche_p_kennzahl'):.2f}")
+assert int(_npf("punkt6_dreizehn_besuche_kandidaten")) == NK
+m("npsixallz", 0, vz(_npf("punkt6_dreizehn_besuche_kennzahl"), 2)); m("npsixallpz", 0, f"{_npf('punkt6_dreizehn_besuche_p_kennzahl'):.2f}")
+m("npsixallmean", 0, vz(_npf("punkt6_dreizehn_besuche_mittel_prozent"), 2)); m("npsixallmeanerr", 0, f"{_npf('punkt6_dreizehn_besuche_zufall_mittel_fehler'):.2f}")
+m("npsixallNdark", int(_npf("punkt6_dreizehn_besuche_dunkler")))
+# Ergaenzung 2 des Programms (24.12.2026, nach dem Ergebnis, angeregt von der fuenfzehnten Runde der internen Nachpruefung, AD-2, AD-3, AD-11)
+# AD-2: das festgeschriebene Programm rechnet mit dem tiefsten Besuch (delta_max); mit der mittleren Staerke s_G aendert sich kein Urteil
+assert abs(_nh.staerke_prozent - 100 * kand.set_index("source_id").ausschlag[_nh.source_id.astype("int64").tolist()].values).max() < 1e-3   # "Str." der Tabelle ist delta_max
+assert int(_npz["e2_fest_mittelstaerke_gleich"]) == NK
+assert all(_npz[f"K{k:02d}_e2_mittelstaerke_urteil"] == "allein" and _npf(f"K{k:02d}_e2_mittelstaerke_sigma_erwartet") >= 3 for k in _nh.kandidat)
+assert all(abs(_npf(f"K{k:02d}_e2_mittelstaerke_prozent") - 100 * float(kand.g[kand.source_id == sid].iloc[0])) < 1e-3 for k, sid in zip(_nh.kandidat, _nh.source_id))   # s_G der Kandidatentabelle
+# AD-3: "times its error" ist nominell
+assert int(_npz["e2_besuche_kennzahl"]) == int(makros["npfaN"])
+m("npnomwidth", 0, f"{_npf('e2_kennzahl_breite'):.1f}"); m("npnomN", int(_npz["e2_kennzahl_ueber3"]))
+assert int(_npz["e2_kennzahl_ueber_plus3"]) + int(_npz["e2_kennzahl_unter_minus3"]) == int(_npz["e2_kennzahl_ueber3"])
+assert int(_npz["e2_kennzahl_ueber_plus3"]) > int(_nh.gegenprobe_gemeinsam.sum())                    # die zweite Bedingung verhindert dort "gemeinsam"
+# Aufteilung nach Richtung (eigenes Gegenlesen, 24.12.2026): "gemeinsam" verlangt die Kennzahl >= 3 in Richtung dunkler,
+# der eine Fehlalarm liegt also unter diesen Besuchen; in den uebrigen verhindert nur die zweite Bedingung das Urteil.
+assert int(_nh.gegenprobe_gemeinsam.sum()) == 1
+m("npnomNfaint", int(_npz["e2_kennzahl_ueber_plus3"]))
+m("npnomNsecond", 0, wort(int(_npz["e2_kennzahl_ueber_plus3"]) - int(_nh.gegenprobe_gemeinsam.sum())))
+assert max(abs(_nh.sigma_dunkler.min()), abs(_nh.sigma_dunkler.max())) < _npf("e2_kennzahl_breite") * 1.5    # die Ereignisse liegen mitten in dieser Verteilung
+assert _nh.sigma_erwartet.min() > 3 * max(_npf("e2_kennzahl_max"), -_npf("e2_kennzahl_min"))          # und die erwarteten Werte weit ausserhalb
+m("npnomexpfactor", 0, wort(int(np.floor(_nh.sigma_erwartet.min() / max(_npf("e2_kennzahl_max"), -_npf("e2_kennzahl_min"))))))
+# Mittel der ruhigen Vergleichssterne je Besuch, in Prozent (positiv = dunkler)
+assert int(_npz["e2_besuche_ruhig"]) == int(makros["npfaN"]) and _npf("e2_ereignis_ruhig_min_prozent") < 0 < _npf("e2_ereignis_ruhig_max_prozent")
+m("npvisN", 0, wort(int(_npz["e2_ereignisbesuche_ruhig"])))
+m("npvisbright", 0, f"{-_npf('e2_ereignis_ruhig_min_prozent'):.2f}"); m("npvisfaint", 0, f"{_npf('e2_ereignis_ruhig_max_prozent'):.2f}")
+m("npvisspread", 0, f"{_npf('e2_ruhig_breite_prozent'):.2f}"); m("npvismax", 0, og(_npf("e2_ruhig_betrag_max_prozent"), 1))
+assert float(makros["npvismax"]) < 0.5 * float(makros["npstrmin"])                                    # kleiner als die halbe Tiefe jedes der fuenf Ereignisse
+# AD-11: nur Messungen derselben Reihe; nur Vergleichssterne heller als G = 12
+for _v in ("reihe", "hell"):
+    assert all(_npz[f"K{k:02d}_e2_{_v}_urteil"] == "allein" and _npf(f"K{k:02d}_e2_{_v}_sigma_erwartet") >= 3 for k in _nh.kandidat)   # "remain 'alone' and informative"
+assert sum(int(_npz[f"K{k:02d}_e2_reihe_messungen"]) for k in _nh.kandidat) == int(makros["npNrow"])
+assert sum(int(_npz[f"K{k:02d}_e2_hell_sterne"]) for k in _nh.kandidat) == int(makros["npNbright"])
+_nhm = sum(int(_npz[f"K{k:02d}_e2_hell_messungen"]) for k in _nh.kandidat)
+assert _nhm == int(_npf("punkt6_fuenf_hell_besuche_messungen"))
+m("npNbrightmeas", _nhm)
+_nre = [_npf(f"K{k:02d}_e2_reihe_sigma_erwartet") for k in _nh.kandidat]; _nhe = [_npf(f"K{k:02d}_e2_hell_sigma_erwartet") for k in _nh.kandidat]
+_nrz = [_npf(f"K{k:02d}_e2_reihe_sigma_dunkler") for k in _nh.kandidat]; _nhz = [_npf(f"K{k:02d}_e2_hell_sigma_dunkler") for k in _nh.kandidat]
+m("nprowexpmin", 0, f"{min(_nre):.0f}"); m("nprowexpmax", 0, f"{max(_nre):.0f}"); m("nprowzmin", 0, vz(min(_nrz), 1)); m("nprowzmax", 0, vz(max(_nrz), 1))
+m("npbrightexpmin", 0, f"{min(_nhe):.0f}"); m("npbrightexpmax", 0, f"{max(_nhe):.0f}"); m("npbrightzmin", 0, vz(min(_nhz), 1)); m("npbrightzmax", 0, vz(max(_nhz), 1))
+assert int(np.argmin(_nhz)) == _nh.kandidat.tolist().index(7) and int(np.argmin(_nhe)) == _nh.kandidat.tolist().index(6)   # "for candidate 7" und "candidate 6"
+assert min(_nhz) < -3 and sorted(_nhz)[1] > -3 and max(_nhz) < 3 and -3 < min(_nrz) and max(_nrz) < 3
+m("npbrightsixN", 0, wort(int(_npz["K06_e2_hell_messungen"]))); m("npbrightsixdg", 0, ug(_npf("K06_e2_hell_g_min_abstand_mag"), 1))
+assert all(_npf(f"K{k:02d}_e2_hell_g_min_abstand_mag") < 0 for k in _nh.kandidat if k != 6)           # nur bei Kandidat 6 sind alle Vergleichssterne schwaecher
+# AD-7: Median des Helligkeitsunterschieds aller 30 (nicht nur der schwaecheren)
+assert len(_ndg) == int(makros["npNstars"])
+# AD-4: Zufallsfehler der gezogenen Wahrscheinlichkeiten (je 100.000 Ziehungen, nachbarn_nicht_pruefbare.ZUEGE und kandidaten_durchgaenge.gegenprobe)
+_nzuege = 100_000
+_npw = [float(_kn.p_auffaelligkeit), float(_kn.p_mittel), float(_gb.p_kennzahl["ganze_besuche"]), float(_gb.p_mittel["ganze_besuche"])] + [
+    _npf(f"punkt6_{a}_p_kennzahl") for a in ("fuenf_besuche", "fuenf_einzeln", "fuenf_ruhig_besuche", "fuenf_hell_besuche", "fuenf_schwach_besuche", "dreizehn_besuche")]
+m("npmcN", 0, "100\\,000"); m("npmcerr", 0, og(max(np.sqrt(q * (1 - q) / _nzuege) for q in _npw), 3))
+assert makros["npmcerr"] == "0.002"
+
+# Tabelle tab:outside (Vorzeichen: positiv = dunkler)
+zeilen = []
+for _r in _nh.itertuples():
+    _kk = f"K{_r.kandidat:02d}"
+    assert abs(_npf(_kk + "_mittel_prozent_genau") - _r.mittel_prozent) < 0.00051                 # dasselbe Mittel, in der Zahlentabelle mit mehr Stellen (kein zweites Runden)
+    zeilen.append(f"{_r.kandidat} & {_r.staerke_prozent:.1f} & {_r.durchgaenge_ereignis} & {_r.vergleichsmessungen} ({_r.gleiche_reihe}) & ${vz(-_npf(_kk + '_mittel_prozent_genau'), 2)}$ & "
+                  f"${vz(-_npf(_kk + '_ruhig_mittel_prozent'), 2)}$ & ${vz(_r.sigma_dunkler, 1)}$ & {_r.sigma_erwartet:.0f} & "
+                  f"{_r.gegenprobe_gemeinsam}/{_r.gegenprobe_gemeinsam + _r.gegenprobe_allein} \\\\")
+open("tab/outside.tex", "w").write("\n".join(zeilen) + "\n")
+protokoll.append(f"Nachbar-Kontrolle ausserhalb der Stichprobe: {len(_nh)} Kandidaten allein, Sigma {_nh.sigma_dunkler.min():+.2f} bis {_nh.sigma_dunkler.max():+.2f}, "
+                 f"erwartet {_nh.sigma_erwartet.min():.1f} bis {_nh.sigma_erwartet.max():.1f}; Punkt 6: Kennzahl {_npf('punkt6_fuenf_besuche_kennzahl'):+.2f}, "
+                 f"P {_npf('punkt6_fuenf_besuche_p_kennzahl'):.3f}, nicht wiederholt")
 
 # Anhang F nennt "more than 2000" Makros und "more than 400" Pruefbedingungen
 import ast as _ast

@@ -2296,7 +2296,7 @@ kaspecgapthirteen            3.4
 kaspecgapten                 1.5
 kagroupprob                  94
 kaNelfvar                    five
-Katalogabgleich (zehnte Runde): SIMBAD gespeicherte Antworten des Gutachters (Lauf 23.12.2026 05:22:03 UTC, Basis https://simbad.idia.ac.za/simbad/sim-tap/sync), Stand 2026-04-22; Kandidat 6 HARPS +23.0, +22.4, +24.2 m/s (Fehler 3.4 bis 3.9); Kandidat 13 Anteil mindestens so aktiver Sterne 3.5 und 3.6 %; Abstand der Spektren vom Ereignis 3.8, 3.4, 1.5 Jahre
+Katalogabgleich (zehnte Runde): SIMBAD eigene Abfrage (https://simbad.idia.ac.za/simbad/sim-tap/sync), Stand 2026-04-22; Kandidat 6 HARPS +23.0, +22.4, +24.2 m/s (Fehler 3.4 bis 3.9); Kandidat 13 Anteil mindestens so aktiver Sterne 3.5 und 3.6 %; Abstand der Spektren vom Ereignis 3.8, 3.4, 1.5 Jahre
 rvsNev                       19
 rvsNevcand                   ten
 rvsNevthirteen               five
@@ -2480,11 +2480,12 @@ specNspecmax                 54
 specNspecall                 413
 specNspecvalidmin            10
 specNspecvalidmax            36
-specNownfiles                17
+specNownfiles                28
 specNallfiles                28
-specNownspectra              250
+specNownspectra              442
 specNallspectra              442
-specownmissing               among the eight candidates evaluated in Sect.~\ref{sec:spectra}, the spectra of candidates 7 and 13 and the per-transit values of candidates 5 and 8 are those of the retrieval of the review only
+specNnbfilestars             25
+specNnbfilespectra           851
 specNcandminusone            seven
 specslopefactor              1.7
 specKloopct                  6.8
@@ -2494,8 +2495,86 @@ Zwoelfte Runde, Spektren: K +0.0680 +- 0.0048 (11 Spektren, 8 Kandidaten, Zufall
 Ncandnbvisits                13
 pcandnbzvisit                0.04
 pcandnbmeanvisit             0.15
-Anhang F: 555 assert-Anweisungen in zahlen.py, 2476 Makros
-Anhang F: Makros an 1890 Stellen in main.tex
-aiNtab                       17
-aiNtabprog                   13
-Anhang F: 17 Tabellen, davon 13 mit Koerper aus zahlen.py
+npNcand                      five
+nplist                       2, 3, 4, 6, and 7
+npNstars                     30
+npdistmin                    15
+npdistmax                    633
+npgmin                       9.35
+npgmax                       12.93
+npcandgmin                   8.6
+npcandgmax                   11.2
+npNfainter                   23
+npdgmed                      1.4
+npNbright                    16
+npNfaint                     14
+npNmeas                      72
+npNtransits                  14
+npNrow                       42
+npsigmin                     -1.4
+npsigmax                     +1.6
+npexpmin                     34
+npexpmax                     59
+npstrmin                     2.5
+npstrmax                     3.1
+npfaNshared                  one
+npfaN                        204
+npNvar                       three
+npNvarcap                    Three
+npvarmin                     5
+npvarmax                     9
+npquietfaint                 0.03
+npquietbright                0.06
+npcompg                      15.1
+npcompdist                   21
+npcompmean                   1.5
+npcompsig                    2.5
+npcompexp                    2.6
+npsixz                       +0.47
+npsixpz                      0.44
+npsixpzsingle                0.39
+npsixmean                    +0.01
+npsixmeanerr                 0.27
+npsixqz                      +0.52
+npsixqpz                     0.45
+npsixqmean                   +0.005
+npsixqmeanerr                0.036
+npsixqpower                  five
+npsixbrightz                 -0.72
+npsixbrightpz                0.66
+npsixfaintz                  +1.54
+npsixfaintpz                 0.13
+npsixallz                    +2.43
+npsixallpz                   0.12
+npsixallmean                 +0.05
+npsixallmeanerr              0.21
+npsixallNdark                10
+npnomwidth                   1.5
+npnomN                       18
+npnomNfaint                  11
+npnomNsecond                 ten
+npnomexpfactor               three
+npvisN                       ten
+npvisbright                  0.12
+npvisfaint                   0.10
+npvisspread                  0.07
+npvismax                     0.7
+npNbrightmeas                41
+nprowexpmin                  20
+nprowexpmax                  51
+nprowzmin                    -1.1
+nprowzmax                    +2.2
+npbrightexpmin               9
+npbrightexpmax               57
+npbrightzmin                 -3.7
+npbrightzmax                 +1.0
+npbrightsixN                 three
+npbrightsixdg                2.8
+npmcN                        100\,000
+npmcerr                      0.002
+Nachbar-Kontrolle ausserhalb der Stichprobe: 5 Kandidaten allein, Sigma -1.36 bis +1.61, erwartet 33.9 bis 59.2; Punkt 6: Kennzahl +0.47, P 0.436, nicht wiederholt
+Anhang F: 609 assert-Anweisungen in zahlen.py, 2554 Makros
+Anhang F: Makros an 1986 Stellen in main.tex
+aiNtab                       18
+aiNtabprog                   14
+Anhang F: 18 Tabellen, davon 14 mit Koerper aus zahlen.py

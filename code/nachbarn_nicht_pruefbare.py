@@ -48,6 +48,29 @@ Ausgaben:  ../ergebnisse/nachbarn_nicht_pruefbare.csv         (je Kandidat)
 
 Aufruf im Ordner code:  python nachbarn_nicht_pruefbare.py [--abruf]
 (ohne --abruf werden nur schon gespeicherte Antworten benutzt)
+
+Ergaenzung vom 24. Dezember 2026, NACH dem Ergebnis geschrieben und nicht Teil
+des Plans: Drei der 30 benutzten Vergleichssterne sind selbst veraenderlich
+(uebliche Schwankung 5 bis 9 %). Die Pruefung gewichtet jede Messung mit der
+Schwankung ihres Sterns und haengt kaum an ihnen, das einfache Mittel in
+Prozent aber wird von ihnen bestimmt. Das Programm gibt deshalb zusaetzlich,
+als Beschreibung ohne Urteil, dieselben Groessen ohne Vergleichssterne aus,
+deren Schwankung ueber der Grenze liegt, die die Suche an ihre eigenen Sterne
+stellt (suche.STREU_MAX, 2 %). Die Urteile und alle Zahlen des Plans bleiben
+davon unberuehrt (Schluessel mit "ruhig" in der Zahlentabelle).
+
+Ergaenzung 2 vom 24. Dezember 2026, ebenfalls NACH dem Ergebnis und nicht Teil
+des Plans, angeregt von der fuenfzehnten Runde der internen Nachpruefung
+(Schluessel mit "e2" in der Zahlentabelle; Beschreibung ohne Urteil):
+(1) dieselbe Pruefung nur mit den Vergleichsmessungen aus derselben
+Detektorreihe und demselben Teleskop wie der Kandidat; (2) nur mit
+Vergleichssternen heller als G = 12, die wie die Kandidaten mit verkuerzter
+Belichtung aufgenommen werden; (3) mit der mittleren Staerke des Ereignisses
+in G (Spalte g der Kandidatentabelle) statt des tiefsten Besuchs (Spalte
+ausschlag), mit dem das festgeschriebene Programm rechnet; (4) die Verteilung
+der Kennzahl der Pruefung und des Mittels der ruhigen Vergleichssterne in den
+Besuchen ausserhalb der Ereignisse (dieselben Besuche wie in Gegenprobe (b)).
+Die Urteile und alle Zahlen des Plans bleiben davon unberuehrt.
 """
 import os
 import sys
@@ -122,7 +145,11 @@ def hole_stern(sid, versuche=2):
         try:
             r = requests.post(DATEN, data={"ID": f"Gaia DR4 {int(sid)}", "RETRIEVAL_TYPE": "EPOCH_PHOTOMETRY",
                                            "DATA_STRUCTURE": "DATAMODEL_STANDARD", "FORMAT": "csv"}, timeout=300)
-            if r.status_code == 200 and r.content[:9] == b"source_id" and r.content.count(b"\n") > 1:   # eine Tabelle mit mindestens einer Zeile
+            # Angenommen wird nur eine Tabelle mit den Spalten source_id und g_obs_time und mindestens einer Zeile.
+            # Berichtigt am 24.12.2026: Die Tabelle des Archivs beginnt mit der Spalte solution_id, nicht mit source_id;
+            # die erste Fassung dieser Pruefung (Anfang der Antwort gleich "source_id") wies deshalb jede Antwort ab.
+            kopf = r.content[:4000].split(b"\n", 1)[0].strip().split(b",")
+            if r.status_code == 200 and b"source_id" in kopf and b"g_obs_time" in kopf and r.content.count(b"\n") > 1:
                 with open(ziel, "wb") as f:
                     f.write(r.content)
                 print(f"    geholt: {int(sid)}, {len(r.content)} Bytes in {time.time() - t0:.0f} s", flush=True)
@@ -346,6 +373,50 @@ def reihen_gleich(b_kandidat, zeiten, m):
     return n, len(x)
 
 
+def ergaenzung2(b_kandidat, e, zeiten, alle, ruhig, g_kandidat):
+    """Ergaenzung 2 vom 24.12.2026 (NACH dem Ergebnis, nicht Teil des Plans; siehe Kopf des Programms).
+
+    Zurueck: Zahlen je Kandidat (Varianten 1 bis 3) und, fuer Variante 4, die Kennzahl der Pruefung je Besuch
+    ausserhalb des Ereignisses (alle Vergleichssterne) sowie das Mittel der ruhigen Vergleichssterne je Besuch,
+    ausserhalb und im Ereignis (in Prozent, positiv = dunkler)."""
+    def urteil(r, se):
+        return r["nachbar"] if r["nachbar"] != "allein" else ("allein" if se >= nachbarn.GEMEINSAM_SIGMA else "allein_nicht_aussagekraeftig")
+
+    aus = {}
+    k = b_kandidat[b_kandidat.g_obs_time.isin(zeiten)]
+    tel, reihe = nachbarn.teleskop_und_reihe(k.transit_id.values)
+    x = alle[gleichzeitig(alle, zeiten)]
+    naechster = [int(np.argmin(np.abs(k.g_obs_time.values - r.zeit))) for r in x.itertuples()]
+    gleich = np.array([tel[i] == r.teleskop and reihe[i] == r.reihe for i, r in zip(naechster, x.itertuples())], bool)
+    for name, sub in (("reihe", x[gleich]), ("hell", alle[alle.gmag < 12.0])):
+        r = nachbarn.pruefe_ereignis(sub if len(sub) else None, zeiten, -1, e.ausschlag)
+        se = erwartetes_sigma(sub, zeiten, e.ausschlag) if len(sub) else np.nan
+        aus.update({f"{name}_sterne": int(sub.source_id.nunique()) if len(sub) else 0, f"{name}_messungen": r["nachbar_n"],
+                    f"{name}_sigma_dunkler": np.nan if r["nachbar_n"] == 0 else round(r["nachbar_sigma"], 4),     # mehr Stellen als gedruckt: kein zweites Runden
+                    f"{name}_sigma_erwartet": np.nan if not np.isfinite(se) else round(se, 3), f"{name}_urteil": urteil(r, se)})
+    aus["hell_g_min_abstand_mag"] = round(float((alle.gmag - g_kandidat).min()), 2)      # um wie viel der hellste Vergleichsstern schwaecher ist als der Kandidat
+    r = nachbarn.pruefe_ereignis(alle, zeiten, -1, e.g)
+    se = erwartetes_sigma(alle, zeiten, e.g)
+    aus.update({"mittelstaerke_prozent": round(100 * e.g, 3), "mittelstaerke_sigma_erwartet": round(se, 3), "mittelstaerke_urteil": urteil(r, se)})
+    kb = b_kandidat.dropna(subset=["g_obs_time", "g_flux"]).sort_values("g_obs_time")
+    gruppe = np.concatenate([[0], np.cumsum(np.diff(kb.g_obs_time.values) > suche.PAAR_STUNDEN / 24.0)])
+    sigma_sonst, mittel_sonst, fa_mittelstaerke = [], [], 0
+    for _, v in kb.assign(gruppe=gruppe).groupby("gruppe"):
+        t = v.g_obs_time.values
+        if t.max() >= e.beginn - 0.5 and t.min() <= e.ende + 0.5:
+            continue
+        r = nachbarn.pruefe_ereignis(alle, t, -1, e.ausschlag)
+        if r["nachbar_n"] > 0:
+            sigma_sonst.append(r["nachbar_sigma"])
+            fa_mittelstaerke += int(nachbarn.pruefe_ereignis(alle, t, -1, e.g)["nachbar"] == "gemeinsam")
+        rq = nachbarn.pruefe_ereignis(ruhig if len(ruhig) else None, t, -1, e.ausschlag)
+        if rq["nachbar_n"] > 0:
+            mittel_sonst.append(100 * rq["nachbar_rel"])
+    aus["mittelstaerke_gegenprobe_gemeinsam"] = fa_mittelstaerke
+    mittel_ereignis = [100 * float(np.mean(rel)) for _, rel in besuche_geteilt(b_kandidat, e, ruhig)[0]]
+    return aus, sigma_sonst, mittel_sonst, mittel_ereignis
+
+
 def main():
     os.makedirs(ORDNER, exist_ok=True)
     sag("NACHTRAEGLICH (post hoc), 23.12.2026. Plan: ergebnisse/nachbarn_nicht_pruefbare_plan.md (vor dem Abruf festgelegt).")
@@ -392,6 +463,7 @@ def main():
     partner = pd.concat([p.rename(columns={"a": "x", "b": "y"}), p.rename(columns={"b": "x", "a": "y"})])
     nach = partner.groupby("x").y.apply(set).to_dict()
     stimmt = 0
+    e2_fest_gleich = 0
     pruefbar = []
     teile_acht = []
     for e in erg.itertuples():
@@ -403,6 +475,8 @@ def main():
         gleich = (r["nachbar"] == f.nachbar and r["nachbar_n"] == int(f.nachbar_n)
                   and (r["nachbar_n"] == 0 or (abs(r["nachbar_rel"] - f.nachbar_rel) < 1e-6 and abs(r["nachbar_sigma"] - f.nachbar_sigma) < 1e-4)))
         stimmt += int(gleich)
+        # Ergaenzung 2 (nach dem Ergebnis): dasselbe mit der mittleren Staerke statt des tiefsten Besuchs
+        e2_fest_gleich += int(nachbarn.pruefe_ereignis(pd.concat(teile) if teile else None, ereigniszeiten(kand[sid], e), -1, e.g)["nachbar"] == f.nachbar)
         if f.nachbar != "nicht_pruefbar":
             pruefbar.append(e.nr)
             teile_acht.append(besuche_geteilt(kand[sid], e, pd.concat(teile)))
@@ -439,6 +513,8 @@ def main():
     zeilen_k, zeilen_s, zahlen = [], [], {}
     probe_id = None
     teile_neu = {}
+    teile_ruhig = {}           # Ergaenzung vom 24.12.2026 (nach dem Ergebnis): ohne veraenderliche Vergleichssterne
+    e2_sigma, e2_mittel, e2_ereignis = [], [], []     # Ergaenzung 2 vom 24.12.2026 (nach dem Ergebnis)
     for e in offen:
         sid = int(e.source_id)
         u, w8 = wahl[e.nr]
@@ -483,6 +559,32 @@ def main():
             sag(f"    Aussagekraft: eine gemeinsame Verdunkelung von {100 * nachbarn.GEMEINSAM_ANTEIL * e.ausschlag:.2f} % haette Sigma {se:.1f} ergeben")
         sag(f"    URTEIL Kandidat {e.nr}: {urteil}")
         sag(f"    Gegenprobe (b), Besuche ausserhalb des Ereignisses: gemeinsam {fa['gemeinsam']}, allein {fa['allein']}, nicht pruefbar {fa['nicht_pruefbar']}")
+        if alle is not None:
+            # Ergaenzung vom 24.12.2026, nach dem Ergebnis und nicht Teil des Plans (Beschreibung ohne Urteil): dieselbe
+            # Rechnung ohne Vergleichssterne mit einer ueblichen Schwankung ueber suche.STREU_MAX (siehe Kopf des Programms).
+            ruhig = alle[alle.streu <= suche.STREU_MAX]
+            n_weg = int(alle[alle.streu > suche.STREU_MAX].source_id.nunique())
+            rr = nachbarn.pruefe_ereignis(ruhig if len(ruhig) else None, zeiten, -1, e.ausschlag)
+            ser = erwartetes_sigma(ruhig, zeiten, e.ausschlag) if len(ruhig) else np.nan
+            teile_ruhig[e.nr] = besuche_geteilt(kand[sid], e, ruhig)
+            sag(f"    Ergaenzung (nach dem Ergebnis, nur Beschreibung): ohne {n_weg} Vergleichssterne mit Schwankung ueber {100 * suche.STREU_MAX:.0f} %: "
+                f"{rr['nachbar_n']} Messungen" + (f", Mittel {-100 * rr['nachbar_rel']:+.2f} % (negativ = dunkler), Sigma in Richtung dunkler {rr['nachbar_sigma']:+.2f}, "
+                                                  f"erwartetes Sigma {ser:.1f}; es bliebe bei '{rr['nachbar']}'" if rr["nachbar_n"] > 0 else ""))
+            zahlen.update({f"K{e.nr:02d}_ruhig_sterne_weggelassen": n_weg, f"K{e.nr:02d}_ruhig_vergleichsmessungen": rr["nachbar_n"],
+                           f"K{e.nr:02d}_ruhig_mittel_prozent": np.nan if rr["nachbar_n"] == 0 else round(-100 * rr["nachbar_rel"], 6),
+                           f"K{e.nr:02d}_mittel_prozent_genau": np.nan if r["nachbar_n"] == 0 else round(-100 * r["nachbar_rel"], 6),   # dasselbe Mittel wie in der Tabelle je Kandidat, mit mehr Stellen
+                           f"K{e.nr:02d}_ruhig_sigma_dunkler": np.nan if rr["nachbar_n"] == 0 else round(rr["nachbar_sigma"], 2),
+                           f"K{e.nr:02d}_ruhig_sigma_erwartet": np.nan if not np.isfinite(ser) else round(ser, 1), f"K{e.nr:02d}_ruhig_urteil": rr["nachbar"]})
+            # Ergaenzung 2 vom 24.12.2026 (nach dem Ergebnis, nicht Teil des Plans; siehe Kopf des Programms)
+            z2, s2, m2, me2 = ergaenzung2(kand[sid], e, zeiten, alle, ruhig, float(ort.phot_g_mean_mag[sid]))
+            e2_sigma += s2
+            e2_mittel += m2
+            e2_ereignis += me2
+            zahlen.update({f"K{e.nr:02d}_e2_{name}": wert for name, wert in z2.items()})
+            sag(f"    Ergaenzung 2 (nach dem Ergebnis, nur Beschreibung): gleiche Reihe {z2['reihe_messungen']} Messungen, Sigma {z2['reihe_sigma_dunkler']:+.2f}, erwartet {z2['reihe_sigma_erwartet']:.1f}, {z2['reihe_urteil']}; "
+                f"Sterne heller als G = 12: {z2['hell_sterne']} Sterne, {z2['hell_messungen']} Messungen, Sigma {z2['hell_sigma_dunkler']:+.2f}, erwartet {z2['hell_sigma_erwartet']:.1f}, {z2['hell_urteil']}")
+            sag(f"      mit der mittleren Staerke {z2['mittelstaerke_prozent']:.2f} % statt des tiefsten Besuchs: erwartetes Sigma {z2['mittelstaerke_sigma_erwartet']:.1f}, {z2['mittelstaerke_urteil']}, "
+                f"Gegenprobe (b) gemeinsam {z2['mittelstaerke_gegenprobe_gemeinsam']}; hellster Vergleichsstern {z2['hell_g_min_abstand_mag']:+.2f} mag gegen den Kandidaten")
         zeilen_k.append({"kandidat": e.nr, "source_id": sid, "vergleich": "ausserhalb_der_stichprobe", "beginn": e.beginn, "ende": e.ende,
                          "staerke_prozent": round(100 * e.ausschlag, 3), "durchgaenge_ereignis": len(zeiten), "vergleichssterne": len(ms),
                          "vergleichsmessungen": r["nachbar_n"], "gleiche_reihe": gl,
@@ -502,6 +604,28 @@ def main():
     wiederholt = kz["fuenf"][1] is not None and kz["fuenf"][1]["p_kennzahl"] < 0.05
     sag(f"  URTEIL Punkt 6: der gemeinsame Anteil ist an den neuen Vergleichssternen {'wiederholt' if wiederholt else 'NICHT wiederholt'}")
     zahlen["punkt6_wiederholt"] = bool(wiederholt)
+    # Ergaenzung vom 24.12.2026 (nach dem Ergebnis, Beschreibung ohne Urteil; siehe Kopf des Programms)
+    kz["fuenf_ruhig"] = sag_kennzahlen(f"Ergaenzung (nach dem Ergebnis, nur Beschreibung): fuenf Kandidaten ohne Vergleichssterne mit Schwankung ueber {100 * suche.STREU_MAX:.0f} %",
+                                       list(teile_ruhig.values()))
+    zahlen["ruhig_grenze_prozent"] = 100 * suche.STREU_MAX
+    # Ergaenzung 2 vom 24.12.2026 (nach dem Ergebnis, nur Beschreibung): Verteilungen in den Besuchen ausserhalb der Ereignisse
+    sg, mi, me = np.array(e2_sigma), np.array(e2_mittel), np.array(e2_ereignis)
+    breite = lambda v: float(1.4826 * np.median(np.abs(v - np.median(v))))
+    zahlen.update({"e2_fest_mittelstaerke_gleich": e2_fest_gleich,
+                   "e2_besuche_kennzahl": len(sg), "e2_kennzahl_breite": round(breite(sg), 3), "e2_kennzahl_ueber3": int((np.abs(sg) > 3).sum()),
+                   "e2_kennzahl_ueber_plus3": int((sg > 3).sum()), "e2_kennzahl_unter_minus3": int((sg < -3).sum()),
+                   "e2_kennzahl_max": round(float(sg.max()), 2), "e2_kennzahl_min": round(float(sg.min()), 2),
+                   "e2_besuche_ruhig": len(mi), "e2_ruhig_breite_prozent": round(breite(mi), 4),
+                   "e2_ruhig_ueber_02": int((np.abs(mi) > 0.2).sum()), "e2_ruhig_ueber_05": int((np.abs(mi) > 0.5).sum()),
+                   "e2_ruhig_betrag_max_prozent": round(float(np.abs(mi).max()), 4),
+                   "e2_ereignisbesuche_ruhig": len(me), "e2_ereignis_ruhig_min_prozent": round(float(me.min()), 4),
+                   "e2_ereignis_ruhig_max_prozent": round(float(me.max()), 4)})
+    sag(f"  Ergaenzung 2 (nach dem Ergebnis, nur Beschreibung): mit der mittleren Staerke statt des tiefsten Besuchs gibt die Pruefung {e2_fest_gleich} von 13 Urteilen des festgeschriebenen Laufs wieder")
+    sag(f"    Kennzahl der Pruefung in {len(sg)} Besuchen ausserhalb der Ereignisse: robuste Breite {breite(sg):.2f}, im Betrag ueber 3 in {int((np.abs(sg) > 3).sum())} "
+        f"({int((sg > 3).sum())} darueber, {int((sg < -3).sum())} darunter), groesste Werte {sg.max():+.1f} und {sg.min():+.1f}")
+    sag(f"    Mittel der ruhigen Vergleichssterne (positiv = dunkler): in {len(mi)} Besuchen ausserhalb der Ereignisse robuste Breite {breite(mi):.3f} %, "
+        f"im Betrag ueber 0,2 % in {int((np.abs(mi) > 0.2).sum())}, ueber 0,5 % in {int((np.abs(mi) > 0.5).sum())}, groesster Betrag {np.abs(mi).max():.2f} %; "
+        f"in den {len(me)} Besuchen der Ereignisse zwischen {me.min():+.3f} und {me.max():+.3f} %")
     for name, paar in kz.items():
         for art, d in zip(("einzeln", "besuche"), paar):
             for schluessel, wert in (d or {}).items():

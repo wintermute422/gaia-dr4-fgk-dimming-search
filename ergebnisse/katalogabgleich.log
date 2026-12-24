@@ -93,7 +93,7 @@ Sterne: 13 Kandidaten, 18 uebrige Regel-Sterne, 11 unruhige; Gaia-DR3-Kennung gl
   Perioden bei Zuniga-Fernandez gegen das Paper: 4.10 2.90 1.31 3.20 gegen 4.16 2.92 1.37 3.21 Tage; Verhaeltnis 0.960 bis 0.998; groesste Abweichung 0.8 ihrer Fehler
 
 12. SIMBAD (TAP)
-  Herkunft: gespeicherte Antworten des Gutachters (Lauf 23.12.2026 05:22:03 UTC, Basis https://simbad.idia.ac.za/simbad/sim-tap/sync); juengste Aenderung eines Eintrags in SIMBAD: 2026-04-22
+  Herkunft: eigene Abfrage (https://simbad.idia.ac.za/simbad/sim-tap/sync); juengste Aenderung eines Eintrags in SIMBAD: 2026-04-22
   Unter ihrer Gaia-DR3-Kennung gefunden: 39 von 42
   K01: HD  61491, Haupttyp *, alle Typen [* NIR], Spektraltyp 'G3V', 4 Arbeiten; HD  61491
   K02: HD 272697, Haupttyp *, alle Typen [* NIR], Spektraltyp 'K0', 8 Arbeiten; HD 272697
@@ -110,10 +110,10 @@ Sterne: 13 Kandidaten, 18 uebrige Regel-Sterne, 11 unruhige; Gaia-DR3-Kennung gl
   K13: HD  78964, Haupttyp PM*, alle Typen [* ** NIR PM*], Spektraltyp 'G6/K1(III)', 46 Arbeiten; ** HJ 4185B, CCDM J09080-6402B, HD  78964, HIP 44814, WDS J09080-6402B
   R01: HD  31734B, Haupttyp PM*, alle Typen [* ** PM*], Spektraltyp '', 1 Arbeiten; ** HO  222B, CCDM J04596+3135B, HD  31734B, WDS J04596+3135B
   R02: HD   6918B, Haupttyp *, alle Typen [* **], Spektraltyp '', 1 Arbeiten; CCDM J01106+5101P, HD   6918B, WDS J01106+5101Ab
-  R03 (Gaia DR4 431230148337203072): kein Eintrag unter der Gaia-DR3-Kennung; im Umkreis von 30 Bogensekunden: nicht abgefragt
+  R03 (Gaia DR4 431230148337203072): kein Eintrag unter der Gaia-DR3-Kennung; im Umkreis von 30 Bogensekunden: kein Objekt
   R04: V* V505 Per, Haupttyp SB*, alle Typen [* EB* NIR SB* UV V*], Spektraltyp 'F5', 87 Arbeiten; HD  14384, HIP 10961, V* V505 Per
   R05: TYC 4127-729-1, Haupttyp *, alle Typen [* NIR], Spektraltyp '', 2 Arbeiten; 
-  R06 (Gaia DR4 1186325492493205376): kein Eintrag unter der Gaia-DR3-Kennung; im Umkreis von 30 Bogensekunden: nicht abgefragt
+  R06 (Gaia DR4 1186325492493205376): kein Eintrag unter der Gaia-DR3-Kennung; im Umkreis von 30 Bogensekunden: HD 131473B, HD 131473A, HD 131473
   R07: TYC 3469-1350-1, Haupttyp PM*, alle Typen [* NIR PM*], Spektraltyp '', 4 Arbeiten; 
   R08: BD+57  1638A, Haupttyp PM*, alle Typen [* ** PM*], Spektraltyp '', 1 Arbeiten; ** TDS  802A, WDS J16061+5652A
   R09: BD+40  4628, Haupttyp *, alle Typen [*], Spektraltyp 'G0', 5 Arbeiten; 

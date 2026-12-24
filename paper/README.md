@@ -159,11 +159,38 @@ versions and names the other. A fourteenth round read the changed passages, foun
 content left, and asked for two wordings (the count of rounds in Appendix F and one parenthesis in Sect. 4.3). The
 build of 23 December 2026, 18:36 CET, differs from the one that was read (18:12 CET) at these two places only.
 
+On 24 December 2026 the data server of the *Gaia* archive answered again, and three things were added, all of them
+post hoc ([German](../laborbuch/2026-12-24_nachbarn_ausserhalb_der_stichprobe.md),
+[English](../laborbuch/en/2026-12-24_nachbarn_ausserhalb_der_stichprobe.md)). First, a control for the five candidates
+that the pre-specified neighbour control could not test (2, 3, 4, 6 and 7), with comparison stars outside the sample.
+Its plan (`../ergebnisse/nachbarn_nicht_pruefbare_plan.md`) was in this archive before any light curve of these stars
+had been stored. For all five events the comparison stars show no dimming in the transits of the event, where a common
+dimming of half the depth of the event would have been 34 to 59 times their nominal error. This excludes, for these
+five events, a disturbance of half their depth that affects all stars of a transit alike, and nothing more. 23 of the
+30 comparison stars are fainter than their candidate, so an error that depends on the brightness of the single star is
+not excluded; no dimming is confirmed as real, and the count of 13 candidates does not change. A weak hint from the
+eight testable candidates, that neighbouring stars share a small part of the dimming, is not reproduced with the new
+comparison stars. Second, this project retrieved all epoch spectra itself (28 of 28 files for the candidates, 50 files
+for the 25 neighbouring stars); every table has the same content as the copy of the internal review. Third, the
+program of the catalogue cross-match asked SIMBAD itself through a mirror; its tables came out byte-identical. In its
+fifteenth round the internal review repeated the new control independently (its own query for the comparison stars,
+its own retrieval of all light curves, its own program), found no number wrong and left thirteen points. Three of them
+were necessary corrections of wording: one sentence about what had been seen before the result, the word "strength"
+where the program uses the depth of the deepest visit, and the count of the rounds. All thirteen are worked in
+(addendum at the end of the same lab notebook entry); among them are two variants of the control, one with only the
+measurements taken in the same CCD row and field of view as the candidate and one with only the comparison stars
+brighter than *G* = 12, in which all five events remain without a common dimming. The review confirmed the build of
+10:25 CET by comparing its sources with those of the build it had read (08:59 CET) and by recomputing the 21 new
+numbers. Reading the changed sentences once more, this project then found three of them in Appendix E to be inexact
+and corrected them (the split of the 18 visits by direction, "three times as large as", and the range of a remark on
+random draws). The build of 24 December 2026, 10:39 CET, differs from the confirmed one in these three sentences and
+two new numbers only; the review compared them as well.
+
 | File | Content |
 |---|---|
 | `main.tex` | The complete source of the text. Most measured numbers are macros from `numbers.tex`, and the larger tables are read from `tab/`. A few measured values in the appendices and in the account of the trial runs are typed by hand (Appendix F of the paper says so); some of them are covered by checks in `zahlen.py`. |
-| `main.pdf` | The built draft in the layout of A&A (34 pages: 17 of main text with references, 17 of appendices). A&A is no longer the intended journal, so its page limit (12 + 8) does not apply and the text has not been shortened. The version meant for arXiv is `main_arxiv.pdf`. |
-| `main_arxiv.pdf`, `arxiv/` | The same paper in the style of the Open Journal of Astrophysics (35 pages) and the source package it is compiled from (`ms.tex`, `numbers.tex`, `openjournal.cls`, `tab/`, `abb/`); see "The version for arXiv" below. Not uploaded anywhere. |
+| `main.pdf` | The built draft in the layout of A&A (36 pages: 17 of main text with references, 19 of appendices). A&A is no longer the intended journal, so its page limit (12 + 8) does not apply and the text has not been shortened. The version meant for arXiv is `main_arxiv.pdf`. |
+| `main_arxiv.pdf`, `arxiv/` | The same paper in the style of the Open Journal of Astrophysics (36 pages) and the source package it is compiled from (`ms.tex`, `numbers.tex`, `openjournal.cls`, `tab/`, `abb/`); see "The version for arXiv" below. Not uploaded anywhere. |
 | `arxiv_pruefung.txt` | Report of `arxiv_fassung.py` and `baue_arxiv.sh`: comparison of the wording and of the numbers of the two versions, errors and warnings of the build. |
 | `numbers.tex`, `tab/` | Written by `zahlen.py` from the files in `../ergebnisse/` (including `../ergebnisse/gutachten/`, the calculations made for the revision) and `../daten/`. Do not edit by hand. |
 | `zahlen.log` | The same numbers as a plain list, one macro per line. |
@@ -203,9 +230,9 @@ structure become one paragraph without the labels), acknowledgements, the start 
 reference list (the content of `main.bbl` is inserted). All comments are removed, because arXiv publishes the source, and
 tables wider than the column are scaled down to its width (by at most 5%). The wording is not touched. `baue_arxiv.sh`
 compiles the result in an empty folder that holds only the files of the package and compares the two versions:
-checked on the build of 23 December 2026, 18:36 CET, the new version has 35 pages, the words of the source differ in five
+checked on the build of 24 December 2026, 10:39 CET, the new version has 36 pages, the words of the source differ in five
 places that belong to the layout ("Received", "accepted", the "1" at the author's name, and the "pc" of the title are
-gone, the heading "Acknowledgements" is added), and the text of the two PDFs contains the same 2,248 decimal numbers.
+gone, the heading "Acknowledgements" is added), and the text of the two PDFs contains the same 2,318 decimal numbers.
 The package is in `arxiv/`, the compiled version is `main_arxiv.pdf`. Nothing has been
 uploaded or submitted. Lab notebook: [German](../laborbuch/2026-12-23_arxiv_fassung_und_anhang_zur_pruefung.md),
 [English](../laborbuch/en/2026-12-23_arxiv_fassung_und_anhang_zur_pruefung.md).
@@ -234,10 +261,14 @@ radial velocities, activity indices and lithium abundances) come from `../ergebn
 `../ergebnisse/katalogabgleich_kandidaten.csv`, written by `../code/katalogabgleich.py`. With the option `--abruf`
 that program queries catalogues at a VizieR mirror and asks SIMBAD; without it, it reads the answers it has stored in
 `../daten/katalogabgleich/`. These stored answers are extracts of catalogues of third parties and are not in the
-archive. On 23 December 2026 no SIMBAD mirror answered from the machine on which the program ran. It then evaluates
-the SIMBAD answers that the program of the internal reviewer had saved on the same morning (database as of April
-2026; `../daten/katalogabgleich/simbad_gutachter/`, also not in the archive), and it says so in its log. A rerun
-with `--abruf` asks SIMBAD itself and may therefore meet a newer state of the database.
+archive. On 23 December 2026 no SIMBAD mirror answered from the machine on which the program ran, and it
+evaluated the SIMBAD answers that the program of the internal reviewer had saved on the same morning
+(`../daten/katalogabgleich/simbad_gutachter/`, also not in the archive). On 24 December 2026 a mirror answered
+and the program asked SIMBAD itself (database as of April 2026; the log names the address). The tables of the
+candidates, of the companions and of the other evaluations are byte-identical with those from the saved
+answers. In `katalogabgleich_zahlen.csv` only the origin of the answers changes, and two cone searches are
+added that the saved answers did not contain and that the paper does not use. A later rerun with `--abruf` may
+meet a newer state of the database.
 
 The numbers of the eleventh round (23 December 2026) come from three files. `../ergebnisse/rvs_in_ereignissen_zahlen.csv`
 is written by `../code/rvs_in_ereignissen.py`, which needs the light curves and asks the *Gaia* archive for the table
@@ -255,10 +286,23 @@ written by three programs: `../code/rvs_spektren_ereignisse.py` (the spectra of 
 were retrieved from the *Gaia* archive by the internal review (products `EPOCH_SPECTRUM_RVS` and
 `EPOCH_PARAMETERS_RVS_SINGLE`, by DataLink, without login). `../code/rvs_abruf_holen.sh` repeats the retrieval for the
 candidates, and `../code/rvs_abruf_vergleich.py` compares the result with the copies of the review
-(`../ergebnisse/rvs_abruf_vergleich.csv`): on 23 December 2026 the data server answered 17 of the 28 requests, and
-all 17 files have the same content. Among the eight candidates that are evaluated, the spectra of candidates 7 and 13
-and the per-transit values of candidates 5 and 8 are therefore those of the retrieval of the review only. The spectra of the neighbouring stars and their selection list are those of the
+(`../ergebnisse/rvs_abruf_vergleich.csv`): on 23 December 2026 the data server answered 17 of the 28 requests, on
+24 December all 28, and every table has the same content as the copy of the review (442 spectra).
+`../code/rvs_abruf_nachbarn_holen.sh` and `../code/rvs_abruf_nachbarn_vergleich.py` do the same for the 25
+neighbouring stars (50 files, 851 spectra, all with the same content;
+`../ergebnisse/rvs_abruf_vergleich_nachbarn.csv`). The evaluating programs still read the copies of the review;
+the retrieval of this project serves the comparison. The selection list of the neighbouring stars is that of the
 review; the program checks the list against the per-transit values and recomputes the rest.
+
+The numbers of the control with comparison stars outside the sample (24 December 2026) come from
+`../ergebnisse/nachbarn_nicht_pruefbare_zahlen.csv`, `nachbarn_nicht_pruefbare.csv` and
+`nachbarn_nicht_pruefbare_sterne.csv`, written by `../code/nachbarn_nicht_pruefbare.py`. With the option `--abruf`
+that program selects the comparison stars with a query to the *Gaia* archive and retrieves their light curves
+(without login); without it, it computes from the light curves stored under
+`../daten/messreihen/nachbarn_nicht_pruefbare/`, which are not in the archive. The plan
+(`../ergebnisse/nachbarn_nicht_pruefbare_plan.md`) was filed before the retrieval; its addenda of 24 December
+record the result and the corrections. In the file of numbers, the keys that contain `ruhig`, `_genau` or `e2`
+belong to supplements written after the result had been seen (Appendix A of the paper lists them).
 
 Three further inputs were added on the night of 22 December 2026. `../ergebnisse/unruhige/durchgaenge_3224_zahlen.csv`
 (written by `../code/unruhige_durchgaenge_3224.py`) holds the single transits of the deep visits of the eleven

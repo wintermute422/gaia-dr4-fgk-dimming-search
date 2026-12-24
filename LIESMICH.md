@@ -1,6 +1,6 @@
 # Astropaper: Suche nach Sternen mit unerklärten Verdunkelungen
 
-Stand: 23. Dezember 2026. Alle Messreihen sind geladen, die Läufe mit den festgeschriebenen Regeln sind gelaufen, und das Paper liegt nach einer internen Begutachtung in überarbeiteter Fassung in `paper/` (nicht eingereicht, nicht extern begutachtet). Die Ergebnisse stehen auf der [Startseite](README.md) (englisch).
+Stand: 24. Dezember 2026. Alle Messreihen sind geladen, die Läufe mit den festgeschriebenen Regeln sind gelaufen, und das Paper liegt nach einer internen Begutachtung in überarbeiteter Fassung in `paper/` (nicht eingereicht, nicht extern begutachtet). Die Ergebnisse stehen auf der [Startseite](README.md) (englisch).
 
 ## Ordner
 
@@ -9,7 +9,7 @@ Stand: 23. Dezember 2026. Alle Messreihen sind geladen, die Läufe mit den festg
 - `ergebnisse/` Protokolle und Tabellen aller Läufe, die Einzelblätter der 13 Kandidaten.
 - `daten/` Geladene Daten mit Herkunft: Stichprobe, Kataloge für die Filter, TESS-Dateien der Kandidaten (`tess/`), ASAS-SN (`asassn/`). In `daten/messreihen/` liegen alle Gaia-Messreihen: `stapel_alle.tar` (die 2.041 Stapel, wie sie vom Gaia-Archiv kamen) und `alle_messreihen.pkl` (dieselben Daten als eine Tabelle, gebaut von `code/messreihen_speicher.py` mit pandas 3.0). Messreihen und TESS-Dateien kommen nicht ins GitHub-Archiv.
 - `literatur/` Gelesene Arbeiten: `uebersicht.md` (Zusammenschau, hier zuerst lesen), `leseliste.md` (wann und wie gelesen), `boegen/` (ein Bewertungsbogen je Arbeit).
-- `paper/` Das Manuskript (überarbeiteter Entwurf vom 23. Dezember 2026, zum Lesen: `paper/main_arxiv.pdf`; die Zeitschrift steht noch nicht fest) samt den Programmen, die die Tabellen, die Abbildungen und die meisten Zahlen darin aus `ergebnisse/` erzeugen. Anleitung in `paper/README.md`. Die Vorlagendateien `aa.cls`, `aa.bst` und `linenoaa.sty` liegen zum Bauen hier, kommen aber wegen des Urheberrechts nicht ins GitHub-Archiv.
+- `paper/` Das Manuskript (überarbeiteter Entwurf vom 24. Dezember 2026, zum Lesen: `paper/main_arxiv.pdf`; die Zeitschrift steht noch nicht fest) samt den Programmen, die die Tabellen, die Abbildungen und die meisten Zahlen darin aus `ergebnisse/` erzeugen. Anleitung in `paper/README.md`. Die Vorlagendateien `aa.cls`, `aa.bst` und `linenoaa.sty` liegen zum Bauen hier, kommen aber wegen des Urheberrechts nicht ins GitHub-Archiv.
 - `abbildungen/` Die Bilder für die englische `README.md` (Startseite des GitHub-Archivs).
 
 ## Programme
@@ -47,7 +47,8 @@ Englische, nach Zweck geordnete Übersicht: [`code/README.md`](code/README.md). 
 | `code/neowise_kandidaten.py`, `kandidaten_hinweise.py`, `kandidaten_durchgaenge.py` | Prüfungen je Kandidat: Infrarot im Zeitverlauf, Ausreißer-Hinweise der Gaia-Auswertung, Ereignisbesuche nach Teleskop und Vergleichssterne |
 | `code/katalogabgleich.py` | Nachträglich: Abgleich mit SIMBAD und VizieR (bekannte Veränderliche und Doppelsterne, weite Begleiter, veröffentlichte Spektren); Ergebnisse in `ergebnisse/katalogabgleich*` |
 | `code/rvs_in_ereignissen.py`, `weite_paare_stichprobe.py`, `kandidat6_astrometrie.py` | Nachträglich: Aufnahmen von Gaias Spektrograph während der Ereignisse, Häufigkeit weiter Begleiter in der Stichprobe, Astrometrie von Kandidat 6 |
-| `code/rvs_spektren_*.py`, `rvs_abruf_holen.sh`, `rvs_abruf_vergleich.py` | Nachträglich: Gaias Spektren aus den Ereignissen, Gegenproben mit Nachbarsternen und über die Zeit, wiederholter Abruf; Ergebnisse in `ergebnisse/rvs_spektren_*` |
+| `code/rvs_spektren_*.py`, `rvs_abruf_*` | Nachträglich: Gaias Spektren aus den Ereignissen, Gegenproben mit Nachbarsternen und über die Zeit, wiederholter Abruf; Ergebnisse in `ergebnisse/rvs_spektren_*` |
+| `code/nachbarn_nicht_pruefbare.py` | Nachträglich: Nachbar-Kontrolle für fünf Kandidaten mit Vergleichssternen außerhalb der Stichprobe; Plan und Ergebnis in `ergebnisse/nachbarn_nicht_pruefbare*` |
 | `code/zeit_farben.py`, `zeit_teleskope.py`, `nachbar_zeit.py`, `nachbar_abstand.py`, `doppelte_durchgaenge.py` | Nachträglich: Farbe und Teleskop-Übereinstimmung der zu dunklen frühen Besuche, Nachbar-Kontrolle nach Zeitraum und Abstand, doppelt geführte Einträge |
 | `code/sammel_nachtrag.py`, `lauf_raender.py`, `lauf_trend.py` | Nachträglich: Sammeltest nach der Zeit, Läufe an den Rändern der Messzeit, Sammeltest mit Gerade oder Parabel als Bezugslinie |
 | `code/gutachten_*.py`, `ereignisbesuche.py` | Nachträglich: Nachrechnungen zur internen Begutachtung des ersten Entwurfs (andere Schwellen, Zufallserwartung, Vergleich mit Gaia DR3, ausgeschlossene unruhige Sterne); Ergebnisse in `ergebnisse/gutachten/` |

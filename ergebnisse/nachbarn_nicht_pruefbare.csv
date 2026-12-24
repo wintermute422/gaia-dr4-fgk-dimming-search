@@ -1,0 +1,7 @@
+kandidat,source_id,vergleich,beginn,ende,staerke_prozent,durchgaenge_ereignis,vergleichssterne,vergleichsmessungen,gleiche_reihe,mittel_prozent,sigma_dunkler,sigma_erwartet,urteil,gegenprobe_gemeinsam,gegenprobe_allein,gegenprobe_nicht_pruefbar
+2,4810233977042500864,ausserhalb_der_stichprobe,1961.440483616368,2021.361611581208,2.518,3,6,18,5,-0.026,0.93,59.2,allein,0,51,0
+3,5162104361086822912,ausserhalb_der_stichprobe,2218.352770696349,2244.877550847217,2.606,3,6,16,8,-0.025,1.61,52.0,allein,0,38,0
+4,3123914505352843648,ausserhalb_der_stichprobe,2104.3644081593343,2130.112120756838,2.649,2,6,11,9,0.718,-1.36,43.8,allein,0,33,0
+6,5773607957721186560,ausserhalb_der_stichprobe,2532.664761859534,2546.344488272187,3.087,2,6,11,7,0.298,0.42,33.9,allein,1,51,0
+7,4238621005872738944,ausserhalb_der_stichprobe,3039.589008297373,3062.302360045088,3.098,4,6,16,13,-0.671,-0.82,51.4,allein,0,30,0
+6,5773607957721186560,begleiter,2532.664761859534,2546.344488272187,3.087,2,1,1,1,1.525,-2.54,2.6,allein_nicht_aussagekraeftig,0,46,6

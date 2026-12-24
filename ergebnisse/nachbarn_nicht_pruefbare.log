@@ -1,0 +1,159 @@
+NACHTRAEGLICH (post hoc), 23.12.2026. Plan: ergebnisse/nachbarn_nicht_pruefbare_plan.md (vor dem Abruf festgelegt).
+Nachbar-Kontrolle mit Vergleichssternen ausserhalb der Stichprobe; Pruefung: nachbarn.pruefe_ereignis, unveraendert.
+
+Teil 1, Gegenprobe (a): derselbe Rechenweg an den pruefbaren Kandidaten mit den Sternen der Stichprobe
+  Kandidat  1: festgeschrieben allein (n = 1, Mittel +0.23 %, Sigma +2.03); hier allein (n = 1, Mittel +0.23 %, Sigma +2.03): stimmt
+  Kandidat  2: festgeschrieben nicht_pruefbar (n = 0); hier nicht_pruefbar (n = 0): stimmt
+  Kandidat  3: festgeschrieben nicht_pruefbar (n = 0); hier nicht_pruefbar (n = 0): stimmt
+  Kandidat  4: festgeschrieben nicht_pruefbar (n = 0); hier nicht_pruefbar (n = 0): stimmt
+  Kandidat  5: festgeschrieben allein (n = 2, Mittel +0.25 %, Sigma +2.08); hier allein (n = 2, Mittel +0.25 %, Sigma +2.08): stimmt
+  Kandidat  6: festgeschrieben nicht_pruefbar (n = 0); hier nicht_pruefbar (n = 0): stimmt
+  Kandidat  7: festgeschrieben nicht_pruefbar (n = 0); hier nicht_pruefbar (n = 0): stimmt
+  Kandidat  8: festgeschrieben allein (n = 2, Mittel +0.29 %, Sigma +1.46); hier allein (n = 2, Mittel +0.29 %, Sigma +1.46): stimmt
+  Kandidat  9: festgeschrieben allein (n = 5, Mittel +0.34 %, Sigma +3.86); hier allein (n = 5, Mittel +0.34 %, Sigma +3.86): stimmt
+  Kandidat 10: festgeschrieben allein (n = 4, Mittel +0.07 %, Sigma +0.20); hier allein (n = 4, Mittel +0.07 %, Sigma +0.20): stimmt
+  Kandidat 11: festgeschrieben allein (n = 1, Mittel -0.00 %, Sigma -0.01); hier allein (n = 1, Mittel -0.00 %, Sigma -0.01): stimmt
+  Kandidat 12: festgeschrieben allein (n = 1, Mittel +0.24 %, Sigma +1.30); hier allein (n = 1, Mittel +0.24 %, Sigma +1.30): stimmt
+  Kandidat 13: festgeschrieben allein (n = 11, Mittel +0.11 %, Sigma +0.86); hier allein (n = 11, Mittel +0.11 %, Sigma +0.86): stimmt
+  Uebereinstimmung mit dem festgeschriebenen Lauf: 13 von 13 (pruefbar dort: Kandidaten 1, 5, 8, 9, 10, 11, 12, 13)
+
+  Punkt 6, Gegenprobe des Rechenwegs: die zwei Kennzahlen fuer die acht pruefbaren Kandidaten (Sterne der Stichprobe)
+  acht pruefbare Kandidaten: 8 Kandidaten, 13 Besuche, 27 Vergleichsmessungen in den Ereignissen; Kennzahl +3.89, Mittel +0.178 % (positiv = dunkler), dunkler bei 7 von 8
+      Zufall, einzelne Messungen gezogen: Streuung der Kennzahl 1.50, P = 0.00717; Mittel +- 0.113 %, P = 0.06636
+      Zufall, ganze Besuche gezogen:     Streuung der Kennzahl 2.05, P = 0.03592; Mittel +- 0.187 %, P = 0.15323
+  kandidaten_nachbarn_gegenprobe.csv: 27 Messungen, Kennzahl +3.89, Mittel +0.178 %, P = 0.00663 und 0.06705: wiedergegeben
+
+Teil 2: die nicht pruefbaren Kandidaten (2, 3, 4, 6, 7) mit Vergleichssternen ausserhalb der Stichprobe
+  Auswahl: die 8 naechsten Quellen mit G < 13, 10 Bogensekunden bis 0.7 Grad, nicht in der Stichprobe; benutzt die 6 naechsten mit mindestens zehn gueltigen Messungen
+
+  Kandidat 2 (4810233977042500864): Ereignis Tage 1961.44 bis 2021.36, Staerke 2.52 %; Umgebung: 80 Quellen mit G < 13 in der Antwort (hoechstens 80), davon 0 aus der Stichprobe
+    Vergleichsstern 4810234011402237952: Abstand    43.8", G  9.35, Durchgaenge  78, gueltig  77, Schwankung 0.11 %, im Ereignis 3 Messungen (Mittel +0.00 %)
+    Vergleichsstern 4810209061935005440: Abstand   398.0", G 12.03, Durchgaenge  83, gueltig  80, Schwankung 0.12 %, im Ereignis 3 Messungen (Mittel -0.04 %)
+    Vergleichsstern 4810236107346287744: Abstand   404.1", G 11.77, Durchgaenge  79, gueltig  78, Schwankung 0.07 %, im Ereignis 3 Messungen (Mittel +0.01 %)
+    Vergleichsstern 4810231567563636992: Abstand   473.5", G 11.99, Durchgaenge  84, gueltig  82, Schwankung 0.08 %, im Ereignis 3 Messungen (Mittel -0.07 %)
+    Vergleichsstern 4810241467465456896: Abstand   479.1", G  9.86, Durchgaenge  80, gueltig  76, Schwankung 0.18 %, im Ereignis 2 Messungen (Mittel -0.11 %)
+    Vergleichsstern 4810183983623174912: Abstand   633.4", G 11.49, Durchgaenge  89, gueltig  86, Schwankung 0.07 %, im Ereignis 4 Messungen (Mittel +0.01 %)
+    Vergleichsstern 4810207721905210240: Abstand   644.8", G 11.75, Durchgaenge  87, gueltig  85, Schwankung 0.07 %, im Ereignis 3 Messungen (Mittel +0.00 %)  [nicht benutzt]
+    Vergleichsstern 4810212777083943424: Abstand   662.2", G 10.63, Durchgaenge  79, gueltig  78, Schwankung 0.08 %, im Ereignis 3 Messungen (Mittel -0.04 %)  [nicht benutzt]
+    Durchgaenge des Ereignisses: 3; Vergleichsmessungen darin: 18 (dieselbe Detektorreihe und dasselbe Teleskop: 5)
+    Vergleichssterne im Ereignis: Mittel -0.03 % (negativ = dunkler), Sigma in Richtung dunkler +0.93; noetig fuer 'gemeinsam': Sigma mindestens 3 und mindestens 1.26 % dunkler
+    Aussagekraft: eine gemeinsame Verdunkelung von 1.26 % haette Sigma 59.2 ergeben
+    URTEIL Kandidat 2: allein
+    Gegenprobe (b), Besuche ausserhalb des Ereignisses: gemeinsam 0, allein 51, nicht pruefbar 0
+    Ergaenzung (nach dem Ergebnis, nur Beschreibung): ohne 0 Vergleichssterne mit Schwankung ueber 2 %: 18 Messungen, Mittel -0.03 % (negativ = dunkler), Sigma in Richtung dunkler +0.93, erwartetes Sigma 59.2; es bliebe bei 'allein'
+    Ergaenzung 2 (nach dem Ergebnis, nur Beschreibung): gleiche Reihe 5 Messungen, Sigma +1.28, erwartet 26.0, allein; Sterne heller als G = 12: 5 Sterne, 15 Messungen, Sigma +0.75, erwartet 56.7, allein
+      mit der mittleren Staerke 2.32 % statt des tiefsten Besuchs: erwartetes Sigma 54.5, allein, Gegenprobe (b) gemeinsam 0; hellster Vergleichsstern -1.42 mag gegen den Kandidaten
+
+  Kandidat 3 (5162104361086822912): Ereignis Tage 2218.35 bis 2244.88, Staerke 2.61 %; Umgebung: 80 Quellen mit G < 13 in der Antwort (hoechstens 80), davon 0 aus der Stichprobe
+    Vergleichsstern 5162092124724037888: Abstand   160.6", G 12.08, Durchgaenge  95, gueltig  89, Schwankung 0.08 %, im Ereignis 2 Messungen (Mittel -0.08 %)
+    Vergleichsstern 5162105460598450944: Abstand   203.2", G 11.54, Durchgaenge  95, gueltig  91, Schwankung 0.11 %, im Ereignis 3 Messungen (Mittel -0.08 %)
+    Vergleichsstern 5162199812440029056: Abstand   338.6", G 10.60, Durchgaenge  91, gueltig  89, Schwankung 0.10 %, im Ereignis 3 Messungen (Mittel +0.05 %)
+    Vergleichsstern 5162090376673310336: Abstand   357.5", G 12.67, Durchgaenge  96, gueltig  88, Schwankung 0.07 %, im Ereignis 2 Messungen (Mittel -0.03 %)
+    Vergleichsstern 5162198472410231808: Abstand   379.2", G 10.97, Durchgaenge  89, gueltig  88, Schwankung 0.10 %, im Ereignis 3 Messungen (Mittel -0.18 %)
+    Vergleichsstern 5162089311521667072: Abstand   466.7", G 10.73, Durchgaenge 102, gueltig 101, Schwankung 0.16 %, im Ereignis 3 Messungen (Mittel +0.15 %)
+    Vergleichsstern 5162095904295259264: Abstand   730.9", G 12.51, Durchgaenge  90, gueltig  81, Schwankung 0.07 %, im Ereignis 2 Messungen (Mittel -0.09 %)  [nicht benutzt]
+    Vergleichsstern 5162107178585352448: Abstand   786.1", G 12.94, Durchgaenge  86, gueltig  46, Schwankung 0.45 %, im Ereignis 1 Messungen (Mittel +0.96 %)  [nicht benutzt]
+    Durchgaenge des Ereignisses: 3; Vergleichsmessungen darin: 16 (dieselbe Detektorreihe und dasselbe Teleskop: 8)
+    Vergleichssterne im Ereignis: Mittel -0.02 % (negativ = dunkler), Sigma in Richtung dunkler +1.61; noetig fuer 'gemeinsam': Sigma mindestens 3 und mindestens 1.30 % dunkler
+    Aussagekraft: eine gemeinsame Verdunkelung von 1.30 % haette Sigma 52.0 ergeben
+    URTEIL Kandidat 3: allein
+    Gegenprobe (b), Besuche ausserhalb des Ereignisses: gemeinsam 0, allein 38, nicht pruefbar 0
+    Ergaenzung (nach dem Ergebnis, nur Beschreibung): ohne 0 Vergleichssterne mit Schwankung ueber 2 %: 16 Messungen, Mittel -0.02 % (negativ = dunkler), Sigma in Richtung dunkler +1.61, erwartetes Sigma 52.0; es bliebe bei 'allein'
+    Ergaenzung 2 (nach dem Ergebnis, nur Beschreibung): gleiche Reihe 8 Messungen, Sigma +2.16, erwartet 39.0, allein; Sterne heller als G = 12: 4 Sterne, 12 Messungen, Sigma +0.96, erwartet 39.8, allein
+      mit der mittleren Staerke 2.51 % statt des tiefsten Besuchs: erwartetes Sigma 50.0, allein, Gegenprobe (b) gemeinsam 0; hellster Vergleichsstern -0.57 mag gegen den Kandidaten
+
+  Kandidat 4 (3123914505352843648): Ereignis Tage 2104.36 bis 2130.11, Staerke 2.65 %; Umgebung: 80 Quellen mit G < 13 in der Antwort (hoechstens 80), davon 0 aus der Stichprobe
+    Vergleichsstern 3123913715078857344: Abstand    94.9", G 10.18, Durchgaenge  73, gueltig  73, Schwankung 4.98 %, im Ereignis 2 Messungen (Mittel +3.95 %)
+    Vergleichsstern 3123913989956778368: Abstand   158.7", G 12.30, Durchgaenge  76, gueltig  70, Schwankung 0.06 %, im Ereignis 2 Messungen (Mittel +0.05 %)
+    Vergleichsstern 3123913332823497728: Abstand   244.6", G 12.23, Durchgaenge  66, gueltig  61, Schwankung 0.08 %, im Ereignis 1 Messungen (Mittel -0.01 %)
+    Vergleichsstern 3123938179212560256: Abstand   254.4", G 11.74, Durchgaenge  71, gueltig  66, Schwankung 0.07 %, im Ereignis 2 Messungen (Mittel +0.01 %)
+    Vergleichsstern 3123938110493083776: Abstand   258.8", G 10.44, Durchgaenge  73, gueltig  69, Schwankung 0.21 %, im Ereignis 2 Messungen (Mittel -0.14 %)
+    Vergleichsstern 3124126260122573312: Abstand   303.5", G 12.23, Durchgaenge  64, gueltig  62, Schwankung 0.08 %, im Ereignis 2 Messungen (Mittel +0.09 %)
+    Vergleichsstern 3123914024316524928: Abstand   310.5", G 12.87, Durchgaenge  73, gueltig  57, Schwankung 0.08 %, im Ereignis 2 Messungen (Mittel -0.05 %)  [nicht benutzt]
+    Vergleichsstern 3123912271969870976: Abstand   347.2", G 10.18, Durchgaenge  72, gueltig  68, Schwankung 0.42 %, im Ereignis 2 Messungen (Mittel -0.17 %)  [nicht benutzt]
+    Durchgaenge des Ereignisses: 2; Vergleichsmessungen darin: 11 (dieselbe Detektorreihe und dasselbe Teleskop: 9)
+    Vergleichssterne im Ereignis: Mittel +0.72 % (negativ = dunkler), Sigma in Richtung dunkler -1.36; noetig fuer 'gemeinsam': Sigma mindestens 3 und mindestens 1.32 % dunkler
+    Aussagekraft: eine gemeinsame Verdunkelung von 1.32 % haette Sigma 43.8 ergeben
+    URTEIL Kandidat 4: allein
+    Gegenprobe (b), Besuche ausserhalb des Ereignisses: gemeinsam 0, allein 33, nicht pruefbar 0
+    Ergaenzung (nach dem Ergebnis, nur Beschreibung): ohne 1 Vergleichssterne mit Schwankung ueber 2 %: 9 Messungen, Mittel +0.00 % (negativ = dunkler), Sigma in Richtung dunkler -0.98, erwartetes Sigma 48.3; es bliebe bei 'allein'
+    Ergaenzung 2 (nach dem Ergebnis, nur Beschreibung): gleiche Reihe 9 Messungen, Sigma -1.07, erwartet 35.1, allein; Sterne heller als G = 12: 3 Sterne, 6 Messungen, Sigma -0.22, erwartet 19.9, allein
+      mit der mittleren Staerke 2.42 % statt des tiefsten Besuchs: erwartetes Sigma 40.0, allein, Gegenprobe (b) gemeinsam 0; hellster Vergleichsstern -0.12 mag gegen den Kandidaten
+
+  Kandidat 6 (5773607957721186560): Ereignis Tage 2532.66 bis 2546.34, Staerke 3.09 %; Umgebung: 80 Quellen mit G < 13 in der Antwort (hoechstens 80), davon 0 aus der Stichprobe
+    Vergleichsstern 5773607919061587328: Abstand    15.0", G 11.42, Durchgaenge  95, gueltig  81, Schwankung 0.93 %, im Ereignis 2 Messungen (Mittel +0.28 %)
+    Vergleichsstern 5773607678542615168: Abstand    67.1", G 12.69, Durchgaenge  96, gueltig  79, Schwankung 9.00 %, im Ereignis 2 Messungen (Mittel +1.74 %)
+    Vergleichsstern 5773610672141669760: Abstand   281.6", G 12.52, Durchgaenge  91, gueltig  82, Schwankung 0.41 %, im Ereignis 2 Messungen (Mittel -0.41 %)
+    Vergleichsstern 5773609710067864704: Abstand   282.8", G 11.92, Durchgaenge  98, gueltig  90, Schwankung 0.13 %, im Ereignis 1 Messungen (Mittel +0.18 %)
+    Vergleichsstern 5773606235433607552: Abstand   323.9", G 12.93, Durchgaenge 101, gueltig  60, Schwankung 0.07 %, im Ereignis 2 Messungen (Mittel -0.01 %)
+    Vergleichsstern 5773608644915948800: Abstand   339.8", G 12.02, Durchgaenge  92, gueltig  88, Schwankung 0.07 %, im Ereignis 2 Messungen (Mittel -0.05 %)
+    Vergleichsstern 5773608365738182784: Abstand   373.1", G 12.92, Durchgaenge  93, gueltig  60, Schwankung 0.51 %, im Ereignis 1 Messungen (Mittel -0.20 %)  [nicht benutzt]
+    Vergleichsstern 5773608370038031104: Abstand   376.7", G 12.51, Durchgaenge  93, gueltig  82, Schwankung 0.66 %, im Ereignis 2 Messungen (Mittel +0.44 %)  [nicht benutzt]
+    Durchgaenge des Ereignisses: 2; Vergleichsmessungen darin: 11 (dieselbe Detektorreihe und dasselbe Teleskop: 7)
+    Vergleichssterne im Ereignis: Mittel +0.30 % (negativ = dunkler), Sigma in Richtung dunkler +0.42; noetig fuer 'gemeinsam': Sigma mindestens 3 und mindestens 1.54 % dunkler
+    Aussagekraft: eine gemeinsame Verdunkelung von 1.54 % haette Sigma 33.9 ergeben
+    URTEIL Kandidat 6: allein
+    Gegenprobe (b), Besuche ausserhalb des Ereignisses: gemeinsam 1, allein 51, nicht pruefbar 0
+    Ergaenzung (nach dem Ergebnis, nur Beschreibung): ohne 1 Vergleichssterne mit Schwankung ueber 2 %: 9 Messungen, Mittel -0.02 % (negativ = dunkler), Sigma in Richtung dunkler +0.59, erwartetes Sigma 37.4; es bliebe bei 'allein'
+    Ergaenzung 2 (nach dem Ergebnis, nur Beschreibung): gleiche Reihe 7 Messungen, Sigma +0.41, erwartet 19.7, allein; Sterne heller als G = 12: 2 Sterne, 3 Messungen, Sigma -1.14, erwartet 8.9, allein
+      mit der mittleren Staerke 3.11 % statt des tiefsten Besuchs: erwartetes Sigma 34.1, allein, Gegenprobe (b) gemeinsam 1; hellster Vergleichsstern +2.81 mag gegen den Kandidaten
+
+  Kandidat 7 (4238621005872738944): Ereignis Tage 3039.59 bis 3062.30, Staerke 3.10 %; Umgebung: 80 Quellen mit G < 13 in der Antwort (hoechstens 80), davon 0 aus der Stichprobe
+    Vergleichsstern 4238620902797492864: Abstand    64.3", G 12.34, Durchgaenge  63, gueltig   0  [nicht benutzt]
+    Vergleichsstern 4238622444677515008: Abstand    97.4", G 11.98, Durchgaenge  60, gueltig  58, Schwankung 0.07 %, im Ereignis 2 Messungen (Mittel +0.06 %)
+    Vergleichsstern 4238624098249197184: Abstand   133.5", G 12.72, Durchgaenge  62, gueltig  59, Schwankung 6.52 %, im Ereignis 3 Messungen (Mittel -3.84 %)
+    Vergleichsstern 4238620627915598592: Abstand   166.1", G 12.57, Durchgaenge  63, gueltig  60, Schwankung 0.30 %, im Ereignis 3 Messungen (Mittel -0.03 %)
+    Vergleichsstern 4238624476206322176: Abstand   196.5", G 10.54, Durchgaenge  67, gueltig  66, Schwankung 0.15 %, im Ereignis 3 Messungen (Mittel +0.33 %)
+    Vergleichsstern 4238619081727491072: Abstand   202.4", G 12.80, Durchgaenge  59, gueltig  51, Schwankung 0.09 %, im Ereignis 2 Messungen (Mittel -0.10 %)
+    Vergleichsstern 4238620765354551040: Abstand   215.2", G 12.58, Durchgaenge  60, gueltig  57, Schwankung 0.06 %, im Ereignis 3 Messungen (Mittel -0.01 %)
+    Vergleichsstern 4238625060321886720: Abstand   234.1", G 12.17, Durchgaenge  59, gueltig  57, Schwankung 0.32 %, im Ereignis 1 Messungen (Mittel -0.23 %)  [nicht benutzt]
+    Durchgaenge des Ereignisses: 4; Vergleichsmessungen darin: 16 (dieselbe Detektorreihe und dasselbe Teleskop: 13)
+    Vergleichssterne im Ereignis: Mittel -0.67 % (negativ = dunkler), Sigma in Richtung dunkler -0.82; noetig fuer 'gemeinsam': Sigma mindestens 3 und mindestens 1.55 % dunkler
+    Aussagekraft: eine gemeinsame Verdunkelung von 1.55 % haette Sigma 51.4 ergeben
+    URTEIL Kandidat 7: allein
+    Gegenprobe (b), Besuche ausserhalb des Ereignisses: gemeinsam 0, allein 30, nicht pruefbar 0
+    Ergaenzung (nach dem Ergebnis, nur Beschreibung): ohne 1 Vergleichssterne mit Schwankung ueber 2 %: 13 Messungen, Mittel +0.06 % (negativ = dunkler), Sigma in Richtung dunkler -1.40, erwartetes Sigma 56.8; es bliebe bei 'allein'
+    Ergaenzung 2 (nach dem Ergebnis, nur Beschreibung): gleiche Reihe 13 Messungen, Sigma +0.30, erwartet 51.3, allein; Sterne heller als G = 12: 2 Sterne, 5 Messungen, Sigma -3.74, erwartet 34.9, allein
+      mit der mittleren Staerke 2.80 % statt des tiefsten Besuchs: erwartetes Sigma 46.5, allein, Gegenprobe (b) gemeinsam 0; hellster Vergleichsstern -0.30 mag gegen den Kandidaten
+
+  Punkt 6: sind die neuen Vergleichssterne in den Ereignissen zu dunkel? (Urteil: Kennzahl, ganze Besuche gezogen, P < 0.05)
+  fuenf Kandidaten, neue Vergleichssterne: 5 Kandidaten, 10 Besuche, 72 Vergleichsmessungen in den Ereignissen; Kennzahl +0.47, Mittel +0.006 % (positiv = dunkler), dunkler bei 3 von 5
+      Zufall, einzelne Messungen gezogen: Streuung der Kennzahl 1.57, P = 0.39424; Mittel +- 0.257 %, P = 0.40410
+      Zufall, ganze Besuche gezogen:     Streuung der Kennzahl 2.16, P = 0.43615; Mittel +- 0.267 %, P = 0.42683
+    davon Vergleichssterne mit G < 12: 5 Kandidaten, 10 Besuche, 41 Vergleichsmessungen in den Ereignissen; Kennzahl -0.72, Mittel -0.219 % (positiv = dunkler), dunkler bei 2 von 5
+      Zufall, einzelne Messungen gezogen: Streuung der Kennzahl 1.87, P = 0.68651; Mittel +- 0.189 %, P = 0.84758
+      Zufall, ganze Besuche gezogen:     Streuung der Kennzahl 2.60, P = 0.66459; Mittel +- 0.290 %, P = 0.71628
+    davon Vergleichssterne mit G >= 12: 5 Kandidaten, 10 Besuche, 31 Vergleichsmessungen in den Ereignissen; Kennzahl +1.54, Mittel +0.303 % (positiv = dunkler), dunkler bei 3 von 5
+      Zufall, einzelne Messungen gezogen: Streuung der Kennzahl 1.13, P = 0.08472; Mittel +- 0.572 %, P = 0.23477
+      Zufall, ganze Besuche gezogen:     Streuung der Kennzahl 1.31, P = 0.13364; Mittel +- 0.460 %, P = 0.22446
+  alle 13 Kandidaten (acht mit Sternen der Stichprobe, fuenf mit neuen): 13 Kandidaten, 23 Besuche, 99 Vergleichsmessungen in den Ereignissen; Kennzahl +2.43, Mittel +0.053 % (positiv = dunkler), dunkler bei 10 von 13
+      Zufall, einzelne Messungen gezogen: Streuung der Kennzahl 1.55, P = 0.06984; Mittel +- 0.190 %, P = 0.31348
+      Zufall, ganze Besuche gezogen:     Streuung der Kennzahl 2.16, P = 0.12436; Mittel +- 0.215 %, P = 0.34645
+  URTEIL Punkt 6: der gemeinsame Anteil ist an den neuen Vergleichssternen NICHT wiederholt
+  Ergaenzung (nach dem Ergebnis, nur Beschreibung): fuenf Kandidaten ohne Vergleichssterne mit Schwankung ueber 2 %: 5 Kandidaten, 10 Besuche, 65 Vergleichsmessungen in den Ereignissen; Kennzahl +0.52, Mittel +0.005 % (positiv = dunkler), dunkler bei 3 von 5
+      Zufall, einzelne Messungen gezogen: Streuung der Kennzahl 1.61, P = 0.40954; Mittel +- 0.029 %, P = 0.48021
+      Zufall, ganze Besuche gezogen:     Streuung der Kennzahl 2.18, P = 0.45396; Mittel +- 0.036 %, P = 0.49732
+  Ergaenzung 2 (nach dem Ergebnis, nur Beschreibung): mit der mittleren Staerke statt des tiefsten Besuchs gibt die Pruefung 13 von 13 Urteilen des festgeschriebenen Laufs wieder
+    Kennzahl der Pruefung in 204 Besuchen ausserhalb der Ereignisse: robuste Breite 1.48, im Betrag ueber 3 in 18 (11 darueber, 7 darunter), groesste Werte +9.9 und -11.1
+    Mittel der ruhigen Vergleichssterne (positiv = dunkler): in 204 Besuchen ausserhalb der Ereignisse robuste Breite 0.073 %, im Betrag ueber 0,2 % in 19, ueber 0,5 % in 4, groesster Betrag 0.67 %; in den 10 Besuchen der Ereignisse zwischen -0.116 und +0.097 %
+
+Teil 3: Kandidat 6 und sein Begleiter (weites Paar, El-Badry u. a. 2021)
+  Begleiter: Gaia DR4 5773607957721187584, Abstand 21.07", G 15.10, BP-RP 2.88, Parallaxe 17.771 mas (Kandidat 17.775), Eigenbewegung (-29.14, -0.14) mas/Jahr (Kandidat (-27.11, +2.41))
+  Probe: der Nachbau der Reinigungsregel gibt mit den Werten heller Sterne die festgeschriebene Regel wieder (95 Durchgaenge eines Vergleichssterns)
+  Begleiter: haeufigste Bildauswertung (untere 4 Bit) = 4 (helle Sterne: 4), Messfenster-Kennzeichen = 0 (helle Sterne: 64)
+  Durchgaenge nach den Stufen der Reinigung: alle Durchgaenge: 96; G1 (Fluss da, mindestens 8 Detektoren): 95; G2 (haeufigste Bildauswertung): 95; G3 bis G5: 85; G6 (haeufigstes Messfenster): 85; G7 (Passprobe): 78
+  Begleiter: 78 gueltige Messungen in G, uebliche Schwankung 0.60 %
+  Durchgaenge des Ereignisses von Kandidat 6: 2; Begleiter im selben Durchgang gemessen: 1 (dieselbe Detektorreihe und dasselbe Teleskop: 1)
+    Tag 2532.6648: Kandidat -3.17 %, Begleiter nicht gemessen oder verworfen
+    Tag 2546.3445: Kandidat -3.11 %, Begleiter +1.52 % (+2.5 Sigma, -2.13 s)
+  Begleiter im Ereignis: Mittel +1.52 % (negativ = dunkler), Sigma in Richtung dunkler -2.54; eine gemeinsame Verdunkelung von 1.54 % haette Sigma 2.6 ergeben
+  URTEIL Kandidat 6 gegen seinen Begleiter: allein_nicht_aussagekraeftig
+  Gegenprobe (b), Besuche ausserhalb des Ereignisses: gemeinsam 0, allein 46, nicht pruefbar 6
+
+Zusammenfassung
+  Gegenprobe (a): 13 von 13 Urteilen des festgeschriebenen Laufs wiedergegeben
+  gemeinsam: 0
+  allein: 5 (Kandidaten 2, 3, 4, 6, 7)
+  allein_nicht_aussagekraeftig: 0
+  nicht_pruefbar: 0
+  Gegenprobe (b) ueber alle fuenf: gemeinsam 1, allein 203, nicht pruefbar 0

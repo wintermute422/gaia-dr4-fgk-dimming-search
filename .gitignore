@@ -75,3 +75,6 @@ daten/neowise13/
 
 # Gespeicherte Antworten von SIMBAD und VizieR (Kataloge Dritter)
 daten/katalogabgleich/
+
+# Zwischenbauten vor der Gegenlesung
+paper/bau_*/

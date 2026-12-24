@@ -161,3 +161,125 @@ günstig, weil die Vergleichssterne eines Besuchs auch sonst gemeinsam
 schwanken. "Schwacher Hinweis" im Paper bleibt richtig. Im nächsten Bau nenne
 ich beide Kennzahlen mit beiden Zufallsvergleichen.
 
+## Nachtrag vom 24. Dezember 2026, 09:00 Uhr MEZ (nach dem Ergebnis)
+
+Der Datenserver antwortet seit dem Morgen des 24. Dezember wieder. Die 41
+Messreihen (40 Vergleichssterne und der Begleiter von Kandidat 6) habe ich
+zwischen 08:12 und 08:38 Uhr MEZ abgerufen; danach hat das Programm gerechnet.
+
+Was sich am Programm vor dem Ergebnis geändert hat: eine Stelle. Die Prüfung,
+ob eine Antwort des Archivs eine Tabelle ist, verlangte, dass die Antwort mit
+"source_id" beginnt. Die Tabelle beginnt aber mit der Spalte "solution_id"; das
+Programm wies deshalb jede Antwort ab (zwei Versuche für den Begleiter von
+Kandidat 6 am Morgen des 24. Dezember). Berichtigt um 08:10 Uhr MEZ: Angenommen
+wird eine Tabelle mit den Spalten source_id und g_obs_time und mindestens einer
+Zeile. Bis dahin war keine Messreihe eines Vergleichssterns gespeichert oder
+angesehen. Die Fassung des Programms von vor dem Abruf liegt im Archiv (Stand
+vom 23. Dezember, 18:44 Uhr MEZ); der Vergleich zeigt genau diese eine
+Änderung.
+
+Ergebnis in Kürze (Einzelheiten in `nachbarn_nicht_pruefbare.log` und im
+Laborbuch vom 24. Dezember):
+
+- Gegenprobe (a): 13 von 13 Urteilen des festgeschriebenen Laufs wiedergegeben.
+- Alle fünf Kandidaten "allein" und aussagekräftig: gemessen -1,4 bis +1,6 Sigma in
+  Richtung dunkler, bei halber Stärke erwartet 34 bis 59.
+- Gegenprobe (b): 1 von 204 Besuchen außerhalb der Ereignisse "gemeinsam".
+- Begleiter von Kandidat 6: nur in einem der zwei Durchgänge gemessen (1,5 % heller
+  als üblich); erwartetes Sigma 2,6, also "allein, nicht aussagekräftig".
+- Punkt 6: nicht wiederholt (Kennzahl +0,47, ganze Besuche gezogen: P = 0,44;
+  Mittel +0,01 ± 0,27 %).
+
+Nach dem Ergebnis ergänzt, nicht Teil des Plans, nur Beschreibung: Drei der 30
+benutzten Vergleichssterne sind selbst veränderlich (übliche Schwankung 5 bis 9
+%). Die Prüfung gewichtet mit der Schwankung und hängt kaum an ihnen, das
+einfache Mittel in Prozent aber schon. Das Programm gibt deshalb zusätzlich
+dieselben Größen ohne Vergleichssterne mit einer Schwankung über 2 % aus (die
+Grenze, die die Suche an ihre eigenen Sterne stellt). Ohne sie weichen die
+Vergleichssterne je Kandidat im Mittel höchstens 0,06 % vom Normalwert ab, und
+Punkt 6 ergibt +0,005 ± 0,036 % (Kennzahl +0,52, P = 0,45). Die Urteile und
+alle Zahlen des Plans sind davon unberührt; die Tabellen je Kandidat und je
+Stern sind bytegleich mit denen vor der Ergänzung.
+
+Berichtigung zu "Was die Prüfung nicht kann": Dort steht, die Kandidaten hätten
+G von rund 8 bis 10. Die fünf Kandidaten dieser Prüfung haben G = 8,6 bis 11,2,
+alle 13 liegen zwischen 8,4 und 11,2. An der Einschränkung ändert das nichts:
+Alle sind heller als G = 12. Von den 30 benutzten Vergleichssternen sind 23
+schwächer als ihr Kandidat (im Median um 1,4 mag) und 14 schwächer als G = 12.
+
+## Nachtrag vom 24. Dezember 2026, 10:26 Uhr MEZ (nach der Gegenlesung)
+
+Der Gutachter hat diese Kontrolle am Vormittag des 24. Dezember von der Auswahl
+der Sterne an mit eigenen Abrufen und eigenem Programm wiederholt (fünfzehnte
+Runde; `gutachten/2026-12-22_nachpruefung.md`, Abschnitt 24). Er erhält jede
+Zahl. Vier Dinge stelle ich hier richtig oder ergänze sie.
+
+**Berichtigung zum Nachtrag von 09:00 Uhr.** Dort steht, bis zur Berichtigung
+der Annahmeprüfung sei keine Messreihe "gespeichert oder angesehen" gewesen.
+Richtig ist: Keine war im Datenordner gespeichert, und keine war ausgewertet.
+Um den Fehler zu finden, habe ich aber die Antwort des Archivs für den
+Begleiter von Kandidat 6 um 08:10 Uhr MEZ von Hand abgerufen (in einen eigenen
+Prüfordner) und angesehen. Sicher angezeigt wurden die Kopfzeile mit den
+Spaltennamen und die Zahl der Zeilen (96 Durchgänge). Ob auch erste Zeilen der
+Tabelle mit Zeiten und Flüssen im Ausschnitt standen, kann ich nicht mehr
+belegen; die ersten Zeilen der Datei stammen von Tag 1702 an, das Ereignis von
+Kandidat 6 liegt bei Tag 2533 und 2546. Gerechnet, gemittelt oder gezeichnet
+habe ich daraus nichts. Während der Abruf lief (gegen 08:30 Uhr MEZ), habe ich
+außerdem an den ersten gespeicherten Dateien geprüft, dass Lesen und Reinigung
+laufen, und dabei nur Anzahlen angesehen (Durchgänge, gültige Messungen). Am
+Programm habe ich danach bis zum Ergebnis nichts geändert.
+
+**"Stärke" ist der tiefste Besuch.** Der Plan sagt "Stärke = Ausschlag des
+Ereignisses", und so rechnet das festgeschriebene Programm (zusatz2_lauf.py
+übergibt den Ausschlag). Das Paper nennt diese Größe Tiefe (delta_max) und
+nennt "Stärke" das Mittel über die Besuche; es sprach hier irrtümlich von der
+halben Stärke und ist berichtigt. Mit der mittleren Stärke in G statt des
+tiefsten Besuchs ändert sich kein Urteil, weder bei den acht prüfbaren
+Kandidaten noch bei den fünf neuen (erwartetes Sigma 34 bis 55, Gegenprobe
+(b) 1 von 204).
+
+**Ergänzung 2, nach dem Ergebnis, nicht Teil des Plans, nur Beschreibung**
+(angeregt vom Gutachter, mit meinem Programm gerechnet; Schlüssel mit "e2" in
+der Zahlentabelle; die Tabellen je Kandidat und je Stern sind bytegleich mit
+denen davor, alle 245 bisherigen Zahlen unverändert):
+
+- Der "Fehler" der Prüfung ist nominell. In den 204 Besuchen außerhalb der
+  Ereignisse hat dieselbe Kennzahl eine robuste Breite von 1,5 statt 1 und
+  liegt in 18 im Betrag über 3 (elfmal darüber, siebenmal darunter; größte
+  Werte +9,9 und -11,1). "Gemeinsam" verhindert dort die zweite Bedingung, das
+  Mittel von mindestens der halben Tiefe. Die Werte der Ereignisse (-1,4 bis
+  +1,6) liegen mitten in dieser Verteilung, die erwarteten (34 bis 59) weit
+  außerhalb.
+- In Prozent: Das Mittel der ruhigen Vergleichssterne liegt in den zehn
+  Besuchen der Ereignisse zwischen 0,12 % heller und 0,10 % dunkler. In den
+  204 übrigen Besuchen hat es eine robuste Breite von 0,07 %; über 0,2 % im
+  Betrag liegen 19, über 0,5 % vier, der größte Betrag ist 0,67 %.
+- Nur Messungen derselben Detektorreihe und desselben Teleskops (42): alle
+  fünf "allein" und aussagekräftig (Sigma -1,1 bis +2,2, erwartet 20 bis 51).
+- Nur Vergleichssterne heller als G = 12 (16 Sterne, 41 Messungen): alle fünf
+  "allein" und aussagekräftig (Sigma -3,7 bis +1,0, erwartet 9 bis 57). Der
+  Wert -3,7 gehört zu Kandidat 7 und zeigt in die Gegenrichtung (heller). Am
+  dünnsten ist Kandidat 6: drei Messungen, erwartet 8,9, und alle seine
+  Vergleichssterne sind mindestens 2,8 mag schwächer als er.
+
+**Genauer gesagt.** Der Begleiter von Kandidat 6 ist in beiden Durchgängen des
+Ereignisses aufgenommen; im ersten hat die Messung nur sieben Detektoren und
+fällt an der Reinigungsregel (G1), sie liegt 0,35 % unter seinem Median. Die
+1,4 mag im Nachtrag von 09:00 Uhr sind der Median des Unterschieds aller 30
+Vergleichssterne; unter den 23 schwächeren sind es 1,7 mag. Von den vier
+Durchgängen des Ereignisses von Kandidat 7 sind zwei die beiden Einträge
+desselben Durchgangs (Tag 3062,30); es sind also 13 Durchgänge durch die
+Brennebene, nicht 14. Drei der benutzten Vergleichssterne (G = 12,69, 12,80 und
+12,93) haben das Messfenster heller Sterne nur in 92, 92 und 63 % ihrer
+Durchgänge, ein vierter (G = 12,67) in 97 %; die übrigen Durchgänge verwirft
+die Reinigungsregel (G6).
+
+## Nachtrag vom 24. Dezember 2026, 10:52 Uhr MEZ (Berichtigung des Nachtrags von 10:26 Uhr)
+
+Im Nachtrag von 10:26 Uhr steht, in den 18 Besuchen mit einer Kennzahl im
+Betrag über 3 verhindere die zweite Bedingung das Urteil "gemeinsam". Das ist
+ungenau. 11 der 18 liegen in Richtung dunkler, 7 in Richtung heller. In zehn
+der 11 verhindert nur die zweite Bedingung das Urteil; der elfte ist der eine
+Fall "gemeinsam" der Gegenprobe (b). In den 7 in Richtung heller scheitert
+schon die erste Bedingung. Das Paper nennt es seit dem Bau von 10:39 Uhr so.
+An den Zahlen und Urteilen ändert das nichts.

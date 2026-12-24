@@ -62,13 +62,13 @@ In `refs.bib`, aber zurzeit nicht zitiert: Tzanidakis2023, Shapiro2014, Evans201
 | Fabricius2026 | Fabricius, C. u. a. 2026 | arXiv e-print | arXiv:2612.02792 | - | arxiv | eingereicht |
 | Holl2023 | Holl, B. u. a. 2023 | aap 674, A25 | arXiv:2212.11971 | 10.1051/0004-6361/202245353 | bib |  |
 | Montet2017 | Montet, B. T. u. a. 2017 | apj 851, 116 | arXiv:1705.07928 | 10.3847/1538-4357/aa9e00 | bib |  |
-| Riello2021 | Riello, M. u. a. 2021 | aap 649, A3 | arXiv:2012.01916 | 10.1051/0004-6361/202039587 | bib |  |
+| Riello2021 | Riello, M. u. a. 2021 | aap 649, A3 | arXiv:2012.01916 | 10.1051/0004-6361/202039587 | bib | Aussagen zu den Kalibriereinheiten je Gate-Konfiguration am 24.12.2026 im arXiv-Volltext nachgelesen (Abschnitt 4; fuer Anhang E) |
 | MaizApellaniz2023 | Ma\'\iz Apell\'aniz, J. u. a. 2023 | aap 677, A137 | arXiv:2304.14249 | 10.1051/0004-6361/202346759 | crossref |  |
 | Bell2026 | Bell, A. u. a. 2026 | arXiv e-print | arXiv:2612.25147 | - | arxiv | bei ApJL eingereicht |
 | WolkGuillochon2026 | Wolk, J. u. a. 2026 | arXiv e-print | arXiv:2612.21476 | - | arxiv | die im arXiv-Eintrag genannte DOI liess sich bei Crossref nicht aufloesen |
 | Patel2014 | Patel, R. I. u. a. 2014 | apjs 212, 10 | arXiv:1403.3435 | 10.1088/0067-0049/212/1/10 | crossref |  |
 | Mahlke2026 | Mahlke, M. u. a. 2026 | arXiv e-print | arXiv:2612.11155 | - | arxiv |  |
-| GaiaMission2016 | Gaia Collaboration u. a. 2016 | aap 595, A1 | arXiv:1609.04153 | 10.1051/0004-6361/201629272 | bib |  |
+| GaiaMission2016 | Gaia Collaboration u. a. 2016 | aap 595, A1 | arXiv:1609.04153 | 10.1051/0004-6361/201629272 | bib | Aussagen zu den TDI-Gates (heller als G = 12) und den Messfenstern (heller als G = 13) am 24.12.2026 im arXiv-Volltext nachgelesen (fuer Anhang E) |
 | GaiaDR3 | Gaia Collaboration u. a. 2023 | aap 674, A1 | arXiv:2208.00211 | 10.1051/0004-6361/202243940 | bib |  |
 | Ricker2015 | Ricker, G. R. u. a. 2015 | Journal of Astronomical Telescopes, Instruments, and Systems 1, 014003 | arXiv:1406.0151 | 10.1117/1.JATIS.1.1.014003 | bib |  |
 | Wright2010 | Wright, E. L. u. a. 2010 | aj 140, 1868 | arXiv:1008.0031 | 10.1088/0004-6256/140/6/1868 | bib |  |

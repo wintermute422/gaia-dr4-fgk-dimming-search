@@ -26,7 +26,7 @@ Tables and logs written by the programs in [`../code/`](../code/README.md). Logs
 | `katalogabgleich*` | Cross-match with SIMBAD and VizieR: one row per candidate (`_kandidaten`), wide companions (`_begleiter`), HARPS radial velocities (`_harps`), the eleven excluded stars (`_elf`), all quantities (`_zahlen`) and the log |
 | `rvs_in_ereignissen*`, `weite_paare_stichprobe*`, `kandidat6_astrometrie*` | Exposures of Gaia's spectrograph during the events, frequency of wide companions in the sample, astrometry of candidate 6 |
 | `rvs_spektren_*`, `rvs_abruf_vergleich*` | Gaia spectra taken during the events (Sect. 4.3 of the paper): calcium line cores per candidate, controls with other lines and neighbouring stars, course with time, comparison of two retrievals |
-| `nachbarn_nicht_pruefbare_plan.md`, `kandidaten_nachbarn_gegenprobe_besuche.*` | Plan (in German) of a further neighbour control for five candidates, not yet carried out, and its check on the other eight |
+| `nachbarn_nicht_pruefbare*`, `kandidaten_nachbarn_gegenprobe_besuche.*` | Neighbour control for five candidates with stars outside the sample: plan (in German, `_plan.md`), result per candidate, per comparison star (`_sterne`), all quantities (`_zahlen`) and log; the check on the other eight |
 | `aktivitaet*`, `zusammenhaenge.log` | Relation to stellar activity and other properties |
 | `zeit*`, `nachbar_*`, `doppelte_durchgaenge.log` | Traces of the instrument in the data |
 | `sammel_nachtrag.*`, `lauf_*` | Follow-up analyses of the ensemble test |
