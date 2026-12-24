@@ -181,10 +181,10 @@ where the program uses the depth of the deepest visit, and the count of the roun
 measurements taken in the same CCD row and field of view as the candidate and one with only the comparison stars
 brighter than *G* = 12, in which all five events remain without a common dimming. The review confirmed the build of
 10:25 CET by comparing its sources with those of the build it had read (08:59 CET) and by recomputing the 21 new
-numbers. Reading the changed sentences once more, this project then found three of them in Appendix E to be inexact
-and corrected them (the split of the 18 visits by direction, "three times as large as", and the range of a remark on
-random draws). The build of 24 December 2026, 10:39 CET, differs from the confirmed one in these three sentences and
-two new numbers only; the review compared them as well.
+numbers. Reading the changed sentences once more, this project then found three of them in Appendix E to be inexact,
+which the review had not noticed, and corrected them (the split of the 18 visits by direction, "three times as large
+as", and the range of a remark on random draws). The build of 24 December 2026, 10:39 CET, differs from the confirmed
+one in these three sentences and two new numbers only; the review compared them as well.
 
 | File | Content |
 |---|---|

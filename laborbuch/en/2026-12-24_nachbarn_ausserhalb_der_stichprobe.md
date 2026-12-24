@@ -370,7 +370,8 @@ left.
 
 After that I read the changed sentences once more as they stand in the PDF,
 that is, with the numbers filled in. I found three inexact wordings in
-Appendix E. All three are mine.
+Appendix E. All three are mine. The reviewer had not noticed them when
+confirming the build; their report says so as well (Section 24.15).
 
 1. I had written that in the 18 visits in which the statistic exceeds 3 in
    absolute value, the second condition prevents the label "shared". That holds

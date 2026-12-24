@@ -386,7 +386,9 @@ kein Restpunkt.
 
 Danach habe ich die geänderten Sätze noch einmal so gelesen, wie sie im PDF
 stehen, also mit eingesetzten Zahlen. Dabei habe ich drei ungenaue
-Formulierungen in Anhang E gefunden. Alle drei stammen von mir.
+Formulierungen in Anhang E gefunden. Alle drei stammen von mir. Der Gutachter
+hatte sie bei seiner Bestätigung nicht bemerkt; so steht es auch in seinem
+Bericht (Abschnitt 24.15).
 
 1. Ich hatte geschrieben, in den 18 Besuchen mit einer Kennzahl im Betrag über
    3 verhindere die zweite Bedingung das Urteil "gemeinsam". Das stimmt nur für
